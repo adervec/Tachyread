@@ -29,7 +29,7 @@ function formatTime(secs) {
   return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
 }
 
-export default function ControlsBar({ tab, onPeek, peekIdx, onPlayPause, onPrevWord, onNextWord, onPrevLine, onNextLine, onPrevPara, onNextPara, onPageUp, onPageDown, onRestart, playing, readingMode = 'idle', modeIdleFrac = null, onToggleAudioCtrl, onToggleReadAloud, audioCtrl, readAloud, speaking = false, onToggleSpeaking, onConfirmFinished, onGoalComplete, goalKills, onTocIcon, onToggleFocus, onJumpToCurrent, onJumpToFrontier, onJumpToGap, onOpenBiometric, ghostRace = null, ghostGoal = null, onResetGhost }) {
+export default function ControlsBar({ tab, onPeek, peekIdx, onPlayPause, onPrevWord, onNextWord, onPrevLine, onNextLine, onPrevPara, onNextPara, onPageUp, onPageDown, onRestart, playing, readingMode = 'idle', modeIdleFrac = null, onToggleAudioCtrl, onToggleReadAloud, audioCtrl, readAloud, speaking = false, onConfirmFinished, onGoalComplete, goalKills, onTocIcon, onToggleFocus, onJumpToCurrent, onJumpToFrontier, onJumpToGap, onOpenBiometric, ghostRace = null, ghostGoal = null, onResetGhost }) {
   const { patchSettings, state, updateGlobal } = useApp();
   const isCompact = useIsCompact();
   // Mobile: the expanded dock shows the FULL controls immediately (no "more" disclosure) —
@@ -120,7 +120,7 @@ export default function ControlsBar({ tab, onPeek, peekIdx, onPlayPause, onPrevW
     pageDown: () => navBtn(t('Page down — current line jumps to the bottom visible line (PgDn)'), onPageDown, '⏬', 'PgDn'),
   };
 
-  // i18n-keys: peeking | listening | auto | speaking | word-by-word | line-by-line | by paragraph | by page | scroll-reading | navigating | idle
+  // i18n-keys: peeking | listening | auto | following your voice | word-by-word | line-by-line | by paragraph | by page | scroll-reading | navigating | idle
   // i18n-keys: Previewing elsewhere — the progress tick is not moving | Read-aloud (TTS) is driving the pace | Auto-advance (word/line player) is driving the pace | Advancing by reading aloud (speech recognition follows you)
   // i18n-keys: Stepping one word at a time | Advancing a line at a time | Hopping paragraph to paragraph | Paging through the text | Scrolling the pane; text passing the top edge counts as read
   // i18n-keys: Jumping around (ToC / Find / clicks) — not counted as reading | No reading activity in the last few seconds
@@ -392,7 +392,7 @@ export default function ControlsBar({ tab, onPeek, peekIdx, onPlayPause, onPrevW
           {(() => {
             const g = state.global;
             const camGuardOn = !!(g.webcamAttention || g.webcamDoze || g.webcamAwayAlarm || g.webcamDistanceNudge || g.webcamFocusStats || (g.speakFace && speaking));
-            const bioCount = [audioCtrl, speaking, camGuardOn, !!g.handGestures, !!g.eyeGestures?.on].filter(Boolean).length;
+            const bioCount = [audioCtrl, camGuardOn, !!g.handGestures, !!g.eyeGestures?.on].filter(Boolean).length;
             const row = (icon, label, on, toggle, extra) => (
               <label className="bio-quick-row">
                 <input type="checkbox" checked={on} onChange={toggle} />
@@ -415,8 +415,7 @@ export default function ControlsBar({ tab, onPeek, peekIdx, onPlayPause, onPrevW
                 {bioOpen && (
                   <div className="bio-quick-pop">
                     {row('🎤', t('Voice / clap commands'), !!audioCtrl, onToggleAudioCtrl, !isCompact && <kbd className="key-hint">V</kbd>)}
-                    {onToggleSpeaking && row('🗣', t('Advance by reading aloud (live voice feedback)'), !!speaking, onToggleSpeaking)}
-                    {row('👀', t('Watching — pause when you look away'), !!g.webcamAttention, () => updateGlobal({ webcamAttention: !g.webcamAttention }))}
+                    {row('👀', t('Look-away pause'), !!g.webcamAttention, () => updateGlobal({ webcamAttention: !g.webcamAttention }))}
                     {row('😴', t('Doze detection'), !!g.webcamDoze, () => updateGlobal({ webcamDoze: !g.webcamDoze }))}
                     {row('🖐', t('Hand gestures'), !!g.handGestures, () => updateGlobal({ handGestures: !g.handGestures }))}
                     <div className="bio-quick-actions">

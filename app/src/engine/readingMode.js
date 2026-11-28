@@ -13,7 +13,7 @@ export const MODES = {
   peek: { icon: '👀', label: t('peeking'), hint: t('Previewing elsewhere — the progress tick is not moving') },
   listen: { icon: '🔊', label: t('listening'), hint: t('Read-aloud (TTS) is driving the pace') },
   auto: { icon: '⏩', label: t('auto'), hint: t('Auto-advance (word/line player) is driving the pace') },
-  speak: { icon: '🎤', label: t('speaking'), hint: t('Advancing by reading aloud (speech recognition follows you)') },
+  speak: { icon: '🎤', label: t('following your voice'), hint: t('Follow my voice: the text moves as you read aloud (speech recognition)') },
   word: { icon: '🔤', label: t('word-by-word'), hint: t('Stepping one word at a time') },
   line: { icon: '↩️', label: t('line-by-line'), hint: t('Advancing a line at a time') },
   para: { icon: '📃', label: t('by paragraph'), hint: t('Hopping paragraph to paragraph') },

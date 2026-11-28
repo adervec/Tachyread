@@ -32,7 +32,7 @@ export default function AttentionDialog({ tab, recentScores = [], onClose }) {
 
   return (
     <Dialog
-      title={t('Attention Check')}
+      title={t('Reading Focus Check')}
       onClose={onClose}
       width={560}
       buttons={

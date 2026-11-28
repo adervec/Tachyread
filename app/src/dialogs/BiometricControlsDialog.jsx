@@ -171,17 +171,11 @@ export default function BiometricControlsDialog({ global, onPatch, onCalibrate, 
         </p>
       )}
 
-      <div className="field-section">{t('Attention guards (experimental)')}</div>
-      <Field label={t('Webcam attention')}>
+      <div className="field-section">{t('Camera guards (experimental)')}</div>
+      <Field label={t('Look-away pause')}>
         <label className="inline-check">
           <input type="checkbox" checked={!!g.webcamAttention} onChange={(e) => patch({ webcamAttention: e.target.checked })} />
           {t('Pause fast reading when the camera can’t see you facing the screen with eyes open')}
-        </label>
-      </Field>
-      <Field label={t('Presenting score')}>
-        <label className="inline-check">
-          <input type="checkbox" checked={!!g.speakFace} onChange={(e) => patch({ speakFace: e.target.checked })} />
-          {t('While advancing by reading aloud, watch your face too and score the presenting — eye contact, head steadiness, expressiveness, articulation (0–100, saved with the session; nothing is recorded). Goes to SpeechImprover with the session.')}
         </label>
       </Field>
       <Field label={t('Doze detection')}>
@@ -403,7 +397,7 @@ export default function BiometricControlsDialog({ global, onPatch, onCalibrate, 
         </select>
       </Field>
       <p className="settings-note">
-        {t('Turn listening on per tab with VOICE COMMAND in the controls bar. Voice needs a Chromium browser + microphone; audio is analysed on your device.')}
+        {t('Turn listening on per tab with BIOMETRIC in the controls bar, or the V key. Voice needs a Chromium browser + microphone; audio is analysed on your device.')}
       </p>
 
       <div className="field-section" style={{ fontSize: 12, opacity: 0.85 }}>{t('Spoken phrases → command')}</div>

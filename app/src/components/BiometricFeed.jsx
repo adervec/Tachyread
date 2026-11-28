@@ -129,7 +129,7 @@ export default function BiometricFeed({
   // show the command each gesture is currently mapped to (scroll stays the built-in joystick).
   const camLegend = [];
   if (features) {
-    camLegend.push({ on: features.attention, icon: '👀', label: t('Attention pause'), desc: t('Pauses fast reading when you’re not facing the screen') });
+    camLegend.push({ on: features.attention, icon: '👀', label: t('Look-away pause'), desc: t('Pauses fast reading when you’re not facing the screen') });
     camLegend.push({ on: features.doze, icon: '💤', label: t('Doze stop'), desc: t('Stops read-aloud if your eyes stay shut or you’re away') });
     camLegend.push({ on: features.awayAlarm, icon: '🔔', label: t('Away alarm'), desc: t('Sounds an alarm after you look away too long') });
     camLegend.push({ on: features.distanceNudge, icon: '↔', label: t('Posture nudge'), desc: t('Reminds you to ease back when you’re too close') });

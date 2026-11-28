@@ -10,7 +10,6 @@ import { LINE_SOUNDS, playLineSound } from '../features/clickSound.js';
 import { FACE_STYLES } from '../components/faceDecor3d.js';
 import { STATS_CHIP_ITEMS } from '../components/ReadingStats.jsx';
 import { HIGHLIGHT_ALGOS, HIGHLIGHT_STYLES, highlightAlgoById } from '../features/highlightAlgos.js';
-import { speakParams } from '../features/speakAlign.js';
 import { t } from '../i18n.js';
 
 // Shown text for a stored option value (the value itself stays English; only the label is translated).
@@ -1166,39 +1165,6 @@ export default function SettingsDialog({ settings, onPatch, onClose, title = t('
       )}
       <p className="settings-note" style={{ margin: '2px 0 0' }}>{t('Spends more time on rare/informative words and less on common ones — your average WPM is unchanged.')}</p>
 
-      {/* Read-aloud voice/rate live in Listen → Audio Settings; typing rules in Practice → Typing Settings. */}
-      <Section>{t('Advance by reading aloud')}</Section>
-      <p className="settings-note" style={{ marginTop: 0 }}>{t('Turn it on from the controls bar (Biometric → 🗣); the card that appears has a one-slider Strictness control.')}{' '}{t('Fine-tune here: how strict the text follows your voice — loose enough that a missed word doesn’t stop it, strict enough that a grunt can’t move it.')}</p>
-      {(() => {
-        const sp = { ...(s.speaking || {}), ...speakParams(s.speaking) };
-        const set = (k, v) => patch({ speaking: { ...s.speaking, [k]: v } });
-        const slider = (k, label, min, max, step, fmt, hint) => (
-          <Field label={label}>
-            <input type="range" min={min} max={max} step={step} value={sp[k]} onChange={(e) => set(k, Number(e.target.value))} aria-label={label} title={hint} />
-            <span className="settings-note" style={{ margin: '0 0 0 6px' }}>{fmt(sp[k])}</span>
-          </Field>
-        );
-        return (
-          <>
-            {slider('minRun', t('Words to match before moving'), 1, 5, 1, (v) => t.n('{n} word', '{n} words', v), t('Higher = random sounds and single stray words can’t move the text'))}
-            {slider('fuzz', t('How closely words must match'), 0.5, 1, 0.05, (v) => (v >= 1 ? t('exact') : t('{pct}% alike', { pct: Math.round(v * 100) })), t('Lower = accents and mishearings still count'))}
-            {slider('skip', t('Words you may skip between matches'), 0, 4, 1, (v) => String(v), t('How many text words can be missed or misheard between two words that were heard'))}
-            {slider('window', t('How far ahead you can start reading'), 2, 20, 1, (v) => t.n('{n} word', '{n} words', v), t('Lets you skip ahead a little without it losing track'))}
-            {slider('density', t('Evidence needed to move'), 0.2, 0.9, 0.05, (v) => t('{pct}% of words moved', { pct: Math.round(v * 100) }), t('Matched words needed per word the text moves — higher stops one right word carrying it through a sentence'))}
-            <Field label={t('Word effect')}>
-              <select value={sp.wordFx || 'glow'} onChange={(e) => set('wordFx', e.target.value)} title={t('Words the text moves past flash — brighter the better they were read; skipped ones flash faint red')}>
-                <option value="glow">{t('Glow')}</option>
-                <option value="pop">{t('Glow + flash on perfect words')}</option>
-                <option value="off">{t('Off')}</option>
-              </select>
-            </Field>
-            <Field label={t('Live voice feedback')}>
-              <input type="checkbox" checked={sp.feedback !== false} onChange={(e) => set('feedback', e.target.checked)} />
-              <span className="settings-note" style={{ margin: '0 0 0 6px' }}>{t('Depth, clarity, pace… while you read (not recorded)')}</span>
-            </Field>
-          </>
-        );
-      })()}
       </div>
     </Dialog>
   );

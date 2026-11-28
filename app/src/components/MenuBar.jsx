@@ -73,7 +73,7 @@ const MENUS = {
     { label: t('Statistics...'), shortcut: 'Ctrl+T', action: 'stats', icon: '📊'},
     { label: t('Progress Detail...'), action: 'progress-detail', icon: '📈'},
     { label: t('Regression Report...'), action: 'regressions', icon: '↩️'},
-    { label: t('Attention Check...'), action: 'attention', icon: '🧐'},
+    { label: t('Reading Focus Check...'), action: 'attention', icon: '🧐'},
     { kind: 'separator' },
     { label: t('API Usage & Spend...'), action: 'api-usage', icon: '💳'},
   ],
@@ -90,6 +90,7 @@ const MENUS = {
   ],
   // Drills, typing and breaks.
   practice: [
+    { label: t('Follow My Voice (read aloud to the app)'), shortcut: 'R', action: 'follow-voice', icon: '🗣️'},
     { label: t('Eye Warmup...'), action: 'eye-warmup', icon: '👀'},
     { label: t('Span Drill...'), action: 'span-drill', icon: '↔️'},
     { label: t('Dictation (speak to write)...'), action: 'dictation', icon: '🎙️'},

@@ -1991,6 +1991,7 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
       if (key === 'a') { k.toggleReadAloud(); return; }
       if (key === 's') { k.toggleScrollRead(); return; }
       if (key === 'v') { k.toggleAudioCtrl(); return; }
+      if (key === 'r') { k.toggleSpeaking(); return; }
       if (key === 'f') { k.toggleFocusMode(); return; }
       if (key === 'b') { k.toggleBlueLight(); return; }
       if (key === 'i') { k.dispatch({ type: 'TOGGLE_INCOGNITO' }); return; }
@@ -2106,7 +2107,7 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
   useEffect(() => {
     if (!speakingOn || !activeTab) return undefined;
     if (!speechRecognitionSupported()) {
-      setStatus(t('Reading aloud to advance needs Chrome or Edge (Web Speech Recognition).'));
+      setStatus(t('Follow my voice needs Chrome or Edge (Web Speech Recognition).'));
       patchSettings(activeTab.id, { speaking: { ...activeTab.settings.speaking, enabled: false } });
       return undefined;
     }
@@ -2619,6 +2620,7 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
     }
     if (action === 'web-grab') return openDialog({ kind: 'web-grab' });
     if (action === 'opds') return openDialog({ kind: 'opds' });
+    if (action === 'follow-voice') return activeTab?.doc ? toggleSpeaking() : setStatus(t('Open a document first.'));
     if (action === 'pronounce') return activeTab?.doc ? openDialog({ kind: 'pronounce' }) : setStatus(t('Open a document first — the check uses the sentence at your place.'));
     if (action === 'audio-sync') return activeTab?.doc ? openDialog({ kind: 'audio-sync' }) : setStatus(t('Open the book first, then sync its audiobook.'));
     if (action === 'html-tools') return openDialog({ kind: 'html-tools' });
@@ -2719,7 +2721,7 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
       if (state.showLines === false) dispatch({ type: 'TOGGLE_LINES' });
       setImmersive('lines');
       setPrompter(action === 'teleprompter-mirror' ? 'mirror' : 'plain');
-      setStatus(`🎬 ${activeTab.settings.speaking?.enabled ? t('Teleprompter — the text follows your voice. Esc exits.') : t('Teleprompter — turn on Advance by reading aloud (Biometric) so the text follows your voice; 📹 Video on its card keeps your take. Esc exits.')}`);
+      setStatus(`🎬 ${activeTab.settings.speaking?.enabled ? t('Teleprompter — the text follows your voice. Esc exits.') : t('Teleprompter — turn on Follow My Voice (Practice menu, or R) so the text follows your voice; 📹 Video on its card keeps your take. Esc exits.')}`);
       return;
     }
     if (action === 'fullscreen-source') {
@@ -2933,7 +2935,7 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
       speaking: { ...activeTab.settings.speaking, enabled: on },
       ...(on ? { audioCtrl: false, readAloud: false, typing: { ...activeTab.settings.typing, enabled: false } } : {}),
     });
-    if (on) { if (playingRef.current) playPauseRef.current?.(); setStatus(`🗣 ${t('Read aloud — the text follows your voice.')}`); }
+    if (on) { if (playingRef.current) playPauseRef.current?.(); setStatus(`🗣 ${t('Follow my voice — the text moves as you read aloud.')}`); }
   }
   function toggleScrollRead() {
     const on = !state.global.scrollAdvances;
@@ -2970,7 +2972,7 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
   kbdRef.current = {
     activeTab, state, showFootnote, playPause, nav, pageLines, jumpToCurrent, triggerOpen,
     openClipboard, openDialog, closeDialog, setShowFootnote, toggleFocusMode, toggleBlueLight, dispatch,
-    toggleReadAloud, toggleAudioCtrl, toggleScrollRead, adjustWpm, cycleTabs, togglePane, jumpToFrontier, jumpToGap,
+    toggleReadAloud, toggleAudioCtrl, toggleSpeaking, toggleScrollRead, adjustWpm, cycleTabs, togglePane, jumpToFrontier, jumpToGap,
     immersiveRef, setImmersive,
   };
 
@@ -3543,7 +3545,6 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
             onRestart={() => nav('restart')}
             onToggleAudioCtrl={toggleAudioCtrl}
             speaking={speakingOn}
-            onToggleSpeaking={toggleSpeaking}
             onGoalComplete={onGoalComplete}
             goalKills={goalKills}
             onTocIcon={onTocIcon}
@@ -3581,6 +3582,8 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
           replayVideo={!!state.global.replayVideo}
           onReplayVideo={(on) => updateGlobal({ replayVideo: on })}
           feedShown={feedShown && !!(webcamStream || gestureStream)}
+          speakFace={!!state.global.speakFace}
+          onSpeakFace={(on) => updateGlobal({ speakFace: on })}
         />
       )}
       {isCompact && (

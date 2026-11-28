@@ -32,11 +32,11 @@ const STATUS = {
 };
 // Recogniser errors in plain words, with what to do about them.
 const ERRORS = {
-  'not-allowed': t('Microphone or speech recognition is blocked for this site — allow the mic, then turn reading aloud off and on.'),
+  'not-allowed': t('Microphone or speech recognition is blocked for this site — allow the mic, then turn Follow my voice off and on.'),
   'service-not-allowed': t('The browser’s speech service is switched off. In Edge, turn on Windows Settings → Privacy → Speech → Online speech recognition; Chrome needs to be online.'),
   network: t('Can’t reach the browser’s online speech service — check the connection (and in Edge, Windows “Online speech recognition”).'),
   'audio-capture': t('No microphone found, or another app is holding it.'),
-  'language-not-supported': t('This language isn’t supported by the speech recogniser — change it in App Settings → Language.'),
+  'language-not-supported': t('This language isn’t supported by the speech recogniser — change it in Settings → General → Document language.'),
   'bad-grammar': t('The speech recogniser rejected the request.'),
   'no-words': t('It hears you speaking but gets no words back — the browser’s online speech service isn’t answering. Check you’re online; in Edge turn on Windows Settings → Privacy → Speech → Online speech recognition; or try Chrome.'),
 };
@@ -83,7 +83,7 @@ function Lineup({ info, docWords, wordIndex }) {
   );
 }
 
-export default function VoiceFeedback({ info = {}, docWords = [], wordIndex = 0, speakCfg = {}, onTune, onStop, showScores = true, wordsRef, sessionRef, profile = 'neutral', replayMins = 3, onReplayMins, replayVideo = false, onReplayVideo, feedShown = false }) {
+export default function VoiceFeedback({ info = {}, docWords = [], wordIndex = 0, speakCfg = {}, onTune, onStop, showScores = true, wordsRef, sessionRef, profile = 'neutral', replayMins = 3, onReplayMins, replayVideo = false, onReplayVideo, feedShown = false, speakFace = false, onSpeakFace }) {
   const strict = strictnessOf(speakParams(speakCfg));
   const [v, setV] = useState(null);
   const [trend, setTrend] = useState([]);
@@ -195,14 +195,14 @@ export default function VoiceFeedback({ info = {}, docWords = [], wordIndex = 0,
   // Portalled to <body>: it floats over everything, and the phone layout hides the reading column
   // it would otherwise sit in.
   return createPortal(
-    <div ref={cardRef} className={`vf-card${feedShown ? ' below-feed' : ''}`} role="region" aria-label={t('Reading aloud')} style={pos ? { left: pos.x, top: pos.y, right: 'auto', bottom: 'auto' } : undefined}>
+    <div ref={cardRef} className={`vf-card${feedShown ? ' below-feed' : ''}`} role="region" aria-label={t('Follow my voice')} style={pos ? { left: pos.x, top: pos.y, right: 'auto', bottom: 'auto' } : undefined}>
       <div className="vf-head">
         <button type="button" className="vf-grip" aria-label={t('Move this card (drag, or use the arrow keys)')} title={t('Drag to move')}
           onPointerDown={onGripDown} onPointerMove={onGripMove} onPointerUp={onGripUp} onPointerCancel={onGripUp} onKeyDown={onGripKey}>⠿</button>
-        <span className="vf-title">🗣 {t('Reading aloud')}{showScores && v ? <> · <b>{v.overall}</b></> : ''}</span>
+        <span className="vf-title">🗣 {t('Follow my voice')}{showScores && v ? <> · <b>{v.overall}</b></> : ''}</span>
         {path && open && <svg className="vf-trend" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img" aria-label={t('Overall voice score trend')}><path d={path} /></svg>}
         <button type="button" className="vf-btn" onClick={() => setOpen((o) => !o)} aria-expanded={open} title={open ? t('Collapse') : t('Expand')}>{open ? '▾' : '▸'}</button>
-        <button type="button" className="vf-btn" onClick={onStop} aria-label={t('Stop reading aloud')} title={t('Stop reading aloud')}>✕</button>
+        <button type="button" className="vf-btn" onClick={onStop} aria-label={t('Stop following my voice')} title={t('Stop following my voice')}>✕</button>
       </div>
       <div className={`vf-status${errKey ? ' err' : ''}`} role="status" aria-live="polite">
         {errText || STATUS[info.status] || STATUS.starting}{info.lang ? <span className="vf-lang"> · {info.lang}</span> : ''}
@@ -219,7 +219,7 @@ export default function VoiceFeedback({ info = {}, docWords = [], wordIndex = 0,
           <input type="range" min={1} max={STRICTNESS.length - 1} step={1} value={strict ?? 3}
             onChange={(e) => { const { label, ...p } = STRICTNESS[Number(e.target.value)]; onTune(p); }} // eslint-disable-line no-unused-vars
             aria-valuetext={strict ? STRICTNESS[strict].label : t('custom')} />
-          <span className="vf-strict-v">{strict ? STRICTNESS[strict].label : t('custom (Settings)')}</span>
+          <span className="vf-strict-v">{strict ? STRICTNESS[strict].label : t('custom')}</span>
         </label>
       )}
       {onTune && open && (
@@ -275,6 +275,30 @@ export default function VoiceFeedback({ info = {}, docWords = [], wordIndex = 0,
 
         </>
       )}
+      {/* Everything else about following your voice, in one fold (it used to be spread over Tab
+          Settings, Audio Settings and Biometric Controls). */}
+      {open && onTune && (() => {
+        const sp = { ...speakCfg, ...speakParams(speakCfg) };
+        const slider = (k, label, min, max, step, fmt, hint) => (
+          <label className="vf-strict" title={hint}>
+            <span>{label}</span>
+            <input type="range" min={min} max={max} step={step} value={sp[k]} onChange={(e) => onTune({ [k]: Number(e.target.value) })} />
+            <span className="vf-strict-v">{fmt(sp[k])}</span>
+          </label>
+        );
+        return (
+          <details className="vf-more">
+            <summary>{t('More settings')}</summary>
+            {slider('minRun', t('Words to match before moving'), 1, 5, 1, (x) => t.n('{n} word', '{n} words', x), t('Higher = random sounds and single stray words can’t move the text'))}
+            {slider('fuzz', t('How closely words must match'), 0.5, 1, 0.05, (x) => (x >= 1 ? t('exact') : t('{pct}% alike', { pct: Math.round(x * 100) })), t('Lower = accents and mishearings still count'))}
+            {slider('skip', t('Words you may skip between matches'), 0, 4, 1, (x) => String(x), t('How many text words can be missed or misheard between two words that were heard'))}
+            {slider('window', t('How far ahead you can start reading'), 2, 20, 1, (x) => t.n('{n} word', '{n} words', x), t('Lets you skip ahead a little without it losing track'))}
+            {slider('density', t('Evidence needed to move'), 0.2, 0.9, 0.05, (x) => t('{pct}% of words moved', { pct: Math.round(x * 100) }), t('Matched words needed per word the text moves — higher stops one right word carrying it through a sentence'))}
+            <label className="vf-check"><input type="checkbox" checked={speakCfg.feedback !== false} onChange={(e) => onTune({ feedback: e.target.checked })} /> {t('Live voice scores (depth, clarity, pace… not recorded)')}</label>
+            {onSpeakFace && <label className="vf-check" title={t('Eye contact, head steadiness, expressiveness, articulation (0–100, saved with the session; nothing is recorded)')}><input type="checkbox" checked={speakFace} onChange={(e) => onSpeakFace(e.target.checked)} /> {t('Presenting score — watch my face with the camera too')}</label>}
+          </details>
+        );
+      })()}
     </div>,
     document.body,
   );

@@ -96,7 +96,7 @@ export default function AppSettingsDialog({ global, onPatch, onClose }) {
     >
       <p className="settings-note">
         {t('General app-wide options, specific to this device.')}{' '}
-        {t('Camera & Gestures, Comfort & Breaks and the Font Manager have their own pages under Settings; typing and audio options live under Typing and Audio.')}{' '}
+        {t('Comfort & Breaks and the Font Manager have their own pages under Settings, Biometric Controls is in the Extras menu; typing and audio options live under Typing and Audio.')}{' '}
         {t('Per-document appearance is in Settings → Tab Settings (that one follows you).')}
       </p>
 
@@ -121,7 +121,7 @@ export default function AppSettingsDialog({ global, onPatch, onClose }) {
         </select>
       </Field>
       <p className="settings-note">
-        {t('Used by Grab Text (OCR), Dictation, read-along Speaking mode, and to pick a matching read-aloud voice.')}{' '}
+        {t('Used by Grab Text (OCR), Dictation, Follow my voice, and to pick a matching read-aloud voice.')}{' '}
         {t('The first Grab in a new language downloads its recognition data once.')}
       </p>
 

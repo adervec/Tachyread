@@ -143,6 +143,15 @@ export default function AudioSettingsDialog({ settings, onPatch, global, onPatch
         {ls.busy && <button style={{ marginInlineStart: 4 }} onClick={stopListenRun}>■ {t('Stop')}</button>}
       </Field>
 
+      <div className="field-section">{t('Your own voice')}</div>
+      <Field label={t('Voice profile')}>
+        <select value={global.voiceProfile || 'neutral'} onChange={(e) => onPatchGlobal({ voiceProfile: e.target.value })}
+          title={t('Used by the voice-quality scores on your own recordings and read-aloud: “depth” is judged against a typical pitch for this voice type')}>
+          <option value="neutral">{t('Neutral')}</option>
+          <option value="male">{t('Lower voice (male)')}</option>
+          <option value="female">{t('Higher voice (female)')}</option>
+        </select>
+      </Field>
       <div className="field-section">{t('ElevenLabs (cloud voice — optional)')}</div>
       <Field label={t('API key')}>
         <input
@@ -152,19 +161,6 @@ export default function AudioSettingsDialog({ settings, onPatch, global, onPatch
           placeholder={t('sk_… (from your ElevenLabs account)')}
           style={{ width: '100%' }}
         />
-      </Field>
-      <Field label={(global.replayMins ?? 3) ? t('Reading-aloud replay: last {n} min', { n: global.replayMins ?? 3 }) : t('Reading-aloud replay: off')}>
-        <input type="range" min={0} max={10} step={0.5} value={global.replayMins ?? 3} onChange={(e) => onPatchGlobal({ replayMins: Number(e.target.value) })}
-          aria-valuetext={(global.replayMins ?? 3) ? t('{n} minutes', { n: global.replayMins ?? 3 }) : t('off')}
-          title={t('While reading aloud, keep this much of your voice in memory (oldest overwritten) so the card can play it back. 0 = off. Never saved unless you press Save.')} style={{ width: '100%' }} />
-      </Field>
-      <Field label={t('Voice profile')}>
-        <select value={global.voiceProfile || 'neutral'} onChange={(e) => onPatchGlobal({ voiceProfile: e.target.value })}
-          title={t('Used by the voice-quality scores on your own recordings and read-aloud: “depth” is judged against a typical pitch for this voice type')}>
-          <option value="neutral">{t('Neutral')}</option>
-          <option value="male">{t('Lower voice (male)')}</option>
-          <option value="female">{t('Higher voice (female)')}</option>
-        </select>
       </Field>
       <Field label={t('Model')}>
         <select value={global.elevenModel || 'eleven_multilingual_v2'} onChange={(e) => onPatchGlobal({ elevenModel: e.target.value })}>
@@ -252,7 +248,7 @@ export default function AudioSettingsDialog({ settings, onPatch, global, onPatch
         />
       </Field>
       <p className="settings-note">
-        {t('Voice & clap commands (and their custom mappings) now live in Extras → Biometric Controls. Toggle listening per tab with VOICE COMMAND in the controls bar.')}
+        {t('Voice & clap commands (and their custom mappings) now live in Extras → Biometric Controls. Toggle listening per tab with BIOMETRIC in the controls bar, or the V key.')}
       </p>
 
     </Dialog>
