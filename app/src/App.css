@@ -5400,6 +5400,8 @@ input, textarea { -webkit-user-select: text; user-select: text; }
 
 /* Reading-aloud card (components/VoiceFeedback.jsx): heard text, status, optional voice scores.
    Starts top-right, clear of the controls bar; draggable by its grip. */
+/* the feed sits top-right: the card starts at the bottom so the two don't overlap (until dragged) */
+.vf-card.below-feed { top: auto; bottom: 96px; }
 .vf-card {
   position: fixed; right: 16px; top: 120px; z-index: 4900; width: 270px; /* over floating chips, under dialogs (5000) */ max-width: calc(100vw - 32px);
   background: var(--menu-bg); color: var(--menu-fg); border: 1px solid var(--input-border); border-radius: 10px;

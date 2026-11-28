@@ -12,7 +12,7 @@ let segs = [];
 const pickMime = () => ['video/webm;codecs=vp8,opus', 'video/webm', 'video/mp4'].find((m) => window.MediaRecorder?.isTypeSupported?.(m)) || '';
 const fmt = (ms) => { const s = Math.floor(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 
-export default function VideoReplay({ mins }) {
+export default function VideoReplay({ mins, hideLive = false }) {
   const [kept, setKept] = useState(() => totalMs(segs));
   const [err, setErr] = useState('');
   const [play, setPlay] = useState(null); // { urls, i } while watching
@@ -109,8 +109,9 @@ export default function VideoReplay({ mins }) {
   if (err) return <div className="vf-note">{err}</div>;
   return (
     <div className="vf-video">
-      {/* tiny live mirror so you know the camera is framing you; muted (no echo) */}
-      <video ref={liveRef} className="vf-live" autoPlay muted playsInline hidden={!!play} aria-label={t('Live camera')} />
+      {/* tiny live mirror so you know the camera is framing you; muted (no echo). Hidden while the
+          Biometric Control Feed already shows the camera: one picture on screen, not two. */}
+      <video ref={liveRef} className="vf-live" autoPlay muted playsInline hidden={!!play || hideLive} aria-label={t('Live camera')} />
       <span title={t.n('Your last {n} minute of video, memory only, oldest dropped (in {secs} s pieces)', 'Your last {n} minutes of video, memory only, oldest dropped (in {secs} s pieces)', mins, { secs: SEG_MS / 1000 })}>📹 {t('last {time} kept', { time: fmt(kept) })}</span>
       {!play && <button type="button" className="vf-btn" disabled={!kept} onClick={watch} title={t('Watch the last few minutes (recording pauses while you watch)')}>▶ {t('Watch')}</button>}
       {!play && kept > 0 && <button type="button" className="vf-btn" onClick={save} title={t.n('Save as {n} video file — one per {secs} s piece', 'Save as {n} video files — one per {secs} s piece', segs.length, { secs: SEG_MS / 1000 })}>💾 {t('Save')}</button>}

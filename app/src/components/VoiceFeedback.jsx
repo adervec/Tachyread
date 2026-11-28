@@ -83,7 +83,7 @@ function Lineup({ info, docWords, wordIndex }) {
   );
 }
 
-export default function VoiceFeedback({ info = {}, docWords = [], wordIndex = 0, speakCfg = {}, onTune, onStop, showScores = true, wordsRef, sessionRef, profile = 'neutral', replayMins = 3, onReplayMins, replayVideo = false, onReplayVideo }) {
+export default function VoiceFeedback({ info = {}, docWords = [], wordIndex = 0, speakCfg = {}, onTune, onStop, showScores = true, wordsRef, sessionRef, profile = 'neutral', replayMins = 3, onReplayMins, replayVideo = false, onReplayVideo, feedShown = false }) {
   const strict = strictnessOf(speakParams(speakCfg));
   const [v, setV] = useState(null);
   const [trend, setTrend] = useState([]);
@@ -195,7 +195,7 @@ export default function VoiceFeedback({ info = {}, docWords = [], wordIndex = 0,
   // Portalled to <body>: it floats over everything, and the phone layout hides the reading column
   // it would otherwise sit in.
   return createPortal(
-    <div ref={cardRef} className="vf-card" role="region" aria-label={t('Reading aloud')} style={pos ? { left: pos.x, top: pos.y, right: 'auto', bottom: 'auto' } : undefined}>
+    <div ref={cardRef} className={`vf-card${feedShown ? ' below-feed' : ''}`} role="region" aria-label={t('Reading aloud')} style={pos ? { left: pos.x, top: pos.y, right: 'auto', bottom: 'auto' } : undefined}>
       <div className="vf-head">
         <button type="button" className="vf-grip" aria-label={t('Move this card (drag, or use the arrow keys)')} title={t('Drag to move')}
           onPointerDown={onGripDown} onPointerMove={onGripMove} onPointerUp={onGripUp} onPointerCancel={onGripUp} onKeyDown={onGripKey}>⠿</button>
@@ -257,7 +257,7 @@ export default function VoiceFeedback({ info = {}, docWords = [], wordIndex = 0,
         </div>
       )}
       {/* kept mounted while collapsed so recording carries on */}
-      {replayVideo && !!replayMins && <div hidden={!open}><VideoReplay mins={replayMins} /></div>}
+      {replayVideo && !!replayMins && <div hidden={!open}><VideoReplay mins={replayMins} hideLive={feedShown} /></div>}
       {open && showScores && (
         <>
           {v && (

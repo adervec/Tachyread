@@ -9,6 +9,8 @@
 export const CAMERA_SOURCE_KEYS = [
   'webcamAttention', 'webcamDoze', 'webcamAwayAlarm', 'webcamDistanceNudge', 'webcamFocusStats',
   'handGestures',
+  // reading aloud's two camera users: the presenting score and the video replay
+  'speakFace', 'replayVideo',
 ];
 
 // Every source, off. Eye gestures live in a nested object, so its `on` flag is patched in place —

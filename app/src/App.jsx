@@ -3089,6 +3089,10 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
   // focused dialog tab. When it's a panel (no modal), `dialogDocked` restyles it from a centered
   // overlay into a non-blocking docked side panel — the tab's content, essentially.
   const dialog = state.modal || state.panels.find((p) => p.id === state.activePanelId) || null;
+  // ONE camera picture on screen: the feed. While it shows, the reading-aloud card drops its own
+  // mirror; while Eye Warmup is open (it has its own framing view), the feed steps aside.
+  const feedShown = (camOn || handGesturesOn || audioCtrlOn) && state.global.webcamPreview !== false
+    && !!(webcamStream || gestureStream || audioCtrlOn) && dialog?.kind !== 'eye-warmup';
   const dialogDocked = !state.modal && !!dialog;
   // Doc-scoped dialog tabs render against the file they were OPENED for (their stamped docTabId),
   // not whatever tab is active now — so peeking another book can't retarget an open Audiobook/Notes
@@ -3576,6 +3580,7 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
           onReplayMins={(m) => updateGlobal({ replayMins: m })}
           replayVideo={!!state.global.replayVideo}
           onReplayVideo={(on) => updateGlobal({ replayVideo: on })}
+          feedShown={feedShown && !!(webcamStream || gestureStream)}
         />
       )}
       {isCompact && (
@@ -3934,7 +3939,7 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
       {/* Biometric Control Feed: one draggable, resizable popup — self-view (when a camera feature is
           on) + mic oscilloscope (when voice is on) + a unified camera/voice event feed. − minimizes
           (badge restores); × turns every biometric source off. */}
-      {(camOn || handGesturesOn || audioCtrlOn) && state.global.webcamPreview !== false && (webcamStream || gestureStream || audioCtrlOn) && (
+      {feedShown && (
         <BiometricFeed
           stream={webcamStream || gestureStream || null}
           camState={camOn ? webcamShownState(webcamState) : (handGesturesOn ? 'watching' : null)}

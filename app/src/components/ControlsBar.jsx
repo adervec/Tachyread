@@ -391,7 +391,7 @@ export default function ControlsBar({ tab, onPeek, peekIdx, onPlayPause, onPrevW
           </div>
           {(() => {
             const g = state.global;
-            const camGuardOn = !!(g.webcamAttention || g.webcamDoze || g.webcamAwayAlarm || g.webcamDistanceNudge || g.webcamFocusStats);
+            const camGuardOn = !!(g.webcamAttention || g.webcamDoze || g.webcamAwayAlarm || g.webcamDistanceNudge || g.webcamFocusStats || (g.speakFace && speaking));
             const bioCount = [audioCtrl, speaking, camGuardOn, !!g.handGestures, !!g.eyeGestures?.on].filter(Boolean).length;
             const row = (icon, label, on, toggle, extra) => (
               <label className="bio-quick-row">
