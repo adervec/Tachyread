@@ -14,6 +14,7 @@
 // eyeTracking.test.mjs; only createGazeTracker touches the camera.
 
 import { FaceLandmarker, FilesetResolver } from '@mediapipe/tasks-vision';
+import { acquireCamera, releaseCamera } from './sharedCamera.js';
 
 const WASM_URL = `${import.meta.env?.BASE_URL ?? "/"}vendor/mediapipe`; // served from our own site (vite.config.js)
 const MODEL_URL = 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
@@ -203,13 +204,13 @@ export function createGazeTracker({ onFeatures, onState, onStream, intervalMs = 
     }
     if (!navigator.mediaDevices?.getUserMedia) { setState('unsupported'); running = false; return; }
     try {
-      stream = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480, facingMode: 'user' }, audio: false });
+      stream = await acquireCamera();
     } catch (e) {
       running = false;
       setState(e?.name === 'NotAllowedError' || e?.name === 'SecurityError' ? 'denied' : 'error');
       return;
     }
-    if (!running) { stream.getTracks().forEach((t) => t.stop()); return; }
+    if (!running) { releaseCamera(); stream = null; return; }
     onStream?.(stream); // the dialog shows this as a framing preview
     video = document.createElement('video');
     video.srcObject = stream;
@@ -249,7 +250,7 @@ export function createGazeTracker({ onFeatures, onState, onStream, intervalMs = 
     running = false;
     if (timer) { clearInterval(timer); timer = null; }
     if (source) { try { source.stop?.(); } catch { /* ignore */ } }
-    if (stream) { stream.getTracks().forEach((t) => t.stop()); stream = null; }
+    if (stream) { releaseCamera(); stream = null; }
     if (landmarker) { try { landmarker.close(); } catch { /* ignore */ } landmarker = null; }
     if (video) { video.srcObject = null; video = null; }
     onStream?.(null);

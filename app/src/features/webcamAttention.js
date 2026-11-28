@@ -17,6 +17,7 @@ import { FaceLandmarker, FilesetResolver } from '@mediapipe/tasks-vision';
 import { gazeFeatures } from './eyeTracking.js';
 import { FACE_SHAPE_KEYS } from './eyeGestures.js';
 import { PRESENTING_SHAPES } from './voice/presenting.js';
+import { acquireCamera, releaseCamera } from './sharedCamera.js';
 
 // The blendshapes shipped per frame: the ones eye/face gestures read plus the few the presenting
 // scorer needs (brows, smile, jaw) — the model emits 52 and shipping them all is garbage churn.
@@ -162,13 +163,13 @@ export function createAttentionMonitor({
     setState('starting');
     if (!cameraSupported()) { setState('unsupported'); running = false; return; }
     try {
-      stream = await navigator.mediaDevices.getUserMedia({ video: { width: 320, height: 240, facingMode: 'user' }, audio: false });
+      stream = await acquireCamera();
     } catch (e) {
       running = false;
       setState(e?.name === 'NotAllowedError' || e?.name === 'SecurityError' ? 'denied' : 'error');
       return;
     }
-    if (!running) { stream.getTracks().forEach((t) => t.stop()); return; }
+    if (!running) { releaseCamera(); stream = null; return; }
     onStream?.(stream);
     video = document.createElement('video');
     video.srcObject = stream;
@@ -224,7 +225,7 @@ export function createAttentionMonitor({
   function stop() {
     running = false;
     if (timer) { clearInterval(timer); timer = null; }
-    if (stream) { stream.getTracks().forEach((t) => t.stop()); stream = null; }
+    if (stream) { releaseCamera(); stream = null; }
     if (backend) { backend.close(); backend = null; }
     if (video) { video.srcObject = null; video = null; }
     onStream?.(null);
@@ -263,7 +264,6 @@ export function createAttentionMonitor({
     stop,
     getState: () => state,
     eyesAvailable: () => !!backend?.eyesAvail,
-    getBlinkScore: () => lastBlinkScore,
     setBlinkThreshold: (v) => { if (typeof v === 'number') threshold = v; },
     runCalibration,
   };

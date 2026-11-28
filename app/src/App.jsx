@@ -2121,7 +2121,9 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
     speechSessRef.current = sess;
     // Face camera → presenting scores for this session (Biometric → Presenting score). The camera
     // itself is brought up by the attention-monitor effect, which hands every frame to this scorer.
-    const face = stateGlobalRef.current.speakFace ? presentingScorer() : null;
+    // Always there: frames only arrive while the presenting score is on, so turning it on
+    // mid-session counts from then (summary() is null when it never saw a frame).
+    const face = presentingScorer();
     presentingRef.current = face;
     setSpeakInfo({ status: 'starting', lang });
     let stopped = false;

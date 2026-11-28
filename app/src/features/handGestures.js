@@ -9,6 +9,7 @@
 
 import { GestureRecognizer, FilesetResolver } from '@mediapipe/tasks-vision';
 import { t } from '../i18n.js';
+import { acquireCamera, releaseCamera } from './sharedCamera.js';
 
 const WASM_URL = `${import.meta.env?.BASE_URL ?? "/"}vendor/mediapipe`; // served from our own site (vite.config.js)
 const MODEL_URL = 'https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task';
@@ -280,13 +281,13 @@ export function createGestureMonitor({
     setState('starting');
     if (!navigator.mediaDevices?.getUserMedia) { setState('unsupported'); running = false; return; }
     try {
-      stream = await navigator.mediaDevices.getUserMedia({ video: { width: 320, height: 240, facingMode: 'user' }, audio: false });
+      stream = await acquireCamera();
     } catch (e) {
       running = false;
       setState(e?.name === 'NotAllowedError' || e?.name === 'SecurityError' ? 'denied' : 'error');
       return;
     }
-    if (!running) { stream.getTracks().forEach((tr) => tr.stop()); return; }
+    if (!running) { releaseCamera(); stream = null; return; }
     onStream?.(stream);
     video = document.createElement('video');
     video.srcObject = stream;
@@ -374,7 +375,7 @@ export function createGestureMonitor({
   function stop() {
     running = false;
     if (timer) { clearInterval(timer); timer = null; }
-    if (stream) { stream.getTracks().forEach((tr) => tr.stop()); stream = null; }
+    if (stream) { releaseCamera(); stream = null; }
     if (recognizer) { try { recognizer.close(); } catch { /* ignore */ } recognizer = null; }
     if (video) { video.srcObject = null; video = null; }
     onStream?.(null);

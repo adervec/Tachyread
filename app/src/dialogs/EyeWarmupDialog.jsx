@@ -616,6 +616,8 @@ export default function EyeWarmupDialog({ onClose }) {
                 )}
                 <p className="settings-note">{t('Shows where you’re looking and scores your follow. All on-device — nothing is recorded or uploaded.')}</p>
               </div>
+              {/* the daily banner's "Don't ask" used to be a one-way door */}
+              <label className="inline-check"><input type="checkbox" checked={ew.prompt !== false} onChange={(e) => updateGlobal({ eyeWarmup: { ...ew, prompt: e.target.checked } })} /> {t('Offer a warm-up on the first read of the day')}</label>
               <div className="ew-setup-actions">
                 <button className="toggle-on" disabled={!plan.length} onClick={begin}>{t('Begin warmup')} ▸</button>
                 <button onClick={() => setSelected(DEFAULT_IDS)}>{t('Reset to default set')}</button>

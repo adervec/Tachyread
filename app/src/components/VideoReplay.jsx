@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { trimSegments, totalMs } from '../features/videoRing.js';
 import { t } from '../i18n.js';
+import { acquireCamera, releaseCamera } from '../features/sharedCamera.js';
 
 // Camera replay for reading aloud: the last few minutes of you (picture + sound) in memory only, as
 // SEG_MS segments with the oldest dropped. ▶ Watch plays them back to back (recording pauses);
@@ -29,6 +30,8 @@ export default function VideoReplay({ mins, hideLive = false }) {
 
   useEffect(() => {
     let stream, rec, timer, dead = false, paused = false;
+    let cam = null, mic = null;
+    const stop = () => { mic?.getTracks().forEach((tr) => tr.stop()); mic = null; if (cam) { releaseCamera(); cam = null; } };
     const mime = pickMime();
     const start = () => {
       if (dead || paused || !stream) return;
@@ -56,8 +59,12 @@ export default function VideoReplay({ mins, hideLive = false }) {
     ctl.current.resume = () => { paused = false; if (rec?.state !== 'recording') start(); };
     (async () => {
       try {
-        stream = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480 }, audio: true });
-        if (dead) { stream.getTracks().forEach((tr) => tr.stop()); return; }
+        // the picture is the shared camera (one stream for every feature); the sound is our own mic
+        cam = await acquireCamera();
+        if (dead) { releaseCamera(); cam = null; return; }
+        mic = await navigator.mediaDevices.getUserMedia({ audio: true });
+        if (dead) { stop(); return; }
+        stream = new MediaStream([...cam.getVideoTracks(), ...mic.getAudioTracks()]);
         // A recorder started before the camera's first frame can come back empty — wait for one.
         const v = liveRef.current;
         if (v) {
@@ -74,7 +81,7 @@ export default function VideoReplay({ mins, hideLive = false }) {
       dead = true;
       clearTimeout(timer);
       if (rec?.state === 'recording') rec.stop(); // its onstop still keeps the final segment
-      stream?.getTracks().forEach((tr) => tr.stop());
+      stop();
     };
   }, []);
 
