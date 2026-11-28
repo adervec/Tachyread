@@ -391,8 +391,8 @@ export default function ControlsBar({ tab, onPeek, peekIdx, onPlayPause, onPrevW
           </div>
           {(() => {
             const g = state.global;
-            const camGuardOn = !!(g.webcamAttention || g.webcamDoze || g.webcamAwayAlarm || g.webcamDistanceNudge || g.webcamFocusStats || (g.speakFace && speaking));
-            const bioCount = [audioCtrl, camGuardOn, !!g.handGestures, !!g.eyeGestures?.on].filter(Boolean).length;
+            // Every control that can be on has a row here, so the count always matches what is ticked.
+            const bioCount = [audioCtrl, g.webcamAttention, g.webcamDoze, g.webcamAwayAlarm, g.webcamDistanceNudge, g.webcamFocusStats, g.speakFace && speaking, g.handGestures, g.eyeGestures?.on].filter(Boolean).length;
             const row = (icon, label, on, toggle, extra) => (
               <label className="bio-quick-row">
                 <input type="checkbox" checked={on} onChange={toggle} />
@@ -417,7 +417,13 @@ export default function ControlsBar({ tab, onPeek, peekIdx, onPlayPause, onPrevW
                     {row('🎤', t('Voice / clap commands'), !!audioCtrl, onToggleAudioCtrl, !isCompact && <kbd className="key-hint">V</kbd>)}
                     {row('👀', t('Look-away pause'), !!g.webcamAttention, () => updateGlobal({ webcamAttention: !g.webcamAttention }))}
                     {row('😴', t('Doze detection'), !!g.webcamDoze, () => updateGlobal({ webcamDoze: !g.webcamDoze }))}
+                    {row('🚨', t('Away alarm'), !!g.webcamAwayAlarm, () => updateGlobal({ webcamAwayAlarm: !g.webcamAwayAlarm }))}
+                    {row('↔', t('Posture nudge'), !!g.webcamDistanceNudge, () => updateGlobal({ webcamDistanceNudge: !g.webcamDistanceNudge }))}
+                    {row('📊', t('Look-away analytics'), !!g.webcamFocusStats, () => updateGlobal({ webcamFocusStats: !g.webcamFocusStats }))}
                     {row('🖐', t('Hand gestures'), !!g.handGestures, () => updateGlobal({ handGestures: !g.handGestures }))}
+                    {/* eye gestures need mappings first: with none, the row opens the full controls */}
+                    {row('👁', t('Eye gestures'), !!g.eyeGestures?.on, () => (g.eyeGestures?.rows?.length ? updateGlobal({ eyeGestures: { ...g.eyeGestures, on: !g.eyeGestures.on } }) : (setBioOpen(false), onOpenBiometric?.())))}
+                    {!!g.speakFace && speaking && row('🎥', t('Presenting score'), true, () => updateGlobal({ speakFace: false }))}
                     <div className="bio-quick-actions">
                       <button onClick={() => { setBioOpen(false); onOpenBiometric?.(); }} title={t('Every biometric option — mappings, calibration, eye gestures, alarms')}>⚙ {t('All controls…')}</button>
                       <button onClick={() => { setBioOpen(false); updateGlobal({ webcamPreview: true }); }} title={t('Show the Biometric Control Feed popup (self-view + event log)')}>📡 {t('Live feed')}</button>

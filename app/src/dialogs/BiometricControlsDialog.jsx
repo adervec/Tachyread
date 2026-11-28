@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import Dialog from './Dialog.jsx';
+import { useContext, useEffect, useRef, useState } from 'react';
+import Dialog, { SettingsNav } from './Dialog.jsx';
 import { DEFAULT_GESTURES, GESTURE_INFO, HELD_GESTURES, DEFAULT_HOLD_MS, HOLD_MIN_MS, HOLD_MAX_MS, clampHoldMs } from '../features/handGestures.js';
 import { COMMANDS, DEFAULT_GESTURE_MAP, DEFAULT_VOICE_COMMANDS, DEFAULT_CLAP_MAP, parseSetWpm, setWpmCommandId } from '../features/commandRegistry.js';
 import { stepLabel } from '../features/triggerSequences.js';
@@ -98,6 +98,11 @@ export default function BiometricControlsDialog({ global, onPatch, onCalibrate, 
   rowsRef.current = voiceRows;
 
   // Record a trigger phrase: capture exactly what the recognizer hears once and save it into a row.
+  // Four parts, one on screen at a time (the whole dialog was ~130 controls in one scroll). While
+  // "Find a setting" has text in it, all four show, so the search covers the whole section.
+  const [part, setPart] = useState('camera');
+  const finding = !!useContext(SettingsNav)?.query;
+  const show = (p) => finding || part === p;
   const [recIdx, setRecIdx] = useState(-1);
   const [recErr, setRecErr] = useState('');
   const recRef = useRef(null);
@@ -171,6 +176,12 @@ export default function BiometricControlsDialog({ global, onPatch, onCalibrate, 
         </p>
       )}
 
+      <div className="rh-tabs bio-parts" role="tablist" aria-label={t('Biometric controls')}>
+        {[['camera', `📷 ${t('Camera guards')}`], ['hands', `🖐 ${t('Hand gestures')}`], ['voice', `🎤 ${t('Voice & claps')}`], ['eyes', `👁 ${t('Eye gestures')}`]].map(([id, label]) => (
+          <button key={id} role="tab" aria-selected={part === id} className={`rh-tab${part === id && !finding ? ' on' : ''}`} onClick={() => setPart(id)}>{label}</button>
+        ))}
+      </div>
+      {show('camera') && <>
       <div className="field-section">{t('Camera guards (experimental)')}</div>
       <Field label={t('Look-away pause')}>
         <label className="inline-check">
@@ -274,6 +285,8 @@ export default function BiometricControlsDialog({ global, onPatch, onCalibrate, 
         <FilterControls value={g.camFilter} onChange={(v) => patch({ camFilter: v })} />
       </Field>
 
+      </>}
+      {show('hands') && <>
       <div className="field-section">{t('Hand gestures (experimental)')}</div>
       <Field label={t('Hand gestures')}>
         <label className="inline-check">
@@ -388,6 +401,8 @@ export default function BiometricControlsDialog({ global, onPatch, onCalibrate, 
         </button>
       </Field>
 
+      </>}
+      {show('voice') && <>
       <div className="field-section">{t('Voice & clap commands')}</div>
       <Field label={t('Hands-free mode')}>
         <select value={g.audioCtrlMode || 'Both'} onChange={(e) => patch({ audioCtrlMode: e.target.value })}>
@@ -492,6 +507,8 @@ export default function BiometricControlsDialog({ global, onPatch, onCalibrate, 
       })}
       <button style={{ marginTop: 6 }} onClick={() => patch({ triggerSeqs: [...(g.triggerSeqs || []), { steps: ['', ''], commandId: '', on: true }] })}>+ {t('Add sequence')}</button>
 
+      </>}
+      {show('eyes') && <>
       <div className="field-section">👁 {t('Eye & face gestures')}</div>
       <p className="settings-note">
         {t('Deliberate blinks, winks, eye rolls and held face poses (tongue out, puffed cheeks, raised brows…), mapped by how long you hold them. Each gesture has a floor below which it’s just a face you were making anyway — {ms}ms for the eyes, longer for the poses people strike without meaning to — so reading, talking and smiling never trigger anything. These run on a phone whether or not the camera box above is ticked: switching them on is consent enough.', { ms: DELIBERATE_MS })}
@@ -620,6 +637,7 @@ export default function BiometricControlsDialog({ global, onPatch, onCalibrate, 
         </button>
       )}
 
+      </>}
       <p className="settings-note">
         {t('Everything runs on-device — camera frames and microphone audio are analysed locally and never recorded or uploaded; the camera/mic only run while a control here is on. The face/hand models download once on first use and need a WebGL browser.')}
       </p>

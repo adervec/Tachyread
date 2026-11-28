@@ -113,6 +113,7 @@ const MENUS = {
     { label: t('Reset Tab to Default Settings'), action: 'reset-tab', icon: '♻️'},
     { label: t('Apply Default Settings to All Tabs'), action: 'apply-defaults-all', icon: '🔁'},
     { kind: 'separator' },
+    { label: t('Biometric Controls...'), action: 'biometric-settings', icon: '👁️'},
     { label: t('Sync & Data...'), action: 'data', icon: '☁'},
   ],
   // Rarely used extras, kept out of the main menus.
@@ -123,7 +124,6 @@ const MENUS = {
     { label: t('Reading Cursor & Trail...'), action: 'cursor-manager', icon: '🖱️'},
     { label: t('Crosshairs (Lines overlays)...'), action: 'crosshairs', icon: '🎯'},
     { label: t('Avatar Library...'), action: 'face-library', icon: '🙂'},
-    { label: t('Biometric Controls...'), action: 'biometric-settings', icon: '👁️'},
   ],
   // Help, install, about.
   help: [

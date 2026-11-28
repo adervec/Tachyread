@@ -60,7 +60,7 @@ export default function HandCalibrationDialog({ monitor, onSave, onClose }) {
       )}
       {phase === 'unsupported' && (
         <p className="settings-note">
-          {t('The gesture monitor isn’t running — turn on Hand gestures in Extras → Biometric Controls first (needs a camera and a WebGL browser), then try again.')}
+          {t('The gesture monitor isn’t running — turn on Hand gestures in Settings → Biometric first (needs a camera and a WebGL browser), then try again.')}
         </p>
       )}
     </Dialog>

@@ -113,11 +113,11 @@ const MODAL_KINDS = new Set([
 // The Audiobook console is deliberately NOT here: narration is shelf-wide work, so it is one
 // singleton tab that outlives any document and picks its book from its own Library view.
 // One Settings window: [dialog kind, section label, needs an open document].
-// i18n-keys: General | This tab | New-tab defaults | Fonts | Audio | Typing | Comfort & breaks | Sync & data | Book groups
+// i18n-keys: General | This tab | New-tab defaults | Fonts | Audio | Typing | Comfort & breaks | Biometric | Sync & data | Book groups
 export const SETTINGS_SECTIONS = [
   ['app-settings', 'General'], ['tab-settings', 'This tab', true], ['def-settings', 'New-tab defaults'],
   ['font-manager', 'Fonts', true], ['audio-settings', 'Audio', true], ['typing-settings', 'Typing', true],
-  ['comfort-settings', 'Comfort & breaks'], ['data', 'Sync & data'], ['book-groups', 'Book groups'],
+  ['comfort-settings', 'Comfort & breaks'], ['biometric-settings', 'Biometric'], ['data', 'Sync & data'], ['book-groups', 'Book groups'],
 ];
 const SETTINGS_KINDS = new Set(SETTINGS_SECTIONS.map(([k]) => k));
 

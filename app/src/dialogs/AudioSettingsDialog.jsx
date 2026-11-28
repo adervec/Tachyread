@@ -248,7 +248,7 @@ export default function AudioSettingsDialog({ settings, onPatch, global, onPatch
         />
       </Field>
       <p className="settings-note">
-        {t('Voice & clap commands (and their custom mappings) now live in Extras → Biometric Controls. Toggle listening per tab with BIOMETRIC in the controls bar, or the V key.')}
+        {t('Voice & clap commands (and their custom mappings) now live in Settings → Biometric. Toggle listening per tab with BIOMETRIC in the controls bar, or the V key.')}
       </p>
 
     </Dialog>
