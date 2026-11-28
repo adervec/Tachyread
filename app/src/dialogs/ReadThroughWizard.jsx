@@ -3,7 +3,6 @@ import Dialog from './Dialog.jsx';
 import { getStream } from '../features/audioRecorder.js';
 import { encodeWav } from '../features/audiobookExport.js';
 import { addAudioClip } from '../state/storage.js';
-import { subDir, subDirLabel, pickRoot } from '../features/tachyFolder.js';
 import {
   rmsOf, adaptiveThreshold, cleanTake, expectedMs, shouldAdvance, sessionQueue,
 } from '../features/readThrough.js';
@@ -64,8 +63,6 @@ export default function ReadThroughWizard({ checksum, docName = '', chunks, isCo
   const [liveLevel, setLiveLevel] = useState('');  // 'quiet' | 'good' | 'hot' while speaking
   const [lastQ, setLastQ] = useState(null);        // last committed take's quality readout
   const [consistency, setConsistency] = useState(null); // session-wide steadiness so far
-  const [logDir, setLogDir] = useState(null);      // FileSystemDirectoryHandle for the training log
-  const [logNote, setLogNote] = useState('');
   const [stt, setStt] = useState({ final: '', interim: '' }); // live speech-to-text of this take
   const [cleaned, setCleaned] = useState(0);       // dead air removed from the LAST take (ms)
 
@@ -84,11 +81,6 @@ export default function ReadThroughWizard({ checksum, docName = '', chunks, isCo
   const logNameRef = useRef('');
   const liveRef = useRef({});           // advanceMode/onBreak/queue/qi mirrored for the audio callback
   liveRef.current = { advanceMode, onBreak, queue, qi };
-
-  // The Tachyread folder's speech/ subfolder (or a previously linked log folder) is used automatically.
-  const [logName, setLogName] = useState('');
-  const loadLogDir = () => { subDir('speech').then((h) => h && setLogDir(h)).catch(() => {}); subDirLabel('speech').then(setLogName).catch(() => {}); };
-  useEffect(loadLogDir, []);
 
   const uncoveredCount = useMemo(() => sessionQueue(chunks, isCovered, true).length, [chunks, isCovered]);
   const chunk = queue.length && qi < queue.length ? chunks[queue[qi]] : null;
@@ -159,38 +151,9 @@ export default function ReadThroughWizard({ checksum, docName = '', chunks, isCo
     sessionStartRef.current = Date.now();
     logNameRef.current = `tachyread-narration-${new Date().toISOString().replace(/[:.]/g, '-')}.json`;
     setLastQ(null); setConsistency(null);
-    // Re-ask for folder permission inside this user gesture; a denied folder just disables logging.
-    if (logDir?.requestPermission) {
-      try { if ((await logDir.requestPermission({ mode: 'readwrite' })) !== 'granted') setLogDir(null); } catch { setLogDir(null); }
-    }
     resetTake();
     setKeepAwake(true); // a narration session is minutes of talking without touching the screen
     setPhase('reading');
-  }
-
-  async function pickLogDir() {
-    try {
-      await pickRoot();
-      setLogDir(await subDir('speech', { ask: true }));
-      setLogName(await subDirLabel('speech'));
-      setLogNote('');
-    } catch { /* cancelled */ }
-  }
-
-  // Rewrite the whole session log after every take (atomic via createWritable) — a crash mid-session
-  // still leaves every finished take on disk for SpeechImprover to pick up.
-  async function writeLog(dir) {
-    if (!dir) return;
-    try {
-      const log = buildNarrationLog({ docName, startedAt: sessionStartRef.current, takes: takesRef.current });
-      const fh = await dir.getFileHandle(logNameRef.current, { create: true });
-      const w = await fh.createWritable();
-      await w.write(JSON.stringify(log, null, 1));
-      await w.close();
-      setLogNote('');
-    } catch (e) {
-      setLogNote(t('Log write failed: {error}', { error: e?.message || e }));
-    }
   }
 
   function onBlock(data, sampleRate) {
@@ -257,7 +220,6 @@ export default function ReadThroughWizard({ checksum, docName = '', chunks, isCo
           takesRef.current.push(q);
           setLastQ(q);
           setConsistency(sessionConsistency(takesRef.current));
-          writeLog(logDir); // fire-and-forget; failures surface in logNote
         }
         setSaved((n) => n + 1);
         onTake?.({ chunk: ch, wpm: q?.wpm });
@@ -366,14 +328,6 @@ export default function ReadThroughWizard({ checksum, docName = '', chunks, isCo
               <option value="off">{t('Never — I’ll press Space')}</option>
             </select>
           </div>
-          <div className="field-row">
-            <label>{t('Speech training log')}</label>
-            {logDir
-              ? <span>📁 {t('Logging quality to {folder} — SpeechImprover can watch this folder (change it under Data → Cloud sync).', { folder: logName || logDir.name })}</span>
-              : typeof window.showDirectoryPicker === 'function'
-                ? <button onClick={pickLogDir} title={t("Each session writes a small JSON quality log to the Tachyread folder's speech/ subfolder; point SpeechImprover at it and narrations count as speech training")}>📁 {t('Choose the Tachyread folder…')}</button>
-                : <span className="settings-note" style={{ margin: 0 }}>{t('Folder logging needs a Chromium browser.')}</span>}
-          </div>
           {err && <p className="settings-note" style={{ color: 'var(--ox-bright, #b0413e)' }}>{err}</p>}
           <button className="toggle-on" onClick={start} disabled={phase === 'requesting'}>🎙 {t('Start reading')}</button>
         </>
@@ -431,7 +385,7 @@ export default function ReadThroughWizard({ checksum, docName = '', chunks, isCo
               {lastQ.tips.length > 0 && <div className="rtw-tips">{lastQ.tips.map(tipText).join(' ')}</div>}
             </div>
           )}
-          {(err || logNote) && <p className="settings-note" style={{ color: 'var(--ox-bright, #b0413e)' }}>{err || logNote}</p>}
+          {err && <p className="settings-note" style={{ color: 'var(--ox-bright, #b0413e)' }}>{err}</p>}
         </>
       )}
 
@@ -445,12 +399,10 @@ export default function ReadThroughWizard({ checksum, docName = '', chunks, isCo
               {t('Average quality')} <b>★ {Math.round(takesRef.current.reduce((a, tk) => a + tk.score, 0) / takesRef.current.length)}</b>
               {consistency && <> · {t('pace & level {label} across the session', { label: t(consistency.label).toLowerCase() })}</>}
               {deadAirRef.current >= 1000 && <> · ✂ {t('{s}s of dead air cleaned automatically', { s: fmtNum(deadAirRef.current / 1000, 1, 1) })}</>}
-              {logDir && <> · {t('quality log saved to {folder}', { folder: logDir.name })}</>}
             </p>
           )}
           <p className="settings-note">
             {t('Every take was trimmed to your speech and filed against its passage — recordings outrank generated audio automatically. Play any passage in the manager to check a take; Rec… on a passage re-records just that one.')}
-            {logDir && ` ${t('In SpeechImprover, watch the same folder (Settings → Tachyread narration) to count this as speech training.')}`}
           </p>
 
         </>

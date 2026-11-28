@@ -2,12 +2,12 @@
 //   sync/    the cloud-sync files (progress + library) — point the folder at a Drive / Dropbox /
 //            OneDrive desktop sync folder and every device that can use folders shares them
 //   cowork/  the AI cowork request / response / snapshot files
-//   speech/  the narration quality log SpeechImprover watches
 // Until the one folder is chosen, the older per-job handles (syncDir, journeyCoworkDir,
 // speechTrainingDir) keep working; choosing it forgets them. Browser I/O only — nothing to unit-test.
 import { getFsHandle, setFsHandle } from '../state/storage.js';
 
-const SUB = { sync: 'sync', cowork: 'cowork', speech: 'speech' };
+const SUB = { sync: 'sync', cowork: 'cowork' };
+// speech: only so choosing the folder forgets that old handle; speech logs go through the cloud now
 const LEGACY = { sync: 'syncDir', cowork: 'journeyCoworkDir', speech: 'speechTrainingDir' };
 
 export const folderSupported = () => typeof window !== 'undefined' && typeof window.showDirectoryPicker === 'function';
