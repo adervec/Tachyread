@@ -1198,6 +1198,7 @@
  "ETA —": "Makadirio —",
  "ETA": "Muda uliobaki",
  "Each book syncs as ready-to-play tracks + a playlist into folder/shelf/book/, where the shelf is its Trackyread status (Reading, On deck, To read, Finished, Abandoned — or Untracked). Only changed tracks are rewritten; a status change moves the book on its next sync.": "Kila kitabu kinasawazishwa kama nyimbo zilizo tayari kuchezwa + orodha ya kucheza katika folda/rafu/kitabu/, ambapo rafu ni hali yake ya Trackyread (Inasomwa, Kinachofuata, Cha kusoma, Kimemalizika, Kimeachwa — au Hakifuatiliwi). Nyimbo zilizobadilika tu ndizo zinaandikwa upya; mabadiliko ya hali yanahamisha kitabu katika usawazishaji wake unaofuata.",
+ "Each passage you read straight through, from its start, is saved as that passage’s audiobook clip in your voice. A passage you skip into, jump out of by hand, or that the follow-along could not match is left alone. Nothing is deleted: a new take goes on top of older ones.": "Kila kifungu unachosoma moja kwa moja, kuanzia mwanzo wake, huhifadhiwa kama klipu ya kitabu cha sauti ya kifungu hicho kwa sauti yako. Kifungu unachoingia katikati, unachotoka kwa mkono, au ambacho ufuatiliaji haukuweza kukilinganisha huachwa kilivyo. Hakuna kinachofutwa: rekodi mpya huwekwa juu ya zile za zamani.",
  "Each session writes a small JSON quality log to the Tachyread folder's speech/ subfolder; point SpeechImprover at it and narrations count as speech training": "Kila kipindi kinaandika kumbukumbu ndogo ya ubora ya JSON kwenye folda ndogo speech/ ya folda ya Tachyread; elekeza SpeechImprover huko na usimulizi utahesabiwa kama mazoezi ya usemi",
  "Each sync reads the cloud copy first and merges it item by item, so a device that was offline never overwrites newer reading from another.": "Kila usawazishaji husoma nakala ya wingu kwanza na kuiunganisha kipengele kwa kipengele, hivyo kifaa kilichokuwa nje ya mtandao hakifuti kamwe usomaji mpya zaidi wa kifaa kingine.",
  "Earlier analysis": "Uchambuzi wa awali",
@@ -2042,6 +2043,7 @@
  "Just the reading text. The captured page images are not included.": "Maandishi ya kusoma pekee. Picha za kurasa zilizonaswa hazijajumuishwa.",
  "Just the reading text.": "Maandishi ya kusoma pekee.",
  "Justify": "Sawazisha pande zote",
+ "Keep as audiobook": "Hifadhi kama kitabu cha sauti",
  "Keep breath support through the last word — send it to the back wall.": "Dumisha nguvu ya pumzi hadi neno la mwisho — lipeleke hadi ukuta wa nyuma.",
  "Keep going — accuracy needs 95% to unlock the next letter": "Endelea — usahihi unahitaji 95% kufungua herufi inayofuata",
  "Keep going — under {wpm} wpm on: {letters}": "Endelea — chini ya {wpm} wpm kwa: {letters}",
@@ -5059,6 +5061,7 @@
  "consistency %": "uthabiti %",
  "contrast / rebuttal": "tofauti / jibu la upinzani",
  "controls": "vidhibiti",
+ "could not save": "imeshindwa kuhifadhi",
  "coverage %": "ufunikaji %",
  "cowork request written ({mode})": "ombi la Cowork limeandikwa ({mode})",
  "cowork skipped (not signed in)": "cowork imerukwa (hujaingia)",
@@ -5297,6 +5300,7 @@
  "no recorded pace": "hakuna kasi iliyorekodiwa",
  "no request id in the reply — checked against your {n} request(s) from the last 3 days": "hakuna kitambulisho cha ombi kwenye jibu — limekaguliwa dhidi ya maombi yako {n} ya siku 3 zilizopita",
  "no section": "hakuna sehemu",
+ "no speech heard": "hakuna sauti iliyosikika",
  "no such book": "hakuna kitabu kama hicho",
  "no such queue": "hakuna foleni kama hiyo",
  "no such session": "hakuna kipindi kama hicho",
@@ -5567,6 +5571,9 @@
  "title or series": "kichwa au mfululizo",
  "to read": "kusoma",
  "today": "leo",
+ "too few words matched": "maneno machache mno yalilingana",
+ "too long": "kirefu mno",
+ "too short": "kifupi mno",
  "top author": "mwandishi mkuu",
  "top genre": "aina kuu",
  "touch pointer": "kiashiria cha mguso",
@@ -5643,6 +5650,7 @@
  "year published": "mwaka wa kuchapishwa",
  "you by {gap}": "wewe kwa {gap}",
  "you declined this before": "ulikataa hili awali",
+ "you moved by hand": "ulihama kwa mkono",
  "you win": "unashinda",
  "you": "wewe",
  "your computer": "kompyuta yako",
@@ -6008,6 +6016,7 @@
  "{n} new words · {time} active · {wpm} WPM": "maneno mapya {n} · {time} amilifu · {wpm} WPM",
  "{n} new": "{n} mpya",
  "{n} non-fiction": "{n} zisizo za kubuni",
+ "{n} not kept ({why})": "{n} havikuhifadhiwa ({why})",
  "{n} not searched": "{n} hazijatafutwa",
  "{n} note|{n} notes": {
   "one": "dokezo {n}",
@@ -6027,6 +6036,10 @@
  "{n} pair suggested by the cowork agent — included in the scan|{n} pairs suggested by the cowork agent — included in the scan": {
   "one": "jozi {n} iliyopendekezwa na wakala wa Cowork — imejumuishwa kwenye uchanganuzi",
   "other": "jozi {n} zilizopendekezwa na wakala wa Cowork — zimejumuishwa kwenye uchanganuzi"
+ },
+ "{n} passage kept|{n} passages kept": {
+  "one": "Kifungu {n} kimehifadhiwa",
+  "other": "Vifungu {n} vimehifadhiwa"
  },
  "{n} pp": "kur {n}",
  "{n} proper names entry.|{n} proper names entries.": {

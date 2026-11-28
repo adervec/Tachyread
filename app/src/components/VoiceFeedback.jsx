@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { createLiveAnalyzer } from '../features/voice/liveMetrics.js';
 import { voiceScores, VOICE_ATTRS } from '../features/voice/voiceScore.js';
@@ -6,6 +6,11 @@ import { STRICTNESS, strictnessOf, speakParams } from '../features/speakAlign.js
 import { resizeRing, downsample } from '../features/voice/ringBuffer.js';
 import { encodeWav } from '../features/audiobookExport.js';
 import VideoReplay from './VideoReplay.jsx';
+import { createKeeper } from '../features/voiceKeep.js';
+import { audiobookChunks } from '../document/readerDocument.js';
+import { takeQuality } from '../features/narrationQuality.js';
+import { scoreSamples } from '../features/voice/voiceScore.js';
+import { addAudioClip } from '../state/storage.js';
 import { t, fmtNum } from '../i18n.js';
 
 // The reading-aloud card: what the speech recogniser is hearing right now, what it expects next and
@@ -23,6 +28,8 @@ const POS_KEY = 'tachyread-vf-pos';
 const REPLAY_RATE = 16000;
 // ponytail: module-level so ✕ (which closes the card) doesn't throw away what you just read; reload clears it.
 let ring = null;
+// i18n-keys: you moved by hand | too few words matched | too short | too long | no speech heard | could not save
+const KEEP_WHY = { moved: 'you moved by hand', mismatch: 'too few words matched', short: 'too short', long: 'too long', silence: 'no speech heard', save: 'could not save' };
 const fmtSecs = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
 const STATUS = {
@@ -83,7 +90,7 @@ function Lineup({ info, docWords, wordIndex }) {
   );
 }
 
-export default function VoiceFeedback({ info = {}, docWords = [], wordIndex = 0, speakCfg = {}, onTune, onStop, showScores = true, wordsRef, sessionRef, profile = 'neutral', replayMins = 3, onReplayMins, replayVideo = false, onReplayVideo, feedShown = false, speakFace = false, onSpeakFace }) {
+export default function VoiceFeedback({ info = {}, docWords = [], wordIndex = 0, speakCfg = {}, onTune, onStop, showScores = true, wordsRef, sessionRef, profile = 'neutral', replayMins = 3, onReplayMins, replayVideo = false, onReplayVideo, feedShown = false, speakFace = false, onSpeakFace, doc = null }) {
   const strict = strictnessOf(speakParams(speakCfg));
   const [v, setV] = useState(null);
   const [trend, setTrend] = useState([]);
@@ -97,6 +104,39 @@ export default function VoiceFeedback({ info = {}, docWords = [], wordIndex = 0,
   const [clip, setClip] = useState(null); // object URL of the replay WAV
   const replaying = useRef(false); // don't record our own playback back into the ring
   const replayRef = useRef(replayMins); // read by the audio tap without restarting the mic
+  // Keep as audiobook: each passage read straight through becomes that passage's clip (voiceKeep.js).
+  const keepOn = !!speakCfg.keep && !!doc?.contentChecksum;
+  const chunks = useMemo(() => (keepOn ? audiobookChunks(doc) : null), [keepOn, doc]);
+  const [keepStat, setKeepStat] = useState({ kept: 0, skipped: 0, why: '' });
+  const keeper = useRef(null);
+  const keepCtx = useRef(null); // what the audio tap needs to start a keeper, read without restarting the mic
+  const wiRef = useRef(wordIndex);
+  useEffect(() => { wiRef.current = wordIndex; });
+  useEffect(() => {
+    keeper.current = null;
+    if (!chunks) { keepCtx.current = null; return; }
+    const checksum = doc.contentChecksum;
+    keepCtx.current = {
+      chunks,
+      onTake: async ({ chunk, samples, rate, threshold, verdict }) => {
+        if (!verdict.keep) { setKeepStat((s) => ({ ...s, skipped: s.skipped + 1, why: verdict.why })); return; }
+        try {
+          const words = chunk.endWordIndex - chunk.startWordIndex + 1;
+          const q0 = takeQuality(samples, rate, { threshold, words });
+          const q = q0 ? { ...q0, voice: scoreSamples(samples, rate, { words, profile }), tips: undefined } : null;
+          await addAudioClip(checksum, chunk.startLine, new Blob([encodeWav(samples, rate)], { type: 'audio/wav' }),
+            { source: 'mic', durationMs: Math.round((samples.length / rate) * 1000), spanEndLine: chunk.endLine, quality: q });
+          setKeepStat((s) => ({ ...s, kept: s.kept + 1 }));
+        } catch { setKeepStat((s) => ({ ...s, skipped: s.skipped + 1, why: 'save' })); }
+      },
+    };
+  }, [chunks, doc, profile]);
+  // Words the follow-along matched, then where the place is now (by voice, or moved by hand).
+  useEffect(() => { keeper.current?.matchedWords((info.trace?.pairs || []).filter((p) => p.i != null).map((p) => p.i)); }, [info.trace]);
+  useEffect(() => { keeper.current?.word(wordIndex, info.trace?.to === wordIndex); }, [wordIndex]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Stopped reading (3 s without the place moving, or the card closing): settle the open passage.
+  useEffect(() => { const id = setTimeout(() => keeper.current?.settle(), 3000); return () => clearTimeout(id); }, [wordIndex, info.heard]);
+  useEffect(() => () => keeper.current?.settle(), []);
   useEffect(() => {
     replayRef.current = replayMins;
     if (!replayMins) { ring = null; setKept(0); } // off = forget what was kept
@@ -124,6 +164,10 @@ export default function VoiceFeedback({ info = {}, docWords = [], wordIndex = 0,
         const k = Math.max(1, Math.round(ctx.sampleRate / REPLAY_RATE));
         tap = ctx.createScriptProcessor(4096, 1, 1);
         tap.onaudioprocess = (e) => {
+          if (keepCtx.current && !replaying.current) {
+            if (!keeper.current) { keeper.current = createKeeper({ rate: ctx.sampleRate, ...keepCtx.current }); keeper.current.word(wiRef.current, false); }
+            keeper.current.push(e.inputBuffer.getChannelData(0));
+          }
           const secs = replayRef.current * 60;
           if (!secs || replaying.current) return;
           if (!ring || ring.rate !== ctx.sampleRate / k || Math.abs(ring.capacity() - secs) > 0.01) ring = resizeRing(ring, secs, ctx.sampleRate / k);
@@ -254,6 +298,17 @@ export default function VoiceFeedback({ info = {}, docWords = [], wordIndex = 0,
               <input type="checkbox" checked={replayVideo} onChange={(e) => onReplayVideo(e.target.checked)} /> 📹 {t('Video')}
             </label>
           )}
+        </div>
+      )}
+      {open && onTune && doc?.contentChecksum && (
+        <div className="vf-keep">
+          <label className="vf-check" title={t('Each passage you read straight through, from its start, is saved as that passage’s audiobook clip in your voice. A passage you skip into, jump out of by hand, or that the follow-along could not match is left alone. Nothing is deleted: a new take goes on top of older ones.')}>
+            <input type="checkbox" checked={!!speakCfg.keep} onChange={(e) => { setKeepStat({ kept: 0, skipped: 0, why: '' }); onTune({ keep: e.target.checked }); }} /> 🎙 {t('Keep as audiobook')}
+          </label>
+          {keepOn && <span className="vf-keep-stat" role="status">
+            {t.n('{n} passage kept', '{n} passages kept', keepStat.kept)}
+            {keepStat.skipped > 0 && <> · {t('{n} not kept ({why})', { n: keepStat.skipped, why: t(KEEP_WHY[keepStat.why] || keepStat.why) })}</>}
+          </span>}
         </div>
       )}
       {/* kept mounted while collapsed so recording carries on */}

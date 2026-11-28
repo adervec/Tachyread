@@ -1198,6 +1198,7 @@
  "ETA —": "अनुमानित समय —",
  "ETA": "अनुमानित समय",
  "Each book syncs as ready-to-play tracks + a playlist into folder/shelf/book/, where the shelf is its Trackyread status (Reading, On deck, To read, Finished, Abandoned — or Untracked). Only changed tracks are rewritten; a status change moves the book on its next sync.": "हर पुस्तक folder/shelf/book/ में चलने को तैयार ट्रैक + एक प्लेलिस्ट के रूप में सिंक होती है, जहाँ shelf उसकी Trackyread स्थिति है (पढ़ रहे हैं, अगली, पढ़नी है, पूरी, छोड़ी गई — या ट्रैक नहीं)। केवल बदले हुए ट्रैक दोबारा लिखे जाते हैं; स्थिति बदलने पर पुस्तक अगले सिंक में खिसक जाती है।",
+ "Each passage you read straight through, from its start, is saved as that passage’s audiobook clip in your voice. A passage you skip into, jump out of by hand, or that the follow-along could not match is left alone. Nothing is deleted: a new take goes on top of older ones.": "जो अंश आप शुरू से लगातार पढ़ते हैं, वह आपकी आवाज़ में उस अंश की ऑडियोबुक क्लिप के रूप में सहेजा जाता है। जिस अंश में आप बीच से आते हैं, जिसे हाथ से छोड़ देते हैं, या जिसे साथ-साथ चलना मिला नहीं पाया, उसे वैसा ही छोड़ दिया जाता है। कुछ भी हटाया नहीं जाता: नई रिकॉर्डिंग पुरानी के ऊपर रखी जाती है।",
  "Each session writes a small JSON quality log to the Tachyread folder's speech/ subfolder; point SpeechImprover at it and narrations count as speech training": "हर सत्र Tachyread फ़ोल्डर के speech/ उप-फ़ोल्डर में एक छोटा JSON गुणवत्ता लॉग लिखता है; SpeechImprover को उस ओर इंगित करें और कथन वाक् अभ्यास में गिने जाएँगे",
  "Each sync reads the cloud copy first and merges it item by item, so a device that was offline never overwrites newer reading from another.": "हर सिंक पहले क्लाउड की प्रति पढ़ता है और उसे एक-एक आइटम करके मिलाता है, इसलिए जो डिवाइस ऑफ़लाइन था वह किसी दूसरे डिवाइस की नई पढ़ाई को कभी नहीं मिटाता।",
  "Earlier analysis": "पिछला विश्लेषण",
@@ -2042,6 +2043,7 @@
  "Just the reading text. The captured page images are not included.": "केवल पठन पाठ। कैप्चर किए गए पेज चित्र शामिल नहीं हैं।",
  "Just the reading text.": "केवल पठन पाठ।",
  "Justify": "दोनों ओर संरेखित",
+ "Keep as audiobook": "ऑडियोबुक के रूप में रखें",
  "Keep breath support through the last word — send it to the back wall.": "अंतिम शब्द तक साँस का सहारा बनाए रखें — आवाज़ पीछे की दीवार तक पहुँचाएँ।",
  "Keep going — accuracy needs 95% to unlock the next letter": "जारी रखें — अगला अक्षर खोलने के लिए 95% सटीकता चाहिए",
  "Keep going — under {wpm} wpm on: {letters}": "जारी रखें — इन पर {wpm} wpm से कम: {letters}",
@@ -5059,6 +5061,7 @@
  "consistency %": "स्थिरता %",
  "contrast / rebuttal": "विरोध / खंडन",
  "controls": "नियंत्रण",
+ "could not save": "सहेजा नहीं जा सका",
  "coverage %": "कवरेज %",
  "cowork request written ({mode})": "Cowork अनुरोध लिखा गया ({mode})",
  "cowork skipped (not signed in)": "cowork छोड़ा गया (साइन इन नहीं)",
@@ -5297,6 +5300,7 @@
  "no recorded pace": "कोई दर्ज गति नहीं",
  "no request id in the reply — checked against your {n} request(s) from the last 3 days": "उत्तर में कोई अनुरोध id नहीं — पिछले 3 दिनों के आपके {n} अनुरोध(ों) से जाँचा गया",
  "no section": "कोई खंड नहीं",
+ "no speech heard": "कोई आवाज़ नहीं सुनी गई",
  "no such book": "ऐसी कोई पुस्तक नहीं",
  "no such queue": "ऐसी कोई कतार नहीं",
  "no such session": "ऐसा कोई सत्र नहीं",
@@ -5567,6 +5571,9 @@
  "title or series": "शीर्षक या शृंखला",
  "to read": "पढ़नी है",
  "today": "आज",
+ "too few words matched": "बहुत कम शब्द मिले",
+ "too long": "बहुत लंबा",
+ "too short": "बहुत छोटा",
  "top author": "शीर्ष लेखक",
  "top genre": "शीर्ष शैली",
  "touch pointer": "टच पॉइंटर",
@@ -5643,6 +5650,7 @@
  "year published": "प्रकाशन वर्ष",
  "you by {gap}": "आप {gap} से आगे",
  "you declined this before": "आपने पहले इसे अस्वीकार किया था",
+ "you moved by hand": "आपने हाथ से जगह बदली",
  "you win": "आप जीते",
  "you": "आप",
  "your computer": "आपका कंप्यूटर",
@@ -6008,6 +6016,7 @@
  "{n} new words · {time} active · {wpm} WPM": "{n} नए शब्द · {time} सक्रिय · {wpm} WPM",
  "{n} new": "{n} नए",
  "{n} non-fiction": "{n} कथेतर",
+ "{n} not kept ({why})": "{n} नहीं रखे गए ({why})",
  "{n} not searched": "{n} नहीं खोजी गईं",
  "{n} note|{n} notes": {
   "one": "{n} नोट",
@@ -6027,6 +6036,10 @@
  "{n} pair suggested by the cowork agent — included in the scan|{n} pairs suggested by the cowork agent — included in the scan": {
   "one": "Cowork एजेंट द्वारा सुझाई गई {n} जोड़ी — स्कैन में शामिल",
   "other": "Cowork एजेंट द्वारा सुझाई गई {n} जोड़ियाँ — स्कैन में शामिल"
+ },
+ "{n} passage kept|{n} passages kept": {
+  "one": "{n} अंश रखा गया",
+  "other": "{n} अंश रखे गए"
  },
  "{n} pp": "{n} पृ",
  "{n} proper names entry.|{n} proper names entries.": {

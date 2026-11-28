@@ -3583,6 +3583,7 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
           onReplayVideo={(on) => updateGlobal({ replayVideo: on })}
           feedShown={feedShown && !!(webcamStream || gestureStream)}
           speakFace={!!state.global.speakFace}
+          doc={activeTab.doc}
           onSpeakFace={(on) => updateGlobal({ speakFace: on })}
         />
       )}

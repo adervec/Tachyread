@@ -1166,6 +1166,7 @@
  "ETA —": "Perkiraan —",
  "ETA": "Perkiraan",
  "Each book syncs as ready-to-play tracks + a playlist into folder/shelf/book/, where the shelf is its Trackyread status (Reading, On deck, To read, Finished, Abandoned — or Untracked). Only changed tracks are rewritten; a status change moves the book on its next sync.": "Setiap buku disinkronkan sebagai trek siap putar + daftar putar ke folder/rak/buku/, dengan rak sesuai status Trackyread-nya (Sedang dibaca, Berikutnya, Akan dibaca, Selesai, Ditinggalkan — atau Tidak dilacak). Hanya trek yang berubah yang ditulis ulang; perubahan status memindahkan buku pada sinkronisasi berikutnya.",
+ "Each passage you read straight through, from its start, is saved as that passage’s audiobook clip in your voice. A passage you skip into, jump out of by hand, or that the follow-along could not match is left alone. Nothing is deleted: a new take goes on top of older ones.": "Setiap bagian yang Anda baca tanpa putus, dari awalnya, disimpan sebagai klip buku audio bagian itu dengan suara Anda. Bagian yang Anda masuki di tengah, tinggalkan secara manual, atau yang tidak dapat dicocokkan oleh fitur ikuti-suara dibiarkan apa adanya. Tidak ada yang dihapus: rekaman baru ditaruh di atas rekaman lama.",
  "Each session writes a small JSON quality log to the Tachyread folder's speech/ subfolder; point SpeechImprover at it and narrations count as speech training": "Setiap sesi menulis log kualitas JSON kecil ke subfolder speech/ di folder Tachyread; arahkan SpeechImprover ke sana dan narasi dihitung sebagai latihan bicara",
  "Each sync reads the cloud copy first and merges it item by item, so a device that was offline never overwrites newer reading from another.": "Setiap sinkronisasi membaca salinan di awan lebih dulu dan menggabungkannya per item, jadi perangkat yang sempat offline tidak pernah menimpa bacaan yang lebih baru dari perangkat lain.",
  "Earlier analysis": "Analisis sebelumnya",
@@ -1987,6 +1988,7 @@
  "Just the reading text. The captured page images are not included.": "Hanya teks bacaan. Gambar halaman yang ditangkap tidak disertakan.",
  "Just the reading text.": "Hanya teks bacaan.",
  "Justify": "Rata kiri-kanan",
+ "Keep as audiobook": "Simpan sebagai buku audio",
  "Keep breath support through the last word — send it to the back wall.": "Pertahankan dukungan napas sampai kata terakhir — kirim ke dinding belakang.",
  "Keep going — accuracy needs 95% to unlock the next letter": "Terus — akurasi harus 95% untuk membuka huruf berikutnya",
  "Keep going — under {wpm} wpm on: {letters}": "Terus — di bawah {wpm} wpm pada: {letters}",
@@ -4936,6 +4938,7 @@
  "consistency %": "konsistensi %",
  "contrast / rebuttal": "kontras / bantahan",
  "controls": "kontrol",
+ "could not save": "tidak dapat disimpan",
  "coverage %": "cakupan %",
  "cowork request written ({mode})": "permintaan cowork ditulis ({mode})",
  "cowork skipped (not signed in)": "cowork dilewati (belum masuk)",
@@ -5173,6 +5176,7 @@
  "no recorded pace": "tidak ada tempo tercatat",
  "no request id in the reply — checked against your {n} request(s) from the last 3 days": "tidak ada id permintaan di balasan — diperiksa terhadap {n} permintaan Anda dari 3 hari terakhir",
  "no section": "tanpa bagian",
+ "no speech heard": "tidak ada suara terdengar",
  "no such book": "buku tidak ada",
  "no such queue": "antrean tidak ada",
  "no such session": "sesi tidak ada",
@@ -5440,6 +5444,9 @@
  "title or series": "judul atau seri",
  "to read": "akan dibaca",
  "today": "hari ini",
+ "too few words matched": "terlalu sedikit kata yang cocok",
+ "too long": "terlalu panjang",
+ "too short": "terlalu pendek",
  "top author": "penulis teratas",
  "top genre": "genre teratas",
  "touch pointer": "penunjuk sentuh",
@@ -5516,6 +5523,7 @@
  "year published": "tahun terbit",
  "you by {gap}": "Anda unggul {gap}",
  "you declined this before": "Anda menolak ini sebelumnya",
+ "you moved by hand": "Anda berpindah secara manual",
  "you win": "Anda menang",
  "you": "Anda",
  "your computer": "komputer Anda",
@@ -5824,6 +5832,7 @@
  "{n} new words · {time} active · {wpm} WPM": "{n} kata baru · {time} aktif · {wpm} WPM",
  "{n} new": "{n} baru",
  "{n} non-fiction": "{n} nonfiksi",
+ "{n} not kept ({why})": "{n} tidak disimpan ({why})",
  "{n} not searched": "{n} belum dicari",
  "{n} note|{n} notes": {
   "other": "{n} catatan"
@@ -5839,6 +5848,9 @@
  },
  "{n} pair suggested by the cowork agent — included in the scan|{n} pairs suggested by the cowork agent — included in the scan": {
   "other": "{n} pasangan disarankan oleh agen cowork — disertakan dalam pemindaian"
+ },
+ "{n} passage kept|{n} passages kept": {
+  "other": "{n} bagian disimpan"
  },
  "{n} pp": "{n} hlm",
  "{n} proper names entry.|{n} proper names entries.": {

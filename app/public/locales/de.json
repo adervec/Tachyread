@@ -1198,6 +1198,7 @@
  "ETA —": "Prognose —",
  "ETA": "Restzeit",
  "Each book syncs as ready-to-play tracks + a playlist into folder/shelf/book/, where the shelf is its Trackyread status (Reading, On deck, To read, Finished, Abandoned — or Untracked). Only changed tracks are rewritten; a status change moves the book on its next sync.": "Jedes Buch wird als abspielbereite Tracks + Playlist in Ordner/Regal/Buch/ synchronisiert, wobei das Regal sein Trackyread-Status ist (Lese ich, Als Nächstes, Zu lesen, Fertig gelesen, Abgebrochen — oder Nicht verfolgt). Nur geänderte Tracks werden neu geschrieben; eine Statusänderung verschiebt das Buch beim nächsten Sync.",
+ "Each passage you read straight through, from its start, is saved as that passage’s audiobook clip in your voice. A passage you skip into, jump out of by hand, or that the follow-along could not match is left alone. Nothing is deleted: a new take goes on top of older ones.": "Jede Passage, die Sie von Anfang an in einem Zug lesen, wird als Hörbuch-Clip dieser Passage in Ihrer Stimme gespeichert. Eine Passage, in die Sie mittendrin einsteigen, die Sie von Hand verlassen oder die das Mitlesen nicht zuordnen konnte, bleibt unberührt. Nichts wird gelöscht: Eine neue Aufnahme legt sich über ältere.",
  "Each session writes a small JSON quality log to the Tachyread folder's speech/ subfolder; point SpeechImprover at it and narrations count as speech training": "Jede Sitzung schreibt ein kleines JSON-Qualitätsprotokoll in den Unterordner speech/ des Tachyread-Ordners; richten Sie SpeechImprover darauf, und Vertonungen zählen als Sprechtraining",
  "Each sync reads the cloud copy first and merges it item by item, so a device that was offline never overwrites newer reading from another.": "Jede Synchronisierung liest zuerst die Cloud-Kopie und führt sie Eintrag für Eintrag zusammen, sodass ein Gerät, das offline war, nie neuere Lesefortschritte eines anderen überschreibt.",
  "Earlier analysis": "Frühere Analyse",
@@ -2042,6 +2043,7 @@
  "Just the reading text. The captured page images are not included.": "Nur der Lesetext. Die erfassten Seitenbilder sind nicht enthalten.",
  "Just the reading text.": "Nur der Lesetext.",
  "Justify": "Blocksatz",
+ "Keep as audiobook": "Als Hörbuch behalten",
  "Keep breath support through the last word — send it to the back wall.": "Die Atemstütze bis zum letzten Wort halten — bis an die Rückwand senden.",
  "Keep going — accuracy needs 95% to unlock the next letter": "Weiter so — die Genauigkeit muss 95% erreichen, um den nächsten Buchstaben freizuschalten",
  "Keep going — under {wpm} wpm on: {letters}": "Weiter so — unter {wpm} wpm bei: {letters}",
@@ -5059,6 +5061,7 @@
  "consistency %": "Konstanz %",
  "contrast / rebuttal": "Kontrast / Erwiderung",
  "controls": "Steuerung",
+ "could not save": "Speichern fehlgeschlagen",
  "coverage %": "Abdeckung %",
  "cowork request written ({mode})": "Cowork-Anfrage geschrieben ({mode})",
  "cowork skipped (not signed in)": "Cowork übersprungen (nicht angemeldet)",
@@ -5297,6 +5300,7 @@
  "no recorded pace": "kein erfasstes Tempo",
  "no request id in the reply — checked against your {n} request(s) from the last 3 days": "keine Anfrage-ID in der Antwort — abgeglichen mit Ihren {n} Anfrage(n) der letzten 3 Tage",
  "no section": "kein Abschnitt",
+ "no speech heard": "keine Sprache gehört",
  "no such book": "kein solches Buch",
  "no such queue": "keine solche Warteschlange",
  "no such session": "keine solche Sitzung",
@@ -5567,6 +5571,9 @@
  "title or series": "Titel oder Reihe",
  "to read": "zu lesen",
  "today": "heute",
+ "too few words matched": "zu wenige Wörter erkannt",
+ "too long": "zu lang",
+ "too short": "zu kurz",
  "top author": "häufigster Autor",
  "top genre": "häufigstes Genre",
  "touch pointer": "Touch-Zeiger",
@@ -5643,6 +5650,7 @@
  "year published": "Erscheinungsjahr",
  "you by {gap}": "Sie um {gap}",
  "you declined this before": "das haben Sie schon einmal abgelehnt",
+ "you moved by hand": "von Hand weiterbewegt",
  "you win": "Sie gewinnen",
  "you": "Sie",
  "your computer": "dein Computer",
@@ -6008,6 +6016,7 @@
  "{n} new words · {time} active · {wpm} WPM": "{n} neue Wörter · {time} aktiv · {wpm} WPM",
  "{n} new": "{n} neu",
  "{n} non-fiction": "{n} Sachbuch",
+ "{n} not kept ({why})": "{n} nicht behalten ({why})",
  "{n} not searched": "{n} nicht durchsucht",
  "{n} note|{n} notes": {
   "one": "{n} Notiz",
@@ -6027,6 +6036,10 @@
  "{n} pair suggested by the cowork agent — included in the scan|{n} pairs suggested by the cowork agent — included in the scan": {
   "one": "{n} Paar vom Cowork-Agenten vorgeschlagen — im Scan enthalten",
   "other": "{n} Paare vom Cowork-Agenten vorgeschlagen — im Scan enthalten"
+ },
+ "{n} passage kept|{n} passages kept": {
+  "one": "{n} Passage behalten",
+  "other": "{n} Passagen behalten"
  },
  "{n} pp": "{n} S.",
  "{n} proper names entry.|{n} proper names entries.": {

@@ -5432,6 +5432,8 @@ input, textarea { -webkit-user-select: text; user-select: text; }
 .vf-w.here { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 2px; }
 .vf-strict { display: grid; grid-template-columns: auto 1fr auto; gap: 6px; align-items: center; margin-top: 6px; }
 .vf-strict input { width: 100%; margin: 0; }
+.vf-keep { margin-top: 6px; }
+.vf-keep-stat { display: block; margin: 2px 0 0 22px; color: var(--status-fg); font-size: 11px; }
 .vf-more { margin-top: 8px; }
 /* long labels: the label takes its own line, the slider and its value the next */
 .vf-more .vf-strict { grid-template-columns: 1fr auto; }

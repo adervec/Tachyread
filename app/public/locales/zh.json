@@ -1166,6 +1166,7 @@
  "ETA —": "预计 —",
  "ETA": "预计时间",
  "Each book syncs as ready-to-play tracks + a playlist into folder/shelf/book/, where the shelf is its Trackyread status (Reading, On deck, To read, Finished, Abandoned — or Untracked). Only changed tracks are rewritten; a status change moves the book on its next sync.": "每本书以可直接播放的音轨 + 播放列表同步到 文件夹/书架/书/ 中，书架即它在 Trackyread 中的状态（在读、待读首选、待读、已读完、已放弃——或未跟踪）。只重写有变化的音轨；状态变化会在下次同步时移动这本书。",
+ "Each passage you read straight through, from its start, is saved as that passage’s audiobook clip in your voice. A passage you skip into, jump out of by hand, or that the follow-along could not match is left alone. Nothing is deleted: a new take goes on top of older ones.": "你从开头一口气读完的每个段落，都会保存为该段落的有声书片段，用的是你自己的声音。中途进入、手动跳出或跟读无法匹配的段落则保持不变。不会删除任何内容：新的录音会叠放在旧录音之上。",
  "Each session writes a small JSON quality log to the Tachyread folder's speech/ subfolder; point SpeechImprover at it and narrations count as speech training": "每次会话都会将一个小型 JSON 质量日志写入 Tachyread 文件夹的 speech/ 子文件夹；让 SpeechImprover 指向它，旁白即可计为语音训练",
  "Each sync reads the cloud copy first and merges it item by item, so a device that was offline never overwrites newer reading from another.": "每次同步都会先读取云端副本，并逐项合并，因此离线过的设备绝不会覆盖另一台设备上更新的阅读记录。",
  "Earlier analysis": "之前的分析",
@@ -1987,6 +1988,7 @@
  "Just the reading text. The captured page images are not included.": "仅阅读文本。不包括捕获的页面图片。",
  "Just the reading text.": "仅阅读文本。",
  "Justify": "两端对齐",
+ "Keep as audiobook": "保留为有声书",
  "Keep breath support through the last word — send it to the back wall.": "把气息支撑保持到最后一个词——把声音送到后墙。",
  "Keep going — accuracy needs 95% to unlock the next letter": "继续——准确率需达到 95% 才能解锁下一个字母",
  "Keep going — under {wpm} wpm on: {letters}": "继续——以下字母低于 {wpm} wpm：{letters}",
@@ -4936,6 +4938,7 @@
  "consistency %": "稳定性 %",
  "contrast / rebuttal": "对比 / 反驳",
  "controls": "控件",
+ "could not save": "无法保存",
  "coverage %": "覆盖率 %",
  "cowork request written ({mode})": "已写入 Cowork 请求（{mode}）",
  "cowork skipped (not signed in)": "已跳过协作（未登录）",
@@ -5173,6 +5176,7 @@
  "no recorded pace": "没有记录的速度",
  "no request id in the reply — checked against your {n} request(s) from the last 3 days": "回复中没有请求 ID——已与你最近 3 天的 {n} 个请求核对",
  "no section": "无章节",
+ "no speech heard": "未听到语音",
  "no such book": "没有这本书",
  "no such queue": "没有这个队列",
  "no such session": "没有这个会话",
@@ -5440,6 +5444,9 @@
  "title or series": "标题或系列",
  "to read": "待读",
  "today": "今天",
+ "too few words matched": "匹配的词太少",
+ "too long": "太长",
+ "too short": "太短",
  "top author": "最常读作者",
  "top genre": "最常读类型",
  "touch pointer": "触摸指针",
@@ -5516,6 +5523,7 @@
  "year published": "出版年份",
  "you by {gap}": "你领先 {gap}",
  "you declined this before": "你之前拒绝过这个",
+ "you moved by hand": "你手动移动了位置",
  "you win": "你获胜",
  "you": "你",
  "your computer": "你的电脑",
@@ -5824,6 +5832,7 @@
  "{n} new words · {time} active · {wpm} WPM": "{n} 个新词 · 活动 {time} · {wpm} WPM",
  "{n} new": "新增 {n}",
  "{n} non-fiction": "非虚构 {n}",
+ "{n} not kept ({why})": "{n} 个未保留（{why}）",
  "{n} not searched": "{n} 个未搜索",
  "{n} note|{n} notes": {
   "other": "{n} 条笔记"
@@ -5839,6 +5848,9 @@
  },
  "{n} pair suggested by the cowork agent — included in the scan|{n} pairs suggested by the cowork agent — included in the scan": {
   "other": "{n} 对由 Cowork 代理建议——已包含在扫描中"
+ },
+ "{n} passage kept|{n} passages kept": {
+  "other": "已保留 {n} 个段落"
  },
  "{n} pp": "{n} 页",
  "{n} proper names entry.|{n} proper names entries.": {

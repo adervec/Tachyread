@@ -1198,6 +1198,7 @@
  "ETA —": "আনুমানিক সময় —",
  "ETA": "আনুমানিক সময়",
  "Each book syncs as ready-to-play tracks + a playlist into folder/shelf/book/, where the shelf is its Trackyread status (Reading, On deck, To read, Finished, Abandoned — or Untracked). Only changed tracks are rewritten; a status change moves the book on its next sync.": "প্রতিটি বই বাজানোর-জন্য-প্রস্তুত ট্র্যাক + একটি প্লেলিস্ট হিসেবে folder/shelf/book/-এ সিঙ্ক হয়, যেখানে shelf হলো তার Trackyread অবস্থা (পড়ছি, পরবর্তী, পড়তে হবে, শেষ, বাদ দেওয়া — বা ট্র্যাক করা নয়)। শুধু বদলানো ট্র্যাকগুলো আবার লেখা হয়; অবস্থা বদলালে পরের সিঙ্কে বইটি সরে যায়।",
+ "Each passage you read straight through, from its start, is saved as that passage’s audiobook clip in your voice. A passage you skip into, jump out of by hand, or that the follow-along could not match is left alone. Nothing is deleted: a new take goes on top of older ones.": "যে অংশ আপনি শুরু থেকে একটানা পড়েন, সেটি আপনার কণ্ঠে ওই অংশের অডিওবুক ক্লিপ হিসেবে সংরক্ষিত হয়। যে অংশে আপনি মাঝখান থেকে ঢোকেন, হাতে সরে যান, বা যা অনুসরণ মেলাতে পারেনি, সেটি যেমন আছে তেমনই থাকে। কিছুই মোছা হয় না: নতুন রেকর্ডিং পুরোনোগুলোর ওপরে বসে।",
  "Each session writes a small JSON quality log to the Tachyread folder's speech/ subfolder; point SpeechImprover at it and narrations count as speech training": "প্রতিটি সেশন Tachyread ফোল্ডারের speech/ সাবফোল্ডারে একটি ছোট JSON মান লগ লেখে; SpeechImprover-কে সেটি দেখান, তাহলে বর্ণনাগুলো বক্তৃতা অনুশীলন হিসেবে গণ্য হবে",
  "Each sync reads the cloud copy first and merges it item by item, so a device that was offline never overwrites newer reading from another.": "প্রতিটি সিঙ্ক আগে ক্লাউডের কপি পড়ে এবং এক এক করে প্রতিটি আইটেম মিলিয়ে নেয়, তাই অফলাইনে থাকা কোনো ডিভাইস কখনো অন্য ডিভাইসের নতুন পড়া মুছে দেয় না।",
  "Earlier analysis": "আগের বিশ্লেষণ",
@@ -2042,6 +2043,7 @@
  "Just the reading text. The captured page images are not included.": "শুধু পড়ার লেখা। ধারণ করা পেজের ছবি অন্তর্ভুক্ত নয়।",
  "Just the reading text.": "শুধু পড়ার লেখা।",
  "Justify": "দুই পাশে সমান",
+ "Keep as audiobook": "অডিওবুক হিসেবে রাখুন",
  "Keep breath support through the last word — send it to the back wall.": "শেষ শব্দ পর্যন্ত শ্বাসের জোর ধরে রাখুন — পেছনের দেয়াল পর্যন্ত পাঠিয়ে দিন।",
  "Keep going — accuracy needs 95% to unlock the next letter": "চালিয়ে যান — পরের অক্ষর খুলতে ৯৫% নির্ভুলতা দরকার",
  "Keep going — under {wpm} wpm on: {letters}": "চালিয়ে যান — এগুলোতে {wpm} wpm-এর নিচে: {letters}",
@@ -5059,6 +5061,7 @@
  "consistency %": "ধারাবাহিকতা %",
  "contrast / rebuttal": "বৈপরীত্য / খণ্ডন",
  "controls": "নিয়ন্ত্রণ",
+ "could not save": "সংরক্ষণ করা যায়নি",
  "coverage %": "ব্যাপ্তি %",
  "cowork request written ({mode})": "Cowork অনুরোধ লেখা হয়েছে ({mode})",
  "cowork skipped (not signed in)": "cowork বাদ দেওয়া হয়েছে (সাইন ইন করা নেই)",
@@ -5297,6 +5300,7 @@
  "no recorded pace": "কোনো রেকর্ড করা গতি নেই",
  "no request id in the reply — checked against your {n} request(s) from the last 3 days": "উত্তরে কোনো অনুরোধ id নেই — গত ৩ দিনের আপনার {n}টি অনুরোধের সাথে মিলিয়ে দেখা হয়েছে",
  "no section": "কোনো অংশ নেই",
+ "no speech heard": "কোনো কথা শোনা যায়নি",
  "no such book": "এমন কোনো বই নেই",
  "no such queue": "এমন কোনো সারি নেই",
  "no such session": "এমন কোনো সেশন নেই",
@@ -5567,6 +5571,9 @@
  "title or series": "শিরোনাম বা সিরিজ",
  "to read": "পড়তে হবে",
  "today": "আজ",
+ "too few words matched": "খুব কম শব্দ মিলেছে",
+ "too long": "খুব দীর্ঘ",
+ "too short": "খুব ছোট",
  "top author": "শীর্ষ লেখক",
  "top genre": "শীর্ষ ধারা",
  "touch pointer": "টাচ পয়েন্টার",
@@ -5643,6 +5650,7 @@
  "year published": "প্রকাশের বছর",
  "you by {gap}": "আপনি {gap} এগিয়ে",
  "you declined this before": "আপনি আগে এটি প্রত্যাখ্যান করেছিলেন",
+ "you moved by hand": "আপনি হাতে সরিয়েছেন",
  "you win": "আপনি জিতেছেন",
  "you": "আপনি",
  "your computer": "আপনার কম্পিউটার",
@@ -6008,6 +6016,7 @@
  "{n} new words · {time} active · {wpm} WPM": "{n} নতুন শব্দ · {time} সক্রিয় · {wpm} WPM",
  "{n} new": "{n}টি নতুন",
  "{n} non-fiction": "{n} নন-ফিকশন",
+ "{n} not kept ({why})": "{n}টি রাখা হয়নি ({why})",
  "{n} not searched": "{n}টি খোঁজা হয়নি",
  "{n} note|{n} notes": {
   "one": "{n}টি নোট",
@@ -6027,6 +6036,10 @@
  "{n} pair suggested by the cowork agent — included in the scan|{n} pairs suggested by the cowork agent — included in the scan": {
   "one": "Cowork এজেন্টের প্রস্তাবিত {n}টি জোড়া — স্ক্যানে অন্তর্ভুক্ত",
   "other": "Cowork এজেন্টের প্রস্তাবিত {n}টি জোড়া — স্ক্যানে অন্তর্ভুক্ত"
+ },
+ "{n} passage kept|{n} passages kept": {
+  "one": "{n}টি অংশ রাখা হয়েছে",
+  "other": "{n}টি অংশ রাখা হয়েছে"
  },
  "{n} pp": "{n} পৃ",
  "{n} proper names entry.|{n} proper names entries.": {
