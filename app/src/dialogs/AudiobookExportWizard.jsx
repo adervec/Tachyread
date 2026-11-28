@@ -212,7 +212,7 @@ export default function AudiobookExportWizard({ checksum, fileName, sections, ma
       ) : (
         <>
           <p className="settings-note" style={{ marginTop: 0 }}>
-            {t('Save the finished narration as standalone tracks to copy onto your phone and play in any audiobook / podcast app. Chunks are grouped into sensible tracks — not one giant file, not thousands of tiny ones.')}
+            {t('Save the finished narration as standalone tracks to copy onto your phone and play in any audiobook / podcast app. Passages are grouped into sensible tracks — not one giant file, not thousands of tiny ones.')}
           </p>
 
           <div className="field-section">{t('Tracks')}</div>
@@ -242,7 +242,7 @@ export default function AudiobookExportWizard({ checksum, fileName, sections, ma
           )}
           {canM4b === false && <p className="settings-note" style={{ margin: 0 }}>{t('One-file .m4b isn’t offered here: this browser can’t encode AAC (Chrome on Windows/Linux). Chrome on Android/macOS or Edge can; separate tracks work everywhere.')}</p>}
           <div className="lj-inline">
-            <label title={t('A subtitle file beside each track, one cue per narrated chunk timed to the audio — for video captions, read-along players or other tools')}>
+            <label title={t('A subtitle file beside each track, one cue per narrated passage timed to the audio — for video captions, read-along players or other tools')}>
               {t('Subtitles')} <select value={subs} onChange={(e) => setSubs(e.target.value)}>
                 <option value="">{t('none')}</option><option value="srt">.srt (SubRip)</option><option value="vtt">.vtt (WebVTT)</option>
               </select>
@@ -261,7 +261,7 @@ export default function AudiobookExportWizard({ checksum, fileName, sections, ma
                   <tr key={tr.index}>
                     <td className="abx-num">{String(tr.index + 1).padStart(2, '0')}</td>
                     <td className="abx-title">{tr.title}</td>
-                    <td className="abx-meta">{t.n('{n} chunk', '{n} chunks', tr.chunkCount)}</td>
+                    <td className="abx-meta">{t.n('{n} passage', '{n} passages', tr.chunkCount)}</td>
                     <td className="abx-meta">{fmtDuration(tr.ms)}</td>
                     <td className="abx-meta">≈ {fmtBytes(estimateBytes(tr.ms, format))}</td>
                   </tr>

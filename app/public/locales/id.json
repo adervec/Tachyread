@@ -46,9 +46,9 @@
  "+{n} word|+{n} words": {
   "other": "+{n} kata"
  },
- "1 chunk @ line {line}": "1 potongan @ baris {line}",
- "1 chunk": "1 potongan",
  "1 hour read": "1 jam membaca",
+ "1 passage @ line {line}": "1 potongan @ baris {line}",
+ "1 passage": "1 potongan",
  "1 word": "1 kata",
  "1 — one beat per word": "1 — satu ketukan per kata",
  "10 hours": "10 jam",
@@ -73,7 +73,7 @@
  "A detail with nothing to say (no parent, no sub-sections, an only child) is left out rather than shown empty, and progress only appears once you’ve reached the section.": "Detail yang tidak berisi apa-apa (tanpa induk, tanpa subbagian, anak tunggal) tidak ditampilkan alih-alih kosong, dan kemajuan baru muncul setelah Anda mencapai bagian itu.",
  "A document with only one heading level looks the same in every mode — there is nothing to stack or rotate through.": "Dokumen dengan hanya satu tingkat judul terlihat sama di setiap mode — tidak ada yang bisa ditumpuk atau diputar.",
  "A document's text never leaves the device it was opened on — only your reading record syncs. Name the folders your files live in and ▶ can find them on any device.": "Teks dokumen tidak pernah meninggalkan perangkat tempat dokumen itu dibuka — hanya catatan bacaan Anda yang disinkronkan. Sebutkan folder tempat berkas Anda berada dan ▶ dapat menemukannya di perangkat mana pun.",
- "A fresh render for every chunk that is not a recording": "Render baru untuk setiap potongan yang bukan rekaman",
+ "A fresh render for every passage that is not a recording": "Render baru untuk setiap potongan yang bukan rekaman",
  "A hand-picked, hand-ordered list — a book can sit in several": "Daftar yang dipilih dan diurutkan sendiri — satu buku bisa ada di beberapa daftar",
  "A key/endpoint stays on this device; the text of lines being translated is sent to the service.": "Kunci/endpoint tetap di perangkat ini; teks baris yang diterjemahkan dikirim ke layanan.",
  "A little quiet.": "Agak pelan.",
@@ -81,10 +81,10 @@
  "A locked book is never changed by any cowork operation (fills, rescoring, notes, duplicates) — those changes are discarded before review": "Buku yang dikunci tidak pernah diubah oleh operasi cowork mana pun (pengisian, penilaian ulang, catatan, duplikat) — perubahan itu dibuang sebelum ditinjau",
  "A marker moves through the passage at a steady speed (your last run, your best, or a custom WPM) — try to stay ahead of it. Click to cycle.": "Penanda bergerak melintasi teks dengan kecepatan tetap (sesi terakhir Anda, terbaik Anda, atau WPM kustom) — usahakan tetap di depannya. Klik untuk berganti.",
  "A metronome click locked to your current WPM — a rhythm to read along with.": "Klik metronom yang terkunci pada WPM Anda saat ini — ritme untuk membaca mengikutinya.",
- "A more complete audiobook — {n} chunk — exists on another device.|A more complete audiobook — {n} chunks — exists on another device.": {
+ "A more complete audiobook — {n} passage — exists on another device.|A more complete audiobook — {n} passages — exists on another device.": {
   "other": "Buku audio yang lebih lengkap — {n} potongan — ada di perangkat lain."
  },
- "A more complete audiobook — {n} chunk — exists on {device}.|A more complete audiobook — {n} chunks — exists on {device}.": {
+ "A more complete audiobook — {n} passage — exists on {device}.|A more complete audiobook — {n} passages — exists on {device}.": {
   "other": "Buku audio yang lebih lengkap — {n} potongan — ada di {device}."
  },
  "A note about these books together…": "Catatan tentang buku-buku ini bersama…",
@@ -99,7 +99,7 @@
  "A small frame-rate / “working hard” readout in the status bar": "Tampilan kecil laju bingkai / “bekerja keras” di bilah status",
  "A speech model listens to it on this device, works out where every word is, and lines that up with the text — then read-aloud plays your audiobook and the reading position follows it.": "Model ucapan mendengarkannya di perangkat ini, mencari letak setiap kata, dan menyelaraskannya dengan teks — lalu baca keras memutar buku audio Anda dan posisi baca mengikutinya.",
  "A steady pace cue at your current WPM — a cadence to read along with.": "Isyarat tempo stabil pada WPM Anda saat ini — irama untuk membaca mengikutinya.",
- "A subtitle file beside each track, one cue per narrated chunk timed to the audio — for video captions, read-along players or other tools": "Berkas subtitle di samping setiap trek, satu cue per potongan yang dinarasikan, diselaraskan dengan audio — untuk teks video, pemutar baca-bersama, atau alat lain",
+ "A subtitle file beside each track, one cue per narrated passage timed to the audio — for video captions, read-along players or other tools": "Berkas subtitle di samping setiap trek, satu cue per potongan yang dinarasikan, diselaraskan dengan audio — untuk teks video, pemutar baca-bersama, atau alat lain",
  "A tick when the hold enters a window (let go now), a lower one when it drops into a gap, a buzz once you’re past them all.": "Detik saat tahanan masuk jendela (lepaskan sekarang), nada lebih rendah saat jatuh ke celah, dengung setelah Anda melewati semuanya.",
  "A window under {ms}ms is very hard to hit": "Jendela di bawah {ms}ms sangat sulit dicapai",
  "A wrong key is refused (it still costs an error), and space only commits a complete word — the classic accuracy-discipline mode": "Tombol yang salah ditolak (tetap dihitung sebagai kesalahan), dan spasi hanya menyelesaikan kata yang lengkap — mode disiplin akurasi klasik",
@@ -278,7 +278,6 @@
  "Also capture a margin around your region (header / footer / page margins). It’s saved with the image and shown in Source, but kept out of OCR. Needs a region drawn.": "Juga tangkap margin di sekitar wilayah Anda (header / footer / margin halaman). Disimpan bersama gambar dan ditampilkan di Sumber, tetapi tidak ikut OCR. Perlu wilayah yang digambar.",
  "Also in book group {group} (Library → Book Groups).": "Juga ada di grup buku {group} (Pustaka → Grup Buku).",
  "Also keep the last few minutes of camera video (with sound) to see how you look while reading — memory only, same length as the slider": "Simpan juga beberapa menit terakhir video kamera (dengan suara) untuk melihat penampilan Anda saat membaca — hanya di memori, sepanjang nilai penggeser",
- "Also list every known book that has no narration at all": "Tampilkan juga setiap buku yang dikenal yang sama sekali belum dinarasikan",
  "Also open on another device": "Juga terbuka di perangkat lain",
  "Also open on {devices} (as of the last sync)": "Juga terbuka di {devices} (per sinkronisasi terakhir)",
  "Alternate unread sentence colours": "Warna kalimat belum dibaca bergantian",
@@ -392,7 +391,7 @@
  "Audiobook audio (clips, synced audiobooks)": "Audio buku audio (klip, buku audio tersinkron)",
  "Audiobook clips are usually most of a backup’s size. Without them the file is small; restoring it leaves the audio on the device you restore to untouched.": "Klip buku audio biasanya merupakan sebagian besar ukuran cadangan. Tanpanya berkas menjadi kecil; memulihkannya tidak mengubah audio di perangkat tujuan.",
  "Audiobook clips": "Klip buku audio",
- "Audiobook export can also write a SUBTITLE file (.srt or .vtt) beside each track — one cue per narrated chunk, timed to the audio — for video captions, read-along players or other tools.": "Ekspor buku audio juga dapat menulis berkas SUBTITEL (.srt atau .vtt) di samping tiap trek — satu isyarat per potongan narasi, diselaraskan dengan audio — untuk teks video, pemutar baca-bersama, atau alat lain.",
+ "Audiobook export can also write a SUBTITLE file (.srt or .vtt) beside each track — one cue per narrated passage, timed to the audio — for video captions, read-along players or other tools.": "Ekspor buku audio juga dapat menulis berkas SUBTITEL (.srt atau .vtt) di samping tiap trek — satu isyarat per potongan narasi, diselaraskan dengan audio — untuk teks video, pemutar baca-bersama, atau alat lain.",
  "Audiobook export → “One .m4b audiobook with chapters” saves the whole book as a single M4B (AAC, encoded on this device) with a chapter at every track and the book’s Trackyread cover when it has one — the format audiobook apps and Apple Books expect.": "Ekspor buku audio → “Satu buku audio .m4b dengan bab” menyimpan seluruh buku sebagai satu M4B (AAC, dienkode di perangkat ini) dengan bab di setiap trek dan sampul Trackyread buku bila ada — format yang diharapkan aplikasi buku audio dan Apple Books.",
  "Audiobook files": "Berkas buku audio",
  "Audiobook index": "Indeks buku audio",
@@ -705,12 +704,6 @@
  "Choosing folders needs a Chromium browser (Chrome, Edge, Brave).": "Memilih folder memerlukan peramban Chromium (Chrome, Edge, Brave).",
  "Chrome hides plain keyboards from this chooser for security — only boards that also publish a vendor channel (QMK/VIA, Keychron, Logitech, Razer…) appear. A laptop’s built-in keyboard never will; name it by hand instead.": "Demi keamanan, Chrome menyembunyikan keyboard biasa dari pemilih ini — hanya papan yang juga memiliki kanal vendor (QMK/VIA, Keychron, Logitech, Razer…) yang muncul. Keyboard bawaan laptop tidak akan pernah muncul; beri nama secara manual saja.",
  "Chromium-only feature": "Fitur khusus Chromium",
- "Chunk count unknown until this book is queued or opened": "Jumlah potongan belum diketahui sampai buku ini diantrekan atau dibuka",
- "Chunk {lines}": "Potongan {lines}",
- "Chunk {n} / {total}": "Potongan {n} / {total}",
- "Chunk-by-chunk editor for “{book}”": "Editor per potongan untuk “{book}”",
- "Chunks you haven't pre-generated are narrated with a Kokoro voice as you reach them (the next one is prepared while the current one plays) and saved, so they're ready next time. Needs a reasonably fast device; the ~90 MB model downloads once.": "Potongan yang belum Anda buat sebelumnya dinarasikan dengan suara Kokoro saat Anda sampai di sana (yang berikutnya disiapkan selagi yang sekarang diputar) lalu disimpan, sehingga siap di lain waktu. Perlu perangkat yang cukup cepat; model ~90 MB diunduh sekali.",
- "Chunks": "Potongan",
  "Claps · active": "Tepukan · aktif",
  "Claps · off": "Tepukan · mati",
  "Claps → command": "Tepukan → perintah",
@@ -756,7 +749,7 @@
  "Click to enlarge": "Klik untuk memperbesar",
  "Click to jump to this section (asks to confirm)": "Klik untuk melompat ke bagian ini (minta konfirmasi)",
  "Click to jump to where this session started (asks to confirm)": "Klik untuk melompat ke awal sesi ini (minta konfirmasi)",
- "Click to read the full chunk text": "Klik untuk membaca teks potongan lengkap",
+ "Click to read the full passage text": "Klik untuk membaca teks potongan lengkap",
  "Click to show the surrounding lines": "Klik untuk menampilkan baris di sekitarnya",
  "Click to sort (again to reverse)": "Klik untuk mengurutkan (sekali lagi untuk membalik)",
  "Click to sort (click again to flip)": "Klik untuk mengurutkan (klik lagi untuk membalik)",
@@ -768,7 +761,7 @@
  "Clipboard read failed: {error}": "Gagal membaca papan klip: {error}",
  "Clipping — back off the mic or lower the input gain.": "Clipping — jauhkan dari mikrofon atau turunkan penguatan input.",
  "Clips ({n})": "Klip ({n})",
- "Clips — chunk {n}": "Klip — potongan {n}",
+ "Clips — passage {n}": "Klip — potongan {n}",
  "Clips": "Klip",
  "Clock": "Jam",
  "Close All Tabs": "Tutup Semua Tab",
@@ -1013,7 +1006,7 @@
  "Define “{word}”": "Definisikan “{word}”",
  "Definition of {word}": "Definisi {word}",
  "Delete all audio for this book…": "Hapus semua audio buku ini…",
- "Delete all clips for this chunk": "Hapus semua klip potongan ini",
+ "Delete all clips for this passage": "Hapus semua klip potongan ini",
  "Delete entry": "Hapus entri",
  "Delete everything…": "Hapus semuanya…",
  "Delete profile": "Hapus profil",
@@ -1071,7 +1064,7 @@
  "Discard & close": "Buang & tutup",
  "Discard changes": "Buang perubahan",
  "Discard reply": "Buang balasan",
- "Discard this chunk's take and read it again (R)": "Buang rekaman potongan ini dan baca ulang (R)",
+ "Discard this passage's take and read it again (R)": "Buang rekaman potongan ini dan baca ulang (R)",
  "Discard this session": "Buang sesi ini",
  "Discard": "Buang",
  "Discipline modes: 🛑 stop-on-error refuses wrong keys (they still cost an error) and only commits complete words; 🚫⌫ confidence mode disables backspace entirely; 🙈 blind mode hides the per-character verdicts while you type — the numbers tell the tale at the end.": "Mode disiplin: 🛑 berhenti-saat-salah menolak tombol salah (tetap dihitung kesalahan) dan hanya menerima kata lengkap; 🚫⌫ mode percaya diri menonaktifkan backspace sepenuhnya; 🙈 mode buta menyembunyikan penilaian per karakter saat Anda mengetik — angkanya bercerita di akhir.",
@@ -1237,19 +1230,19 @@
  "Every book already in your library — this only creates new ones.": "Setiap buku yang sudah ada di pustaka Anda — ini hanya membuat yang baru.",
  "Every book in view already has a cover": "Setiap buku yang ditampilkan sudah punya sampul",
  "Every book’s narration coverage, and what to queue next": "Cakupan narasi setiap buku, dan apa yang perlu diantrekan berikutnya",
- "Every chunk that has no audio yet": "Setiap potongan yang belum punya audio",
  "Every document note, highlight and book note as one Markdown file, grouped by book": "Setiap catatan dokumen, sorotan, dan catatan buku sebagai satu berkas Markdown, dikelompokkan per buku",
  "Every forward scroll restarts it from your new word; it keeps going while you don’t scroll, up to 250 words ahead.": "Setiap gulir maju memulainya ulang dari kata baru Anda; terus berjalan selama Anda tidak menggulir, hingga 250 kata di depan.",
  "Every opened file is already linked.": "Setiap berkas yang dibuka sudah tertaut.",
  "Every operation, the whole reply and the full history": "Setiap operasi, seluruh balasan, dan riwayat lengkap",
  "Every page is recognized. Flag a page (🚩) to re-scan it.": "Setiap halaman sudah dikenali. Tandai halaman (🚩) untuk memindai ulang.",
+ "Every passage that has no audio yet": "Setiap potongan yang belum punya audio",
  "Every proposed value is a row (book, field, — → new value) you can untick before applying. Undo restores the books exactly.": "Setiap nilai yang diusulkan adalah satu baris (buku, kolom, — → nilai baru) yang bisa Anda hapus centangnya sebelum diterapkan. Urungkan memulihkan buku persis seperti semula.",
  "Every queue at a glance (view only)": "Semua antrean sekilas (hanya lihat)",
  "Every record’s content type matches its evidence.": "Jenis konten setiap catatan sesuai dengan buktinya.",
  "Every run as a spreadsheet (CSV) — raw numbers, not the adjusted view": "Setiap sesi sebagai spreadsheet (CSV) — angka mentah, bukan tampilan yang disesuaikan",
  "Every run is stamped with the keyboard you typed it on, so Typing Progress can compare them. Detection is best-effort: the web hides keyboard hardware from key events, so Tachyread reads your OS layout (a QWERTY board is told apart from an AZERTY or QWERTZ one, not from another QWERTY) — link the hardware below to tell same-layout boards apart, and rename either way.": "Setiap sesi diberi cap keyboard yang Anda pakai, agar Kemajuan Mengetik bisa membandingkannya. Deteksi bersifat upaya terbaik: web menyembunyikan perangkat keras keyboard dari peristiwa tombol, jadi Tachyread membaca tata letak OS Anda (papan QWERTY bisa dibedakan dari AZERTY atau QWERTZ, tapi tidak dari QWERTY lain) — tautkan perangkat kerasnya di bawah untuk membedakan papan dengan tata letak sama, dan ganti nama sesuka Anda.",
  "Every settings page (Tab, Application, Biometric, Audio, Comfort, Typing) has a Profiles bar with BUILT-IN presets optimized for desktop, phone and tablet — load one to apply sensible defaults for that device class (only the settings it covers change; built-ins can’t be edited, but Save as… copies one into your own profile).": "Setiap halaman pengaturan (Tab, Aplikasi, Biometrik, Audio, Kenyamanan, Mengetik) punya bilah Profil dengan preset BAWAAN yang dioptimalkan untuk desktop, ponsel, dan tablet — muat salah satu untuk menerapkan bawaan yang wajar bagi kelas perangkat itu (hanya pengaturan yang dicakupnya yang berubah; preset bawaan tidak bisa disunting, tetapi Simpan sebagai… menyalinnya ke profil Anda sendiri).",
- "Every take was trimmed to your speech and filed against its chunk — recordings outrank generated audio automatically. Play any chunk in the manager to check a take; Rec… on a chunk re-records just that one.": "Setiap rekaman dipangkas sesuai ucapan Anda dan disimpan pada potongannya — rekaman otomatis mengalahkan audio buatan. Putar potongan mana pun di pengelola untuk memeriksa rekaman; Rek… pada potongan merekam ulang potongan itu saja.",
+ "Every take was trimmed to your speech and filed against its passage — recordings outrank generated audio automatically. Play any passage in the manager to check a take; Rec… on a passage re-records just that one.": "Setiap rekaman dipangkas sesuai ucapan Anda dan disimpan pada potongannya — rekaman otomatis mengalahkan audio buatan. Putar potongan mana pun di pengelola untuk memeriksa rekaman; Rek… pada potongan merekam ulang potongan itu saja.",
  "Every {n} min of reading · keeps your eyes fresh.": "Setiap {n} mnt membaca · menjaga mata Anda tetap segar.",
  "Everything Tachyread stores lives in this browser, on this device.": "Semua yang disimpan Tachyread ada di peramban ini, di perangkat ini.",
  "Everything in the window is prepared.": "Semua yang ada di jendela sudah disiapkan.",
@@ -1418,7 +1411,9 @@
  "Fill blanks": "Isi yang kosong",
  "Fill dynamic queues": "Isi antrean dinamis",
  "Fill from linked document": "Isi dari dokumen tertaut",
+ "Fill gaps in all ({n})": "Isi celah di semua ({n})",
  "Fill gaps with Kokoro": "Isi celah dengan Kokoro",
+ "Fill gaps": "Isi celah",
  "Fill missing content types": "Isi jenis konten yang hilang",
  "Fill missing descriptions / synopses": "Isi deskripsi / sinopsis yang hilang",
  "Fill missing genre / subgenre": "Isi genre / subgenre yang hilang",
@@ -1429,6 +1424,7 @@
  "Filter books…": "Saring buku…",
  "Filter by Trackyread link": "Filter menurut tautan Trackyread",
  "Filter by content type": "Filter menurut jenis konten",
+ "Filter by coverage, size, length, voice, folder or date": "Filter menurut cakupan, ukuran, durasi, suara, folder, atau tanggal",
  "Filter by device": "Filter menurut perangkat",
  "Filter by file link": "Filter menurut tautan berkas",
  "Filter by genre": "Filter menurut genre",
@@ -1591,7 +1587,7 @@
  "From the book’s printed index": "Dari indeks cetak buku",
  "From the cast list (Dramatis Personae)": "Dari daftar tokoh (Dramatis Personae)",
  "From the document: {fields} — review, then Save.": "Dari dokumen: {fields} — tinjau, lalu Simpan.",
- "From the speech recogniser: words of this chunk said so far": "Dari pengenal ucapan: kata potongan ini yang sudah diucapkan",
+ "From the speech recogniser: words of this passage said so far": "Dari pengenal ucapan: kata potongan ini yang sudah diucapkan",
  "From word": "Dari kata",
  "From {url}": "Dari {url}",
  "Front camera on phones & tablets": "Kamera depan di ponsel & tablet",
@@ -1606,16 +1602,11 @@
  "Full-screen reading fills the screen with just the Lines pane (desktop ⛶ or menu) or the Source pane (⛶🗐), hiding all chrome. On phones the reading area fills edge to edge. Esc or the small ⛶ overlay exits.": "Membaca layar penuh mengisi layar hanya dengan panel Lines (desktop ⛶ atau menu) atau panel Sumber (⛶🗐), menyembunyikan semua elemen antarmuka. Di ponsel area baca memenuhi layar dari tepi ke tepi. Esc atau overlay ⛶ kecil untuk keluar.",
  "Full-screen the current view — hides all menus and controls (tap the small ⛶ overlay to exit)": "Layar penuhkan tampilan saat ini — menyembunyikan semua menu dan kontrol (ketuk overlay kecil ⛶ untuk keluar)",
  "Full-screen the current view": "Layar penuhkan tampilan saat ini",
- "Fully generated — {n} chunk|Fully generated — {n} chunks": {
-  "other": "Selesai dibuat — {n} potongan"
- },
- "Fully recorded — {n} chunk|Fully recorded — {n} chunks": {
-  "other": "Selesai direkam — {n} potongan"
+ "Fully narrated — {n} passage|Fully narrated — {n} passages": {
+  "other": "Narasi lengkap — {n} bagian"
  },
  "Fuzzy content fingerprint (5-word shingles) — survives edition changes and re-split chapters": "Sidik jari konten samar (sirap 5 kata) — tahan terhadap perubahan edisi dan bab yang dipecah ulang",
  "GOAL": "TARGET",
- "Gaps · all ({n})": "Celah · semua ({n})",
- "Gaps": "Celah",
  "Gathering audiobook clips…": "Mengumpulkan klip buku audio…",
  "Gaze (held, head still)": "Tatapan (ditahan, kepala diam)",
  "Gaze far left (held)": "Pandang jauh ke kiri (ditahan)",
@@ -1642,14 +1633,15 @@
  "Generate Proper Names — review": "Buat Nama Diri — tinjau",
  "Generate a stylised cover for {n} book(s) in view without one — no API": "Buat sampul bergaya untuk {n} buku yang ditampilkan tanpa sampul — tanpa API",
  "Generate a stylised cover from the book's own details — no API needed": "Buat sampul bergaya dari detail buku itu sendiri — tanpa perlu API",
+ "Generate everything again": "Buat ulang semuanya",
  "Generate gaps": "Buat celah",
  "Generate narration": "Buat narasi",
  "Generate the table of contents (wizard)": "Buat daftar isi (wizard)",
- "Generate this chunk": "Buat potongan ini",
- "Generate {n} chunk (~{words} words) with {voice} (replacing other-voice renders).|Generate {n} chunks (~{words} words) with {voice} (replacing other-voice renders).": {
+ "Generate this passage": "Buat potongan ini",
+ "Generate {n} passage (~{words} words) with {voice} (replacing other-voice renders).|Generate {n} passages (~{words} words) with {voice} (replacing other-voice renders).": {
   "other": "Buat {n} potongan (~{words} kata) dengan {voice} (menggantikan render suara lain)."
  },
- "Generate {n} chunk (~{words} words) with {voice}.|Generate {n} chunks (~{words} words) with {voice}.": {
+ "Generate {n} passage (~{words} words) with {voice}.|Generate {n} passages (~{words} words) with {voice}.": {
   "other": "Buat {n} potongan (~{words} kata) dengan {voice}."
  },
  "Generate": "Buat",
@@ -1785,6 +1777,7 @@
  "Hide Fast Reader pane": "Sembunyikan panel Fast Reader",
  "Hide menu & tabs — more room for text": "Sembunyikan menu & tab — lebih banyak ruang untuk teks",
  "Hide menu and tabs": "Sembunyikan menu dan tab",
+ "Hide the passages already recorded in your own voice — what is left is what Follow my voice did not keep, or you have not read aloud yet": "Sembunyikan bagian yang sudah direkam dengan suara Anda sendiri — yang tersisa adalah yang tidak disimpan oleh “Ikuti suara saya”, atau yang belum Anda bacakan",
  "Hide": "Sembunyikan",
  "High contrast": "Kontras tinggi",
  "High volume, broad, keeps turning pages.": "Volume tinggi, luas, terus membalik halaman.",
@@ -2019,7 +2012,7 @@
  "Kokoro here: {x}× real-time on {dev} — fine for rendering ahead": "Kokoro di sini: {x}× waktu nyata di {dev} — cukup untuk merender lebih dulu",
  "Kokoro here: {x}× real-time on {dev} — slower than playback; let the sync machine render and pull here": "Kokoro di sini: {x}× waktu nyata di {dev} — lebih lambat dari pemutaran; biarkan mesin sinkronisasi merender lalu tarik ke sini",
  "Kokoro here: {x}× real-time on {dev} — usable for rendering while charging": "Kokoro di sini: {x}× waktu nyata di {dev} — bisa dipakai merender saat mengisi daya",
- "Kokoro voices (Audiobook Command Centre → Voice → “Offline (Kokoro)”): a higher-quality on-device voice for narration. The model (~90 MB) downloads once from Hugging Face and the browser keeps it; everything is generated on this device. With the offline voice on, Audio Settings → “Fill gaps with Kokoro” narrates chunks you haven’t pre-generated as you reach them and saves them (on a slow device you may hear a short pause between chunks the first time).": "Suara Kokoro (Pusat Komando Buku Audio → Suara → “Offline (Kokoro)”): suara di perangkat berkualitas lebih tinggi untuk narasi. Modelnya (~90 MB) diunduh sekali dari Hugging Face dan disimpan peramban; semuanya dibuat di perangkat ini. Dengan suara luring aktif, Pengaturan Audio → “Isi celah dengan Kokoro” menarasikan potongan yang belum Anda buat sebelumnya saat Anda mencapainya dan menyimpannya (di perangkat lambat Anda mungkin mendengar jeda singkat antarpotongan pada kali pertama).",
+ "Kokoro voices (Audiobook Command Centre → Voice → “Offline (Kokoro)”): a higher-quality on-device voice for narration. The model (~90 MB) downloads once from Hugging Face and the browser keeps it; everything is generated on this device. With the offline voice on, Audio Settings → “Fill gaps with Kokoro” narrates passages you haven’t pre-generated as you reach them and saves them (on a slow device you may hear a short pause between passages the first time).": "Suara Kokoro (Pusat Komando Buku Audio → Suara → “Offline (Kokoro)”): suara di perangkat berkualitas lebih tinggi untuk narasi. Modelnya (~90 MB) diunduh sekali dari Hugging Face dan disimpan peramban; semuanya dibuat di perangkat ini. Dengan suara luring aktif, Pengaturan Audio → “Isi celah dengan Kokoro” menarasikan potongan yang belum Anda buat sebelumnya saat Anda mencapainya dan menyimpannya (di perangkat lambat Anda mungkin mendengar jeda singkat antarpotongan pada kali pertama).",
  "Language of the documents you read — drives OCR, dictation & read-along speech recognition, and TTS voice matching.": "Bahasa dokumen yang Anda baca — menentukan OCR, dikte & pengenalan suara baca-bersama, dan pencocokan suara TTS.",
  "Language": "Bahasa",
  "Languages": "Bahasa",
@@ -2236,7 +2229,7 @@
  "Make this the sync machine": "Jadikan ini mesin sinkronisasi",
  "Make this the top clip of its kind": "Jadikan ini klip teratas di jenisnya",
  "Man": "Pria",
- "Manage the clips for this chunk": "Kelola klip potongan ini",
+ "Manage the clips for this passage": "Kelola klip potongan ini",
  "Manually: arrow keys step words (←→) and lines (↑↓); Ctrl+↑↓ hops paragraphs; PgUp/PgDn pages by a screenful. After a page jump, the line that was at the edge is highlighted for ten seconds so you don’t lose your place.": "Secara manual: tombol panah melangkah per kata (←→) dan baris (↑↓); Ctrl+↑↓ melompat paragraf; PgUp/PgDn berpindah satu layar. Setelah lompat halaman, baris yang tadi di tepi disorot selama sepuluh detik agar Anda tidak kehilangan tempat.",
  "Map scroll up / down to holding a gesture for longer than a threshold: once the hold crosses it, the Lines pane scrolls steadily until you let go. A gesture used here is owned by hold-to-scroll — its one-shot command mapping above won’t fire (the profile check flags it).": "Petakan gulir ke atas / bawah ke menahan gerakan lebih lama dari ambang: begitu tahanan melewatinya, panel Lines menggulir terus sampai Anda melepas. Gerakan yang dipakai di sini dimiliki tahan-untuk-gulir — pemetaan perintah sekali-jalannya di atas tidak akan terpicu (cek profil menandainya).",
  "Map the Scroll up/down a tick commands to any voice, gesture, clap or eye/face gesture in Biometric Controls for hands-free scrolling.": "Petakan perintah Gulir naik/turun satu tik ke suara, gerakan, tepukan, atau gerakan mata/wajah apa pun di Kontrol Biometrik untuk menggulir tanpa tangan.",
@@ -2264,9 +2257,10 @@
  "Master cover (shown on tiles)": "Sampul utama (ditampilkan di ubin)",
  "Master volume for the typing sound effects": "Volume utama efek suara mengetik",
  "Match current tab": "Samakan dengan tab saat ini",
+ "Match the selected voice": "Samakan dengan suara yang dipilih",
  "Match this voice": "Samakan dengan suara ini",
  "Match to text": "Cocokkan ke teks",
- "Match · all": "Samakan · semua",
+ "Match voice in all": "Samakan suara di semua",
  "Match — click for context": "Cocok — klik untuk konteks",
  "Match": "Kecocokan",
  "Matched words needed per word the text moves — higher stops one right word carrying it through a sentence": "Kata cocok yang diperlukan per kata yang digerakkan teks — lebih tinggi mencegah satu kata benar membawanya melewati satu kalimat",
@@ -2316,8 +2310,11 @@
  "Mono": "Mono",
  "Monospace": "Monospace",
  "More accurate (~80 MB)": "Lebih akurat (~80 MB)",
+ "More actions for “{book}”": "Tindakan lainnya untuk “{book}”",
+ "More actions": "Tindakan lainnya",
  "More apps by this maker —": "Aplikasi lain dari pembuat ini —",
  "More controls pages": "Halaman kontrol lainnya",
+ "More filters": "Filter lainnya",
  "More page padding": "Padding halaman lebih banyak",
  "More settings": "Pengaturan lainnya",
  "More": "Lainnya",
@@ -2331,7 +2328,7 @@
  "Mouth to the right": "Mulut ke kanan",
  "Mouth “O” (funnel)": "Mulut “O” (corong)",
  "Move down": "Pindah ke bawah",
- "Move on without saving audio for this chunk (S)": "Lanjut tanpa menyimpan audio untuk potongan ini (S)",
+ "Move on without saving audio for this passage (S)": "Lanjut tanpa menyimpan audio untuk potongan ini (S)",
  "Move this card (drag, or use the arrow keys)": "Pindahkan kartu ini (seret, atau pakai tombol panah)",
  "Move this queue left": "Pindahkan antrean ini ke kiri",
  "Move this queue right": "Pindahkan antrean ini ke kanan",
@@ -2354,7 +2351,7 @@
  "Name of the merged queue": "Nama antrean gabungan",
  "Name the new crosshair:": "Beri nama garis bidik baru:",
  "Name": "Nama",
- "Narrate it yourself in one sitting: read chunk after chunk, pause to advance — each take is trimmed, cleaned and filed automatically": "Narasikan sendiri dalam sekali duduk: baca potongan demi potongan, jeda untuk lanjut — setiap rekaman otomatis dipangkas, dibersihkan, dan disimpan",
+ "Narrate it yourself in one sitting: read passage after passage, pause to advance — each take is trimmed, cleaned and filed automatically": "Narasikan sendiri dalam sekali duduk: baca potongan demi potongan, jeda untuk lanjut — setiap rekaman otomatis dipangkas, dibersihkan, dan disimpan",
  "Narrate the section title with the current voice": "Narasikan judul bagian dengan suara saat ini",
  "Narrate": "Narasikan",
  "Narrated the title “{title}”.": "Judul “{title}” telah dinarasikan.",
@@ -2371,7 +2368,7 @@
  "Needs a Chromium browser (Chrome, Edge, Brave)": "Memerlukan browser Chromium (Chrome, Edge, Brave)",
  "Needs a Chromium browser.": "Memerlukan peramban Chromium.",
  "Neighbourhood": "Lingkungan",
- "Neighbouring chunks to show": "Potongan tetangga yang ditampilkan",
+ "Neighbouring passages to show": "Potongan tetangga yang ditampilkan",
  "Neon": "Neon",
  "Net WPM and accuracy over runs": "WPM net dan akurasi di seluruh sesi",
  "Net WPM counts words over active (recording) time, pauses included — the honest output rate. Recognition uses your browser’s Web Speech API — in Chrome and Edge the audio is sent to the browser maker’s servers to transcribe; this app itself uploads nothing.": "WPM net menghitung kata selama waktu aktif (merekam), termasuk jeda — laju keluaran yang jujur. Pengenalan memakai Web Speech API browser Anda — di Chrome dan Edge audio dikirim ke server pembuat browser untuk ditranskripsi; aplikasi ini sendiri tidak mengunggah apa pun.",
@@ -2408,7 +2405,6 @@
  "New-tab defaults": "Bawaan tab baru",
  "Next EPUB section": "Bagian EPUB berikutnya",
  "Next PDF page": "Halaman PDF berikutnya",
- "Next chunk": "Potongan berikutnya",
  "Next grab in a moment · page {page}/{total}": "Pengambilan berikutnya sebentar lagi · halaman {page}/{total}",
  "Next grabbed page": "Halaman diambil berikutnya",
  "Next line (Down)": "Baris berikutnya (Down)",
@@ -2438,7 +2434,6 @@
  "No audio yet": "Belum ada audio",
  "No backspace": "Tanpa backspace",
  "No book groups yet — group edition files under Library → Book Groups, then link each group to its tracker book here.": "Belum ada grup buku — kelompokkan berkas edisi di Pustaka → Grup Buku, lalu tautkan tiap grup ke buku pelacaknya di sini.",
- "No book has any narration yet. Tick “No narration yet” to list your books and pick one.": "Belum ada buku yang dinarasikan. Centang “Belum ada narasi” untuk menampilkan buku Anda dan memilih satu.",
  "No book matches these filters.": "Tidak ada buku yang cocok dengan filter ini.",
  "No book open here. Pick one in 📚 Library — any book, whether or not it is open in a reading tab.": "Tidak ada buku yang terbuka di sini. Pilih satu di 📚 Pustaka — buku apa pun, terbuka di tab baca atau tidak.",
  "No books match these filters.": "Tidak ada buku yang cocok dengan filter ini.",
@@ -2500,7 +2495,6 @@
  "No microphone found.": "Mikrofon tidak ditemukan.",
  "No microphone: {error}": "Tidak ada mikrofon: {error}",
  "No multi-book series in your tracker yet — set the Series field (and #) on books to group them here.": "Belum ada seri multi-buku di pelacak Anda — isi kolom Seri (dan #) pada buku untuk mengelompokkannya di sini.",
- "No narration yet ({n})": "Belum ada narasi ({n})",
  "No new rare words found in this document.": "Tidak ada kata langka baru di dokumen ini.",
  "No notes match. Document notes come from the reader (Reader → Notes & Annotations); book, AI and shared notes live on your tracker books.": "Tidak ada catatan yang cocok. Catatan dokumen berasal dari pembaca (Baca → Catatan & Anotasi); catatan buku, AI, dan bersama ada di buku pelacak Anda.",
  "No notes section was auto-found — you can still select the region by hand.": "Bagian catatan tidak ditemukan otomatis — Anda masih bisa memilih area secara manual.",
@@ -2607,7 +2601,7 @@
  "Nothing is uploaded. It takes a while: roughly as long as the audio itself on a typical laptop with the fast model.": "Tidak ada yang diunggah. Butuh waktu: kira-kira selama audionya sendiri di laptop biasa dengan model cepat.",
  "Nothing leaves your device.": "Tidak ada yang meninggalkan perangkat Anda.",
  "Nothing left to play here — get the latest.": "Tidak ada lagi yang bisa diputar di sini — ambil yang terbaru.",
- "Nothing matches that — no chunks to (re)generate.": "Tidak ada yang cocok — tidak ada potongan untuk dibuat (ulang).",
+ "Nothing matches that — no passages to (re)generate.": "Tidak ada yang cocok — tidak ada potongan untuk dibuat (ulang).",
  "Nothing matches the current filters.": "Tidak ada yang cocok dengan filter saat ini.",
  "Nothing new found in the document’s front matter.": "Tidak ada hal baru di bagian depan dokumen.",
  "Nothing on the preview to ignore yet.": "Belum ada yang bisa diabaikan di pratinjau.",
@@ -2620,11 +2614,11 @@
  "Nothing to compress — {n} clip is already compact.|Nothing to compress — {n} clips are already compact.": {
   "other": "Tidak ada yang perlu dikompres — {n} klip sudah ringkas."
  },
- "Nothing to do for “{book}” — that pass matches no chunks.": "Tidak ada yang perlu dikerjakan untuk “{book}” — putaran itu tidak cocok dengan potongan mana pun.",
+ "Nothing to do for “{book}” — that pass matches no passages.": "Tidak ada yang perlu dikerjakan untuk “{book}” — putaran itu tidak cocok dengan potongan mana pun.",
  "Nothing to export yet.": "Belum ada yang bisa diekspor.",
  "Nothing to play on this device yet.": "Belum ada yang bisa diputar di perangkat ini.",
  "Nothing to queue — every book already matches that pass or is waiting for it.": "Tidak ada yang perlu diantrekan — setiap buku sudah cocok dengan putaran itu atau sedang menunggunya.",
- "Nothing to read — every chunk already has audio.": "Tidak ada yang perlu dibaca — setiap potongan sudah punya audio.",
+ "Nothing to read — every passage already has audio.": "Tidak ada yang perlu dibaca — setiap potongan sudah punya audio.",
  "Nothing to recognize.": "Tidak ada yang perlu dikenali.",
  "Nothing was left open.": "Tidak ada yang dibiarkan terbuka.",
  "Nothing — just a space": "Tidak ada — hanya spasi",
@@ -2687,7 +2681,7 @@
  "One BIOMETRIC button in the controls bar unifies it all: its popup toggles voice/clap commands, camera watching (attention & doze) and hand gestures, and links to the full Biometric Controls page and the live feed. While any source is active, a single status-bar badge (📷 🖐 🎤) shows what’s running and opens the feed.": "Satu tombol BIOMETRIK di bilah kontrol menyatukan semuanya: popupnya mengalihkan perintah suara/tepukan, pemantauan kamera (perhatian & kantuk) dan gerakan tangan, serta menautkan ke halaman Kontrol Biometrik lengkap dan umpan langsung. Selama ada sumber yang aktif, satu lencana di bilah status (📷 🖐 🎤) menunjukkan apa yang berjalan dan membuka umpan.",
  "One audiobook file (AAC, 96 kbps) with a chapter at every track — what audiobook apps and Apple Books expect. Encoded on this device.": "Satu berkas buku audio (AAC, 96 kbps) dengan bab di setiap trek — format yang diharapkan aplikasi buku audio dan Apple Books. Dienkode di perangkat ini.",
  "One compact record per reading-aloud session: words advanced, how exactly they were read, average voice scores and a per-minute trend (no audio, no transcripts).": "Satu catatan ringkas per sesi membaca keras: kata yang dilalui, seberapa tepat dibaca, skor suara rata-rata, dan tren per menit (tanpa audio, tanpa transkrip).",
- "One continuous recording session: the chunk to read is shown big, you read it, pause, and it advances by itself — each take is trimmed to your speech, long mid-take gaps are shortened, and the clip is filed against its chunk. Space also advances, R redoes a fumbled chunk, S skips it, B takes a break (break audio is discarded).": "Satu sesi rekaman berkelanjutan: potongan yang harus dibaca ditampilkan besar, Anda membacanya, berhenti sejenak, dan ia maju sendiri — setiap rekaman dipangkas sesuai ucapan Anda, jeda panjang di tengah dipersingkat, dan klip disimpan pada potongannya. Spasi juga memajukan, R mengulang potongan yang keliru, S melewatinya, B untuk istirahat (audio istirahat dibuang).",
+ "One continuous recording session: the passage to read is shown big, you read it, pause, and it advances by itself — each take is trimmed to your speech, long mid-take gaps are shortened, and the clip is filed against its passage. Space also advances, R redoes a fumbled passage, S skips it, B takes a break (break audio is discarded).": "Satu sesi rekaman berkelanjutan: potongan yang harus dibaca ditampilkan besar, Anda membacanya, berhenti sejenak, dan ia maju sendiri — setiap rekaman dipangkas sesuai ucapan Anda, jeda panjang di tengah dipersingkat, dan klip disimpan pada potongannya. Spasi juga memajukan, R mengulang potongan yang keliru, S melewatinya, B untuk istirahat (audio istirahat dibuang).",
  "One cycle = how long the current display line (the visual line under your eye, not the file line) would take at your auto pace — WPM, speed unit and word multipliers included — even when auto play is off. The preview above uses a 3s stand-in.": "Satu siklus = berapa lama baris tampilan saat ini (baris visual di bawah mata Anda, bukan baris berkas) akan memakan waktu pada tempo otomatis Anda — termasuk WPM, satuan kecepatan, dan pengali kata — bahkan saat putar otomatis mati. Pratinjau di atas memakai pengganti 3 dtk.",
  "One emoji or character each.": "Masing-masing satu emoji atau karakter.",
  "One entry per line — edit the split below (add or remove line breaks until each contents entry is on its own line). A trailing page number after each title is read automatically.": "Satu entri per baris — sunting pemisahan di bawah (tambah atau hapus jeda baris sampai tiap entri daftar isi berada di barisnya sendiri). Nomor halaman di akhir setiap judul dibaca otomatis.",
@@ -2707,11 +2701,12 @@
  "One-file .m4b isn’t offered here: this browser can’t encode AAC (Chrome on Windows/Linux). Chrome on Android/macOS or Edge can; separate tracks work everywhere.": ".m4b satu berkas tidak tersedia di sini: browser ini tidak bisa mengenkode AAC (Chrome di Windows/Linux). Chrome di Android/macOS atau Edge bisa; trek terpisah berfungsi di mana saja.",
  "Online catalogs (OPDS)": "Katalog daring (OPDS)",
  "Only Tachyread’s own data goes: the other apps on this site keep theirs.": "Hanya data Tachyread sendiri yang dihapus: aplikasi lain di situs ini menyimpan datanya.",
- "Only chunks whose current audio uses a different voice": "Hanya potongan yang audionya memakai suara lain",
- "Only chunks without audio yet ({n} of {total})": "Hanya potongan yang belum punya audio ({n} dari {total})",
  "Only correct glyphs the engine is less sure about than this": "Hanya koreksi glif yang tingkat keyakinan mesinnya lebih rendah dari ini",
  "Only files not already opened or tracked (showing those too)": "Hanya berkas yang belum dibuka atau dilacak (menampilkan itu juga)",
  "Only files not already opened or tracked": "Hanya berkas yang belum dibuka atau dilacak",
+ "Only passages not in my voice yet ({n})": "Hanya bagian yang belum dengan suara saya ({n})",
+ "Only passages whose current audio uses a different voice": "Hanya potongan yang audionya memakai suara lain",
+ "Only passages without audio yet ({n} of {total})": "Hanya potongan yang belum punya audio ({n} dari {total})",
  "Only show this many words past the one you're typing — trains reading ahead while you type (all → 3 → 2 → 1 → current only)": "Hanya tampilkan sekian kata setelah kata yang sedang diketik — melatih membaca ke depan sambil mengetik (semua → 3 → 2 → 1 → hanya saat ini)",
  "Only {n} entry found — if this book’s contents are squashed onto one line, click ✂ One line? Split manually and break them apart yourself.|Only {n} entries found — if this book’s contents are squashed onto one line, click ✂ One line? Split manually and break them apart yourself.": {
   "other": "Hanya {n} entri ditemukan — jika daftar isi buku ini terjepit dalam satu baris, klik ✂ Satu baris? Pisahkan manual dan pisahkan sendiri."
@@ -2754,6 +2749,7 @@
  "Open in a tab": "Buka di tab",
  "Open in reader": "Buka di pembaca",
  "Open in the Library": "Buka di Pustaka",
+ "Open in the reader": "Buka di pembaca",
  "Open it": "Buka",
  "Open next in “{queue}”: {title}": "Buka berikutnya di “{queue}”: {title}",
  "Open now": "Buka sekarang",
@@ -2768,10 +2764,9 @@
  "Open the jaw a finger-width and finish every word ending.": "Buka rahang selebar satu jari dan tuntaskan setiap akhir kata.",
  "Open the library with this saved view": "Buka pustaka dengan tampilan tersimpan ini",
  "Open the page in your browser, select all ({selectAll}) and copy ({copy}), then paste below. Pasting the page’s HTML source works too and keeps the original layout in the Source view.": "Buka halaman di peramban Anda, pilih semua ({selectAll}) dan salin ({copy}), lalu tempel di bawah. Menempel sumber HTML halaman juga bisa dan mempertahankan tata letak asli di tampilan Sumber.",
+ "Open this book here: passage by passage, your own recordings, section music and export": "Buka buku ini di sini: bagian demi bagian, rekaman Anda sendiri, musik bagian, dan ekspor",
  "Open this book in Trackyread": "Buka buku ini di Trackyread",
- "Open this book in a reading tab": "Buka buku ini di tab baca",
- "Open this book’s chunk-by-chunk editor": "Buka editor per potongan buku ini",
- "Open this book’s chunk-by-chunk editor: per-chunk clips, your own recordings, section music and export": "Buka editor per potongan buku ini: klip per potongan, rekaman Anda sendiri, musik bagian, dan ekspor",
+ "Open this book’s passage-by-passage editor": "Buka editor per potongan buku ini",
  "Open this document and show its matches": "Buka dokumen ini dan tampilkan hasilnya",
  "Open this document in the reader — uses the copy saved on this device (or focuses it if it's already open)": "Buka dokumen ini di pembaca — memakai salinan yang tersimpan di perangkat ini (atau memfokuskannya jika sudah terbuka)",
  "Open this document in the reader": "Buka dokumen ini di pembaca",
@@ -2898,7 +2893,13 @@
  "Pass mark: minimum net WPM to move on (0 = none) — a set below it has to be redone": "Batas lulus: WPM net minimum untuk lanjut (0 = tidak ada) — set di bawahnya harus diulang",
  "Pass mark: minimum net WPM": "Batas lulus: WPM net minimum",
  "Pass": "Putaran",
+ "Passage count unknown until this book is queued or opened": "Jumlah potongan belum diketahui sampai buku ini diantrekan atau dibuka",
+ "Passage {lines}": "Potongan {lines}",
+ "Passage {n} / {total}": "Potongan {n} / {total}",
  "Passage": "Teks",
+ "Passage-by-passage editor for “{book}”": "Editor per potongan untuk “{book}”",
+ "Passages you haven't pre-generated are narrated with a Kokoro voice as you reach them (the next one is prepared while the current one plays) and saved, so they're ready next time. Needs a reasonably fast device; the ~90 MB model downloads once.": "Potongan yang belum Anda buat sebelumnya dinarasikan dengan suara Kokoro saat Anda sampai di sana (yang berikutnya disiapkan selagi yang sekarang diputar) lalu disimpan, sehingga siap di lain waktu. Perlu perangkat yang cukup cepat; model ~90 MB diunduh sekali.",
+ "Passages": "Potongan",
  "Past 7 days: {words} words over {n} day|Past 7 days: {words} words over {n} days": {
   "other": "7 hari terakhir: {words} kata dalam {n} hari"
  },
@@ -3017,7 +3018,6 @@
  "Previous / next word": "Kata sebelumnya / berikutnya",
  "Previous EPUB section": "Bagian EPUB sebelumnya",
  "Previous PDF page": "Halaman PDF sebelumnya",
- "Previous chunk": "Potongan sebelumnya",
  "Previous grabbed page": "Halaman diambil sebelumnya",
  "Previous line (Up)": "Baris sebelumnya (Up)",
  "Previous line (↑)": "Baris sebelumnya (↑)",
@@ -3089,23 +3089,21 @@
  "Question for the agent": "Pertanyaan untuk agen",
  "Queue (new)": "Antrean (baru)",
  "Queue (on deck): shows total words, ≈sentences and ≈lines plus per-book time and projected finish dates. Quickly enqueue recently-read and currently-open files, or Queue-all at once.": "Antrean (siap dibaca): menampilkan total kata, ≈kalimat dan ≈baris plus waktu per buku dan perkiraan tanggal selesai. Cepat antrekan berkas yang baru dibaca dan sedang terbuka, atau Antrekan-semua sekaligus.",
- "Queue a fresh render for every non-recorded chunk": "Antrekan render baru untuk setiap potongan yang bukan rekaman",
- "Queue a fresh render of every chunk that is not one of your recordings": "Antrekan render baru untuk setiap potongan yang bukan rekaman Anda",
- "Queue a gaps pass for every book in the table below — any book, open or not": "Antrekan putaran celah untuk setiap buku di tabel di bawah — buku apa pun, terbuka atau tidak",
+ "Queue a fresh render for every non-recorded passage": "Antrekan render baru untuk setiap potongan yang bukan rekaman",
  "Queue a voice-match pass for every narrated book in the table below": "Antrekan putaran penyamaan suara untuk setiap buku yang dinarasikan di tabel di bawah",
  "Queue add": "Tambah ke antrean",
- "Queue every chunk that has no audio yet": "Antrekan setiap potongan yang belum punya audio",
+ "Queue every passage that has no audio yet": "Antrekan setiap potongan yang belum punya audio",
  "Queue finished — nothing more to listen to on this device.": "Antrean selesai — tidak ada lagi yang bisa didengar di perangkat ini.",
  "Queue it": "Antrekan",
  "Queue move": "Pindah antrean",
  "Queue name, e.g. AI lore": "Nama antrean, mis. Kisah AI",
  "Queue name": "Nama antrean",
- "Queue only chunks whose current audio uses a different voice": "Antrekan hanya potongan yang audionya memakai suara lain",
- "Queue only the chunks whose audio uses a different voice from the one selected": "Antrekan hanya potongan yang audionya memakai suara selain yang dipilih",
+ "Queue only passages whose current audio uses a different voice": "Antrekan hanya potongan yang audionya memakai suara lain",
  "Queue order": "Urutan antrean",
+ "Queue the passages with no audio yet, for every book below that already has some narration": "Antrekan bagian yang belum punya audio, untuk setiap buku di bawah yang sudah punya sebagian narasi",
  "Queue the whole book for narration": "Antrekan seluruh buku untuk dinarasikan",
  "Queue this pass again — re-planned against what the book has now": "Antrekan putaran ini lagi — direncanakan ulang sesuai isi buku sekarang",
- "Queue {n} chunk|Queue {n} chunks": {
+ "Queue {n} passage|Queue {n} passages": {
   "other": "Antrekan {n} potongan"
  },
  "Queue “{name}”": "Antrean “{name}”",
@@ -3119,7 +3117,7 @@
  "Queued a voice match for {n} book ({voice}).|Queued a voice match for {n} books ({voice}).": {
   "other": "Penyamaan suara diantrekan untuk {n} buku ({voice})."
  },
- "Queued {n} chunk of “{book}” ({voice}).|Queued {n} chunks of “{book}” ({voice}).": {
+ "Queued {n} passage of “{book}” ({voice}).|Queued {n} passages of “{book}” ({voice}).": {
   "other": "{n} potongan dari “{book}” diantrekan ({voice})."
  },
  "Queued": "Diantrekan",
@@ -3195,10 +3193,10 @@
  "Read-aloud voice + how much of this book is pre-generated as an audiobook. Pre-generate more in Listen → Audiobook Manager for lock-screen playback (ungenerated parts use the light native voice).": "Suara baca keras + seberapa banyak buku ini sudah dibuat sebagai buku audio. Buat lebih banyak di Dengarkan → Pengelola Buku Audio untuk pemutaran di layar kunci (bagian yang belum dibuat memakai suara bawaan yang ringan).",
  "Read-next list ({n})": "Daftar baca-berikutnya ({n})",
  "Read-next list": "Daftar baca-berikutnya",
- "Read-through: {n} chunk recorded, {skipped} skipped.|Read-through: {n} chunks recorded, {skipped} skipped.": {
+ "Read-through: {n} passage recorded, {skipped} skipped.|Read-through: {n} passages recorded, {skipped} skipped.": {
   "other": "Baca-tuntas: {n} potongan direkam, {skipped} dilewati."
  },
- "Read-through: {n} chunk recorded.|Read-through: {n} chunks recorded.": {
+ "Read-through: {n} passage recorded.|Read-through: {n} passages recorded.": {
   "other": "Baca-tuntas: {n} potongan direkam."
  },
  "Readability pedigree": "Silsilah keterbacaan",
@@ -3321,11 +3319,11 @@
  "Record / import a clip…": "Rekam / impor klip…",
  "Record / import…": "Rekam / impor…",
  "Record again": "Rekam lagi",
- "Record clip — chunk {lines}": "Rekam klip — potongan {lines}",
+ "Record clip — passage {lines}": "Rekam klip — potongan {lines}",
  "Record or import a spoken title": "Rekam atau impor judul yang diucapkan",
  "Record this…": "Rekam ini…",
  "Record what you say and use it as the phrase": "Rekam yang Anda ucapkan dan gunakan sebagai frasa",
- "Record with your mic or import an audio file for this chunk": "Rekam dengan mikrofon atau impor berkas audio untuk potongan ini",
+ "Record with your mic or import an audio file for this passage": "Rekam dengan mikrofon atau impor berkas audio untuk potongan ini",
  "Record with your mic, or import an existing audio file (WAV / MP3 / M4A / WebM). You can trim it before saving.": "Rekam dengan mikrofon, atau impor berkas audio yang ada (WAV / MP3 / M4A / WebM). Anda bisa memangkasnya sebelum menyimpan.",
  "Record": "Rekam",
  "Recorded before scoring existed": "Direkam sebelum ada penilaian",
@@ -3524,7 +3522,7 @@
  "Running hot — a touch more distance.": "Terlalu panas — beri sedikit jarak.",
  "Running selected actions…": "Menjalankan tindakan yang dipilih…",
  "Running smoothly — ~{fps} fps": "Berjalan lancar — ~{fps} fps",
- "Runs on-device — budget a few seconds per chunk. Existing clips are kept (a new one is added); recordings are never touched.": "Berjalan di perangkat — sediakan beberapa detik per potongan. Klip yang ada tetap disimpan (klip baru ditambahkan); rekaman tidak pernah disentuh.",
+ "Runs on-device — budget a few seconds per passage. Existing clips are kept (a new one is added); recordings are never touched.": "Berjalan di perangkat — sediakan beberapa detik per potongan. Klip yang ada tetap disimpan (klip baru ditambahkan); rekaman tidak pernah disentuh.",
  "Runs this session": "Sesi kali ini",
  "Runs": "Sesi",
  "Rushed ({wpm} wpm) — audiobooks sit near 150.": "Terburu-buru ({wpm} wpm) — buku audio sekitar 150.",
@@ -3559,13 +3557,13 @@
  "Save tab": "Simpan tab",
  "Save the current filters and sort as a named view you can re-apply (or pin to the dashboard)": "Simpan filter dan urutan saat ini sebagai tampilan bernama yang bisa diterapkan ulang (atau disematkan ke dasbor)",
  "Save the current settings as a new profile": "Simpan pengaturan saat ini sebagai profil baru",
- "Save the finished narration as standalone tracks to copy onto your phone and play in any audiobook / podcast app. Chunks are grouped into sensible tracks — not one giant file, not thousands of tiny ones.": "Simpan narasi yang sudah jadi sebagai trek terpisah untuk disalin ke ponsel dan diputar di aplikasi buku audio / podcast mana pun. Potongan dikelompokkan menjadi trek yang wajar — bukan satu berkas raksasa, bukan ribuan berkas kecil.",
+ "Save the finished narration as standalone tracks to copy onto your phone and play in any audiobook / podcast app. Passages are grouped into sensible tracks — not one giant file, not thousands of tiny ones.": "Simpan narasi yang sudah jadi sebagai trek terpisah untuk disalin ke ponsel dan diputar di aplikasi buku audio / podcast mana pun. Potongan dikelompokkan menjadi trek yang wajar — bukan satu berkas raksasa, bukan ribuan berkas kecil.",
  "Save the generated narration as standalone audio tracks (WAV/MP3 + playlist) to play on your phone": "Simpan narasi buatan sebagai trek audio terpisah (WAV/MP3 + daftar putar) untuk diputar di ponsel",
  "Save the recognized text to a file — pick the name and location": "Simpan teks yang dikenali ke berkas — pilih nama dan lokasinya",
  "Save these settings as a profile named:": "Simpan pengaturan ini sebagai profil bernama:",
  "Save this book’s clips as a Tachyread transfer file for another device": "Simpan klip buku ini sebagai berkas transfer Tachyread untuk perangkat lain",
- "Save this chunk's take and move on (Space)": "Simpan rekaman potongan ini dan lanjut (Spasi)",
  "Save this grab’s text to a file": "Simpan teks ambilan ini ke berkas",
+ "Save this passage's take and move on (Space)": "Simpan rekaman potongan ini dan lanjut (Spasi)",
  "Save this replay as a WAV file": "Simpan putar ulang ini sebagai berkas WAV",
  "Save to file…": "Simpan ke berkas…",
  "Save view": "Simpan tampilan",
@@ -3881,9 +3879,9 @@
  "Soften your gaze or close your eyes. Blink gently, breathe slow.": "Lembutkan tatapan atau pejamkan mata. Berkedip pelan, bernapas lambat.",
  "Solid. A little more next time.": "Solid. Sedikit lagi lain kali.",
  "Sonar": "Sonar",
- "Sort by chunks with audio": "Urutkan menurut potongan beraudio",
  "Sort by narration length": "Urutkan menurut panjang narasi",
- "Sort by share of chunks narrated": "Urutkan menurut porsi potongan yang dinarasikan",
+ "Sort by passages with audio": "Urutkan menurut potongan beraudio",
+ "Sort by share of passages narrated": "Urutkan menurut porsi potongan yang dinarasikan",
  "Sort by when audio was last added": "Urutkan menurut waktu audio terakhir ditambahkan",
  "Sort by {column}": "Urutkan menurut {column}",
  "Sort by": "Urutkan menurut",
@@ -3985,7 +3983,7 @@
  "Steps": "Langkah",
  "Still to prepare: {n} passages, about {d} of listening": "Masih perlu disiapkan: {n} bagian, sekitar {d} waktu dengar",
  "Stop & score": "Berhenti & nilai",
- "Stop after the current chunk and leave the rest queued": "Berhenti setelah potongan ini dan biarkan sisanya di antrean",
+ "Stop after the current passage and leave the rest queued": "Berhenti setelah potongan ini dan biarkan sisanya di antrean",
  "Stop excluding": "Berhenti mengecualikan",
  "Stop failed: {error}": "Gagal berhenti: {error}",
  "Stop following my voice": "Berhenti mengikuti suara saya",
@@ -4006,7 +4004,7 @@
  "Stopped — {n} page fetched.|Stopped — {n} pages fetched.": {
   "other": "Dihentikan — {n} halaman diambil."
  },
- "Stopped — {ok} of {n} chunk of “{book}” generated.|Stopped — {ok} of {n} chunks of “{book}” generated.": {
+ "Stopped — {ok} of {n} passage of “{book}” generated.|Stopped — {ok} of {n} passages of “{book}” generated.": {
   "other": "Dihentikan — {ok} dari {n} potongan “{book}” dibuat."
  },
  "Stopped.": "Dihentikan.",
@@ -4120,7 +4118,7 @@
  "Take a Break Now": "Istirahat Sekarang",
  "Take over as sync machine": "Ambil alih sebagai mesin sinkronisasi",
  "Take {pct}": "Ambil {pct}",
- "Taking longer than this run’s usual pace for a chunk this size.": "Lebih lama dari tempo biasa proses ini untuk potongan sebesar ini.",
+ "Taking longer than this run’s usual pace for a passage this size.": "Lebih lama dari tempo biasa proses ini untuk potongan sebesar ini.",
  "Tap to lock portrait (ignore the phone’s auto-rotate)": "Ketuk untuk mengunci potret (abaikan putar otomatis ponsel)",
  "Tap ▶ to start playing.": "Ketuk ▶ untuk mulai memutar.",
  "Tap": "Ketuk",
@@ -4289,7 +4287,6 @@
  "This browser can’t use that sync target — see File → Backup & Data.": "Peramban ini tidak bisa memakai target sinkronisasi itu — lihat Berkas → Cadangan & Data.",
  "This can’t be undone.": "Ini tidak dapat dibatalkan.",
  "This catalogue doesn’t let browsers download its files directly — use ⬇ Download, then drop the file into Tachyread.": "Katalog ini tidak mengizinkan peramban mengunduh berkasnya langsung — gunakan ⬇ Unduh, lalu jatuhkan berkas ke Tachyread.",
- "This chunk is far past its expected time — the voice engine may have stalled. Skip this book or stop the queue; a Piper run recycles its worker on restart.": "Potongan ini sudah jauh melewati waktu yang diperkirakan — mesin suara mungkin macet. Lewati buku ini atau hentikan antrean; proses Piper mendaur ulang worker-nya saat dimulai ulang.",
  "This device is the sync machine": "Perangkat ini adalah mesin sinkronisasi",
  "This device only — no cloud copy yet": "Hanya perangkat ini — belum ada salinan awan",
  "This device only — open each book on every device (or keep the files in a synced folder)": "Hanya perangkat ini — buka setiap buku di setiap perangkat (atau simpan berkas di folder tersinkron)",
@@ -4308,6 +4305,7 @@
  "This learns your palm's rest, top and bottom heights so the scroll joystick fits your reach: holding your open palm above rest scrolls up, below scrolls down — farther means faster. Keep your open palm facing the camera through three short steps.": "Ini mempelajari tinggi diam, atas, dan bawah telapak Anda agar joystick gulir sesuai jangkauan Anda: menahan telapak terbuka di atas posisi diam menggulir ke atas, di bawah menggulir ke bawah — makin jauh makin cepat. Hadapkan telapak terbuka ke kamera selama tiga langkah singkat.",
  "This looks new.": "Ini tampak baru.",
  "This month": "Bulan ini",
+ "This passage is far past its expected time — the voice engine may have stalled. Skip this book or stop the queue; a Piper run recycles its worker on restart.": "Potongan ini sudah jauh melewati waktu yang diperkirakan — mesin suara mungkin macet. Lewati buku ini atau hentikan antrean; proses Piper mendaur ulang worker-nya saat dimulai ulang.",
  "This passage isn’t on this device and the cloud can’t be reached — get the latest on Wi-Fi first.": "Petikan ini tidak ada di perangkat ini dan awan tidak dapat dijangkau — ambil yang terbaru lewat Wi-Fi dulu.",
  "This preset is already in effect": "Prasetel ini sudah berlaku",
  "This profile already holds these exact settings": "Profil ini sudah memuat pengaturan yang persis sama",
@@ -4747,7 +4745,7 @@
  "You look engaged — keep going. Bars show what would pull focus down: a cluster of re-reads, missed comprehension checks, or jumpy pacing.": "Anda tampak fokus — lanjutkan. Bilah menunjukkan apa yang bisa menurunkan fokus: kumpulan baca ulang, cek pemahaman yang terlewat, atau tempo yang melompat-lompat.",
  "You outran the voice!": "Anda mengalahkan suaranya!",
  "You reached the goal before the ghost": "Anda mencapai target sebelum bayangan",
- "You've read this chunk as text before": "Anda pernah membaca potongan ini sebagai teks",
+ "You've read this passage as text before": "Anda pernah membaca potongan ini sebagai teks",
  "You": "Anda",
  "Your application & biometric settings are device-specific and stay put (they’re tuned to each device’s screen, camera and habits).": "Pengaturan aplikasi & biometrik Anda khusus perangkat dan tetap di tempat (disesuaikan dengan layar, kamera, dan kebiasaan setiap perangkat).",
  "Your book groups": "Grup buku Anda",
@@ -4781,7 +4779,7 @@
  "You’ll get there. Run it back.": "Anda akan sampai. Coba lagi.",
  "You’re on a small screen, so the camera settings below are inactive until you tick that box.": "Anda memakai layar kecil, jadi pengaturan kamera di bawah tidak aktif sampai Anda mencentang kotak itu.",
  "You’ve been looking away. Look back to silence it, or tap to dismiss.": "Anda melihat ke arah lain. Lihat kembali untuk mendiamkannya, atau ketuk untuk menutup.",
- "You’ve read this chunk as text ({pct}%) — it should be familiar": "Anda sudah membaca potongan ini sebagai teks ({pct}%) — seharusnya terasa akrab",
+ "You’ve read this passage as text ({pct}%) — it should be familiar": "Anda sudah membaca potongan ini sebagai teks ({pct}%) — seharusnya terasa akrab",
  "Z → A": "Z → A",
  "Zap": "Zap",
  "Zombie": "Zombi",
@@ -4913,16 +4911,6 @@
  "checked against your last request": "diperiksa terhadap permintaan terakhir Anda",
  "checking…": "memeriksa…",
  "chevron": "chevron",
- "chunk narrated|chunks narrated": {
-  "other": "potongan dinarasikan"
- },
- "chunk to go|chunks to go": {
-  "other": "potongan tersisa"
- },
- "chunk {i}/{total} @ line {line}": "potongan {i}/{total} @ baris {line}",
- "chunks generated": "potongan dibuat",
- "chunks with audio": "potongan beraudio",
- "chunks": "potongan",
  "circle": "lingkaran",
  "clear filters": "hapus filter",
  "clear {n} ignored": "hapus {n} diabaikan",
@@ -4932,7 +4920,6 @@
  "clipping {n}%": "clipping {n}%",
  "clips": "klip",
  "cloud · {how}": "awan · {how}",
- "cloud: {chunks} passages, {mb} MB": "cloud: {chunks} petikan, {mb} MB",
  "comma, separated": "pisahkan, dengan koma",
  "compact layout": "tata letak ringkas",
  "complete": "lengkap",
@@ -5256,13 +5243,23 @@
  "part {n}/{total}": "bagian {n}/{total}",
  "pass mark {marks}": "batas lulus {marks}",
  "pass": "lolos",
+ "passage narrated|passages narrated": {
+  "other": "potongan dinarasikan"
+ },
+ "passage to go|passages to go": {
+  "other": "potongan tersisa"
+ },
+ "passage {i}/{total} @ line {line}": "potongan {i}/{total} @ baris {line}",
+ "passages generated": "potongan dibuat",
+ "passages with audio": "potongan beraudio",
+ "passages": "potongan",
  "past every window": "melewati setiap jendela",
  "patch for unknown book {id}": "tambalan untuk buku tak dikenal {id}",
  "peak {n} dB": "puncak {n} dB",
  "peek": "intip",
  "peeking": "mengintip",
  "per 100 words read": "per 100 kata dibaca",
- "per-take details in each chunk’s clip list.": "detail per rekaman ada di daftar klip setiap potongan.",
+ "per-take details in each passage’s clip list.": "detail per rekaman ada di daftar klip setiap potongan.",
  "personal best": "rekor pribadi",
  "pick the steps…": "pilih langkahnya…",
  "plan step {mode}": "langkah rencana {mode}",
@@ -5557,7 +5554,7 @@
  "{count} word|{count} words": {
   "other": "{count} kata"
  },
- "{covered} / {n} chunk has audio ({pct}%)|{covered} / {n} chunks have audio ({pct}%)": {
+ "{covered} / {n} passage has audio ({pct}%)|{covered} / {n} passages have audio ({pct}%)": {
   "other": "{covered} / {n} potongan punya audio ({pct}%)"
  },
  "{date} — what you read": "{date} — yang Anda baca",
@@ -5702,23 +5699,8 @@
  },
  "{n} captured": "{n} ditangkap",
  "{n} changes — applied in pages of up to {cap}": "{n} perubahan — diterapkan per halaman hingga {cap}",
- "{n} chunk each side|{n} chunks each side": {
-  "other": "{n} potongan di tiap sisi"
- },
- "{n} chunk recorded, {skipped} skipped.|{n} chunks recorded, {skipped} skipped.": {
-  "other": "{n} potongan direkam, {skipped} dilewati."
- },
- "{n} chunk recorded.|{n} chunks recorded.": {
-  "other": "{n} potongan direkam."
- },
- "{n} chunk|{n} chunks": {
-  "other": "{n} potongan"
- },
  "{n} clap|{n} claps": {
   "other": "{n} tepukan"
- },
- "{n} clip across {chunks} · {size} in this browser’s storage (IndexedDB — there’s no file path to open; use Export above to save a real file).|{n} clips across {chunks} · {size} in this browser’s storage (IndexedDB — there’s no file path to open; use Export above to save a real file).": {
-  "other": "{n} klip di {chunks} · {size} di penyimpanan browser ini (IndexedDB — tidak ada jalur berkas untuk dibuka; pakai Ekspor di atas untuk menyimpan berkas sungguhan)."
  },
  "{n} couldn’t be read.|{n} couldn’t be read.": {
   "other": "{n} tidak bisa dibaca."
@@ -5852,8 +5834,20 @@
  "{n} pair suggested by the cowork agent — included in the scan|{n} pairs suggested by the cowork agent — included in the scan": {
   "other": "{n} pasangan disarankan oleh agen cowork — disertakan dalam pemindaian"
  },
+ "{n} passage each side|{n} passages each side": {
+  "other": "{n} potongan di tiap sisi"
+ },
  "{n} passage kept|{n} passages kept": {
   "other": "{n} bagian disimpan"
+ },
+ "{n} passage recorded, {skipped} skipped.|{n} passages recorded, {skipped} skipped.": {
+  "other": "{n} potongan direkam, {skipped} dilewati."
+ },
+ "{n} passage recorded.|{n} passages recorded.": {
+  "other": "{n} potongan direkam."
+ },
+ "{n} passage|{n} passages": {
+  "other": "{n} potongan"
  },
  "{n} pp": "{n} hlm",
  "{n} proper names entry.|{n} proper names entries.": {
@@ -6080,7 +6074,7 @@
  "“{book}” is already waiting for that pass.": "“{book}” sudah menunggu putaran itu.",
  "“{book}” stopped after {max} failures in a row ({ok} generated, {failed} failed): {reasons}. See Data Management → Diagnostic log.": "“{book}” berhenti setelah {max} kegagalan berturut-turut ({ok} dibuat, {failed} gagal): {reasons}. Lihat Manajemen Data → Log diagnostik.",
  "“{book}” track {n}/{total} — {label}…": "“{book}” trek {n}/{total} — {label}…",
- "“{book}”: generated {n} chunk with {voice}.|“{book}”: generated {n} chunks with {voice}.": {
+ "“{book}”: generated {n} passage with {voice}.|“{book}”: generated {n} passages with {voice}.": {
   "other": "“{book}”: {n} potongan dibuat dengan {voice}."
  },
  "“{book}”: {ok} generated, {failed} failed: {reasons}. See Data Management → Diagnostic log.": "“{book}”: {ok} dibuat, {failed} gagal: {reasons}. Lihat Manajemen Data → Log diagnostik.",

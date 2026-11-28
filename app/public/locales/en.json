@@ -40,9 +40,9 @@
  "+{n} more": "+{n} more",
  "+{n} this session": "+{n} this session",
  "+{n} words @ {wpm} wpm": "+{n} words @ {wpm} wpm",
- "1 chunk": "1 chunk",
- "1 chunk @ line {line}": "1 chunk @ line {line}",
  "1 hour read": "1 hour read",
+ "1 passage": "1 passage",
+ "1 passage @ line {line}": "1 passage @ line {line}",
  "1 word": "1 word",
  "1 — one beat per word": "1 — one beat per word",
  "10 hours": "10 hours",
@@ -67,7 +67,7 @@
  "A detail with nothing to say (no parent, no sub-sections, an only child) is left out rather than shown empty, and progress only appears once you’ve reached the section.": "A detail with nothing to say (no parent, no sub-sections, an only child) is left out rather than shown empty, and progress only appears once you’ve reached the section.",
  "A document with only one heading level looks the same in every mode — there is nothing to stack or rotate through.": "A document with only one heading level looks the same in every mode — there is nothing to stack or rotate through.",
  "A document's text never leaves the device it was opened on — only your reading record syncs. Name the folders your files live in and ▶ can find them on any device.": "A document's text never leaves the device it was opened on — only your reading record syncs. Name the folders your files live in and ▶ can find them on any device.",
- "A fresh render for every chunk that is not a recording": "A fresh render for every chunk that is not a recording",
+ "A fresh render for every passage that is not a recording": "A fresh render for every passage that is not a recording",
  "A hand-picked, hand-ordered list — a book can sit in several": "A hand-picked, hand-ordered list — a book can sit in several",
  "A key/endpoint stays on this device; the text of lines being translated is sent to the service.": "A key/endpoint stays on this device; the text of lines being translated is sent to the service.",
  "A little quiet.": "A little quiet.",
@@ -87,7 +87,7 @@
  "A small frame-rate / “working hard” readout in the status bar": "A small frame-rate / “working hard” readout in the status bar",
  "A speech model listens to it on this device, works out where every word is, and lines that up with the text — then read-aloud plays your audiobook and the reading position follows it.": "A speech model listens to it on this device, works out where every word is, and lines that up with the text — then read-aloud plays your audiobook and the reading position follows it.",
  "A steady pace cue at your current WPM — a cadence to read along with.": "A steady pace cue at your current WPM — a cadence to read along with.",
- "A subtitle file beside each track, one cue per narrated chunk timed to the audio — for video captions, read-along players or other tools": "A subtitle file beside each track, one cue per narrated chunk timed to the audio — for video captions, read-along players or other tools",
+ "A subtitle file beside each track, one cue per narrated passage timed to the audio — for video captions, read-along players or other tools": "A subtitle file beside each track, one cue per narrated passage timed to the audio — for video captions, read-along players or other tools",
  "A tick when the hold enters a window (let go now), a lower one when it drops into a gap, a buzz once you’re past them all.": "A tick when the hold enters a window (let go now), a lower one when it drops into a gap, a buzz once you’re past them all.",
  "A window under {ms}ms is very hard to hit": "A window under {ms}ms is very hard to hit",
  "A wrong key is refused (it still costs an error), and space only commits a complete word — the classic accuracy-discipline mode": "A wrong key is refused (it still costs an error), and space only commits a complete word — the classic accuracy-discipline mode",
@@ -251,7 +251,6 @@
  "Also capture a margin around your region (header / footer / page margins). It’s saved with the image and shown in Source, but kept out of OCR. Needs a region drawn.": "Also capture a margin around your region (header / footer / page margins). It’s saved with the image and shown in Source, but kept out of OCR. Needs a region drawn.",
  "Also in book group {group} (Library → Book Groups).": "Also in book group {group} (Library → Book Groups).",
  "Also keep the last few minutes of camera video (with sound) to see how you look while reading — memory only, same length as the slider": "Also keep the last few minutes of camera video (with sound) to see how you look while reading — memory only, same length as the slider",
- "Also list every known book that has no narration at all": "Also list every known book that has no narration at all",
  "Also open on another device": "Also open on another device",
  "Also open on {devices} (as of the last sync)": "Also open on {devices} (as of the last sync)",
  "Alternate unread sentence colours": "Alternate unread sentence colours",
@@ -345,7 +344,7 @@
  "Audiobook audio (clips, synced audiobooks)": "Audiobook audio (clips, synced audiobooks)",
  "Audiobook clips": "Audiobook clips",
  "Audiobook clips are usually most of a backup’s size. Without them the file is small; restoring it leaves the audio on the device you restore to untouched.": "Audiobook clips are usually most of a backup’s size. Without them the file is small; restoring it leaves the audio on the device you restore to untouched.",
- "Audiobook export can also write a SUBTITLE file (.srt or .vtt) beside each track — one cue per narrated chunk, timed to the audio — for video captions, read-along players or other tools.": "Audiobook export can also write a SUBTITLE file (.srt or .vtt) beside each track — one cue per narrated chunk, timed to the audio — for video captions, read-along players or other tools.",
+ "Audiobook export can also write a SUBTITLE file (.srt or .vtt) beside each track — one cue per narrated passage, timed to the audio — for video captions, read-along players or other tools.": "Audiobook export can also write a SUBTITLE file (.srt or .vtt) beside each track — one cue per narrated passage, timed to the audio — for video captions, read-along players or other tools.",
  "Audiobook export → “One .m4b audiobook with chapters” saves the whole book as a single M4B (AAC, encoded on this device) with a chapter at every track and the book’s Trackyread cover when it has one — the format audiobook apps and Apple Books expect.": "Audiobook export → “One .m4b audiobook with chapters” saves the whole book as a single M4B (AAC, encoded on this device) with a chapter at every track and the book’s Trackyread cover when it has one — the format audiobook apps and Apple Books expect.",
  "Audiobook files": "Audiobook files",
  "Audiobook index": "Audiobook index",
@@ -633,12 +632,6 @@
  "Choosing folders needs a Chromium browser (Chrome, Edge, Brave).": "Choosing folders needs a Chromium browser (Chrome, Edge, Brave).",
  "Chrome hides plain keyboards from this chooser for security — only boards that also publish a vendor channel (QMK/VIA, Keychron, Logitech, Razer…) appear. A laptop’s built-in keyboard never will; name it by hand instead.": "Chrome hides plain keyboards from this chooser for security — only boards that also publish a vendor channel (QMK/VIA, Keychron, Logitech, Razer…) appear. A laptop’s built-in keyboard never will; name it by hand instead.",
  "Chromium-only feature": "Chromium-only feature",
- "Chunk count unknown until this book is queued or opened": "Chunk count unknown until this book is queued or opened",
- "Chunk {lines}": "Chunk {lines}",
- "Chunk {n} / {total}": "Chunk {n} / {total}",
- "Chunk-by-chunk editor for “{book}”": "Chunk-by-chunk editor for “{book}”",
- "Chunks": "Chunks",
- "Chunks you haven't pre-generated are narrated with a Kokoro voice as you reach them (the next one is prepared while the current one plays) and saved, so they're ready next time. Needs a reasonably fast device; the ~90 MB model downloads once.": "Chunks you haven't pre-generated are narrated with a Kokoro voice as you reach them (the next one is prepared while the current one plays) and saved, so they're ready next time. Needs a reasonably fast device; the ~90 MB model downloads once.",
  "Claps": "Claps",
  "Claps · active": "Claps · active",
  "Claps · off": "Claps · off",
@@ -685,7 +678,7 @@
  "Click to enlarge": "Click to enlarge",
  "Click to jump to this section (asks to confirm)": "Click to jump to this section (asks to confirm)",
  "Click to jump to where this session started (asks to confirm)": "Click to jump to where this session started (asks to confirm)",
- "Click to read the full chunk text": "Click to read the full chunk text",
+ "Click to read the full passage text": "Click to read the full passage text",
  "Click to show the surrounding lines": "Click to show the surrounding lines",
  "Click to sort (again to reverse)": "Click to sort (again to reverse)",
  "Click to sort (click again to flip)": "Click to sort (click again to flip)",
@@ -697,7 +690,7 @@
  "Clipping — back off the mic or lower the input gain.": "Clipping — back off the mic or lower the input gain.",
  "Clips": "Clips",
  "Clips ({n})": "Clips ({n})",
- "Clips — chunk {n}": "Clips — chunk {n}",
+ "Clips — passage {n}": "Clips — passage {n}",
  "Clock": "Clock",
  "Close": "Close",
  "Close All Tabs": "Close All Tabs",
@@ -921,7 +914,7 @@
  "Definition of {word}": "Definition of {word}",
  "Delete": "Delete",
  "Delete all audio for this book…": "Delete all audio for this book…",
- "Delete all clips for this chunk": "Delete all clips for this chunk",
+ "Delete all clips for this passage": "Delete all clips for this passage",
  "Delete entry": "Delete entry",
  "Delete everything…": "Delete everything…",
  "Delete profile": "Delete profile",
@@ -979,7 +972,7 @@
  "Discard & close": "Discard & close",
  "Discard changes": "Discard changes",
  "Discard reply": "Discard reply",
- "Discard this chunk's take and read it again (R)": "Discard this chunk's take and read it again (R)",
+ "Discard this passage's take and read it again (R)": "Discard this passage's take and read it again (R)",
  "Discard this session": "Discard this session",
  "Discipline": "Discipline",
  "Discipline modes: 🛑 stop-on-error refuses wrong keys (they still cost an error) and only commits complete words; 🚫⌫ confidence mode disables backspace entirely; 🙈 blind mode hides the per-character verdicts while you type — the numbers tell the tale at the end.": "Discipline modes: 🛑 stop-on-error refuses wrong keys (they still cost an error) and only commits complete words; 🚫⌫ confidence mode disables backspace entirely; 🙈 blind mode hides the per-character verdicts while you type — the numbers tell the tale at the end.",
@@ -1141,19 +1134,19 @@
  "Every book already in your library — this only creates new ones.": "Every book already in your library — this only creates new ones.",
  "Every book in view already has a cover": "Every book in view already has a cover",
  "Every book’s narration coverage, and what to queue next": "Every book’s narration coverage, and what to queue next",
- "Every chunk that has no audio yet": "Every chunk that has no audio yet",
  "Every document note, highlight and book note as one Markdown file, grouped by book": "Every document note, highlight and book note as one Markdown file, grouped by book",
  "Every forward scroll restarts it from your new word; it keeps going while you don’t scroll, up to 250 words ahead.": "Every forward scroll restarts it from your new word; it keeps going while you don’t scroll, up to 250 words ahead.",
  "Every opened file is already linked.": "Every opened file is already linked.",
  "Every operation, the whole reply and the full history": "Every operation, the whole reply and the full history",
  "Every page is recognized. Flag a page (🚩) to re-scan it.": "Every page is recognized. Flag a page (🚩) to re-scan it.",
+ "Every passage that has no audio yet": "Every passage that has no audio yet",
  "Every proposed value is a row (book, field, — → new value) you can untick before applying. Undo restores the books exactly.": "Every proposed value is a row (book, field, — → new value) you can untick before applying. Undo restores the books exactly.",
  "Every queue at a glance (view only)": "Every queue at a glance (view only)",
  "Every record’s content type matches its evidence.": "Every record’s content type matches its evidence.",
  "Every run as a spreadsheet (CSV) — raw numbers, not the adjusted view": "Every run as a spreadsheet (CSV) — raw numbers, not the adjusted view",
  "Every run is stamped with the keyboard you typed it on, so Typing Progress can compare them. Detection is best-effort: the web hides keyboard hardware from key events, so Tachyread reads your OS layout (a QWERTY board is told apart from an AZERTY or QWERTZ one, not from another QWERTY) — link the hardware below to tell same-layout boards apart, and rename either way.": "Every run is stamped with the keyboard you typed it on, so Typing Progress can compare them. Detection is best-effort: the web hides keyboard hardware from key events, so Tachyread reads your OS layout (a QWERTY board is told apart from an AZERTY or QWERTZ one, not from another QWERTY) — link the hardware below to tell same-layout boards apart, and rename either way.",
  "Every settings page (Tab, Application, Biometric, Audio, Comfort, Typing) has a Profiles bar with BUILT-IN presets optimized for desktop, phone and tablet — load one to apply sensible defaults for that device class (only the settings it covers change; built-ins can’t be edited, but Save as… copies one into your own profile).": "Every settings page (Tab, Application, Biometric, Audio, Comfort, Typing) has a Profiles bar with BUILT-IN presets optimized for desktop, phone and tablet — load one to apply sensible defaults for that device class (only the settings it covers change; built-ins can’t be edited, but Save as… copies one into your own profile).",
- "Every take was trimmed to your speech and filed against its chunk — recordings outrank generated audio automatically. Play any chunk in the manager to check a take; Rec… on a chunk re-records just that one.": "Every take was trimmed to your speech and filed against its chunk — recordings outrank generated audio automatically. Play any chunk in the manager to check a take; Rec… on a chunk re-records just that one.",
+ "Every take was trimmed to your speech and filed against its passage — recordings outrank generated audio automatically. Play any passage in the manager to check a take; Rec… on a passage re-records just that one.": "Every take was trimmed to your speech and filed against its passage — recordings outrank generated audio automatically. Play any passage in the manager to check a take; Rec… on a passage re-records just that one.",
  "Every {n} min of reading · keeps your eyes fresh.": "Every {n} min of reading · keeps your eyes fresh.",
  "Everything Tachyread stores lives in this browser, on this device.": "Everything Tachyread stores lives in this browser, on this device.",
  "Everything in the window is prepared.": "Everything in the window is prepared.",
@@ -1298,6 +1291,8 @@
  "Fill blanks — never overwrite": "Fill blanks — never overwrite",
  "Fill dynamic queues": "Fill dynamic queues",
  "Fill from linked document": "Fill from linked document",
+ "Fill gaps": "Fill gaps",
+ "Fill gaps in all ({n})": "Fill gaps in all ({n})",
  "Fill gaps with Kokoro": "Fill gaps with Kokoro",
  "Fill missing content types": "Fill missing content types",
  "Fill missing descriptions / synopses": "Fill missing descriptions / synopses",
@@ -1310,6 +1305,7 @@
  "Filter books…": "Filter books…",
  "Filter by Trackyread link": "Filter by Trackyread link",
  "Filter by content type": "Filter by content type",
+ "Filter by coverage, size, length, voice, folder or date": "Filter by coverage, size, length, voice, folder or date",
  "Filter by device": "Filter by device",
  "Filter by file link": "Filter by file link",
  "Filter by genre": "Filter by genre",
@@ -1456,7 +1452,7 @@
  "From the book’s printed index": "From the book’s printed index",
  "From the cast list (Dramatis Personae)": "From the cast list (Dramatis Personae)",
  "From the document: {fields} — review, then Save.": "From the document: {fields} — review, then Save.",
- "From the speech recogniser: words of this chunk said so far": "From the speech recogniser: words of this chunk said so far",
+ "From the speech recogniser: words of this passage said so far": "From the speech recogniser: words of this passage said so far",
  "From word": "From word",
  "From {url}": "From {url}",
  "Front camera on phones & tablets": "Front camera on phones & tablets",
@@ -1473,8 +1469,6 @@
  "Full-screen the current view — hides all menus and controls (tap the small ⛶ overlay to exit)": "Full-screen the current view — hides all menus and controls (tap the small ⛶ overlay to exit)",
  "Fuzzy content fingerprint (5-word shingles) — survives edition changes and re-split chapters": "Fuzzy content fingerprint (5-word shingles) — survives edition changes and re-split chapters",
  "GOAL": "GOAL",
- "Gaps": "Gaps",
- "Gaps · all ({n})": "Gaps · all ({n})",
  "Gathering audiobook clips…": "Gathering audiobook clips…",
  "Gaze (held, head still)": "Gaze (held, head still)",
  "Gaze far left (held)": "Gaze far left (held)",
@@ -1502,10 +1496,11 @@
  "Generate Proper Names — review": "Generate Proper Names — review",
  "Generate a stylised cover for {n} book(s) in view without one — no API": "Generate a stylised cover for {n} book(s) in view without one — no API",
  "Generate a stylised cover from the book's own details — no API needed": "Generate a stylised cover from the book's own details — no API needed",
+ "Generate everything again": "Generate everything again",
  "Generate gaps": "Generate gaps",
  "Generate narration": "Generate narration",
  "Generate the table of contents (wizard)": "Generate the table of contents (wizard)",
- "Generate this chunk": "Generate this chunk",
+ "Generate this passage": "Generate this passage",
  "Generated": "Generated",
  "Generated from the in-app help. Print → Save as PDF.": "Generated from the in-app help. Print → Save as PDF.",
  "Generated voice": "Generated voice",
@@ -1633,6 +1628,7 @@
  "Hide Fast Reader pane": "Hide Fast Reader pane",
  "Hide menu & tabs — more room for text": "Hide menu & tabs — more room for text",
  "Hide menu and tabs": "Hide menu and tabs",
+ "Hide the passages already recorded in your own voice — what is left is what Follow my voice did not keep, or you have not read aloud yet": "Hide the passages already recorded in your own voice — what is left is what Follow my voice did not keep, or you have not read aloud yet",
  "High contrast": "High contrast",
  "High volume, broad, keeps turning pages.": "High volume, broad, keeps turning pages.",
  "High-legibility": "High-legibility",
@@ -1854,7 +1850,7 @@
  "Kokoro here: {x}× real-time on {dev} — fine for rendering ahead": "Kokoro here: {x}× real-time on {dev} — fine for rendering ahead",
  "Kokoro here: {x}× real-time on {dev} — slower than playback; let the sync machine render and pull here": "Kokoro here: {x}× real-time on {dev} — slower than playback; let the sync machine render and pull here",
  "Kokoro here: {x}× real-time on {dev} — usable for rendering while charging": "Kokoro here: {x}× real-time on {dev} — usable for rendering while charging",
- "Kokoro voices (Audiobook Command Centre → Voice → “Offline (Kokoro)”): a higher-quality on-device voice for narration. The model (~90 MB) downloads once from Hugging Face and the browser keeps it; everything is generated on this device. With the offline voice on, Audio Settings → “Fill gaps with Kokoro” narrates chunks you haven’t pre-generated as you reach them and saves them (on a slow device you may hear a short pause between chunks the first time).": "Kokoro voices (Audiobook Command Centre → Voice → “Offline (Kokoro)”): a higher-quality on-device voice for narration. The model (~90 MB) downloads once from Hugging Face and the browser keeps it; everything is generated on this device. With the offline voice on, Audio Settings → “Fill gaps with Kokoro” narrates chunks you haven’t pre-generated as you reach them and saves them (on a slow device you may hear a short pause between chunks the first time).",
+ "Kokoro voices (Audiobook Command Centre → Voice → “Offline (Kokoro)”): a higher-quality on-device voice for narration. The model (~90 MB) downloads once from Hugging Face and the browser keeps it; everything is generated on this device. With the offline voice on, Audio Settings → “Fill gaps with Kokoro” narrates passages you haven’t pre-generated as you reach them and saves them (on a slow device you may hear a short pause between passages the first time).": "Kokoro voices (Audiobook Command Centre → Voice → “Offline (Kokoro)”): a higher-quality on-device voice for narration. The model (~90 MB) downloads once from Hugging Face and the browser keeps it; everything is generated on this device. With the offline voice on, Audio Settings → “Fill gaps with Kokoro” narrates passages you haven’t pre-generated as you reach them and saves them (on a slow device you may hear a short pause between passages the first time).",
  "Language": "Language",
  "Language of the documents you read — drives OCR, dictation & read-along speech recognition, and TTS voice matching.": "Language of the documents you read — drives OCR, dictation & read-along speech recognition, and TTS voice matching.",
  "Languages": "Languages",
@@ -2071,7 +2067,7 @@
  "Make this the sync machine": "Make this the sync machine",
  "Make this the top clip of its kind": "Make this the top clip of its kind",
  "Man": "Man",
- "Manage the clips for this chunk": "Manage the clips for this chunk",
+ "Manage the clips for this passage": "Manage the clips for this passage",
  "Manually: arrow keys step words (←→) and lines (↑↓); Ctrl+↑↓ hops paragraphs; PgUp/PgDn pages by a screenful. After a page jump, the line that was at the edge is highlighted for ten seconds so you don’t lose your place.": "Manually: arrow keys step words (←→) and lines (↑↓); Ctrl+↑↓ hops paragraphs; PgUp/PgDn pages by a screenful. After a page jump, the line that was at the edge is highlighted for ten seconds so you don’t lose your place.",
  "Map": "Map",
  "Map scroll up / down to holding a gesture for longer than a threshold: once the hold crosses it, the Lines pane scrolls steadily until you let go. A gesture used here is owned by hold-to-scroll — its one-shot command mapping above won’t fire (the profile check flags it).": "Map scroll up / down to holding a gesture for longer than a threshold: once the hold crosses it, the Lines pane scrolls steadily until you let go. A gesture used here is owned by hold-to-scroll — its one-shot command mapping above won’t fire (the profile check flags it).",
@@ -2100,9 +2096,10 @@
  "Master volume for the typing sound effects": "Master volume for the typing sound effects",
  "Match": "Match",
  "Match current tab": "Match current tab",
+ "Match the selected voice": "Match the selected voice",
  "Match this voice": "Match this voice",
  "Match to text": "Match to text",
- "Match · all": "Match · all",
+ "Match voice in all": "Match voice in all",
  "Match — click for context": "Match — click for context",
  "Matched words needed per word the text moves — higher stops one right word carrying it through a sentence": "Matched words needed per word the text moves — higher stops one right word carrying it through a sentence",
  "Matched, but every field is already filled.": "Matched, but every field is already filled.",
@@ -2152,8 +2149,11 @@
  "Monospace": "Monospace",
  "More": "More",
  "More accurate (~80 MB)": "More accurate (~80 MB)",
+ "More actions": "More actions",
+ "More actions for “{book}”": "More actions for “{book}”",
  "More apps by this maker —": "More apps by this maker —",
  "More controls pages": "More controls pages",
+ "More filters": "More filters",
  "More page padding": "More page padding",
  "More settings": "More settings",
  "Morning brief": "Morning brief",
@@ -2166,7 +2166,7 @@
  "Mouth to the right": "Mouth to the right",
  "Mouth “O” (funnel)": "Mouth “O” (funnel)",
  "Move down": "Move down",
- "Move on without saving audio for this chunk (S)": "Move on without saving audio for this chunk (S)",
+ "Move on without saving audio for this passage (S)": "Move on without saving audio for this passage (S)",
  "Move this card (drag, or use the arrow keys)": "Move this card (drag, or use the arrow keys)",
  "Move this queue left": "Move this queue left",
  "Move this queue right": "Move this queue right",
@@ -2190,7 +2190,7 @@
  "Name of the merged queue": "Name of the merged queue",
  "Name the new crosshair:": "Name the new crosshair:",
  "Narrate": "Narrate",
- "Narrate it yourself in one sitting: read chunk after chunk, pause to advance — each take is trimmed, cleaned and filed automatically": "Narrate it yourself in one sitting: read chunk after chunk, pause to advance — each take is trimmed, cleaned and filed automatically",
+ "Narrate it yourself in one sitting: read passage after passage, pause to advance — each take is trimmed, cleaned and filed automatically": "Narrate it yourself in one sitting: read passage after passage, pause to advance — each take is trimmed, cleaned and filed automatically",
  "Narrate the section title with the current voice": "Narrate the section title with the current voice",
  "Narrated the title “{title}”.": "Narrated the title “{title}”.",
  "Narrating it yourself? Hide the voice-generation controls and lead with recording": "Narrating it yourself? Hide the voice-generation controls and lead with recording",
@@ -2203,7 +2203,7 @@
  "Needs a Chromium browser (Chrome, Edge, Brave)": "Needs a Chromium browser (Chrome, Edge, Brave)",
  "Needs a Chromium browser.": "Needs a Chromium browser.",
  "Neighbourhood": "Neighbourhood",
- "Neighbouring chunks to show": "Neighbouring chunks to show",
+ "Neighbouring passages to show": "Neighbouring passages to show",
  "Neon": "Neon",
  "Net": "Net",
  "Net WPM and accuracy over runs": "Net WPM and accuracy over runs",
@@ -2241,7 +2241,6 @@
  "Next": "Next",
  "Next EPUB section": "Next EPUB section",
  "Next PDF page": "Next PDF page",
- "Next chunk": "Next chunk",
  "Next grab in a moment · page {page}/{total}": "Next grab in a moment · page {page}/{total}",
  "Next grabbed page": "Next grabbed page",
  "Next line": "Next line",
@@ -2270,7 +2269,6 @@
  "No audio yet": "No audio yet",
  "No backspace": "No backspace",
  "No book groups yet — group edition files under Library → Book Groups, then link each group to its tracker book here.": "No book groups yet — group edition files under Library → Book Groups, then link each group to its tracker book here.",
- "No book has any narration yet. Tick “No narration yet” to list your books and pick one.": "No book has any narration yet. Tick “No narration yet” to list your books and pick one.",
  "No book matches these filters.": "No book matches these filters.",
  "No book open here. Pick one in 📚 Library — any book, whether or not it is open in a reading tab.": "No book open here. Pick one in 📚 Library — any book, whether or not it is open in a reading tab.",
  "No books match these filters.": "No books match these filters.",
@@ -2326,7 +2324,6 @@
  "No microphone found.": "No microphone found.",
  "No microphone: {error}": "No microphone: {error}",
  "No multi-book series in your tracker yet — set the Series field (and #) on books to group them here.": "No multi-book series in your tracker yet — set the Series field (and #) on books to group them here.",
- "No narration yet ({n})": "No narration yet ({n})",
  "No new rare words found in this document.": "No new rare words found in this document.",
  "No notes match. Document notes come from the reader (Reader → Notes & Annotations); book, AI and shared notes live on your tracker books.": "No notes match. Document notes come from the reader (Reader → Notes & Annotations); book, AI and shared notes live on your tracker books.",
  "No notes section was auto-found — you can still select the region by hand.": "No notes section was auto-found — you can still select the region by hand.",
@@ -2433,18 +2430,18 @@
  "Nothing is uploaded. It takes a while: roughly as long as the audio itself on a typical laptop with the fast model.": "Nothing is uploaded. It takes a while: roughly as long as the audio itself on a typical laptop with the fast model.",
  "Nothing leaves your device.": "Nothing leaves your device.",
  "Nothing left to play here — get the latest.": "Nothing left to play here — get the latest.",
- "Nothing matches that — no chunks to (re)generate.": "Nothing matches that — no chunks to (re)generate.",
+ "Nothing matches that — no passages to (re)generate.": "Nothing matches that — no passages to (re)generate.",
  "Nothing matches the current filters.": "Nothing matches the current filters.",
  "Nothing new found in the document’s front matter.": "Nothing new found in the document’s front matter.",
  "Nothing on the preview to ignore yet.": "Nothing on the preview to ignore yet.",
  "Nothing queued. Add books from 📚 Library — you can line up as many as you like and leave them to grind; one generates at a time, and the rest wait their turn.": "Nothing queued. Add books from 📚 Library — you can line up as many as you like and leave them to grind; one generates at a time, and the rest wait their turn.",
  "Nothing read yet today.": "Nothing read yet today.",
  "Nothing ticked.": "Nothing ticked.",
- "Nothing to do for “{book}” — that pass matches no chunks.": "Nothing to do for “{book}” — that pass matches no chunks.",
+ "Nothing to do for “{book}” — that pass matches no passages.": "Nothing to do for “{book}” — that pass matches no passages.",
  "Nothing to export yet.": "Nothing to export yet.",
  "Nothing to play on this device yet.": "Nothing to play on this device yet.",
  "Nothing to queue — every book already matches that pass or is waiting for it.": "Nothing to queue — every book already matches that pass or is waiting for it.",
- "Nothing to read — every chunk already has audio.": "Nothing to read — every chunk already has audio.",
+ "Nothing to read — every passage already has audio.": "Nothing to read — every passage already has audio.",
  "Nothing to recognize.": "Nothing to recognize.",
  "Nothing was left open.": "Nothing was left open.",
  "Nothing — just a space": "Nothing — just a space",
@@ -2507,7 +2504,7 @@
  "One BIOMETRIC button in the controls bar unifies it all: its popup toggles voice/clap commands, camera watching (attention & doze) and hand gestures, and links to the full Biometric Controls page and the live feed. While any source is active, a single status-bar badge (📷 🖐 🎤) shows what’s running and opens the feed.": "One BIOMETRIC button in the controls bar unifies it all: its popup toggles voice/clap commands, camera watching (attention & doze) and hand gestures, and links to the full Biometric Controls page and the live feed. While any source is active, a single status-bar badge (📷 🖐 🎤) shows what’s running and opens the feed.",
  "One audiobook file (AAC, 96 kbps) with a chapter at every track — what audiobook apps and Apple Books expect. Encoded on this device.": "One audiobook file (AAC, 96 kbps) with a chapter at every track — what audiobook apps and Apple Books expect. Encoded on this device.",
  "One compact record per reading-aloud session: words advanced, how exactly they were read, average voice scores and a per-minute trend (no audio, no transcripts).": "One compact record per reading-aloud session: words advanced, how exactly they were read, average voice scores and a per-minute trend (no audio, no transcripts).",
- "One continuous recording session: the chunk to read is shown big, you read it, pause, and it advances by itself — each take is trimmed to your speech, long mid-take gaps are shortened, and the clip is filed against its chunk. Space also advances, R redoes a fumbled chunk, S skips it, B takes a break (break audio is discarded).": "One continuous recording session: the chunk to read is shown big, you read it, pause, and it advances by itself — each take is trimmed to your speech, long mid-take gaps are shortened, and the clip is filed against its chunk. Space also advances, R redoes a fumbled chunk, S skips it, B takes a break (break audio is discarded).",
+ "One continuous recording session: the passage to read is shown big, you read it, pause, and it advances by itself — each take is trimmed to your speech, long mid-take gaps are shortened, and the clip is filed against its passage. Space also advances, R redoes a fumbled passage, S skips it, B takes a break (break audio is discarded).": "One continuous recording session: the passage to read is shown big, you read it, pause, and it advances by itself — each take is trimmed to your speech, long mid-take gaps are shortened, and the clip is filed against its passage. Space also advances, R redoes a fumbled passage, S skips it, B takes a break (break audio is discarded).",
  "One cycle = how long the current display line (the visual line under your eye, not the file line) would take at your auto pace — WPM, speed unit and word multipliers included — even when auto play is off. The preview above uses a 3s stand-in.": "One cycle = how long the current display line (the visual line under your eye, not the file line) would take at your auto pace — WPM, speed unit and word multipliers included — even when auto play is off. The preview above uses a 3s stand-in.",
  "One emoji or character each.": "One emoji or character each.",
  "One entry per line — edit the split below (add or remove line breaks until each contents entry is on its own line). A trailing page number after each title is read automatically.": "One entry per line — edit the split below (add or remove line breaks until each contents entry is on its own line). A trailing page number after each title is read automatically.",
@@ -2527,11 +2524,12 @@
  "One-file .m4b isn’t offered here: this browser can’t encode AAC (Chrome on Windows/Linux). Chrome on Android/macOS or Edge can; separate tracks work everywhere.": "One-file .m4b isn’t offered here: this browser can’t encode AAC (Chrome on Windows/Linux). Chrome on Android/macOS or Edge can; separate tracks work everywhere.",
  "Online catalogs (OPDS)": "Online catalogs (OPDS)",
  "Only Tachyread’s own data goes: the other apps on this site keep theirs.": "Only Tachyread’s own data goes: the other apps on this site keep theirs.",
- "Only chunks whose current audio uses a different voice": "Only chunks whose current audio uses a different voice",
- "Only chunks without audio yet ({n} of {total})": "Only chunks without audio yet ({n} of {total})",
  "Only correct glyphs the engine is less sure about than this": "Only correct glyphs the engine is less sure about than this",
  "Only files not already opened or tracked": "Only files not already opened or tracked",
  "Only files not already opened or tracked (showing those too)": "Only files not already opened or tracked (showing those too)",
+ "Only passages not in my voice yet ({n})": "Only passages not in my voice yet ({n})",
+ "Only passages whose current audio uses a different voice": "Only passages whose current audio uses a different voice",
+ "Only passages without audio yet ({n} of {total})": "Only passages without audio yet ({n} of {total})",
  "Only show this many words past the one you're typing — trains reading ahead while you type (all → 3 → 2 → 1 → current only)": "Only show this many words past the one you're typing — trains reading ahead while you type (all → 3 → 2 → 1 → current only)",
  "Onward": "Onward",
  "Open": "Open",
@@ -2572,6 +2570,7 @@
  "Open in a tab": "Open in a tab",
  "Open in reader": "Open in reader",
  "Open in the Library": "Open in the Library",
+ "Open in the reader": "Open in the reader",
  "Open it": "Open it",
  "Open next in “{queue}”: {title}": "Open next in “{queue}”: {title}",
  "Open now": "Open now",
@@ -2586,10 +2585,9 @@
  "Open the jaw a finger-width and finish every word ending.": "Open the jaw a finger-width and finish every word ending.",
  "Open the library with this saved view": "Open the library with this saved view",
  "Open the page in your browser, select all ({selectAll}) and copy ({copy}), then paste below. Pasting the page’s HTML source works too and keeps the original layout in the Source view.": "Open the page in your browser, select all ({selectAll}) and copy ({copy}), then paste below. Pasting the page’s HTML source works too and keeps the original layout in the Source view.",
+ "Open this book here: passage by passage, your own recordings, section music and export": "Open this book here: passage by passage, your own recordings, section music and export",
  "Open this book in Trackyread": "Open this book in Trackyread",
- "Open this book in a reading tab": "Open this book in a reading tab",
- "Open this book’s chunk-by-chunk editor": "Open this book’s chunk-by-chunk editor",
- "Open this book’s chunk-by-chunk editor: per-chunk clips, your own recordings, section music and export": "Open this book’s chunk-by-chunk editor: per-chunk clips, your own recordings, section music and export",
+ "Open this book’s passage-by-passage editor": "Open this book’s passage-by-passage editor",
  "Open this document and show its matches": "Open this document and show its matches",
  "Open this document in the reader": "Open this document in the reader",
  "Open this document in the reader — uses the copy saved on this device (or focuses it if it's already open)": "Open this document in the reader — uses the copy saved on this device (or focuses it if it's already open)",
@@ -2686,6 +2684,12 @@
  "Pass mark: minimum net WPM": "Pass mark: minimum net WPM",
  "Pass mark: minimum net WPM to move on (0 = none) — a set below it has to be redone": "Pass mark: minimum net WPM to move on (0 = none) — a set below it has to be redone",
  "Passage": "Passage",
+ "Passage count unknown until this book is queued or opened": "Passage count unknown until this book is queued or opened",
+ "Passage {lines}": "Passage {lines}",
+ "Passage {n} / {total}": "Passage {n} / {total}",
+ "Passage-by-passage editor for “{book}”": "Passage-by-passage editor for “{book}”",
+ "Passages": "Passages",
+ "Passages you haven't pre-generated are narrated with a Kokoro voice as you reach them (the next one is prepared while the current one plays) and saved, so they're ready next time. Needs a reasonably fast device; the ~90 MB model downloads once.": "Passages you haven't pre-generated are narrated with a Kokoro voice as you reach them (the next one is prepared while the current one plays) and saved, so they're ready next time. Needs a reasonably fast device; the ~90 MB model downloads once.",
  "Paste text": "Paste text",
  "Paste the copied page text or HTML here…": "Paste the copied page text or HTML here…",
  "Paste the page’s text (or HTML) into the box first.": "Paste the page’s text (or HTML) into the box first.",
@@ -2801,7 +2805,6 @@
  "Previous / next word": "Previous / next word",
  "Previous EPUB section": "Previous EPUB section",
  "Previous PDF page": "Previous PDF page",
- "Previous chunk": "Previous chunk",
  "Previous grabbed page": "Previous grabbed page",
  "Previous line": "Previous line",
  "Previous line (Up)": "Previous line (Up)",
@@ -2871,20 +2874,18 @@
  "Queue": "Queue",
  "Queue (new)": "Queue (new)",
  "Queue (on deck): shows total words, ≈sentences and ≈lines plus per-book time and projected finish dates. Quickly enqueue recently-read and currently-open files, or Queue-all at once.": "Queue (on deck): shows total words, ≈sentences and ≈lines plus per-book time and projected finish dates. Quickly enqueue recently-read and currently-open files, or Queue-all at once.",
- "Queue a fresh render for every non-recorded chunk": "Queue a fresh render for every non-recorded chunk",
- "Queue a fresh render of every chunk that is not one of your recordings": "Queue a fresh render of every chunk that is not one of your recordings",
- "Queue a gaps pass for every book in the table below — any book, open or not": "Queue a gaps pass for every book in the table below — any book, open or not",
+ "Queue a fresh render for every non-recorded passage": "Queue a fresh render for every non-recorded passage",
  "Queue a voice-match pass for every narrated book in the table below": "Queue a voice-match pass for every narrated book in the table below",
  "Queue add": "Queue add",
- "Queue every chunk that has no audio yet": "Queue every chunk that has no audio yet",
+ "Queue every passage that has no audio yet": "Queue every passage that has no audio yet",
  "Queue finished — nothing more to listen to on this device.": "Queue finished — nothing more to listen to on this device.",
  "Queue it": "Queue it",
  "Queue move": "Queue move",
  "Queue name": "Queue name",
  "Queue name, e.g. AI lore": "Queue name, e.g. AI lore",
- "Queue only chunks whose current audio uses a different voice": "Queue only chunks whose current audio uses a different voice",
- "Queue only the chunks whose audio uses a different voice from the one selected": "Queue only the chunks whose audio uses a different voice from the one selected",
+ "Queue only passages whose current audio uses a different voice": "Queue only passages whose current audio uses a different voice",
  "Queue order": "Queue order",
+ "Queue the passages with no audio yet, for every book below that already has some narration": "Queue the passages with no audio yet, for every book below that already has some narration",
  "Queue the whole book for narration": "Queue the whole book for narration",
  "Queue this pass again — re-planned against what the book has now": "Queue this pass again — re-planned against what the book has now",
  "Queue “{name}”": "Queue “{name}”",
@@ -3055,11 +3056,11 @@
  "Record / import a clip…": "Record / import a clip…",
  "Record / import…": "Record / import…",
  "Record again": "Record again",
- "Record clip — chunk {lines}": "Record clip — chunk {lines}",
+ "Record clip — passage {lines}": "Record clip — passage {lines}",
  "Record or import a spoken title": "Record or import a spoken title",
  "Record this…": "Record this…",
  "Record what you say and use it as the phrase": "Record what you say and use it as the phrase",
- "Record with your mic or import an audio file for this chunk": "Record with your mic or import an audio file for this chunk",
+ "Record with your mic or import an audio file for this passage": "Record with your mic or import an audio file for this passage",
  "Record with your mic, or import an existing audio file (WAV / MP3 / M4A / WebM). You can trim it before saving.": "Record with your mic, or import an existing audio file (WAV / MP3 / M4A / WebM). You can trim it before saving.",
  "Recorded before scoring existed": "Recorded before scoring existed",
  "Recording": "Recording",
@@ -3249,7 +3250,7 @@
  "Running selected actions…": "Running selected actions…",
  "Running smoothly — ~{fps} fps": "Running smoothly — ~{fps} fps",
  "Runs": "Runs",
- "Runs on-device — budget a few seconds per chunk. Existing clips are kept (a new one is added); recordings are never touched.": "Runs on-device — budget a few seconds per chunk. Existing clips are kept (a new one is added); recordings are never touched.",
+ "Runs on-device — budget a few seconds per passage. Existing clips are kept (a new one is added); recordings are never touched.": "Runs on-device — budget a few seconds per passage. Existing clips are kept (a new one is added); recordings are never touched.",
  "Runs this session": "Runs this session",
  "Rushed ({wpm} wpm) — audiobooks sit near 150.": "Rushed ({wpm} wpm) — audiobooks sit near 150.",
  "SCROLL": "SCROLL",
@@ -3281,13 +3282,13 @@
  "Save tab": "Save tab",
  "Save the current filters and sort as a named view you can re-apply (or pin to the dashboard)": "Save the current filters and sort as a named view you can re-apply (or pin to the dashboard)",
  "Save the current settings as a new profile": "Save the current settings as a new profile",
- "Save the finished narration as standalone tracks to copy onto your phone and play in any audiobook / podcast app. Chunks are grouped into sensible tracks — not one giant file, not thousands of tiny ones.": "Save the finished narration as standalone tracks to copy onto your phone and play in any audiobook / podcast app. Chunks are grouped into sensible tracks — not one giant file, not thousands of tiny ones.",
+ "Save the finished narration as standalone tracks to copy onto your phone and play in any audiobook / podcast app. Passages are grouped into sensible tracks — not one giant file, not thousands of tiny ones.": "Save the finished narration as standalone tracks to copy onto your phone and play in any audiobook / podcast app. Passages are grouped into sensible tracks — not one giant file, not thousands of tiny ones.",
  "Save the generated narration as standalone audio tracks (WAV/MP3 + playlist) to play on your phone": "Save the generated narration as standalone audio tracks (WAV/MP3 + playlist) to play on your phone",
  "Save the recognized text to a file — pick the name and location": "Save the recognized text to a file — pick the name and location",
  "Save these settings as a profile named:": "Save these settings as a profile named:",
  "Save this book’s clips as a Tachyread transfer file for another device": "Save this book’s clips as a Tachyread transfer file for another device",
- "Save this chunk's take and move on (Space)": "Save this chunk's take and move on (Space)",
  "Save this grab’s text to a file": "Save this grab’s text to a file",
+ "Save this passage's take and move on (Space)": "Save this passage's take and move on (Space)",
  "Save this replay as a WAV file": "Save this replay as a WAV file",
  "Save to file…": "Save to file…",
  "Save view": "Save view",
@@ -3577,9 +3578,9 @@
  "Sonar": "Sonar",
  "Sort": "Sort",
  "Sort by": "Sort by",
- "Sort by chunks with audio": "Sort by chunks with audio",
  "Sort by narration length": "Sort by narration length",
- "Sort by share of chunks narrated": "Sort by share of chunks narrated",
+ "Sort by passages with audio": "Sort by passages with audio",
+ "Sort by share of passages narrated": "Sort by share of passages narrated",
  "Sort by when audio was last added": "Sort by when audio was last added",
  "Sort by {column}": "Sort by {column}",
  "Sort tabs": "Sort tabs",
@@ -3677,7 +3678,7 @@
  "Still to prepare: {n} passages, about {d} of listening": "Still to prepare: {n} passages, about {d} of listening",
  "Stop": "Stop",
  "Stop & score": "Stop & score",
- "Stop after the current chunk and leave the rest queued": "Stop after the current chunk and leave the rest queued",
+ "Stop after the current passage and leave the rest queued": "Stop after the current passage and leave the rest queued",
  "Stop excluding": "Stop excluding",
  "Stop failed: {error}": "Stop failed: {error}",
  "Stop following my voice": "Stop following my voice",
@@ -3796,7 +3797,7 @@
  "Take a Break Now and the comfort monitor (20-20-20 microbreaks) protect your eyes on long sessions.": "Take a Break Now and the comfort monitor (20-20-20 microbreaks) protect your eyes on long sessions.",
  "Take over as sync machine": "Take over as sync machine",
  "Take {pct}": "Take {pct}",
- "Taking longer than this run’s usual pace for a chunk this size.": "Taking longer than this run’s usual pace for a chunk this size.",
+ "Taking longer than this run’s usual pace for a passage this size.": "Taking longer than this run’s usual pace for a passage this size.",
  "Tap": "Tap",
  "Tap to lock portrait (ignore the phone’s auto-rotate)": "Tap to lock portrait (ignore the phone’s auto-rotate)",
  "Tap ▶ to start playing.": "Tap ▶ to start playing.",
@@ -3965,7 +3966,6 @@
  "This browser can’t use that sync target — see File → Backup & Data.": "This browser can’t use that sync target — see File → Backup & Data.",
  "This can’t be undone.": "This can’t be undone.",
  "This catalogue doesn’t let browsers download its files directly — use ⬇ Download, then drop the file into Tachyread.": "This catalogue doesn’t let browsers download its files directly — use ⬇ Download, then drop the file into Tachyread.",
- "This chunk is far past its expected time — the voice engine may have stalled. Skip this book or stop the queue; a Piper run recycles its worker on restart.": "This chunk is far past its expected time — the voice engine may have stalled. Skip this book or stop the queue; a Piper run recycles its worker on restart.",
  "This device": "This device",
  "This device is the sync machine": "This device is the sync machine",
  "This device only — no cloud copy yet": "This device only — no cloud copy yet",
@@ -3984,6 +3984,7 @@
  "This learns your palm's rest, top and bottom heights so the scroll joystick fits your reach: holding your open palm above rest scrolls up, below scrolls down — farther means faster. Keep your open palm facing the camera through three short steps.": "This learns your palm's rest, top and bottom heights so the scroll joystick fits your reach: holding your open palm above rest scrolls up, below scrolls down — farther means faster. Keep your open palm facing the camera through three short steps.",
  "This looks new.": "This looks new.",
  "This month": "This month",
+ "This passage is far past its expected time — the voice engine may have stalled. Skip this book or stop the queue; a Piper run recycles its worker on restart.": "This passage is far past its expected time — the voice engine may have stalled. Skip this book or stop the queue; a Piper run recycles its worker on restart.",
  "This passage isn’t on this device and the cloud can’t be reached — get the latest on Wi-Fi first.": "This passage isn’t on this device and the cloud can’t be reached — get the latest on Wi-Fi first.",
  "This preset is already in effect": "This preset is already in effect",
  "This profile already holds these exact settings": "This profile already holds these exact settings",
@@ -4400,7 +4401,7 @@
  "You look engaged — keep going. Bars show what would pull focus down: a cluster of re-reads, missed comprehension checks, or jumpy pacing.": "You look engaged — keep going. Bars show what would pull focus down: a cluster of re-reads, missed comprehension checks, or jumpy pacing.",
  "You outran the voice!": "You outran the voice!",
  "You reached the goal before the ghost": "You reached the goal before the ghost",
- "You've read this chunk as text before": "You've read this chunk as text before",
+ "You've read this passage as text before": "You've read this passage as text before",
  "Your application & biometric settings are device-specific and stay put (they’re tuned to each device’s screen, camera and habits).": "Your application & biometric settings are device-specific and stay put (they’re tuned to each device’s screen, camera and habits).",
  "Your book groups": "Your book groups",
  "Your browser has not offered an install prompt yet. If Tachyread is already installed, open it from your apps — otherwise reload the page and try again (Chrome re-offers it on a later visit).": "Your browser has not offered an install prompt yet. If Tachyread is already installed, open it from your apps — otherwise reload the page and try again (Chrome re-offers it on a later visit).",
@@ -4427,7 +4428,7 @@
  "You’ll get there. Run it back.": "You’ll get there. Run it back.",
  "You’re on a small screen, so the camera settings below are inactive until you tick that box.": "You’re on a small screen, so the camera settings below are inactive until you tick that box.",
  "You’ve been looking away. Look back to silence it, or tap to dismiss.": "You’ve been looking away. Look back to silence it, or tap to dismiss.",
- "You’ve read this chunk as text ({pct}%) — it should be familiar": "You’ve read this chunk as text ({pct}%) — it should be familiar",
+ "You’ve read this passage as text ({pct}%) — it should be familiar": "You’ve read this passage as text ({pct}%) — it should be familiar",
  "Z → A": "Z → A",
  "Zap": "Zap",
  "Zombie": "Zombie",
@@ -4550,10 +4551,6 @@
  "checked against your last request": "checked against your last request",
  "checking…": "checking…",
  "chevron": "chevron",
- "chunk {i}/{total} @ line {line}": "chunk {i}/{total} @ line {line}",
- "chunks": "chunks",
- "chunks generated": "chunks generated",
- "chunks with audio": "chunks with audio",
  "circle": "circle",
  "clear": "clear",
  "clear filters": "clear filters",
@@ -4563,7 +4560,7 @@
  "clipping {n}%": "clipping {n}%",
  "clips": "clips",
  "cloud · {how}": "cloud · {how}",
- "cloud: {chunks} passages, {mb} MB": "cloud: {chunks} passages, {mb} MB",
+ "cloud: {passages} passages, {mb} MB": "cloud: {passages} passages, {mb} MB",
  "comma, separated": "comma, separated",
  "compact layout": "compact layout",
  "complete": "complete",
@@ -4884,13 +4881,17 @@
  "part {n}/{total}": "part {n}/{total}",
  "pass": "pass",
  "pass mark {marks}": "pass mark {marks}",
+ "passage {i}/{total} @ line {line}": "passage {i}/{total} @ line {line}",
+ "passages": "passages",
+ "passages generated": "passages generated",
+ "passages with audio": "passages with audio",
  "past every window": "past every window",
  "patch for unknown book {id}": "patch for unknown book {id}",
  "peak {n} dB": "peak {n} dB",
  "peek": "peek",
  "peeking": "peeking",
  "per 100 words read": "per 100 words read",
- "per-take details in each chunk’s clip list.": "per-take details in each chunk’s clip list.",
+ "per-take details in each passage’s clip list.": "per-take details in each passage’s clip list.",
  "personal best": "personal best",
  "pick the steps…": "pick the steps…",
  "plan step {mode}": "plan step {mode}",
@@ -5514,13 +5515,13 @@
   "one": "+{n} word",
   "other": "+{n} words"
  },
- "A more complete audiobook — {n} chunk — exists on another device.|A more complete audiobook — {n} chunks — exists on another device.": {
-  "one": "A more complete audiobook — {n} chunk — exists on another device.",
-  "other": "A more complete audiobook — {n} chunks — exists on another device."
+ "A more complete audiobook — {n} passage — exists on another device.|A more complete audiobook — {n} passages — exists on another device.": {
+  "one": "A more complete audiobook — {n} passage — exists on another device.",
+  "other": "A more complete audiobook — {n} passages — exists on another device."
  },
- "A more complete audiobook — {n} chunk — exists on {device}.|A more complete audiobook — {n} chunks — exists on {device}.": {
-  "one": "A more complete audiobook — {n} chunk — exists on {device}.",
-  "other": "A more complete audiobook — {n} chunks — exists on {device}."
+ "A more complete audiobook — {n} passage — exists on {device}.|A more complete audiobook — {n} passages — exists on {device}.": {
+  "one": "A more complete audiobook — {n} passage — exists on {device}.",
+  "other": "A more complete audiobook — {n} passages — exists on {device}."
  },
  "Added {n} book to “{folder}”.|Added {n} books to “{folder}”.": {
   "one": "Added {n} book to “{folder}”.",
@@ -5686,21 +5687,17 @@
   "one": "Found {found} of {total} linked files ({scanned} entries looked at) · {n} folder needs permission — use Find folders.",
   "other": "Found {found} of {total} linked files ({scanned} entries looked at) · {n} folders need permission — use Find folders."
  },
- "Fully generated — {n} chunk|Fully generated — {n} chunks": {
-  "one": "Fully generated — {n} chunk",
-  "other": "Fully generated — {n} chunks"
+ "Fully narrated — {n} passage|Fully narrated — {n} passages": {
+  "one": "Fully narrated — {n} passage",
+  "other": "Fully narrated — {n} passages"
  },
- "Fully recorded — {n} chunk|Fully recorded — {n} chunks": {
-  "one": "Fully recorded — {n} chunk",
-  "other": "Fully recorded — {n} chunks"
+ "Generate {n} passage (~{words} words) with {voice} (replacing other-voice renders).|Generate {n} passages (~{words} words) with {voice} (replacing other-voice renders).": {
+  "one": "Generate {n} passage (~{words} words) with {voice} (replacing other-voice renders).",
+  "other": "Generate {n} passages (~{words} words) with {voice} (replacing other-voice renders)."
  },
- "Generate {n} chunk (~{words} words) with {voice} (replacing other-voice renders).|Generate {n} chunks (~{words} words) with {voice} (replacing other-voice renders).": {
-  "one": "Generate {n} chunk (~{words} words) with {voice} (replacing other-voice renders).",
-  "other": "Generate {n} chunks (~{words} words) with {voice} (replacing other-voice renders)."
- },
- "Generate {n} chunk (~{words} words) with {voice}.|Generate {n} chunks (~{words} words) with {voice}.": {
-  "one": "Generate {n} chunk (~{words} words) with {voice}.",
-  "other": "Generate {n} chunks (~{words} words) with {voice}."
+ "Generate {n} passage (~{words} words) with {voice}.|Generate {n} passages (~{words} words) with {voice}.": {
+  "one": "Generate {n} passage (~{words} words) with {voice}.",
+  "other": "Generate {n} passages (~{words} words) with {voice}."
  },
  "Group {n} file as one book|Group {n} files as one book": {
   "one": "Group {n} file as one book",
@@ -5798,9 +5795,9 @@
   "one": "Proper names: {n} name highlighted.",
   "other": "Proper names: {n} names highlighted."
  },
- "Queue {n} chunk|Queue {n} chunks": {
-  "one": "Queue {n} chunk",
-  "other": "Queue {n} chunks"
+ "Queue {n} passage|Queue {n} passages": {
+  "one": "Queue {n} passage",
+  "other": "Queue {n} passages"
  },
  "Queued a gaps pass for {n} book ({voice}).|Queued a gaps pass for {n} books ({voice}).": {
   "one": "Queued a gaps pass for {n} book ({voice}).",
@@ -5810,9 +5807,9 @@
   "one": "Queued a voice match for {n} book ({voice}).",
   "other": "Queued a voice match for {n} books ({voice})."
  },
- "Queued {n} chunk of “{book}” ({voice}).|Queued {n} chunks of “{book}” ({voice}).": {
-  "one": "Queued {n} chunk of “{book}” ({voice}).",
-  "other": "Queued {n} chunks of “{book}” ({voice})."
+ "Queued {n} passage of “{book}” ({voice}).|Queued {n} passages of “{book}” ({voice}).": {
+  "one": "Queued {n} passage of “{book}” ({voice}).",
+  "other": "Queued {n} passages of “{book}” ({voice})."
  },
  "Read {n} title — check it before importing (spines can be misread).|Read {n} titles — check them before importing (spines can be misread).": {
   "one": "Read {n} title — check it before importing (spines can be misread).",
@@ -5826,13 +5823,13 @@
   "one": "Read {words} words in {time} across {n} day.",
   "other": "Read {words} words in {time} across {n} days."
  },
- "Read-through: {n} chunk recorded, {skipped} skipped.|Read-through: {n} chunks recorded, {skipped} skipped.": {
-  "one": "Read-through: {n} chunk recorded, {skipped} skipped.",
-  "other": "Read-through: {n} chunks recorded, {skipped} skipped."
+ "Read-through: {n} passage recorded, {skipped} skipped.|Read-through: {n} passages recorded, {skipped} skipped.": {
+  "one": "Read-through: {n} passage recorded, {skipped} skipped.",
+  "other": "Read-through: {n} passages recorded, {skipped} skipped."
  },
- "Read-through: {n} chunk recorded.|Read-through: {n} chunks recorded.": {
-  "one": "Read-through: {n} chunk recorded.",
-  "other": "Read-through: {n} chunks recorded."
+ "Read-through: {n} passage recorded.|Read-through: {n} passages recorded.": {
+  "one": "Read-through: {n} passage recorded.",
+  "other": "Read-through: {n} passages recorded."
  },
  "Recategorised {n} record. Types you set are locked, so the scan won’t re-flag them.|Recategorised {n} records. Types you set are locked, so the scan won’t re-flag them.": {
   "one": "Recategorised {n} record. Types you set are locked, so the scan won’t re-flag them.",
@@ -5926,9 +5923,9 @@
   "one": "Stopped — {n} page fetched.",
   "other": "Stopped — {n} pages fetched."
  },
- "Stopped — {ok} of {n} chunk of “{book}” generated.|Stopped — {ok} of {n} chunks of “{book}” generated.": {
-  "one": "Stopped — {ok} of {n} chunk of “{book}” generated.",
-  "other": "Stopped — {ok} of {n} chunks of “{book}” generated."
+ "Stopped — {ok} of {n} passage of “{book}” generated.|Stopped — {ok} of {n} passages of “{book}” generated.": {
+  "one": "Stopped — {ok} of {n} passage of “{book}” generated.",
+  "other": "Stopped — {ok} of {n} passages of “{book}” generated."
  },
  "Sync {n} file|Sync {n} files": {
   "one": "Sync {n} file",
@@ -5990,17 +5987,17 @@
   "one": "book with audio",
   "other": "books with audio"
  },
- "chunk narrated|chunks narrated": {
-  "one": "chunk narrated",
-  "other": "chunks narrated"
- },
- "chunk to go|chunks to go": {
-  "one": "chunk to go",
-  "other": "chunks to go"
- },
  "job outstanding|jobs outstanding": {
   "one": "job outstanding",
   "other": "jobs outstanding"
+ },
+ "passage narrated|passages narrated": {
+  "one": "passage narrated",
+  "other": "passages narrated"
+ },
+ "passage to go|passages to go": {
+  "one": "passage to go",
+  "other": "passages to go"
  },
  "pulled {n} clip|pulled {n} clips": {
   "one": "pulled {n} clip",
@@ -6034,9 +6031,9 @@
   "one": "{count} word",
   "other": "{count} words"
  },
- "{covered} / {n} chunk has audio ({pct}%)|{covered} / {n} chunks have audio ({pct}%)": {
-  "one": "{covered} / {n} chunk has audio ({pct}%)",
-  "other": "{covered} / {n} chunks have audio ({pct}%)"
+ "{covered} / {n} passage has audio ({pct}%)|{covered} / {n} passages have audio ({pct}%)": {
+  "one": "{covered} / {n} passage has audio ({pct}%)",
+  "other": "{covered} / {n} passages have audio ({pct}%)"
  },
  "{date}: {name} ({n} book)|{date}: {name} ({n} books)": {
   "one": "{date}: {name} ({n} book)",
@@ -6098,29 +6095,13 @@
   "one": "{n} call",
   "other": "{n} calls"
  },
- "{n} chunk each side|{n} chunks each side": {
-  "one": "{n} chunk each side",
-  "other": "{n} chunks each side"
- },
- "{n} chunk recorded, {skipped} skipped.|{n} chunks recorded, {skipped} skipped.": {
-  "one": "{n} chunk recorded, {skipped} skipped.",
-  "other": "{n} chunks recorded, {skipped} skipped."
- },
- "{n} chunk recorded.|{n} chunks recorded.": {
-  "one": "{n} chunk recorded.",
-  "other": "{n} chunks recorded."
- },
- "{n} chunk|{n} chunks": {
-  "one": "{n} chunk",
-  "other": "{n} chunks"
- },
  "{n} clap|{n} claps": {
   "one": "{n} clap",
   "other": "{n} claps"
  },
- "{n} clip across {chunks} · {size} in this browser’s storage (IndexedDB — there’s no file path to open; use Export above to save a real file).|{n} clips across {chunks} · {size} in this browser’s storage (IndexedDB — there’s no file path to open; use Export above to save a real file).": {
-  "one": "{n} clip across {chunks} · {size} in this browser’s storage (IndexedDB — there’s no file path to open; use Export above to save a real file).",
-  "other": "{n} clips across {chunks} · {size} in this browser’s storage (IndexedDB — there’s no file path to open; use Export above to save a real file)."
+ "{n} clip across {passages} · {size} in this browser’s storage (IndexedDB — there’s no file path to open; use Export above to save a real file).|{n} clips across {passages} · {size} in this browser’s storage (IndexedDB — there’s no file path to open; use Export above to save a real file).": {
+  "one": "{n} clip across {passages} · {size} in this browser’s storage (IndexedDB — there’s no file path to open; use Export above to save a real file).",
+  "other": "{n} clips across {passages} · {size} in this browser’s storage (IndexedDB — there’s no file path to open; use Export above to save a real file)."
  },
  "{n} couldn’t be read.|{n} couldn’t be read.": {
   "one": "{n} couldn’t be read.",
@@ -6258,9 +6239,25 @@
   "one": "{n} pair suggested by the cowork agent — included in the scan",
   "other": "{n} pairs suggested by the cowork agent — included in the scan"
  },
+ "{n} passage each side|{n} passages each side": {
+  "one": "{n} passage each side",
+  "other": "{n} passages each side"
+ },
  "{n} passage kept|{n} passages kept": {
   "one": "{n} passage kept",
   "other": "{n} passages kept"
+ },
+ "{n} passage recorded, {skipped} skipped.|{n} passages recorded, {skipped} skipped.": {
+  "one": "{n} passage recorded, {skipped} skipped.",
+  "other": "{n} passages recorded, {skipped} skipped."
+ },
+ "{n} passage recorded.|{n} passages recorded.": {
+  "one": "{n} passage recorded.",
+  "other": "{n} passages recorded."
+ },
+ "{n} passage|{n} passages": {
+  "one": "{n} passage",
+  "other": "{n} passages"
  },
  "{n} proper names entry.|{n} proper names entries.": {
   "one": "{n} proper names entry.",
@@ -6382,9 +6379,9 @@
   "one": "{total} dated finishes across {n} year — click a tile to see that month's books.",
   "other": "{total} dated finishes across {n} years — click a tile to see that month's books."
  },
- "“{book}”: generated {n} chunk with {voice}.|“{book}”: generated {n} chunks with {voice}.": {
-  "one": "“{book}”: generated {n} chunk with {voice}.",
-  "other": "“{book}”: generated {n} chunks with {voice}."
+ "“{book}”: generated {n} passage with {voice}.|“{book}”: generated {n} passages with {voice}.": {
+  "one": "“{book}”: generated {n} passage with {voice}.",
+  "other": "“{book}”: generated {n} passages with {voice}."
  },
  "“{folder}”: wrote {n} track file across {books}.|“{folder}”: wrote {n} track files across {books}.": {
   "one": "“{folder}”: wrote {n} track file across {books}.",

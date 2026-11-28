@@ -95,7 +95,7 @@ export default function AudioSettingsDialog({ settings, onPatch, global, onPatch
               </Field>
               <Field label={t('Fill gaps with Kokoro')}>
                 <select value={global.kokoroLive || ''} onChange={(e) => onPatchGlobal({ kokoroLive: e.target.value })}
-                  title={t("Chunks you haven't pre-generated are narrated with a Kokoro voice as you reach them (the next one is prepared while the current one plays) and saved, so they're ready next time. Needs a reasonably fast device; the ~90 MB model downloads once.")}>
+                  title={t("Passages you haven't pre-generated are narrated with a Kokoro voice as you reach them (the next one is prepared while the current one plays) and saved, so they're ready next time. Needs a reasonably fast device; the ~90 MB model downloads once.")}>
                   <option value="">{t('Off — use the light browser voice for gaps')}</option>
                   {KOKORO_VOICES.map((v) => <option key={v.id} value={v.id}>{v.label}</option>)}
                 </select>

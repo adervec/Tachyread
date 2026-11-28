@@ -234,7 +234,7 @@ export default function RecordClipWizard({ checksum, chunk, chunks = null, onClo
   }, []);
 
   const lineLabel = chunk ? (chunk.endLine > chunk.startLine ? `${chunk.startLine + 1}–${chunk.endLine + 1}` : `${chunk.startLine + 1}`) : '';
-  const heading = dlgTitle || t('Record clip — chunk {lines}', { lines: lineLabel });
+  const heading = dlgTitle || t('Record clip — passage {lines}', { lines: lineLabel });
   const subject = previewText != null ? previewText : (chunk?.text || '');
   const setA = (v) => setTrim(([, b]) => [Math.min(v, b - 0.05), b]);
   const setB = (v) => setTrim(([a]) => [a, Math.max(v, a + 0.05)]);

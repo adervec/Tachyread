@@ -5400,6 +5400,20 @@ input, textarea { -webkit-user-select: text; user-select: text; }
 .vf-strict { display: grid; grid-template-columns: auto 1fr auto; gap: 6px; align-items: center; margin-top: 6px; }
 .vf-strict input { width: 100%; margin: 0; }
 .bio-parts { flex-wrap: wrap; margin-top: 10px; }
+/* Audiobook library on a phone: one card per book instead of a table that scrolls sideways with
+   its buttons off-screen. */
+.ab-mine { margin: 8px 0 4px; }
+.ab-actions select { min-height: 28px; max-width: 56px; }
+@media (max-width: 700px) {
+  .ab-lib-table, .ab-lib-table tbody { display: block; width: 100%; }
+  .ab-lib-table thead { display: none; }
+  .ab-lib-table tr { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 12px; padding: 10px; margin-bottom: 8px; border: 1px solid var(--divider); border-radius: 8px; }
+  .ab-lib-table td { display: block; border: 0; padding: 1px 0; text-align: start; white-space: normal; min-width: 0; }
+  .ab-lib-table td.ab-td-name:first-child, .ab-lib-table td.ab-td-bar, .ab-lib-table td.ab-actions { grid-column: 1 / -1; }
+  .ab-lib-table td[data-label]::before { content: attr(data-label) ": "; color: var(--status-fg); font-size: 11px; }
+  .ab-lib-table td.ab-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .ab-lib-table td.ab-actions button, .ab-lib-table td.ab-actions select { min-height: 44px; }
+}
 .vf-keep { margin-top: 6px; }
 .vf-keep-stat { display: block; margin: 2px 0 0 22px; color: var(--status-fg); font-size: 11px; }
 .vf-more { margin-top: 8px; }

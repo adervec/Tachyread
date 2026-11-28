@@ -139,7 +139,7 @@ export default function ReadThroughWizard({ checksum, docName = '', chunks, isCo
   async function start() {
     setErr('');
     const q = sessionQueue(chunks, isCovered, onlyUncovered);
-    if (!q.length) { setErr(t('Nothing to read — every chunk already has audio.')); return; }
+    if (!q.length) { setErr(t('Nothing to read — every passage already has audio.')); return; }
     setPhase('requesting');
     let stream;
     try { stream = await getStream(); } catch (e) { setPhase('setup'); setErr(micErr(e)); return; }
@@ -352,11 +352,11 @@ export default function ReadThroughWizard({ checksum, docName = '', chunks, isCo
       {phase === 'setup' && (
         <>
           <p className="settings-note">
-            {t('One continuous recording session: the chunk to read is shown big, you read it, pause, and it advances by itself — each take is trimmed to your speech, long mid-take gaps are shortened, and the clip is filed against its chunk. Space also advances, R redoes a fumbled chunk, S skips it, B takes a break (break audio is discarded).')}
+            {t('One continuous recording session: the passage to read is shown big, you read it, pause, and it advances by itself — each take is trimmed to your speech, long mid-take gaps are shortened, and the clip is filed against its passage. Space also advances, R redoes a fumbled passage, S skips it, B takes a break (break audio is discarded).')}
           </p>
           <label className="inline-check">
             <input type="checkbox" checked={onlyUncovered} onChange={(e) => setOnlyUncovered(e.target.checked)} />
-            <span>{t('Only chunks without audio yet ({n} of {total})', { n: uncoveredCount, total: chunks.length })}</span>
+            <span>{t('Only passages without audio yet ({n} of {total})', { n: uncoveredCount, total: chunks.length })}</span>
           </label>
           <div className="field-row">
             <label>{t('Advance when I pause')}</label>
@@ -382,7 +382,7 @@ export default function ReadThroughWizard({ checksum, docName = '', chunks, isCo
       {phase === 'reading' && chunk && (
         <>
           <div className="rtw-head">
-            <span>{t('Chunk {n} / {total}', { n: qi + 1, total: queue.length })}</span>
+            <span>{t('Passage {n} / {total}', { n: qi + 1, total: queue.length })}</span>
             <span className={`rtw-chip${onBreak ? ' break' : speaking ? ' talk' : ''}`}>
               {onBreak ? `⏸ ${t('On a break — audio discarded')}` : speaking ? `🗣 ${t('Recording you')}` : `🎙 ${t('Listening…')}`}
             </span>
@@ -392,7 +392,7 @@ export default function ReadThroughWizard({ checksum, docName = '', chunks, isCo
               </span>
             )}
             <span className="settings-note" style={{ margin: 0 }}>{t('{saved} saved · {skipped} skipped', { saved, skipped })}</span>
-            {readMark?.(chunk) && <span className="ab-readmark" title={t("You've read this chunk as text before")}>📖 {t('read before')}</span>}
+            {readMark?.(chunk) && <span className="ab-readmark" title={t("You've read this passage as text before")}>📖 {t('read before')}</span>}
             <ContextPicker n={ctxN} onChange={setCtxN} />
           </div>
           <div className="rcw-meter"><div className="rcw-meter-fill" ref={meterRef} /></div>
@@ -400,7 +400,7 @@ export default function ReadThroughWizard({ checksum, docName = '', chunks, isCo
           <ChunkContext chunks={chunks} chunk={chunk} n={ctxN} className="rtw-ctx" currentClass="rtw-text" dim={onBreak}
             current={<ReadableText text={chunk.text} done={liveRead?.done} upTo={liveRead?.upTo || 0} />} />
           {liveRead && (
-            <div className="rtw-progress" title={t('From the speech recogniser: words of this chunk said so far')}>
+            <div className="rtw-progress" title={t('From the speech recogniser: words of this passage said so far')}>
               <div className="imp-bar"><div className="imp-fill" style={{ width: `${liveRead.completeness}%` }} /></div>
               <span>{t('{said}% said · {accuracy}% accurate', { said: liveRead.completeness, accuracy: liveRead.accuracy })}</span>
             </div>
@@ -414,9 +414,9 @@ export default function ReadThroughWizard({ checksum, docName = '', chunks, isCo
             </div>
           )}
           <div className="rtw-controls">
-            <button className="toggle-on" onClick={() => commit()} title={t("Save this chunk's take and move on (Space)")}>✔ {t('Next chunk')}</button>
-            <button onClick={redo} title={t("Discard this chunk's take and read it again (R)")}>⟲ {t('Redo')}</button>
-            <button onClick={skip} title={t('Move on without saving audio for this chunk (S)')}>⏭ {t('Skip')}</button>
+            <button className="toggle-on" onClick={() => commit()} title={t("Save this passage's take and move on (Space)")}>✔ {t('Next passage')}</button>
+            <button onClick={redo} title={t("Discard this passage's take and read it again (R)")}>⟲ {t('Redo')}</button>
+            <button onClick={skip} title={t('Move on without saving audio for this passage (S)')}>⏭ {t('Skip')}</button>
             <button onClick={toggleBreak} title={t('Pause the session — nothing is kept until you resume (B)')}>{onBreak ? `▶ ${t('Resume')}` : `⏸ ${t('Break')}`}</button>
           </div>
           {lastQ && (
@@ -438,8 +438,8 @@ export default function ReadThroughWizard({ checksum, docName = '', chunks, isCo
       {phase === 'done' && (
         <>
           <p><b>{t('Session finished.')}</b> {skipped
-            ? t.n('{n} chunk recorded, {skipped} skipped.', '{n} chunks recorded, {skipped} skipped.', saved, { skipped })
-            : t.n('{n} chunk recorded.', '{n} chunks recorded.', saved)}</p>
+            ? t.n('{n} passage recorded, {skipped} skipped.', '{n} passages recorded, {skipped} skipped.', saved, { skipped })
+            : t.n('{n} passage recorded.', '{n} passages recorded.', saved)}</p>
           {takesRef.current.length > 0 && (
             <p>
               {t('Average quality')} <b>★ {Math.round(takesRef.current.reduce((a, tk) => a + tk.score, 0) / takesRef.current.length)}</b>
@@ -449,7 +449,7 @@ export default function ReadThroughWizard({ checksum, docName = '', chunks, isCo
             </p>
           )}
           <p className="settings-note">
-            {t('Every take was trimmed to your speech and filed against its chunk — recordings outrank generated audio automatically. Play any chunk in the manager to check a take; Rec… on a chunk re-records just that one.')}
+            {t('Every take was trimmed to your speech and filed against its passage — recordings outrank generated audio automatically. Play any passage in the manager to check a take; Rec… on a passage re-records just that one.')}
             {logDir && ` ${t('In SpeechImprover, watch the same folder (Settings → Tachyread narration) to count this as speech training.')}`}
           </p>
 

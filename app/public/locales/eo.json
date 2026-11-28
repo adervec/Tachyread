@@ -48,9 +48,9 @@
   "one": "+{n} vorto",
   "other": "+{n} vortoj"
  },
- "1 chunk @ line {line}": "1 peco @ linio {line}",
- "1 chunk": "1 peco",
  "1 hour read": "1 horo da legado",
+ "1 passage @ line {line}": "1 peco @ linio {line}",
+ "1 passage": "1 peco",
  "1 word": "1 vorto",
  "1 — one beat per word": "1 — unu takto por vorto",
  "10 hours": "10 horoj",
@@ -75,7 +75,7 @@
  "A detail with nothing to say (no parent, no sub-sections, an only child) is left out rather than shown empty, and progress only appears once you’ve reached the section.": "Detalo sen io por diri (sen gepatro, sen subsekcioj, sola ido) estas preterlasita anstataŭ montrita malplena, kaj progreso aperas nur post kiam vi atingis la sekcion.",
  "A document with only one heading level looks the same in every mode — there is nothing to stack or rotate through.": "Dokumento kun nur unu titolnivelo aspektas same en ĉiu reĝimo — estas nenio por stakigi aŭ rotacii.",
  "A document's text never leaves the device it was opened on — only your reading record syncs. Name the folders your files live in and ▶ can find them on any device.": "La teksto de dokumento neniam forlasas la aparaton, sur kiu ĝi estis malfermita — nur via legohistorio sinkroniĝas. Nomu la dosierujojn, kie viaj dosieroj loĝas, kaj ▶ povas trovi ilin sur ajna aparato.",
- "A fresh render for every chunk that is not a recording": "Nova generado por ĉiu peco, kiu ne estas registraĵo",
+ "A fresh render for every passage that is not a recording": "Nova generado por ĉiu peco, kiu ne estas registraĵo",
  "A hand-picked, hand-ordered list — a book can sit in several": "Mane elektita, mane ordigita listo — libro povas esti en pluraj",
  "A key/endpoint stays on this device; the text of lines being translated is sent to the service.": "Ŝlosilo/finpunkto restas sur ĉi tiu aparato; la teksto de tradukataj linioj estas sendata al la servo.",
  "A little quiet.": "Iom mallaŭte.",
@@ -83,11 +83,11 @@
  "A locked book is never changed by any cowork operation (fills, rescoring, notes, duplicates) — those changes are discarded before review": "Ŝlosita libro neniam estas ŝanĝata de iu ajn Cowork-operacio (plenigoj, repoentado, notoj, duplikatoj) — tiuj ŝanĝoj estas forĵetataj antaŭ revizio",
  "A marker moves through the passage at a steady speed (your last run, your best, or a custom WPM) — try to stay ahead of it. Click to cycle.": "Markilo moviĝas tra la tekstero je konstanta rapido (via lasta provo, via plej bona, aŭ propra WPM) — provu resti antaŭ ĝi. Klaku por alterni.",
  "A metronome click locked to your current WPM — a rhythm to read along with.": "Metronoma klako ŝlosita al via nuna WPM — ritmo por legi laŭ ĝi.",
- "A more complete audiobook — {n} chunk — exists on another device.|A more complete audiobook — {n} chunks — exists on another device.": {
+ "A more complete audiobook — {n} passage — exists on another device.|A more complete audiobook — {n} passages — exists on another device.": {
   "one": "Pli kompleta sonlibro — {n} peco — ekzistas en alia aparato.",
   "other": "Pli kompleta sonlibro — {n} pecoj — ekzistas en alia aparato."
  },
- "A more complete audiobook — {n} chunk — exists on {device}.|A more complete audiobook — {n} chunks — exists on {device}.": {
+ "A more complete audiobook — {n} passage — exists on {device}.|A more complete audiobook — {n} passages — exists on {device}.": {
   "one": "Pli kompleta sonlibro — {n} peco — ekzistas en {device}.",
   "other": "Pli kompleta sonlibro — {n} pecoj — ekzistas en {device}."
  },
@@ -103,7 +103,7 @@
  "A small frame-rate / “working hard” readout in the status bar": "Malgranda montrilo de kadrofrekvenco / “forte laboranta” en la statusbreto",
  "A speech model listens to it on this device, works out where every word is, and lines that up with the text — then read-aloud plays your audiobook and the reading position follows it.": "Parolmodelo aŭskultas ĝin en ĉi tiu aparato, eltrovas kie estas ĉiu vorto kaj kongruigas tion kun la teksto — poste laŭtlegado ludas vian sonlibron kaj la legopozicio sekvas ĝin.",
  "A steady pace cue at your current WPM — a cadence to read along with.": "Konstanta ritma signalo je via nuna WPM — kadenco por legi laŭ ĝi.",
- "A subtitle file beside each track, one cue per narrated chunk timed to the audio — for video captions, read-along players or other tools": "Subteksta dosiero apud ĉiu trako, unu indiko por ĉiu rakontita peco laŭ la tempo de la sono — por videaj subtekstoj, kunlegaj ludiloj aŭ aliaj iloj",
+ "A subtitle file beside each track, one cue per narrated passage timed to the audio — for video captions, read-along players or other tools": "Subteksta dosiero apud ĉiu trako, unu indiko por ĉiu rakontita peco laŭ la tempo de la sono — por videaj subtekstoj, kunlegaj ludiloj aŭ aliaj iloj",
  "A tick when the hold enters a window (let go now), a lower one when it drops into a gap, a buzz once you’re past them all.": "Tiko kiam la teno eniras fenestron (nun lasu), pli malalta kiam ĝi falas en breĉon, zumo kiam vi preterpasis ĉiujn.",
  "A window under {ms}ms is very hard to hit": "Fenestro sub {ms}ms estas tre malfacile trafebla",
  "A wrong key is refused (it still costs an error), and space only commits a complete word — the classic accuracy-discipline mode": "Malĝusta klavo estas rifuzata (ĝi tamen kostas eraron), kaj spaco konfirmas nur kompletan vorton — la klasika reĝimo de precizeca disciplino",
@@ -287,7 +287,6 @@
  "Also capture a margin around your region (header / footer / page margins). It’s saved with the image and shown in Source, but kept out of OCR. Needs a region drawn.": "Kaptu ankaŭ marĝenon ĉirkaŭ via regiono (kaplinio / piedlinio / paĝaj marĝenoj). Ĝi estas konservata kun la bildo kaj montrata en Fonto, sed tenata ekster OCR. Bezonas desegnitan regionon.",
  "Also in book group {group} (Library → Book Groups).": "Ankaŭ en libro-grupo {group} (Biblioteko → Libro-grupoj).",
  "Also keep the last few minutes of camera video (with sound) to see how you look while reading — memory only, same length as the slider": "Konservi ankaŭ la lastajn minutojn de kamerao-video (kun sono) por vidi kiel vi aspektas dum legado — nur en memoro, same longe kiel la ŝovilo",
- "Also list every known book that has no narration at all": "Listigi ankaŭ ĉiun konatan libron, kiu tute ne havas rakontadon",
  "Also open on another device": "Ankaŭ malfermita sur alia aparato",
  "Also open on {devices} (as of the last sync)": "Ankaŭ malfermita sur {devices} (laŭ la lasta sinkronigo)",
  "Alternate unread sentence colours": "Alterni kolorojn de nelegitaj frazoj",
@@ -408,7 +407,7 @@
  "Audiobook audio (clips, synced audiobooks)": "Sonlibra aŭdio (klipoj, sinkronigitaj sonlibroj)",
  "Audiobook clips are usually most of a backup’s size. Without them the file is small; restoring it leaves the audio on the device you restore to untouched.": "Sonlibraj klipoj kutime estas la plejparto de la grandeco de sekurkopio. Sen ili la dosiero estas malgranda; restarigo ne tuŝas la aŭdion sur la aparato, al kiu vi restarigas.",
  "Audiobook clips": "Sonlibraj klipoj",
- "Audiobook export can also write a SUBTITLE file (.srt or .vtt) beside each track — one cue per narrated chunk, timed to the audio — for video captions, read-along players or other tools.": "Sonlibra eksporto ankaŭ povas skribi SUBTEKSTAN dosieron (.srt aŭ .vtt) apud ĉiu trako — unu signalo po rakontita peco, tempigita laŭ la sono — por videosubtekstoj, kunlegaj ludiloj aŭ aliaj iloj.",
+ "Audiobook export can also write a SUBTITLE file (.srt or .vtt) beside each track — one cue per narrated passage, timed to the audio — for video captions, read-along players or other tools.": "Sonlibra eksporto ankaŭ povas skribi SUBTEKSTAN dosieron (.srt aŭ .vtt) apud ĉiu trako — unu signalo po rakontita peco, tempigita laŭ la sono — por videosubtekstoj, kunlegaj ludiloj aŭ aliaj iloj.",
  "Audiobook export → “One .m4b audiobook with chapters” saves the whole book as a single M4B (AAC, encoded on this device) with a chapter at every track and the book’s Trackyread cover when it has one — the format audiobook apps and Apple Books expect.": "Sonlibra eksporto → “Unu .m4b-sonlibro kun ĉapitroj” konservas la tutan libron kiel unu M4B (AAC, kodita sur ĉi tiu aparato) kun ĉapitro ĉe ĉiu trako kaj la Trackyread-kovrilo de la libro, se ĝi havas tian — la formato, kiun atendas sonlibraj aplikaĵoj kaj Apple Books.",
  "Audiobook files": "Sonlibraj dosieroj",
  "Audiobook index": "Sonlibra indekso",
@@ -729,12 +728,6 @@
  "Choosing folders needs a Chromium browser (Chrome, Edge, Brave).": "Elekti dosierujojn bezonas Chromium-retumilon (Chrome, Edge, Brave).",
  "Chrome hides plain keyboards from this chooser for security — only boards that also publish a vendor channel (QMK/VIA, Keychron, Logitech, Razer…) appear. A laptop’s built-in keyboard never will; name it by hand instead.": "Chrome kaŝas ordinarajn klavarojn el ĉi tiu elektilo pro sekureco — aperas nur klavaroj, kiuj ankaŭ publikigas fabrikantan kanalon (QMK/VIA, Keychron, Logitech, Razer…). La enkonstruita klavaro de tekkomputilo neniam aperos; nomu ĝin permane anstataŭe.",
  "Chromium-only feature": "Funkcio nur por Chromium",
- "Chunk count unknown until this book is queued or opened": "Nombro de pecoj nekonata, ĝis ĉi tiu libro estos envicigita aŭ malfermita",
- "Chunk {lines}": "Peco {lines}",
- "Chunk {n} / {total}": "Peco {n} / {total}",
- "Chunk-by-chunk editor for “{book}”": "Pec-post-peca redaktilo por „{book}“",
- "Chunks you haven't pre-generated are narrated with a Kokoro voice as you reach them (the next one is prepared while the current one plays) and saved, so they're ready next time. Needs a reasonably fast device; the ~90 MB model downloads once.": "Pecoj, kiujn vi ne antaŭgeneris, estas rakontataj per Kokoro-voĉo kiam vi atingas ilin (la sekva estas preparata dum la nuna ludas) kaj konservataj, por esti pretaj venontfoje. Bezonas sufiĉe rapidan aparaton; la ~90-MB-modelo elŝutiĝas unufoje.",
- "Chunks": "Pecoj",
  "Claps · active": "Manfrapoj · aktivaj",
  "Claps · off": "Manfrapoj · malŝaltitaj",
  "Claps → command": "Manfrapoj → komando",
@@ -780,7 +773,7 @@
  "Click to enlarge": "Alklaku por pligrandigi",
  "Click to jump to this section (asks to confirm)": "Klaku por salti al ĉi tiu sekcio (petas konfirmon)",
  "Click to jump to where this session started (asks to confirm)": "Klaku por salti al kie ĉi tiu seanco komenciĝis (petas konfirmon)",
- "Click to read the full chunk text": "Alklaku por legi la tutan tekston de la peco",
+ "Click to read the full passage text": "Alklaku por legi la tutan tekston de la peco",
  "Click to show the surrounding lines": "Klaku por montri la ĉirkaŭajn liniojn",
  "Click to sort (again to reverse)": "Klaku por ordigi (denove por inversigi)",
  "Click to sort (click again to flip)": "Klaku por ordigi (klaku denove por renversi)",
@@ -792,7 +785,7 @@
  "Clipboard read failed: {error}": "Legado de la tondujo malsukcesis: {error}",
  "Clipping — back off the mic or lower the input gain.": "Tondado — malproksimiĝu de la mikrofono aŭ malaltigu la enigan plifortigon.",
  "Clips ({n})": "Klipoj ({n})",
- "Clips — chunk {n}": "Klipoj — peco {n}",
+ "Clips — passage {n}": "Klipoj — peco {n}",
  "Clips": "Klipoj",
  "Clock": "Horloĝo",
  "Close All Tabs": "Fermi ĉiujn langetojn",
@@ -1044,7 +1037,7 @@
  "Define “{word}”": "Difini “{word}”",
  "Definition of {word}": "Difino de {word}",
  "Delete all audio for this book…": "Forigi la tutan sonon de ĉi tiu libro…",
- "Delete all clips for this chunk": "Forigi ĉiujn klipojn de ĉi tiu peco",
+ "Delete all clips for this passage": "Forigi ĉiujn klipojn de ĉi tiu peco",
  "Delete entry": "Forigi eniron",
  "Delete everything…": "Forigi ĉion…",
  "Delete profile": "Forigi profilon",
@@ -1102,7 +1095,7 @@
  "Discard & close": "Forĵeti kaj fermi",
  "Discard changes": "Forĵeti ŝanĝojn",
  "Discard reply": "Forĵeti respondon",
- "Discard this chunk's take and read it again (R)": "Forĵeti la registraĵon de ĉi tiu peco kaj legi ĝin denove (R)",
+ "Discard this passage's take and read it again (R)": "Forĵeti la registraĵon de ĉi tiu peco kaj legi ĝin denove (R)",
  "Discard this session": "Forĵeti ĉi tiun seancon",
  "Discard": "Forĵeti",
  "Discipline modes: 🛑 stop-on-error refuses wrong keys (they still cost an error) and only commits complete words; 🚫⌫ confidence mode disables backspace entirely; 🙈 blind mode hides the per-character verdicts while you type — the numbers tell the tale at the end.": "Disciplinaj reĝimoj: 🛑 halto-ĉe-eraro rifuzas malĝustajn klavojn (ili tamen kostas eraron) kaj akceptas nur kompletajn vortojn; 🚫⌫ fida reĝimo tute malŝaltas la retroklavon; 🙈 blinda reĝimo kaŝas la po-signajn verdiktojn dum vi tajpas — la nombroj rakontas la rezulton fine.",
@@ -1269,19 +1262,19 @@
  "Every book already in your library — this only creates new ones.": "Ĉiu libro jam en via biblioteko — ĉi tio nur kreas novajn.",
  "Every book in view already has a cover": "Ĉiu libro en vido jam havas kovrilon",
  "Every book’s narration coverage, and what to queue next": "Rakonta kovro de ĉiu libro, kaj kion envicigi poste",
- "Every chunk that has no audio yet": "Ĉiu peco, kiu ankoraŭ ne havas sonon",
  "Every document note, highlight and book note as one Markdown file, grouped by book": "Ĉiu dokumenta noto, emfazo kaj libronoto kiel unu Markdown-dosiero, grupigitaj laŭ libro",
  "Every forward scroll restarts it from your new word; it keeps going while you don’t scroll, up to 250 words ahead.": "Ĉiu antaŭen-rulumo rekomencas ĝin de via nova vorto; ĝi daŭras dum vi ne rulumas, ĝis 250 vortoj antaŭe.",
  "Every opened file is already linked.": "Ĉiu malfermita dosiero jam estas ligita.",
  "Every operation, the whole reply and the full history": "Ĉiu operacio, la tuta respondo kaj la plena historio",
  "Every page is recognized. Flag a page (🚩) to re-scan it.": "Ĉiu paĝo estas rekonita. Flagu paĝon (🚩) por reskani ĝin.",
+ "Every passage that has no audio yet": "Ĉiu peco, kiu ankoraŭ ne havas sonon",
  "Every proposed value is a row (book, field, — → new value) you can untick before applying. Undo restores the books exactly.": "Ĉiu proponita valoro estas vico (libro, kampo, — → nova valoro), kiun vi povas malmarki antaŭ apliki. Malfari restarigas la librojn ekzakte.",
  "Every queue at a glance (view only)": "Ĉiu vico unurigarde (nur vido)",
  "Every record’s content type matches its evidence.": "La enhavotipo de ĉiu registro kongruas kun ĝiaj indicoj.",
  "Every run as a spreadsheet (CSV) — raw numbers, not the adjusted view": "Ĉiu provo kiel kalkultabelo (CSV) — krudaj nombroj, ne la ĝustigita vido",
  "Every run is stamped with the keyboard you typed it on, so Typing Progress can compare them. Detection is best-effort: the web hides keyboard hardware from key events, so Tachyread reads your OS layout (a QWERTY board is told apart from an AZERTY or QWERTZ one, not from another QWERTY) — link the hardware below to tell same-layout boards apart, and rename either way.": "Ĉiu provo estas markita per la klavaro, sur kiu vi tajpis ĝin, por ke Tajpa progreso povu kompari ilin. Detekto estas laŭ ebleco: la reto kaŝas klavaran aparataron de klavaj eventoj, do Tachyread legas la aranĝon de via OS (QWERTY-klavaro distingiĝas de AZERTY aŭ QWERTZ, ne de alia QWERTY) — ligu la aparataron sube por distingi samaranĝajn klavarojn, kaj renomu ĉiuokaze.",
  "Every settings page (Tab, Application, Biometric, Audio, Comfort, Typing) has a Profiles bar with BUILT-IN presets optimized for desktop, phone and tablet — load one to apply sensible defaults for that device class (only the settings it covers change; built-ins can’t be edited, but Save as… copies one into your own profile).": "Ĉiu agorda paĝo (Langeto, Aplikaĵo, Biometrio, Sono, Komforto, Tajpado) havas Profilan breton kun ENKONSTRUITAJ antaŭagordoj optimumigitaj por labortablo, telefono kaj tabulkomputilo — ŝargu unu por apliki prudentajn defaŭltojn por tiu aparatoklaso (nur la agordoj, kiujn ĝi kovras, ŝanĝiĝas; enkonstruitaj ne redakteblas, sed Konservi kiel… kopias unu en vian propran profilon).",
- "Every take was trimmed to your speech and filed against its chunk — recordings outrank generated audio automatically. Play any chunk in the manager to check a take; Rec… on a chunk re-records just that one.": "Ĉiu registraĵo estis tondita al via parolo kaj atribuita al sia peco — registraĵoj aŭtomate superas generitan sonon. Ludu ajnan pecon en la administrilo por kontroli registraĵon; Reg… ĉe peco reregistras nur tiun.",
+ "Every take was trimmed to your speech and filed against its passage — recordings outrank generated audio automatically. Play any passage in the manager to check a take; Rec… on a passage re-records just that one.": "Ĉiu registraĵo estis tondita al via parolo kaj atribuita al sia peco — registraĵoj aŭtomate superas generitan sonon. Ludu ajnan pecon en la administrilo por kontroli registraĵon; Reg… ĉe peco reregistras nur tiun.",
  "Every {n} min of reading · keeps your eyes fresh.": "Ĉiujn {n} minutojn da legado · tenas viajn okulojn freŝaj.",
  "Everything Tachyread stores lives in this browser, on this device.": "Ĉio, kion Tachyread konservas, loĝas en ĉi tiu retumilo, sur ĉi tiu aparato.",
  "Everything in the window is prepared.": "Ĉio en la fenestro estas preparita.",
@@ -1458,7 +1451,9 @@
  "Fill blanks": "Plenigi truojn",
  "Fill dynamic queues": "Plenigi dinamikajn vicojn",
  "Fill from linked document": "Plenigi el ligita dokumento",
+ "Fill gaps in all ({n})": "Plenigi mankojn en ĉiuj ({n})",
  "Fill gaps with Kokoro": "Plenigi mankojn per Kokoro",
+ "Fill gaps": "Plenigi mankojn",
  "Fill missing content types": "Plenigi mankantajn enhavotipojn",
  "Fill missing descriptions / synopses": "Plenigi mankantajn priskribojn / resumojn",
  "Fill missing genre / subgenre": "Plenigi mankantan ĝenron / subĝenron",
@@ -1469,6 +1464,7 @@
  "Filter books…": "Filtri librojn…",
  "Filter by Trackyread link": "Filtri laŭ Trackyread-ligilo",
  "Filter by content type": "Filtri laŭ enhavotipo",
+ "Filter by coverage, size, length, voice, folder or date": "Filtri laŭ kovro, grando, longo, voĉo, dosierujo aŭ dato",
  "Filter by device": "Filtri laŭ aparato",
  "Filter by file link": "Filtri laŭ dosierligilo",
  "Filter by genre": "Filtri laŭ ĝenro",
@@ -1636,7 +1632,7 @@
  "From the book’s printed index": "El la presita indekso de la libro",
  "From the cast list (Dramatis Personae)": "El la rolantaro (Dramatis Personae)",
  "From the document: {fields} — review, then Save.": "El la dokumento: {fields} — reviziu, poste Konservu.",
- "From the speech recogniser: words of this chunk said so far": "El la parolrekonilo: vortoj de ĉi tiu peco diritaj ĝis nun",
+ "From the speech recogniser: words of this passage said so far": "El la parolrekonilo: vortoj de ĉi tiu peco diritaj ĝis nun",
  "From word": "De vorto",
  "From {url}": "El {url}",
  "Front camera on phones & tablets": "Antaŭa kamerao en telefonoj kaj tabulkomputiloj",
@@ -1651,18 +1647,12 @@
  "Full-screen reading fills the screen with just the Lines pane (desktop ⛶ or menu) or the Source pane (⛶🗐), hiding all chrome. On phones the reading area fills edge to edge. Esc or the small ⛶ overlay exits.": "Plenekrana legado plenigas la ekranon nur per la panelo Lines (labortabla ⛶ aŭ menuo) aŭ la panelo Fonto (⛶🗐), kaŝante ĉiujn kadraĵojn. Sur telefonoj la legoareo plenigas de rando al rando. Esc aŭ la malgranda ⛶ surmetaĵo eliras.",
  "Full-screen the current view — hides all menus and controls (tap the small ⛶ overlay to exit)": "Tutekranigi la nunan vidon — kaŝas ĉiujn menuojn kaj regilojn (frapetu la malgrandan ⛶ surmetaĵon por eliri)",
  "Full-screen the current view": "Tutekranigi la nunan vidon",
- "Fully generated — {n} chunk|Fully generated — {n} chunks": {
-  "one": "Plene generita — {n} peco",
-  "other": "Plene generita — {n} pecoj"
- },
- "Fully recorded — {n} chunk|Fully recorded — {n} chunks": {
-  "one": "Plene registrita — {n} peco",
-  "other": "Plene registrita — {n} pecoj"
+ "Fully narrated — {n} passage|Fully narrated — {n} passages": {
+  "one": "Plene rakontita — {n} peco",
+  "other": "Plene rakontita — {n} pecoj"
  },
  "Fuzzy content fingerprint (5-word shingles) — survives edition changes and re-split chapters": "Svaga enhava fingrospuro (5-vortaj ŝindoj) — eltenas eldonŝanĝojn kaj redividitajn ĉapitrojn",
  "GOAL": "CELO",
- "Gaps · all ({n})": "Mankoj · ĉiuj ({n})",
- "Gaps": "Mankoj",
  "Gathering audiobook clips…": "Kolektante sonlibrajn klipojn…",
  "Gaze (held, head still)": "Rigardo (tenata, kapo senmova)",
  "Gaze far left (held)": "Rigardo tute maldekstren (tenata)",
@@ -1689,15 +1679,16 @@
  "Generate Proper Names — review": "Generi proprajn nomojn — kontrolo",
  "Generate a stylised cover for {n} book(s) in view without one — no API": "Generi stiligitan kovrilon por {n} libro(j) en vido sen kovrilo — sen API",
  "Generate a stylised cover from the book's own details — no API needed": "Generi stiligitan kovrilon el la propraj detaloj de la libro — neniu API bezonata",
+ "Generate everything again": "Generi ĉion denove",
  "Generate gaps": "Generi mankojn",
  "Generate narration": "Generi rakontadon",
  "Generate the table of contents (wizard)": "Generi la enhavtabelon (asistanto)",
- "Generate this chunk": "Generi ĉi tiun pecon",
- "Generate {n} chunk (~{words} words) with {voice} (replacing other-voice renders).|Generate {n} chunks (~{words} words) with {voice} (replacing other-voice renders).": {
+ "Generate this passage": "Generi ĉi tiun pecon",
+ "Generate {n} passage (~{words} words) with {voice} (replacing other-voice renders).|Generate {n} passages (~{words} words) with {voice} (replacing other-voice renders).": {
   "one": "Generi {n} pecon (~{words} vortoj) per {voice} (anstataŭigante generaĵojn de aliaj voĉoj).",
   "other": "Generi {n} pecojn (~{words} vortoj) per {voice} (anstataŭigante generaĵojn de aliaj voĉoj)."
  },
- "Generate {n} chunk (~{words} words) with {voice}.|Generate {n} chunks (~{words} words) with {voice}.": {
+ "Generate {n} passage (~{words} words) with {voice}.|Generate {n} passages (~{words} words) with {voice}.": {
   "one": "Generi {n} pecon (~{words} vortoj) per {voice}.",
   "other": "Generi {n} pecojn (~{words} vortoj) per {voice}."
  },
@@ -1836,6 +1827,7 @@
  "Hide Fast Reader pane": "Kaŝi la panelon Fast Reader",
  "Hide menu & tabs — more room for text": "Kaŝi menuon kaj langetojn — pli da spaco por teksto",
  "Hide menu and tabs": "Kaŝi menuon kaj langetojn",
+ "Hide the passages already recorded in your own voice — what is left is what Follow my voice did not keep, or you have not read aloud yet": "Kaŝi la pecojn jam registritajn per via propra voĉo — restas tio, kion “Sekvi mian voĉon” ne konservis, aŭ kion vi ankoraŭ ne laŭtlegis",
  "Hide": "Kaŝi",
  "High contrast": "Alta kontrasto",
  "High volume, broad, keeps turning pages.": "Alta volumeno, larĝa, daŭre turnas paĝojn.",
@@ -2074,7 +2066,7 @@
  "Kokoro here: {x}× real-time on {dev} — fine for rendering ahead": "Kokoro ĉi tie: {x}× reala tempo sur {dev} — taŭga por antaŭgenerado",
  "Kokoro here: {x}× real-time on {dev} — slower than playback; let the sync machine render and pull here": "Kokoro ĉi tie: {x}× reala tempo sur {dev} — pli malrapida ol ludado; lasu la sinkronigan aparaton generi kaj tiru ĉi tien",
  "Kokoro here: {x}× real-time on {dev} — usable for rendering while charging": "Kokoro ĉi tie: {x}× reala tempo sur {dev} — uzebla por generado dum ŝargado",
- "Kokoro voices (Audiobook Command Centre → Voice → “Offline (Kokoro)”): a higher-quality on-device voice for narration. The model (~90 MB) downloads once from Hugging Face and the browser keeps it; everything is generated on this device. With the offline voice on, Audio Settings → “Fill gaps with Kokoro” narrates chunks you haven’t pre-generated as you reach them and saves them (on a slow device you may hear a short pause between chunks the first time).": "Kokoro-voĉoj (Sonlibra komandcentro → Voĉo → “Senrete (Kokoro)”): pli altkvalita surapara voĉo por rakontado. La modelo (~90 MB) elŝutiĝas unufoje el Hugging Face kaj la retumilo konservas ĝin; ĉio estas generata sur ĉi tiu aparato. Kun la senreta voĉo ŝaltita, Sonaj agordoj → “Plenigi mankojn per Kokoro” rakontas pecojn, kiujn vi ne antaŭgeneris, kiam vi atingas ilin, kaj konservas ilin (sur malrapida aparato vi eble aŭdos mallongan paŭzon inter pecoj la unuan fojon).",
+ "Kokoro voices (Audiobook Command Centre → Voice → “Offline (Kokoro)”): a higher-quality on-device voice for narration. The model (~90 MB) downloads once from Hugging Face and the browser keeps it; everything is generated on this device. With the offline voice on, Audio Settings → “Fill gaps with Kokoro” narrates passages you haven’t pre-generated as you reach them and saves them (on a slow device you may hear a short pause between passages the first time).": "Kokoro-voĉoj (Sonlibra komandcentro → Voĉo → “Senrete (Kokoro)”): pli altkvalita surapara voĉo por rakontado. La modelo (~90 MB) elŝutiĝas unufoje el Hugging Face kaj la retumilo konservas ĝin; ĉio estas generata sur ĉi tiu aparato. Kun la senreta voĉo ŝaltita, Sonaj agordoj → “Plenigi mankojn per Kokoro” rakontas pecojn, kiujn vi ne antaŭgeneris, kiam vi atingas ilin, kaj konservas ilin (sur malrapida aparato vi eble aŭdos mallongan paŭzon inter pecoj la unuan fojon).",
  "Language of the documents you read — drives OCR, dictation & read-along speech recognition, and TTS voice matching.": "Lingvo de la dokumentoj, kiujn vi legas — regas OCR, diktadon kaj kunlegan parolrekonon, kaj elekton de TTS-voĉo.",
  "Language": "Lingvo",
  "Languages": "Lingvoj",
@@ -2291,7 +2283,7 @@
  "Make this the sync machine": "Fari ĉi tiun la sinkroniga maŝino",
  "Make this the top clip of its kind": "Fari ĉi tion la supra klipo de sia speco",
  "Man": "Viro",
- "Manage the clips for this chunk": "Administri la klipojn de ĉi tiu peco",
+ "Manage the clips for this passage": "Administri la klipojn de ĉi tiu peco",
  "Manually: arrow keys step words (←→) and lines (↑↓); Ctrl+↑↓ hops paragraphs; PgUp/PgDn pages by a screenful. After a page jump, the line that was at the edge is highlighted for ten seconds so you don’t lose your place.": "Permane: sagoklavoj paŝas vortojn (←→) kaj liniojn (↑↓); Ctrl+↑↓ saltas alineojn; PgUp/PgDn paĝas po ekranplenon. Post paĝsalto, la linio, kiu estis ĉe la rando, estas emfazita dum dek sekundoj, por ke vi ne perdu vian lokon.",
  "Map scroll up / down to holding a gesture for longer than a threshold: once the hold crosses it, the Lines pane scrolls steadily until you let go. A gesture used here is owned by hold-to-scroll — its one-shot command mapping above won’t fire (the profile check flags it).": "Mapu rulumi supren / malsupren al tenado de gesto pli longe ol sojlo: kiam la teno transiras ĝin, la panelo Lines rulumas konstante ĝis vi lasas. Gesto uzata ĉi tie apartenas al teni-por-rulumi — ĝia unufoja komanda mapado supre ne ekagos (la profila kontrolo flagas ĝin).",
  "Map the Scroll up/down a tick commands to any voice, gesture, clap or eye/face gesture in Biometric Controls for hands-free scrolling.": "Mapigu la komandojn Rulumi supren/malsupren unu tikon al ajna voĉa, gesta, manfrapa aŭ okula/vizaĝa gesto en Biometriaj regiloj por senmana rulumado.",
@@ -2319,9 +2311,10 @@
  "Master cover (shown on tiles)": "Ĉefa kovrilo (montrata sur kaheloj)",
  "Master volume for the typing sound effects": "Ĉefa laŭteco de la tajpaj sonefikoj",
  "Match current tab": "Kongrui kun nuna langeto",
+ "Match the selected voice": "Kongruigi kun la elektita voĉo",
  "Match this voice": "Kongruigi ĉi tiun voĉon",
  "Match to text": "Kongruigi al teksto",
- "Match · all": "Kongruigi · ĉiujn",
+ "Match voice in all": "Kongruigi la voĉon en ĉiuj",
  "Match — click for context": "Kongruo — klaku por kunteksto",
  "Match": "Kongruo",
  "Matched words needed per word the text moves — higher stops one right word carrying it through a sentence": "Kongruaj vortoj bezonataj por ĉiu vorto, kiun la teksto movas — pli alta malhelpas, ke unu ĝusta vorto portu ĝin tra tuta frazo",
@@ -2371,8 +2364,11 @@
  "Mono": "Monokroma",
  "Monospace": "Egallarĝa",
  "More accurate (~80 MB)": "Pli preciza (~80 MB)",
+ "More actions for “{book}”": "Pliaj agoj por “{book}”",
+ "More actions": "Pliaj agoj",
  "More apps by this maker —": "Pliaj aplikaĵoj de ĉi tiu kreinto —",
  "More controls pages": "Pliaj regilpaĝoj",
+ "More filters": "Pliaj filtriloj",
  "More page padding": "Pli da paĝa marĝeno",
  "More settings": "Pliaj agordoj",
  "More": "Pli",
@@ -2386,7 +2382,7 @@
  "Mouth to the right": "Buŝo dekstren",
  "Mouth “O” (funnel)": "Buŝo “O” (funelo)",
  "Move down": "Movi malsupren",
- "Move on without saving audio for this chunk (S)": "Pluiri sen konservi sonon por ĉi tiu peco (S)",
+ "Move on without saving audio for this passage (S)": "Pluiri sen konservi sonon por ĉi tiu peco (S)",
  "Move this card (drag, or use the arrow keys)": "Movi ĉi tiun karton (trenu aŭ uzu la sagoklavojn)",
  "Move this queue left": "Movi ĉi tiun vicon maldekstren",
  "Move this queue right": "Movi ĉi tiun vicon dekstren",
@@ -2409,7 +2405,7 @@
  "Name of the merged queue": "Nomo de la kunfandita vico",
  "Name the new crosshair:": "Nomu la novan celkrucon:",
  "Name": "Nomo",
- "Narrate it yourself in one sitting: read chunk after chunk, pause to advance — each take is trimmed, cleaned and filed automatically": "Rakontu ĝin mem en unu sesio: legu pecon post peco, paŭzu por pluiri — ĉiu registraĵo estas aŭtomate tondita, purigita kaj arkivita",
+ "Narrate it yourself in one sitting: read passage after passage, pause to advance — each take is trimmed, cleaned and filed automatically": "Rakontu ĝin mem en unu sesio: legu pecon post peco, paŭzu por pluiri — ĉiu registraĵo estas aŭtomate tondita, purigita kaj arkivita",
  "Narrate the section title with the current voice": "Rakonti la sekcian titolon per la nuna voĉo",
  "Narrate": "Rakonti",
  "Narrated the title “{title}”.": "La titolo „{title}“ estas rakontita.",
@@ -2427,7 +2423,7 @@
  "Needs a Chromium browser (Chrome, Edge, Brave)": "Bezonas Chromium-retumilon (Chrome, Edge, Brave)",
  "Needs a Chromium browser.": "Bezonas Chromium-retumilon.",
  "Neighbourhood": "Najbaraĵo",
- "Neighbouring chunks to show": "Najbaraj pecoj montrotaj",
+ "Neighbouring passages to show": "Najbaraj pecoj montrotaj",
  "Neon": "Neono",
  "Net WPM and accuracy over runs": "Neta WPM kaj precizeco tra provoj",
  "Net WPM counts words over active (recording) time, pauses included — the honest output rate. Recognition uses your browser’s Web Speech API — in Chrome and Edge the audio is sent to the browser maker’s servers to transcribe; this app itself uploads nothing.": "Neta WPM kalkulas vortojn dum aktiva (registra) tempo, inkluzive de paŭzoj — la honesta eligrapido. Rekono uzas la Web Speech API de via retumilo — en Chrome kaj Edge la aŭdio estas sendata al la serviloj de la retumila fabrikanto por transskribo; ĉi tiu apo mem alŝutas nenion.",
@@ -2464,7 +2460,6 @@
  "New-tab defaults": "Defaŭltoj por novaj langetoj",
  "Next EPUB section": "Sekva EPUB-sekcio",
  "Next PDF page": "Sekva PDF-paĝo",
- "Next chunk": "Sekva peco",
  "Next grab in a moment · page {page}/{total}": "Sekva kapto post momento · paĝo {page}/{total}",
  "Next grabbed page": "Sekva prenita paĝo",
  "Next line (Down)": "Sekva linio (Malsupren)",
@@ -2494,7 +2489,6 @@
  "No audio yet": "Ankoraŭ neniu sono",
  "No backspace": "Sen retropaŝo",
  "No book groups yet — group edition files under Library → Book Groups, then link each group to its tracker book here.": "Ankoraŭ neniuj libro-grupoj — grupigu eldonajn dosierojn sub Biblioteko → Libro-grupoj, poste ligu ĉiun grupon al ĝia spurila libro ĉi tie.",
- "No book has any narration yet. Tick “No narration yet” to list your books and pick one.": "Neniu libro ankoraŭ havas rakontadon. Marku „Ankoraŭ sen rakontado“ por listigi viajn librojn kaj elekti unu.",
  "No book matches these filters.": "Neniu libro kongruas kun ĉi tiuj filtriloj.",
  "No book open here. Pick one in 📚 Library — any book, whether or not it is open in a reading tab.": "Neniu libro estas malfermita ĉi tie. Elektu unu en 📚 Biblioteko — ajnan libron, ĉu malfermitan en lega langeto aŭ ne.",
  "No books match these filters.": "Neniuj libroj kongruas kun ĉi tiuj filtriloj.",
@@ -2558,7 +2552,6 @@
  "No microphone found.": "Neniu mikrofono trovita.",
  "No microphone: {error}": "Neniu mikrofono: {error}",
  "No multi-book series in your tracker yet — set the Series field (and #) on books to group them here.": "Ankoraŭ neniuj plurlibraj serioj en via spurilo — agordu la kampon Serio (kaj #) en libroj por grupigi ilin ĉi tie.",
- "No narration yet ({n})": "Ankoraŭ sen rakontado ({n})",
  "No new rare words found in this document.": "Neniuj novaj raraj vortoj trovitaj en ĉi tiu dokumento.",
  "No notes match. Document notes come from the reader (Reader → Notes & Annotations); book, AI and shared notes live on your tracker books.": "Neniuj notoj kongruas. Dokumentaj notoj venas el la legilo (Legi → Notoj kaj komentoj); libro-, AI- kaj kunhavigitaj notoj loĝas en viaj spuritaj libroj.",
  "No notes section was auto-found — you can still select the region by hand.": "Neniu notsekcio estis aŭtomate trovita — vi ankoraŭ povas elekti la regionon permane.",
@@ -2665,7 +2658,7 @@
  "Nothing is uploaded. It takes a while: roughly as long as the audio itself on a typical laptop with the fast model.": "Nenio estas alŝutata. Ĝi daŭras iom: proksimume tiom longe kiom la sono mem sur tipa tekkomputilo kun la rapida modelo.",
  "Nothing leaves your device.": "Nenio forlasas vian aparaton.",
  "Nothing left to play here — get the latest.": "Nenio plu ludebla ĉi tie — prenu la plej novan.",
- "Nothing matches that — no chunks to (re)generate.": "Nenio kongruas — neniuj pecoj por (re)generi.",
+ "Nothing matches that — no passages to (re)generate.": "Nenio kongruas — neniuj pecoj por (re)generi.",
  "Nothing matches the current filters.": "Nenio kongruas kun la nunaj filtriloj.",
  "Nothing new found in the document’s front matter.": "Nenio nova trovita en la antaŭmaterialo de la dokumento.",
  "Nothing on the preview to ignore yet.": "Ankoraŭ nenio en la antaŭvido por ignori.",
@@ -2680,11 +2673,11 @@
   "one": "Nenio por densigi — {n} klipo jam estas kompakta.",
   "other": "Nenio por densigi — {n} klipoj jam estas kompaktaj."
  },
- "Nothing to do for “{book}” — that pass matches no chunks.": "Nenio farenda por „{book}“ — tiu trapaso trafas neniujn pecojn.",
+ "Nothing to do for “{book}” — that pass matches no passages.": "Nenio farenda por „{book}“ — tiu trapaso trafas neniujn pecojn.",
  "Nothing to export yet.": "Ankoraŭ nenio por eksporti.",
  "Nothing to play on this device yet.": "Ankoraŭ nenio ludebla en ĉi tiu aparato.",
  "Nothing to queue — every book already matches that pass or is waiting for it.": "Nenio por envicigi — ĉiu libro jam kongruas kun tiu trapaso aŭ atendas ĝin.",
- "Nothing to read — every chunk already has audio.": "Nenio por legi — ĉiu peco jam havas sonon.",
+ "Nothing to read — every passage already has audio.": "Nenio por legi — ĉiu peco jam havas sonon.",
  "Nothing to recognize.": "Nenio por rekoni.",
  "Nothing was left open.": "Nenio restis malfermita.",
  "Nothing — just a space": "Nenio — nur spaco",
@@ -2747,7 +2740,7 @@
  "One BIOMETRIC button in the controls bar unifies it all: its popup toggles voice/clap commands, camera watching (attention & doze) and hand gestures, and links to the full Biometric Controls page and the live feed. While any source is active, a single status-bar badge (📷 🖐 🎤) shows what’s running and opens the feed.": "Unu BIOMETRIA butono en la regila breto unuigas ĉion: ĝia ŝprucmenuo baskulas voĉajn/manfrapajn komandojn, kameraan observadon (atento kaj dormeto) kaj mangestojn, kaj ligas al la plena paĝo Biometriaj regiloj kaj la viva fluo. Dum iu fonto estas aktiva, unu insigno en la statusbreto (📷 🖐 🎤) montras, kio funkcias, kaj malfermas la fluon.",
  "One audiobook file (AAC, 96 kbps) with a chapter at every track — what audiobook apps and Apple Books expect. Encoded on this device.": "Unu sonlibra dosiero (AAC, 96 kbps) kun ĉapitro ĉe ĉiu trako — kion sonlibraj aplikaĵoj kaj Apple Books atendas. Kodita en ĉi tiu aparato.",
  "One compact record per reading-aloud session: words advanced, how exactly they were read, average voice scores and a per-minute trend (no audio, no transcripts).": "Unu kompakta registro por ĉiu laŭtlega seanco: antaŭenigitaj vortoj, kiom precize ili estis legitaj, mezaj voĉpoentoj kaj tendenco po minuto (sen aŭdio, sen transskriboj).",
- "One continuous recording session: the chunk to read is shown big, you read it, pause, and it advances by itself — each take is trimmed to your speech, long mid-take gaps are shortened, and the clip is filed against its chunk. Space also advances, R redoes a fumbled chunk, S skips it, B takes a break (break audio is discarded).": "Unu kontinua registra seanco: la legenda peco estas montrata grande, vi legas ĝin, paŭzas, kaj ĝi mem pluiras — ĉiu registraĵo estas tondita al via parolo, longaj paŭzoj mallongiĝas, kaj la klipo estas atribuita al sia peco. Spaco ankaŭ pluirigas, R refaras fuŝitan pecon, S transsaltas ĝin, B faras paŭzon (paŭza sono estas forĵetata).",
+ "One continuous recording session: the passage to read is shown big, you read it, pause, and it advances by itself — each take is trimmed to your speech, long mid-take gaps are shortened, and the clip is filed against its passage. Space also advances, R redoes a fumbled passage, S skips it, B takes a break (break audio is discarded).": "Unu kontinua registra seanco: la legenda peco estas montrata grande, vi legas ĝin, paŭzas, kaj ĝi mem pluiras — ĉiu registraĵo estas tondita al via parolo, longaj paŭzoj mallongiĝas, kaj la klipo estas atribuita al sia peco. Spaco ankaŭ pluirigas, R refaras fuŝitan pecon, S transsaltas ĝin, B faras paŭzon (paŭza sono estas forĵetata).",
  "One cycle = how long the current display line (the visual line under your eye, not the file line) would take at your auto pace — WPM, speed unit and word multipliers included — even when auto play is off. The preview above uses a 3s stand-in.": "Unu ciklo = kiom longe la nuna montrata linio (la vida linio sub via okulo, ne la dosiera linio) daŭrus je via aŭtomata rapido — WPM, rapidunuo kaj vortaj multiplikiloj inkluzivitaj — eĉ kiam aŭtomata ludado estas malŝaltita. La antaŭrigardo supre uzas 3s-anstataŭaĵon.",
  "One emoji or character each.": "Po unu emoĝio aŭ signo.",
  "One entry per line — edit the split below (add or remove line breaks until each contents entry is on its own line). A trailing page number after each title is read automatically.": "Unu eniro po linio — redaktu la dividon sube (aldonu aŭ forigu linisaltojn, ĝis ĉiu enhaveniro estas sur sia propra linio). Postlasita paĝnumero post ĉiu titolo estas legata aŭtomate.",
@@ -2767,11 +2760,12 @@
  "One-file .m4b isn’t offered here: this browser can’t encode AAC (Chrome on Windows/Linux). Chrome on Android/macOS or Edge can; separate tracks work everywhere.": "Unudosiera .m4b ne estas proponata ĉi tie: ĉi tiu retumilo ne povas kodi AAC (Chrome en Windows/Linux). Chrome en Android/macOS aŭ Edge povas; apartaj trakoj funkcias ĉie.",
  "Online catalogs (OPDS)": "Retaj katalogoj (OPDS)",
  "Only Tachyread’s own data goes: the other apps on this site keep theirs.": "Nur la propraj datumoj de Tachyread foriras: la aliaj aplikaĵoj en ĉi tiu retejo konservas siajn.",
- "Only chunks whose current audio uses a different voice": "Nur pecoj, kies nuna sono uzas alian voĉon",
- "Only chunks without audio yet ({n} of {total})": "Nur pecoj ankoraŭ sen sono ({n} el {total})",
  "Only correct glyphs the engine is less sure about than this": "Korekti nur glifojn, pri kiuj la motoro estas malpli certa ol ĉi tio",
  "Only files not already opened or tracked (showing those too)": "Nur dosieroj ne jam malfermitaj aŭ spuritaj (montrante ankaŭ tiujn)",
  "Only files not already opened or tracked": "Nur dosieroj ne jam malfermitaj aŭ spuritaj",
+ "Only passages not in my voice yet ({n})": "Nur pecoj ankoraŭ ne per mia voĉo ({n})",
+ "Only passages whose current audio uses a different voice": "Nur pecoj, kies nuna sono uzas alian voĉon",
+ "Only passages without audio yet ({n} of {total})": "Nur pecoj ankoraŭ sen sono ({n} el {total})",
  "Only show this many words past the one you're typing — trains reading ahead while you type (all → 3 → 2 → 1 → current only)": "Montri nur tiom da vortoj post tiu, kiun vi tajpas — trejnas antaŭlegadon dum tajpado (ĉiuj → 3 → 2 → 1 → nur la nuna)",
  "Only {n} entry found — if this book’s contents are squashed onto one line, click ✂ One line? Split manually and break them apart yourself.|Only {n} entries found — if this book’s contents are squashed onto one line, click ✂ One line? Split manually and break them apart yourself.": {
   "one": "Nur {n} eniro trovita — se la enhavo de ĉi tiu libro estas premita sur unu linion, klaku ✂ Unu linio? Dividi permane kaj disigu ilin mem.",
@@ -2815,6 +2809,7 @@
  "Open in a tab": "Malfermi en langeto",
  "Open in reader": "Malfermi en legilo",
  "Open in the Library": "Malfermi en la Biblioteko",
+ "Open in the reader": "Malfermi en la legilo",
  "Open it": "Malfermi ĝin",
  "Open next in “{queue}”: {title}": "Malfermi sekvan en “{queue}”: {title}",
  "Open now": "Malfermi nun",
@@ -2829,10 +2824,9 @@
  "Open the jaw a finger-width and finish every word ending.": "Malfermu la makzelon je fingrolarĝo kaj finu ĉiun vortfinaĵon.",
  "Open the library with this saved view": "Malfermi la bibliotekon kun ĉi tiu konservita vido",
  "Open the page in your browser, select all ({selectAll}) and copy ({copy}), then paste below. Pasting the page’s HTML source works too and keeps the original layout in the Source view.": "Malfermu la paĝon en via retumilo, elektu ĉion ({selectAll}) kaj kopiu ({copy}), poste algluu sube. Algluo de la HTML-fonto de la paĝo ankaŭ funkcias kaj konservas la originalan aranĝon en la Fonta vido.",
+ "Open this book here: passage by passage, your own recordings, section music and export": "Malfermi ĉi tiun libron ĉi tie: peco post peco, viaj propraj registraĵoj, sekcia muziko kaj eksporto",
  "Open this book in Trackyread": "Malfermi ĉi tiun libron en Trackyread",
- "Open this book in a reading tab": "Malfermi ĉi tiun libron en lega langeto",
- "Open this book’s chunk-by-chunk editor": "Malfermi la pec-post-pecan redaktilon de ĉi tiu libro",
- "Open this book’s chunk-by-chunk editor: per-chunk clips, your own recordings, section music and export": "Malfermi la pec-post-pecan redaktilon de ĉi tiu libro: klipoj po peco, viaj propraj registraĵoj, sekcia muziko kaj eksportado",
+ "Open this book’s passage-by-passage editor": "Malfermi la pec-post-pecan redaktilon de ĉi tiu libro",
  "Open this document and show its matches": "Malfermi ĉi tiun dokumenton kaj montri ĝiajn kongruojn",
  "Open this document in the reader — uses the copy saved on this device (or focuses it if it's already open)": "Malfermi ĉi tiun dokumenton en la legilo — uzas la kopion konservitan sur ĉi tiu aparato (aŭ fokusas ĝin, se ĝi jam estas malfermita)",
  "Open this document in the reader": "Malfermi ĉi tiun dokumenton en la legilo",
@@ -2969,7 +2963,13 @@
  "Pass mark: minimum net WPM to move on (0 = none) — a set below it has to be redone": "Trapasa sojlo: minimuma neta WPM por pluiri (0 = neniu) — serio sub ĝi devas esti refarita",
  "Pass mark: minimum net WPM": "Trapasa sojlo: minimuma neta WPM",
  "Pass": "Trapaso",
+ "Passage count unknown until this book is queued or opened": "Nombro de pecoj nekonata, ĝis ĉi tiu libro estos envicigita aŭ malfermita",
+ "Passage {lines}": "Peco {lines}",
+ "Passage {n} / {total}": "Peco {n} / {total}",
  "Passage": "Tekstero",
+ "Passage-by-passage editor for “{book}”": "Pec-post-peca redaktilo por „{book}“",
+ "Passages you haven't pre-generated are narrated with a Kokoro voice as you reach them (the next one is prepared while the current one plays) and saved, so they're ready next time. Needs a reasonably fast device; the ~90 MB model downloads once.": "Pecoj, kiujn vi ne antaŭgeneris, estas rakontataj per Kokoro-voĉo kiam vi atingas ilin (la sekva estas preparata dum la nuna ludas) kaj konservataj, por esti pretaj venontfoje. Bezonas sufiĉe rapidan aparaton; la ~90-MB-modelo elŝutiĝas unufoje.",
+ "Passages": "Pecoj",
  "Past 7 days: {words} words over {n} day|Past 7 days: {words} words over {n} days": {
   "one": "Lastaj 7 tagoj: {words} vortoj dum {n} tago",
   "other": "Lastaj 7 tagoj: {words} vortoj dum {n} tagoj"
@@ -3089,7 +3089,6 @@
  "Previous / next word": "Antaŭa / sekva vorto",
  "Previous EPUB section": "Antaŭa EPUB-sekcio",
  "Previous PDF page": "Antaŭa PDF-paĝo",
- "Previous chunk": "Antaŭa peco",
  "Previous grabbed page": "Antaŭa prenita paĝo",
  "Previous line (Up)": "Antaŭa linio (Supren)",
  "Previous line (↑)": "Antaŭa linio (↑)",
@@ -3162,23 +3161,21 @@
  "Question for the agent": "Demando por la agento",
  "Queue (new)": "Vico (nova)",
  "Queue (on deck): shows total words, ≈sentences and ≈lines plus per-book time and projected finish dates. Quickly enqueue recently-read and currently-open files, or Queue-all at once.": "Vico (sekva): montras la totalajn vortojn, ≈frazojn kaj ≈liniojn plus po-libran tempon kaj projekciitajn findatojn. Rapide envicigu lastatempe legitajn kaj nun malfermitajn dosierojn, aŭ envicigu ĉiujn samtempe.",
- "Queue a fresh render for every non-recorded chunk": "Envicigi novan generadon por ĉiu neregistrita peco",
- "Queue a fresh render of every chunk that is not one of your recordings": "Envicigi novan generadon de ĉiu peco, kiu ne estas unu el viaj registraĵoj",
- "Queue a gaps pass for every book in the table below — any book, open or not": "Envicigi mank-trapason por ĉiu libro en la suba tabelo — ajna libro, malfermita aŭ ne",
+ "Queue a fresh render for every non-recorded passage": "Envicigi novan generadon por ĉiu neregistrita peco",
  "Queue a voice-match pass for every narrated book in the table below": "Envicigi voĉ-kongruigan trapason por ĉiu rakontita libro en la suba tabelo",
  "Queue add": "Vico-aldono",
- "Queue every chunk that has no audio yet": "Envicigi ĉiun pecon, kiu ankoraŭ ne havas sonon",
+ "Queue every passage that has no audio yet": "Envicigi ĉiun pecon, kiu ankoraŭ ne havas sonon",
  "Queue finished — nothing more to listen to on this device.": "Vico finita — nenio plu por aŭskulti sur ĉi tiu aparato.",
  "Queue it": "Vicigi ĝin",
  "Queue move": "Vico-movo",
  "Queue name, e.g. AI lore": "Vico-nomo, ekz. AI-scio",
  "Queue name": "Vico-nomo",
- "Queue only chunks whose current audio uses a different voice": "Envicigi nur pecojn, kies nuna sono uzas alian voĉon",
- "Queue only the chunks whose audio uses a different voice from the one selected": "Envicigi nur la pecojn, kies sono uzas voĉon malsaman ol la elektita",
+ "Queue only passages whose current audio uses a different voice": "Envicigi nur pecojn, kies nuna sono uzas alian voĉon",
  "Queue order": "Vico-ordo",
+ "Queue the passages with no audio yet, for every book below that already has some narration": "Envicigi la pecojn ankoraŭ sen sono, por ĉiu suba libro, kiu jam havas iom da rakonto",
  "Queue the whole book for narration": "Envicigi la tutan libron por rakontado",
  "Queue this pass again — re-planned against what the book has now": "Reenvicigi ĉi tiun trapason — replanita laŭ tio, kion la libro nun havas",
- "Queue {n} chunk|Queue {n} chunks": {
+ "Queue {n} passage|Queue {n} passages": {
   "one": "Envicigi {n} pecon",
   "other": "Envicigi {n} pecojn"
  },
@@ -3195,7 +3192,7 @@
   "one": "Envicigis voĉ-kongruigon por {n} libro ({voice}).",
   "other": "Envicigis voĉ-kongruigon por {n} libroj ({voice})."
  },
- "Queued {n} chunk of “{book}” ({voice}).|Queued {n} chunks of “{book}” ({voice}).": {
+ "Queued {n} passage of “{book}” ({voice}).|Queued {n} passages of “{book}” ({voice}).": {
   "one": "Envicigis {n} pecon de „{book}“ ({voice}).",
   "other": "Envicigis {n} pecojn de „{book}“ ({voice})."
  },
@@ -3275,11 +3272,11 @@
  "Read-aloud voice + how much of this book is pre-generated as an audiobook. Pre-generate more in Listen → Audiobook Manager for lock-screen playback (ungenerated parts use the light native voice).": "Laŭtlega voĉo + kiom de ĉi tiu libro estas antaŭgenerita kiel sonlibro. Antaŭgeneru pli en Aŭskulti → Sonlibra administrilo por ŝlosekrana ludado (negeneritaj partoj uzas la malpezan denaskan voĉon).",
  "Read-next list ({n})": "Legu-poste-listo ({n})",
  "Read-next list": "Legu-poste-listo",
- "Read-through: {n} chunk recorded, {skipped} skipped.|Read-through: {n} chunks recorded, {skipped} skipped.": {
+ "Read-through: {n} passage recorded, {skipped} skipped.|Read-through: {n} passages recorded, {skipped} skipped.": {
   "one": "Tralegado: {n} peco registrita, {skipped} transsaltitaj.",
   "other": "Tralegado: {n} pecoj registritaj, {skipped} transsaltitaj."
  },
- "Read-through: {n} chunk recorded.|Read-through: {n} chunks recorded.": {
+ "Read-through: {n} passage recorded.|Read-through: {n} passages recorded.": {
   "one": "Tralegado: {n} peco registrita.",
   "other": "Tralegado: {n} pecoj registritaj."
  },
@@ -3410,11 +3407,11 @@
  "Record / import a clip…": "Registri / importi klipon…",
  "Record / import…": "Registri / importi…",
  "Record again": "Registri denove",
- "Record clip — chunk {lines}": "Registri klipon — peco {lines}",
+ "Record clip — passage {lines}": "Registri klipon — peco {lines}",
  "Record or import a spoken title": "Registri aŭ importi parolatan titolon",
  "Record this…": "Registri ĉi tion…",
  "Record what you say and use it as the phrase": "Registri tion, kion vi diras, kaj uzi ĝin kiel la frazon",
- "Record with your mic or import an audio file for this chunk": "Registru per via mikrofono aŭ importu sondosieron por ĉi tiu peco",
+ "Record with your mic or import an audio file for this passage": "Registru per via mikrofono aŭ importu sondosieron por ĉi tiu peco",
  "Record with your mic, or import an existing audio file (WAV / MP3 / M4A / WebM). You can trim it before saving.": "Registru per via mikrofono aŭ importu ekzistantan sondosieron (WAV / MP3 / M4A / WebM). Vi povas tondi ĝin antaŭ konservi.",
  "Record": "Registri",
  "Recorded before scoring existed": "Registrita antaŭ ol poentado ekzistis",
@@ -3616,7 +3613,7 @@
  "Running hot — a touch more distance.": "Tro varme — iom pli da distanco.",
  "Running selected actions…": "Rulante elektitajn agojn…",
  "Running smoothly — ~{fps} fps": "Funkcias glate — ~{fps} fps",
- "Runs on-device — budget a few seconds per chunk. Existing clips are kept (a new one is added); recordings are never touched.": "Ruliĝas en la aparato — kalkulu kelkajn sekundojn po peco. Ekzistantaj klipoj restas (nova aldoniĝas); registraĵoj neniam estas tuŝataj.",
+ "Runs on-device — budget a few seconds per passage. Existing clips are kept (a new one is added); recordings are never touched.": "Ruliĝas en la aparato — kalkulu kelkajn sekundojn po peco. Ekzistantaj klipoj restas (nova aldoniĝas); registraĵoj neniam estas tuŝataj.",
  "Runs this session": "Provoj en ĉi tiu seanco",
  "Runs": "Provoj",
  "Rushed ({wpm} wpm) — audiobooks sit near 150.": "Hasta ({wpm} wpm) — sonlibroj estas ĉirkaŭ 150.",
@@ -3652,13 +3649,13 @@
  "Save tab": "Konservi langeton",
  "Save the current filters and sort as a named view you can re-apply (or pin to the dashboard)": "Konservi la nunajn filtrilojn kaj ordigon kiel nomitan vidon, kiun vi povas reapliki (aŭ fiksi al la panelo)",
  "Save the current settings as a new profile": "Konservi la nunajn agordojn kiel novan profilon",
- "Save the finished narration as standalone tracks to copy onto your phone and play in any audiobook / podcast app. Chunks are grouped into sensible tracks — not one giant file, not thousands of tiny ones.": "Konservu la finitan rakontadon kiel memstarajn trakojn por kopii al via telefono kaj ludi en ajna sonlibra / podkasta aplikaĵo. Pecoj estas grupigitaj en prudentajn trakojn — ne unu grandega dosiero, ne miloj da etaj.",
+ "Save the finished narration as standalone tracks to copy onto your phone and play in any audiobook / podcast app. Passages are grouped into sensible tracks — not one giant file, not thousands of tiny ones.": "Konservu la finitan rakontadon kiel memstarajn trakojn por kopii al via telefono kaj ludi en ajna sonlibra / podkasta aplikaĵo. Pecoj estas grupigitaj en prudentajn trakojn — ne unu grandega dosiero, ne miloj da etaj.",
  "Save the generated narration as standalone audio tracks (WAV/MP3 + playlist) to play on your phone": "Konservi la generitan rakontadon kiel memstarajn sontrakojn (WAV/MP3 + ludlisto) por ludi en via telefono",
  "Save the recognized text to a file — pick the name and location": "Konservi la rekonitan tekston en dosieron — elektu la nomon kaj lokon",
  "Save these settings as a profile named:": "Konservi ĉi tiujn agordojn kiel profilon nomitan:",
  "Save this book’s clips as a Tachyread transfer file for another device": "Konservi la klipojn de ĉi tiu libro kiel Tachyread-transigan dosieron por alia aparato",
- "Save this chunk's take and move on (Space)": "Konservi la registraĵon de ĉi tiu peco kaj pluiri (Spaco)",
  "Save this grab’s text to a file": "Konservi la tekston de ĉi tiu kapto en dosieron",
+ "Save this passage's take and move on (Space)": "Konservi la registraĵon de ĉi tiu peco kaj pluiri (Spaco)",
  "Save this replay as a WAV file": "Konservi ĉi tiun reludadon kiel WAV-dosieron",
  "Save to file…": "Konservi en dosieron…",
  "Save view": "Konservi vidon",
@@ -3983,9 +3980,9 @@
  "Soften your gaze or close your eyes. Blink gently, breathe slow.": "Mildigu vian rigardon aŭ fermu viajn okulojn. Palpebrumu mallaŭte, spiru malrapide.",
  "Solid. A little more next time.": "Solida. Iom pli venontfoje.",
  "Sonar": "Sonaro",
- "Sort by chunks with audio": "Ordigi laŭ pecoj kun sono",
  "Sort by narration length": "Ordigi laŭ longo de rakontado",
- "Sort by share of chunks narrated": "Ordigi laŭ proporcio de rakontitaj pecoj",
+ "Sort by passages with audio": "Ordigi laŭ pecoj kun sono",
+ "Sort by share of passages narrated": "Ordigi laŭ proporcio de rakontitaj pecoj",
  "Sort by when audio was last added": "Ordigi laŭ kiam sono estis laste aldonita",
  "Sort by {column}": "Ordigi laŭ {column}",
  "Sort by": "Ordigi laŭ",
@@ -4088,7 +4085,7 @@
  "Steps": "Paŝoj",
  "Still to prepare: {n} passages, about {d} of listening": "Ankoraŭ preparenda: {n} pecoj, ĉirkaŭ {d} da aŭskultado",
  "Stop & score": "Haltigi kaj poentigi",
- "Stop after the current chunk and leave the rest queued": "Halti post la nuna peco kaj lasi la ceteron envicigita",
+ "Stop after the current passage and leave the rest queued": "Halti post la nuna peco kaj lasi la ceteron envicigita",
  "Stop excluding": "Ĉesi ekskludi",
  "Stop failed: {error}": "Haltigo malsukcesis: {error}",
  "Stop following my voice": "Ĉesi sekvi mian voĉon",
@@ -4111,7 +4108,7 @@
   "one": "Haltigita — {n} paĝo elŝutita.",
   "other": "Haltigita — {n} paĝoj elŝutitaj."
  },
- "Stopped — {ok} of {n} chunk of “{book}” generated.|Stopped — {ok} of {n} chunks of “{book}” generated.": {
+ "Stopped — {ok} of {n} passage of “{book}” generated.|Stopped — {ok} of {n} passages of “{book}” generated.": {
   "one": "Ĉesigita — {ok} el {n} peco de „{book}“ generitaj.",
   "other": "Ĉesigita — {ok} el {n} pecoj de „{book}“ generitaj."
  },
@@ -4228,7 +4225,7 @@
  "Take a Break Now": "Paŭzu nun",
  "Take over as sync machine": "Transpreni kiel sinkroniga maŝino",
  "Take {pct}": "Preni {pct}",
- "Taking longer than this run’s usual pace for a chunk this size.": "Daŭras pli longe ol la kutima ritmo de ĉi tiu rulo por peco de ĉi tiu grandeco.",
+ "Taking longer than this run’s usual pace for a passage this size.": "Daŭras pli longe ol la kutima ritmo de ĉi tiu rulo por peco de ĉi tiu grandeco.",
  "Tap to lock portrait (ignore the phone’s auto-rotate)": "Frapetu por ŝlosi portreton (ignori la aŭtomatan turnadon de la telefono)",
  "Tap ▶ to start playing.": "Tuŝu ▶ por ekludi.",
  "Tap": "Frapeto",
@@ -4397,7 +4394,6 @@
  "This browser can’t use that sync target — see File → Backup & Data.": "Ĉi tiu retumilo ne povas uzi tiun sinkronigan celon — vidu Dosiero → Sekurkopio kaj datumoj.",
  "This can’t be undone.": "Ĉi tio ne estas malfarebla.",
  "This catalogue doesn’t let browsers download its files directly — use ⬇ Download, then drop the file into Tachyread.": "Ĉi tiu katalogo ne permesas al retumiloj rekte elŝuti ĝiajn dosierojn — uzu ⬇ Elŝuti, poste demetu la dosieron en Tachyread.",
- "This chunk is far past its expected time — the voice engine may have stalled. Skip this book or stop the queue; a Piper run recycles its worker on restart.": "Ĉi tiu peco multe superis sian atendatan tempon — la voĉmotoro eble haltis. Transsaltu ĉi tiun libron aŭ haltigu la vicon; Piper-rulo renovigas sian laboranton ĉe rekomenco.",
  "This device is the sync machine": "Ĉi tiu aparato estas la sinkroniga maŝino",
  "This device only — no cloud copy yet": "Nur ĉi tiu aparato — ankoraŭ neniu nuba kopio",
  "This device only — open each book on every device (or keep the files in a synced folder)": "Nur ĉi tiu aparato — malfermu ĉiun libron sur ĉiu aparato (aŭ tenu la dosierojn en sinkronigita dosierujo)",
@@ -4416,6 +4412,7 @@
  "This learns your palm's rest, top and bottom heights so the scroll joystick fits your reach: holding your open palm above rest scrolls up, below scrolls down — farther means faster. Keep your open palm facing the camera through three short steps.": "Ĉi tio lernas la ripozan, supran kaj malsupran altecojn de via manplato, por ke la rulum-stirstango konvenu al via atingo: teni vian malfermitan manplaton super ripozo rulumas supren, sub ĝi rulumas malsupren — pli for signifas pli rapide. Tenu vian malfermitan manplaton turnita al la kamerao dum tri mallongaj paŝoj.",
  "This looks new.": "Ĉi tio aspektas nova.",
  "This month": "Ĉi-monate",
+ "This passage is far past its expected time — the voice engine may have stalled. Skip this book or stop the queue; a Piper run recycles its worker on restart.": "Ĉi tiu peco multe superis sian atendatan tempon — la voĉmotoro eble haltis. Transsaltu ĉi tiun libron aŭ haltigu la vicon; Piper-rulo renovigas sian laboranton ĉe rekomenco.",
  "This passage isn’t on this device and the cloud can’t be reached — get the latest on Wi-Fi first.": "Ĉi tiu tekstero ne estas en ĉi tiu aparato kaj la nubo ne estas atingebla — unue prenu la plej novan per Wi-Fi.",
  "This preset is already in effect": "Ĉi tiu antaŭagordo jam validas",
  "This profile already holds these exact settings": "Ĉi tiu profilo jam enhavas ĝuste ĉi tiujn agordojn",
@@ -4863,7 +4860,7 @@
  "You look engaged — keep going. Bars show what would pull focus down: a cluster of re-reads, missed comprehension checks, or jumpy pacing.": "Vi aspektas engaĝita — daŭrigu. Stangoj montras, kio malaltigus la fokuson: amaso da relegoj, maltrafitaj komprenkontroloj aŭ salteca rapido.",
  "You outran the voice!": "Vi devancis la voĉon!",
  "You reached the goal before the ghost": "Vi atingis la celon antaŭ la fantomo",
- "You've read this chunk as text before": "Vi jam legis ĉi tiun pecon kiel tekston",
+ "You've read this passage as text before": "Vi jam legis ĉi tiun pecon kiel tekston",
  "You": "Vi",
  "Your application & biometric settings are device-specific and stay put (they’re tuned to each device’s screen, camera and habits).": "Viaj aplikaĵaj kaj biometriaj agordoj estas aparatspecifaj kaj restas (ili estas agorditaj al la ekrano, kamerao kaj kutimoj de ĉiu aparato).",
  "Your book groups": "Viaj libroj grupoj",
@@ -4899,7 +4896,7 @@
  "You’ll get there. Run it back.": "Vi sukcesos. Refaru ĝin.",
  "You’re on a small screen, so the camera settings below are inactive until you tick that box.": "Vi estas sur malgranda ekrano, do la kameraaj agordoj sube estas neaktivaj ĝis vi markos tiun skatolon.",
  "You’ve been looking away. Look back to silence it, or tap to dismiss.": "Vi rigardis for. Rerigardu por silentigi ĝin, aŭ frapetu por fermi.",
- "You’ve read this chunk as text ({pct}%) — it should be familiar": "Vi legis ĉi tiun pecon kiel tekston ({pct}%) — ĝi devus esti konata",
+ "You’ve read this passage as text ({pct}%) — it should be familiar": "Vi legis ĉi tiun pecon kiel tekston ({pct}%) — ĝi devus esti konata",
  "Z → A": "Z → A",
  "Zap": "Zap",
  "Zombie": "Zombio",
@@ -5034,18 +5031,6 @@
  "checked against your last request": "kontrolita kontraŭ via lasta peto",
  "checking…": "kontrolante…",
  "chevron": "ĉevrono",
- "chunk narrated|chunks narrated": {
-  "one": "peco rakontita",
-  "other": "pecoj rakontitaj"
- },
- "chunk to go|chunks to go": {
-  "one": "peco restas",
-  "other": "pecoj restas"
- },
- "chunk {i}/{total} @ line {line}": "peco {i}/{total} @ linio {line}",
- "chunks generated": "generitaj pecoj",
- "chunks with audio": "pecoj kun sono",
- "chunks": "pecoj",
  "circle": "cirklo",
  "clear filters": "forigi filtrilojn",
  "clear {n} ignored": "viŝi {n} ignoritajn",
@@ -5055,7 +5040,6 @@
  "clipping {n}%": "tondado {n}%",
  "clips": "klipoj",
  "cloud · {how}": "nubo · {how}",
- "cloud: {chunks} passages, {mb} MB": "nubo: {chunks} teksteroj, {mb} MB",
  "comma, separated": "komoj, apartigitaj",
  "compact layout": "kompakta aranĝo",
  "complete": "kompleta",
@@ -5380,13 +5364,25 @@
  "part {n}/{total}": "parto {n}/{total}",
  "pass mark {marks}": "trapasa sojlo {marks}",
  "pass": "preterpasi",
+ "passage narrated|passages narrated": {
+  "one": "peco rakontita",
+  "other": "pecoj rakontitaj"
+ },
+ "passage to go|passages to go": {
+  "one": "peco restas",
+  "other": "pecoj restas"
+ },
+ "passage {i}/{total} @ line {line}": "peco {i}/{total} @ linio {line}",
+ "passages generated": "generitaj pecoj",
+ "passages with audio": "pecoj kun sono",
+ "passages": "pecoj",
  "past every window": "preter ĉiu fenestro",
  "patch for unknown book {id}": "flikaĵo por nekonata libro {id}",
  "peak {n} dB": "pinto {n} dB",
  "peek": "kaŝrigardi",
  "peeking": "rigardetante",
  "per 100 words read": "po 100 legitaj vortoj",
- "per-take details in each chunk’s clip list.": "detaloj po registraĵo en la klipolisto de ĉiu peco.",
+ "per-take details in each passage’s clip list.": "detaloj po registraĵo en la klipolisto de ĉiu peco.",
  "personal best": "persona rekordo",
  "pick the steps…": "elektu la paŝojn…",
  "plan step {mode}": "plano-paŝo {mode}",
@@ -5689,7 +5685,7 @@
   "one": "{count} vorto",
   "other": "{count} vortoj"
  },
- "{covered} / {n} chunk has audio ({pct}%)|{covered} / {n} chunks have audio ({pct}%)": {
+ "{covered} / {n} passage has audio ({pct}%)|{covered} / {n} passages have audio ({pct}%)": {
   "one": "{covered} / {n} peco havas sonon ({pct}%)",
   "other": "{covered} / {n} pecoj havas sonon ({pct}%)"
  },
@@ -5850,29 +5846,9 @@
  },
  "{n} captured": "{n} kaptitaj",
  "{n} changes — applied in pages of up to {cap}": "{n} ŝanĝoj — aplikataj en paĝoj de ĝis {cap}",
- "{n} chunk each side|{n} chunks each side": {
-  "one": "{n} peco ĉiuflanke",
-  "other": "{n} pecoj ĉiuflanke"
- },
- "{n} chunk recorded, {skipped} skipped.|{n} chunks recorded, {skipped} skipped.": {
-  "one": "{n} peco registrita, {skipped} transsaltitaj.",
-  "other": "{n} pecoj registritaj, {skipped} transsaltitaj."
- },
- "{n} chunk recorded.|{n} chunks recorded.": {
-  "one": "{n} peco registrita.",
-  "other": "{n} pecoj registritaj."
- },
- "{n} chunk|{n} chunks": {
-  "one": "{n} peco",
-  "other": "{n} pecoj"
- },
  "{n} clap|{n} claps": {
   "one": "{n} manfrapo",
   "other": "{n} manfrapoj"
- },
- "{n} clip across {chunks} · {size} in this browser’s storage (IndexedDB — there’s no file path to open; use Export above to save a real file).|{n} clips across {chunks} · {size} in this browser’s storage (IndexedDB — there’s no file path to open; use Export above to save a real file).": {
-  "one": "{n} klipo en {chunks} · {size} en la konservejo de ĉi tiu retumilo (IndexedDB — ne estas dosiervojo por malfermi; uzu Eksporti supre por konservi veran dosieron).",
-  "other": "{n} klipoj en {chunks} · {size} en la konservejo de ĉi tiu retumilo (IndexedDB — ne estas dosiervojo por malfermi; uzu Eksporti supre por konservi veran dosieron)."
  },
  "{n} couldn’t be read.|{n} couldn’t be read.": {
   "one": "{n} ne povis esti legita.",
@@ -6040,9 +6016,25 @@
   "one": "{n} paro sugestita de la Cowork-agento — inkluzivita en la skano",
   "other": "{n} paroj sugestitaj de la Cowork-agento — inkluzivitaj en la skano"
  },
+ "{n} passage each side|{n} passages each side": {
+  "one": "{n} peco ĉiuflanke",
+  "other": "{n} pecoj ĉiuflanke"
+ },
  "{n} passage kept|{n} passages kept": {
   "one": "{n} peco konservita",
   "other": "{n} pecoj konservitaj"
+ },
+ "{n} passage recorded, {skipped} skipped.|{n} passages recorded, {skipped} skipped.": {
+  "one": "{n} peco registrita, {skipped} transsaltitaj.",
+  "other": "{n} pecoj registritaj, {skipped} transsaltitaj."
+ },
+ "{n} passage recorded.|{n} passages recorded.": {
+  "one": "{n} peco registrita.",
+  "other": "{n} pecoj registritaj."
+ },
+ "{n} passage|{n} passages": {
+  "one": "{n} peco",
+  "other": "{n} pecoj"
  },
  "{n} pp": "{n} pĝ",
  "{n} proper names entry.|{n} proper names entries.": {
@@ -6299,7 +6291,7 @@
  "“{book}” is already waiting for that pass.": "„{book}“ jam atendas tiun trapason.",
  "“{book}” stopped after {max} failures in a row ({ok} generated, {failed} failed): {reasons}. See Data Management → Diagnostic log.": "„{book}“ ĉesis post {max} sinsekvaj malsukcesoj ({ok} generitaj, {failed} malsukcesis): {reasons}. Vidu Datuma administrado → Diagnoza protokolo.",
  "“{book}” track {n}/{total} — {label}…": "„{book}“ trako {n}/{total} — {label}…",
- "“{book}”: generated {n} chunk with {voice}.|“{book}”: generated {n} chunks with {voice}.": {
+ "“{book}”: generated {n} passage with {voice}.|“{book}”: generated {n} passages with {voice}.": {
   "one": "„{book}“: generis {n} pecon per {voice}.",
   "other": "„{book}“: generis {n} pecojn per {voice}."
  },

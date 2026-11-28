@@ -48,9 +48,9 @@
   "one": "+{n} Wort",
   "other": "+{n} Wörter"
  },
- "1 chunk @ line {line}": "1 Block @ Zeile {line}",
- "1 chunk": "1 Block",
  "1 hour read": "1 Stunde gelesen",
+ "1 passage @ line {line}": "1 Block @ Zeile {line}",
+ "1 passage": "1 Block",
  "1 word": "1 Wort",
  "1 — one beat per word": "1 — ein Schlag pro Wort",
  "10 hours": "10 Stunden",
@@ -75,7 +75,7 @@
  "A detail with nothing to say (no parent, no sub-sections, an only child) is left out rather than shown empty, and progress only appears once you’ve reached the section.": "Ein Detail ohne Aussage (kein übergeordnetes Element, keine Unterabschnitte, ein Einzelkind) wird weggelassen statt leer angezeigt, und der Fortschritt erscheint erst, wenn Sie den Abschnitt erreicht haben.",
  "A document with only one heading level looks the same in every mode — there is nothing to stack or rotate through.": "Ein Dokument mit nur einer Überschriftenebene sieht in jedem Modus gleich aus — es gibt nichts zu stapeln oder durchzuwechseln.",
  "A document's text never leaves the device it was opened on — only your reading record syncs. Name the folders your files live in and ▶ can find them on any device.": "Der Text eines Dokuments verlässt nie das Gerät, auf dem es geöffnet wurde — nur Ihr Leseprotokoll wird synchronisiert. Nennen Sie die Ordner, in denen Ihre Dateien liegen, und ▶ findet sie auf jedem Gerät.",
- "A fresh render for every chunk that is not a recording": "Eine neue Erzeugung für jeden Block, der keine Aufnahme ist",
+ "A fresh render for every passage that is not a recording": "Eine neue Erzeugung für jeden Block, der keine Aufnahme ist",
  "A hand-picked, hand-ordered list — a book can sit in several": "Eine handverlesene, von Hand sortierte Liste — ein Buch kann in mehreren stehen",
  "A key/endpoint stays on this device; the text of lines being translated is sent to the service.": "Ein Schlüssel/Endpunkt bleibt auf diesem Gerät; der Text der zu übersetzenden Zeilen wird an den Dienst gesendet.",
  "A little quiet.": "Etwas leise.",
@@ -83,11 +83,11 @@
  "A locked book is never changed by any cowork operation (fills, rescoring, notes, duplicates) — those changes are discarded before review": "Ein gesperrtes Buch wird von keiner Cowork-Operation geändert (Ergänzungen, Neubewertung, Notizen, Duplikate) — solche Änderungen werden vor der Prüfung verworfen",
  "A marker moves through the passage at a steady speed (your last run, your best, or a custom WPM) — try to stay ahead of it. Click to cycle.": "Eine Markierung läuft mit gleichmäßigem Tempo durch die Passage (Ihr letzter Lauf, Ihr bester oder ein eigener WPM-Wert) — versuchen Sie, vor ihr zu bleiben. Klicken zum Wechseln.",
  "A metronome click locked to your current WPM — a rhythm to read along with.": "Ein Metronomklick, gekoppelt an Ihre aktuellen WPM — ein Rhythmus zum Mitlesen.",
- "A more complete audiobook — {n} chunk — exists on another device.|A more complete audiobook — {n} chunks — exists on another device.": {
+ "A more complete audiobook — {n} passage — exists on another device.|A more complete audiobook — {n} passages — exists on another device.": {
   "one": "Ein vollständigeres Hörbuch — {n} Block — gibt es auf einem anderen Gerät.",
   "other": "Ein vollständigeres Hörbuch — {n} Blöcke — gibt es auf einem anderen Gerät."
  },
- "A more complete audiobook — {n} chunk — exists on {device}.|A more complete audiobook — {n} chunks — exists on {device}.": {
+ "A more complete audiobook — {n} passage — exists on {device}.|A more complete audiobook — {n} passages — exists on {device}.": {
   "one": "Ein vollständigeres Hörbuch — {n} Block — gibt es auf {device}.",
   "other": "Ein vollständigeres Hörbuch — {n} Blöcke — gibt es auf {device}."
  },
@@ -103,7 +103,7 @@
  "A small frame-rate / “working hard” readout in the status bar": "Eine kleine Bildrate-/„Arbeitet hart“-Anzeige in der Statusleiste",
  "A speech model listens to it on this device, works out where every word is, and lines that up with the text — then read-aloud plays your audiobook and the reading position follows it.": "Ein Sprachmodell hört es auf diesem Gerät an, ermittelt die Position jedes Wortes und gleicht sie mit dem Text ab — dann spielt Vorlesen Ihr Hörbuch ab und die Leseposition folgt.",
  "A steady pace cue at your current WPM — a cadence to read along with.": "Ein gleichmäßiger Taktgeber bei Ihren aktuellen WPM — eine Kadenz zum Mitlesen.",
- "A subtitle file beside each track, one cue per narrated chunk timed to the audio — for video captions, read-along players or other tools": "Eine Untertiteldatei neben jedem Track, ein Eintrag pro vertontem Block, zeitlich auf das Audio abgestimmt — für Videountertitel, Mitlese-Player oder andere Werkzeuge",
+ "A subtitle file beside each track, one cue per narrated passage timed to the audio — for video captions, read-along players or other tools": "Eine Untertiteldatei neben jedem Track, ein Eintrag pro vertontem Block, zeitlich auf das Audio abgestimmt — für Videountertitel, Mitlese-Player oder andere Werkzeuge",
  "A tick when the hold enters a window (let go now), a lower one when it drops into a gap, a buzz once you’re past them all.": "Ein Klick, wenn das Halten in ein Fenster gelangt (jetzt loslassen), ein tieferer, wenn es in eine Lücke fällt, ein Summen, sobald Sie alle überschritten haben.",
  "A window under {ms}ms is very hard to hit": "Ein Fenster unter {ms} ms ist sehr schwer zu treffen",
  "A wrong key is refused (it still costs an error), and space only commits a complete word — the classic accuracy-discipline mode": "Eine falsche Taste wird abgelehnt (zählt trotzdem als Fehler), und die Leertaste bestätigt nur ein vollständiges Wort — der klassische Modus für Genauigkeitsdisziplin",
@@ -287,7 +287,6 @@
  "Also capture a margin around your region (header / footer / page margins). It’s saved with the image and shown in Source, but kept out of OCR. Needs a region drawn.": "Auch einen Rand um Ihre Region erfassen (Kopfzeile / Fußzeile / Seitenränder). Er wird mit dem Bild gespeichert und in der Quelle angezeigt, aber von der OCR ausgenommen. Erfordert eine gezeichnete Region.",
  "Also in book group {group} (Library → Book Groups).": "Auch in Buchgruppe {group} (Bibliothek → Buchgruppen).",
  "Also keep the last few minutes of camera video (with sound) to see how you look while reading — memory only, same length as the slider": "Auch die letzten Minuten Kameravideo (mit Ton) behalten, um zu sehen, wie Sie beim Lesen aussehen — nur im Speicher, gleiche Länge wie der Schieberegler",
- "Also list every known book that has no narration at all": "Auch jedes bekannte Buch ohne jede Vertonung auflisten",
  "Also open on another device": "Auch auf einem anderen Gerät geöffnet",
  "Also open on {devices} (as of the last sync)": "Auch auf {devices} geöffnet (Stand der letzten Synchronisierung)",
  "Alternate unread sentence colours": "Ungelesene Sätze abwechselnd einfärben",
@@ -408,7 +407,7 @@
  "Audiobook audio (clips, synced audiobooks)": "Hörbuch-Audio (Clips, synchronisierte Hörbücher)",
  "Audiobook clips are usually most of a backup’s size. Without them the file is small; restoring it leaves the audio on the device you restore to untouched.": "Hörbuch-Clips machen meist den Großteil einer Sicherung aus. Ohne sie ist die Datei klein; beim Wiederherstellen bleibt das Audio auf dem Zielgerät unangetastet.",
  "Audiobook clips": "Hörbuch-Clips",
- "Audiobook export can also write a SUBTITLE file (.srt or .vtt) beside each track — one cue per narrated chunk, timed to the audio — for video captions, read-along players or other tools.": "Der Hörbuch-Export kann neben jedem Track auch eine UNTERTITEL-Datei (.srt oder .vtt) schreiben — ein Eintrag pro vertontem Block, zeitlich auf das Audio abgestimmt — für Videountertitel, Mitlese-Player oder andere Werkzeuge.",
+ "Audiobook export can also write a SUBTITLE file (.srt or .vtt) beside each track — one cue per narrated passage, timed to the audio — for video captions, read-along players or other tools.": "Der Hörbuch-Export kann neben jedem Track auch eine UNTERTITEL-Datei (.srt oder .vtt) schreiben — ein Eintrag pro vertontem Block, zeitlich auf das Audio abgestimmt — für Videountertitel, Mitlese-Player oder andere Werkzeuge.",
  "Audiobook export → “One .m4b audiobook with chapters” saves the whole book as a single M4B (AAC, encoded on this device) with a chapter at every track and the book’s Trackyread cover when it has one — the format audiobook apps and Apple Books expect.": "Hörbuch-Export → „Ein .m4b-Hörbuch mit Kapiteln“ speichert das ganze Buch als eine einzige M4B (AAC, auf diesem Gerät kodiert) mit einem Kapitel pro Track und dem Trackyread-Cover des Buches, falls vorhanden — das Format, das Hörbuch-Apps und Apple Books erwarten.",
  "Audiobook files": "Hörbuchdateien",
  "Audiobook index": "Hörbuch-Index",
@@ -729,12 +728,6 @@
  "Choosing folders needs a Chromium browser (Chrome, Edge, Brave).": "Zum Wählen von Ordnern ist ein Chromium-Browser nötig (Chrome, Edge, Brave).",
  "Chrome hides plain keyboards from this chooser for security — only boards that also publish a vendor channel (QMK/VIA, Keychron, Logitech, Razer…) appear. A laptop’s built-in keyboard never will; name it by hand instead.": "Chrome blendet normale Tastaturen aus Sicherheitsgründen in dieser Auswahl aus — nur Tastaturen, die auch einen Herstellerkanal anbieten (QMK/VIA, Keychron, Logitech, Razer…), erscheinen. Die eingebaute Tastatur eines Laptops nie; benennen Sie sie stattdessen von Hand.",
  "Chromium-only feature": "Nur in Chromium verfügbar",
- "Chunk count unknown until this book is queued or opened": "Anzahl der Blöcke unbekannt, bis dieses Buch eingereiht oder geöffnet wird",
- "Chunk {lines}": "Block {lines}",
- "Chunk {n} / {total}": "Block {n} / {total}",
- "Chunk-by-chunk editor for “{book}”": "Block-für-Block-Editor für „{book}“",
- "Chunks you haven't pre-generated are narrated with a Kokoro voice as you reach them (the next one is prepared while the current one plays) and saved, so they're ready next time. Needs a reasonably fast device; the ~90 MB model downloads once.": "Nicht vorab erzeugte Blöcke werden mit einer Kokoro-Stimme vertont, sobald Sie sie erreichen (der nächste wird vorbereitet, während der aktuelle läuft) und gespeichert, damit sie beim nächsten Mal bereit sind. Braucht ein recht schnelles Gerät; das ~90-MB-Modell wird einmal geladen.",
- "Chunks": "Blöcke",
  "Claps · active": "Klatschen · aktiv",
  "Claps · off": "Klatschen · aus",
  "Claps → command": "Klatschen → Befehl",
@@ -780,7 +773,7 @@
  "Click to enlarge": "Zum Vergrößern klicken",
  "Click to jump to this section (asks to confirm)": "Klicken, um zu diesem Abschnitt zu springen (mit Bestätigung)",
  "Click to jump to where this session started (asks to confirm)": "Klicken, um zum Beginn dieser Sitzung zu springen (mit Bestätigung)",
- "Click to read the full chunk text": "Klicken, um den ganzen Blocktext zu lesen",
+ "Click to read the full passage text": "Klicken, um den ganzen Blocktext zu lesen",
  "Click to show the surrounding lines": "Klicken, um die umliegenden Zeilen anzuzeigen",
  "Click to sort (again to reverse)": "Klicken zum Sortieren (erneut zum Umkehren)",
  "Click to sort (click again to flip)": "Klicken zum Sortieren (erneut zum Umdrehen)",
@@ -792,7 +785,7 @@
  "Clipboard read failed: {error}": "Lesen der Zwischenablage fehlgeschlagen: {error}",
  "Clipping — back off the mic or lower the input gain.": "Übersteuerung — Abstand zum Mikro vergrößern oder Eingangspegel senken.",
  "Clips ({n})": "Clips ({n})",
- "Clips — chunk {n}": "Clips — Block {n}",
+ "Clips — passage {n}": "Clips — Block {n}",
  "Clips": "Clips",
  "Clock": "Uhr",
  "Close All Tabs": "Alle Tabs schließen",
@@ -1044,7 +1037,7 @@
  "Define “{word}”": "„{word}“ nachschlagen",
  "Definition of {word}": "Definition von {word}",
  "Delete all audio for this book…": "Alles Audio dieses Buches löschen…",
- "Delete all clips for this chunk": "Alle Clips dieses Blocks löschen",
+ "Delete all clips for this passage": "Alle Clips dieses Blocks löschen",
  "Delete entry": "Eintrag löschen",
  "Delete everything…": "Alles löschen…",
  "Delete profile": "Profil löschen",
@@ -1102,7 +1095,7 @@
  "Discard & close": "Verwerfen & schließen",
  "Discard changes": "Änderungen verwerfen",
  "Discard reply": "Antwort verwerfen",
- "Discard this chunk's take and read it again (R)": "Die Aufnahme dieses Blocks verwerfen und ihn erneut lesen (R)",
+ "Discard this passage's take and read it again (R)": "Die Aufnahme dieses Blocks verwerfen und ihn erneut lesen (R)",
  "Discard this session": "Diese Sitzung verwerfen",
  "Discard": "Verwerfen",
  "Discipline modes: 🛑 stop-on-error refuses wrong keys (they still cost an error) and only commits complete words; 🚫⌫ confidence mode disables backspace entirely; 🙈 blind mode hides the per-character verdicts while you type — the numbers tell the tale at the end.": "Disziplinmodi: 🛑 Stopp bei Fehler verweigert falsche Tasten (sie kosten trotzdem einen Fehler) und übernimmt nur vollständige Wörter; 🚫⌫ Selbstvertrauensmodus deaktiviert die Rücktaste vollständig; 🙈 Blindmodus blendet die Bewertung pro Zeichen beim Tippen aus — die Zahlen sprechen am Ende für sich.",
@@ -1269,19 +1262,19 @@
  "Every book already in your library — this only creates new ones.": "Jedes Buch, das schon in Ihrer Bibliothek ist — dies erstellt nur neue.",
  "Every book in view already has a cover": "Jedes angezeigte Buch hat bereits ein Cover",
  "Every book’s narration coverage, and what to queue next": "Vertonungsabdeckung jedes Buches und was als Nächstes einzureihen ist",
- "Every chunk that has no audio yet": "Jeder Block, der noch kein Audio hat",
  "Every document note, highlight and book note as one Markdown file, grouped by book": "Alle Dokumentnotizen, Markierungen und Buchnotizen als eine Markdown-Datei, nach Buch gruppiert",
  "Every forward scroll restarts it from your new word; it keeps going while you don’t scroll, up to 250 words ahead.": "Jedes Vorwärtsscrollen startet ihn ab Ihrem neuen Wort neu; er läuft weiter, solange Sie nicht scrollen, bis zu 250 Wörter voraus.",
  "Every opened file is already linked.": "Jede geöffnete Datei ist bereits verknüpft.",
  "Every operation, the whole reply and the full history": "Jede Operation, die gesamte Antwort und der vollständige Verlauf",
  "Every page is recognized. Flag a page (🚩) to re-scan it.": "Jede Seite ist erkannt. Markieren Sie eine Seite (🚩), um sie erneut zu scannen.",
+ "Every passage that has no audio yet": "Jeder Block, der noch kein Audio hat",
  "Every proposed value is a row (book, field, — → new value) you can untick before applying. Undo restores the books exactly.": "Jeder vorgeschlagene Wert ist eine Zeile (Buch, Feld, — → neuer Wert), deren Haken Sie vor dem Anwenden entfernen können. Rückgängig stellt die Bücher exakt wieder her.",
  "Every queue at a glance (view only)": "Alle Warteschlangen auf einen Blick (nur Ansicht)",
  "Every record’s content type matches its evidence.": "Die Inhaltsart jedes Eintrags passt zu seinen Indizien.",
  "Every run as a spreadsheet (CSV) — raw numbers, not the adjusted view": "Jeder Lauf als Tabelle (CSV) — Rohzahlen, nicht die bereinigte Ansicht",
  "Every run is stamped with the keyboard you typed it on, so Typing Progress can compare them. Detection is best-effort: the web hides keyboard hardware from key events, so Tachyread reads your OS layout (a QWERTY board is told apart from an AZERTY or QWERTZ one, not from another QWERTY) — link the hardware below to tell same-layout boards apart, and rename either way.": "Jeder Lauf wird mit der Tastatur versehen, auf der Sie ihn getippt haben, damit Tippfortschritt sie vergleichen kann. Die Erkennung ist nach bestem Bemühen: Das Web verbirgt die Tastaturhardware vor Tastenereignissen, daher liest Tachyread Ihr Betriebssystem-Layout (eine QWERTY-Tastatur wird von einer AZERTY- oder QWERTZ-Tastatur unterschieden, nicht von einer anderen QWERTY) — verknüpfen Sie unten die Hardware, um Tastaturen mit gleichem Layout zu unterscheiden, und benennen Sie sie in jedem Fall um.",
  "Every settings page (Tab, Application, Biometric, Audio, Comfort, Typing) has a Profiles bar with BUILT-IN presets optimized for desktop, phone and tablet — load one to apply sensible defaults for that device class (only the settings it covers change; built-ins can’t be edited, but Save as… copies one into your own profile).": "Jede Einstellungsseite (Tab, Anwendung, Biometrie, Audio, Komfort, Tippen) hat eine Profilleiste mit EINGEBAUTEN Voreinstellungen, optimiert für Desktop, Telefon und Tablet — laden Sie eine, um sinnvolle Standardwerte für diese Geräteklasse anzuwenden (nur die abgedeckten Einstellungen ändern sich; eingebaute lassen sich nicht bearbeiten, aber Speichern unter… kopiert eine in Ihr eigenes Profil).",
- "Every take was trimmed to your speech and filed against its chunk — recordings outrank generated audio automatically. Play any chunk in the manager to check a take; Rec… on a chunk re-records just that one.": "Jede Aufnahme wurde auf Ihre Sprache gekürzt und ihrem Block zugeordnet — Aufnahmen haben automatisch Vorrang vor erzeugtem Audio. Spielen Sie einen Block im Manager ab, um eine Aufnahme zu prüfen; Aufn… an einem Block nimmt nur diesen neu auf.",
+ "Every take was trimmed to your speech and filed against its passage — recordings outrank generated audio automatically. Play any passage in the manager to check a take; Rec… on a passage re-records just that one.": "Jede Aufnahme wurde auf Ihre Sprache gekürzt und ihrem Block zugeordnet — Aufnahmen haben automatisch Vorrang vor erzeugtem Audio. Spielen Sie einen Block im Manager ab, um eine Aufnahme zu prüfen; Aufn… an einem Block nimmt nur diesen neu auf.",
  "Every {n} min of reading · keeps your eyes fresh.": "Alle {n} Min. Lesen · hält Ihre Augen frisch.",
  "Everything Tachyread stores lives in this browser, on this device.": "Alles, was Tachyread speichert, befindet sich in diesem Browser auf diesem Gerät.",
  "Everything in the window is prepared.": "Alles im Fenster ist vorbereitet.",
@@ -1458,7 +1451,9 @@
  "Fill blanks": "Lücken füllen",
  "Fill dynamic queues": "Dynamische Warteschlangen füllen",
  "Fill from linked document": "Aus verknüpftem Dokument füllen",
+ "Fill gaps in all ({n})": "Lücken in allen füllen ({n})",
  "Fill gaps with Kokoro": "Lücken mit Kokoro füllen",
+ "Fill gaps": "Lücken füllen",
  "Fill missing content types": "Fehlende Inhaltsarten ergänzen",
  "Fill missing descriptions / synopses": "Fehlende Beschreibungen / Inhaltsangaben ergänzen",
  "Fill missing genre / subgenre": "Fehlendes Genre / Subgenre ergänzen",
@@ -1469,6 +1464,7 @@
  "Filter books…": "Bücher filtern…",
  "Filter by Trackyread link": "Nach Trackyread-Verknüpfung filtern",
  "Filter by content type": "Nach Inhaltsart filtern",
+ "Filter by coverage, size, length, voice, folder or date": "Nach Abdeckung, Größe, Länge, Stimme, Ordner oder Datum filtern",
  "Filter by device": "Nach Gerät filtern",
  "Filter by file link": "Nach Dateiverknüpfung filtern",
  "Filter by genre": "Nach Genre filtern",
@@ -1636,7 +1632,7 @@
  "From the book’s printed index": "Aus dem gedruckten Register des Buches",
  "From the cast list (Dramatis Personae)": "Aus der Figurenliste (Dramatis Personae)",
  "From the document: {fields} — review, then Save.": "Aus dem Dokument: {fields} — prüfen, dann Speichern.",
- "From the speech recogniser: words of this chunk said so far": "Von der Spracherkennung: bisher gesprochene Wörter dieses Blocks",
+ "From the speech recogniser: words of this passage said so far": "Von der Spracherkennung: bisher gesprochene Wörter dieses Blocks",
  "From word": "Ab Wort",
  "From {url}": "Von {url}",
  "Front camera on phones & tablets": "Frontkamera auf Telefonen & Tablets",
@@ -1651,18 +1647,12 @@
  "Full-screen reading fills the screen with just the Lines pane (desktop ⛶ or menu) or the Source pane (⛶🗐), hiding all chrome. On phones the reading area fills edge to edge. Esc or the small ⛶ overlay exits.": "Vollbild-Lesen füllt den Bildschirm nur mit dem Bereich Zeilen (Desktop ⛶ oder Menü) oder dem Bereich Quelle (⛶🗐) und blendet alle Bedienelemente aus. Auf Telefonen füllt der Lesebereich den Bildschirm randlos. Esc oder das kleine ⛶-Overlay beendet ihn.",
  "Full-screen the current view — hides all menus and controls (tap the small ⛶ overlay to exit)": "Aktuelle Ansicht im Vollbild — blendet alle Menüs und Steuerelemente aus (zum Beenden auf das kleine ⛶ tippen)",
  "Full-screen the current view": "Aktuelle Ansicht im Vollbild",
- "Fully generated — {n} chunk|Fully generated — {n} chunks": {
-  "one": "Vollständig erzeugt — {n} Block",
-  "other": "Vollständig erzeugt — {n} Blöcke"
- },
- "Fully recorded — {n} chunk|Fully recorded — {n} chunks": {
-  "one": "Vollständig aufgenommen — {n} Block",
-  "other": "Vollständig aufgenommen — {n} Blöcke"
+ "Fully narrated — {n} passage|Fully narrated — {n} passages": {
+  "one": "Vollständig vertont — {n} Passage",
+  "other": "Vollständig vertont — {n} Passagen"
  },
  "Fuzzy content fingerprint (5-word shingles) — survives edition changes and re-split chapters": "Unscharfer Inhalts-Fingerabdruck (5-Wort-Shingles) — übersteht Auflagenwechsel und neu aufgeteilte Kapitel",
  "GOAL": "ZIEL",
- "Gaps · all ({n})": "Lücken · alle ({n})",
- "Gaps": "Lücken",
  "Gathering audiobook clips…": "Hörbuch-Clips werden gesammelt…",
  "Gaze (held, head still)": "Blick (gehalten, Kopf still)",
  "Gaze far left (held)": "Blick ganz nach links (gehalten)",
@@ -1689,15 +1679,16 @@
  "Generate Proper Names — review": "Eigennamen erzeugen — prüfen",
  "Generate a stylised cover for {n} book(s) in view without one — no API": "Ein stilisiertes Cover für {n} angezeigte(s) Buch/Bücher ohne Cover erzeugen — ohne API",
  "Generate a stylised cover from the book's own details — no API needed": "Ein stilisiertes Cover aus den Angaben des Buchs erzeugen — keine API nötig",
+ "Generate everything again": "Alles neu erzeugen",
  "Generate gaps": "Lücken erzeugen",
  "Generate narration": "Vertonung erzeugen",
  "Generate the table of contents (wizard)": "Inhaltsverzeichnis erzeugen (Assistent)",
- "Generate this chunk": "Diesen Block erzeugen",
- "Generate {n} chunk (~{words} words) with {voice} (replacing other-voice renders).|Generate {n} chunks (~{words} words) with {voice} (replacing other-voice renders).": {
+ "Generate this passage": "Diesen Block erzeugen",
+ "Generate {n} passage (~{words} words) with {voice} (replacing other-voice renders).|Generate {n} passages (~{words} words) with {voice} (replacing other-voice renders).": {
   "one": "{n} Block (~{words} Wörter) mit {voice} erzeugen (ersetzt Erzeugungen anderer Stimmen).",
   "other": "{n} Blöcke (~{words} Wörter) mit {voice} erzeugen (ersetzt Erzeugungen anderer Stimmen)."
  },
- "Generate {n} chunk (~{words} words) with {voice}.|Generate {n} chunks (~{words} words) with {voice}.": {
+ "Generate {n} passage (~{words} words) with {voice}.|Generate {n} passages (~{words} words) with {voice}.": {
   "one": "{n} Block (~{words} Wörter) mit {voice} erzeugen.",
   "other": "{n} Blöcke (~{words} Wörter) mit {voice} erzeugen."
  },
@@ -1836,6 +1827,7 @@
  "Hide Fast Reader pane": "Schnellleser-Bereich ausblenden",
  "Hide menu & tabs — more room for text": "Menü & Tabs ausblenden — mehr Platz für Text",
  "Hide menu and tabs": "Menü und Tabs ausblenden",
+ "Hide the passages already recorded in your own voice — what is left is what Follow my voice did not keep, or you have not read aloud yet": "Die Passagen ausblenden, die schon in deiner eigenen Stimme aufgenommen sind — übrig bleibt, was „Meiner Stimme folgen“ nicht behalten hat oder was du noch nicht laut gelesen hast",
  "Hide": "Ausblenden",
  "High contrast": "Hoher Kontrast",
  "High volume, broad, keeps turning pages.": "Hohes Pensum, breit, blättert immer weiter.",
@@ -2074,7 +2066,7 @@
  "Kokoro here: {x}× real-time on {dev} — fine for rendering ahead": "Kokoro hier: {x}× Echtzeit auf {dev} — gut zum Vorausberechnen",
  "Kokoro here: {x}× real-time on {dev} — slower than playback; let the sync machine render and pull here": "Kokoro hier: {x}× Echtzeit auf {dev} — langsamer als die Wiedergabe; den Sync-Rechner erzeugen lassen und hierher holen",
  "Kokoro here: {x}× real-time on {dev} — usable for rendering while charging": "Kokoro hier: {x}× Echtzeit auf {dev} — brauchbar zum Erzeugen beim Laden",
- "Kokoro voices (Audiobook Command Centre → Voice → “Offline (Kokoro)”): a higher-quality on-device voice for narration. The model (~90 MB) downloads once from Hugging Face and the browser keeps it; everything is generated on this device. With the offline voice on, Audio Settings → “Fill gaps with Kokoro” narrates chunks you haven’t pre-generated as you reach them and saves them (on a slow device you may hear a short pause between chunks the first time).": "Kokoro-Stimmen (Hörbuch-Kommandozentrale → Stimme → „Offline (Kokoro)“): eine hochwertigere Stimme auf dem Gerät für die Vertonung. Das Modell (~90 MB) wird einmalig von Hugging Face heruntergeladen und vom Browser behalten; alles wird auf diesem Gerät erzeugt. Mit eingeschalteter Offline-Stimme vertont Audioeinstellungen → „Lücken mit Kokoro füllen“ noch nicht vorab erzeugte Blöcke, sobald Sie sie erreichen, und speichert sie (auf einem langsamen Gerät hören Sie beim ersten Mal eventuell eine kurze Pause zwischen den Blöcken).",
+ "Kokoro voices (Audiobook Command Centre → Voice → “Offline (Kokoro)”): a higher-quality on-device voice for narration. The model (~90 MB) downloads once from Hugging Face and the browser keeps it; everything is generated on this device. With the offline voice on, Audio Settings → “Fill gaps with Kokoro” narrates passages you haven’t pre-generated as you reach them and saves them (on a slow device you may hear a short pause between passages the first time).": "Kokoro-Stimmen (Hörbuch-Kommandozentrale → Stimme → „Offline (Kokoro)“): eine hochwertigere Stimme auf dem Gerät für die Vertonung. Das Modell (~90 MB) wird einmalig von Hugging Face heruntergeladen und vom Browser behalten; alles wird auf diesem Gerät erzeugt. Mit eingeschalteter Offline-Stimme vertont Audioeinstellungen → „Lücken mit Kokoro füllen“ noch nicht vorab erzeugte Blöcke, sobald Sie sie erreichen, und speichert sie (auf einem langsamen Gerät hören Sie beim ersten Mal eventuell eine kurze Pause zwischen den Blöcken).",
  "Language of the documents you read — drives OCR, dictation & read-along speech recognition, and TTS voice matching.": "Sprache der Dokumente, die Sie lesen — steuert OCR, Diktat & Spracherkennung beim Mitlesen sowie die Auswahl der TTS-Stimme.",
  "Language": "Sprache",
  "Languages": "Sprachen",
@@ -2291,7 +2283,7 @@
  "Make this the sync machine": "Dieses Gerät zum Sync-Rechner machen",
  "Make this the top clip of its kind": "Zum obersten Clip seiner Art machen",
  "Man": "Mann",
- "Manage the clips for this chunk": "Die Clips dieses Blocks verwalten",
+ "Manage the clips for this passage": "Die Clips dieses Blocks verwalten",
  "Manually: arrow keys step words (←→) and lines (↑↓); Ctrl+↑↓ hops paragraphs; PgUp/PgDn pages by a screenful. After a page jump, the line that was at the edge is highlighted for ten seconds so you don’t lose your place.": "Manuell: Pfeiltasten gehen wortweise (←→) und zeilenweise (↑↓); Ctrl+↑↓ springt absatzweise; PgUp/PgDn blättern um eine Bildschirmhöhe. Nach einem Seitensprung wird die Zeile, die am Rand war, zehn Sekunden lang hervorgehoben, damit Sie Ihre Stelle nicht verlieren.",
  "Map scroll up / down to holding a gesture for longer than a threshold: once the hold crosses it, the Lines pane scrolls steadily until you let go. A gesture used here is owned by hold-to-scroll — its one-shot command mapping above won’t fire (the profile check flags it).": "Ordnen Sie Aufwärts-/Abwärtsscrollen dem Halten einer Geste über eine Schwelle hinaus zu: Sobald das Halten sie überschreitet, scrollt der Bereich Zeilen gleichmäßig, bis Sie loslassen. Eine hier verwendete Geste gehört Halten zum Scrollen — ihre Einzelbefehl-Zuordnung oben löst nicht aus (die Profilprüfung weist darauf hin).",
  "Map the Scroll up/down a tick commands to any voice, gesture, clap or eye/face gesture in Biometric Controls for hands-free scrolling.": "Ordnen Sie die Befehle „Einen Schritt nach oben/unten scrollen“ beliebigen Sprach-, Gesten-, Klatsch- oder Augen-/Gesichtsgesten in der biometrischen Steuerung zu, um freihändig zu scrollen.",
@@ -2319,9 +2311,10 @@
  "Master cover (shown on tiles)": "Haupt-Cover (auf Kacheln angezeigt)",
  "Master volume for the typing sound effects": "Gesamtlautstärke der Tipp-Soundeffekte",
  "Match current tab": "Wie aktueller Tab",
+ "Match the selected voice": "An die gewählte Stimme angleichen",
  "Match this voice": "Diese Stimme angleichen",
  "Match to text": "Mit Text abgleichen",
- "Match · all": "Angleichen · alle",
+ "Match voice in all": "Stimme in allen angleichen",
  "Match — click for context": "Treffer — klicken für Kontext",
  "Match": "Treffer",
  "Matched words needed per word the text moves — higher stops one right word carrying it through a sentence": "Benötigte übereinstimmende Wörter pro Wort, das der Text vorrückt — höher verhindert, dass ein richtiges Wort ihn durch einen ganzen Satz trägt",
@@ -2371,8 +2364,11 @@
  "Mono": "Mono",
  "Monospace": "Nichtproportional",
  "More accurate (~80 MB)": "Genauer (~80 MB)",
+ "More actions for “{book}”": "Weitere Aktionen für „{book}“",
+ "More actions": "Weitere Aktionen",
  "More apps by this maker —": "Weitere Apps dieses Entwicklers —",
  "More controls pages": "Weitere Steuerungsseiten",
+ "More filters": "Weitere Filter",
  "More page padding": "Mehr Seitenrand",
  "More settings": "Weitere Einstellungen",
  "More": "Mehr",
@@ -2386,7 +2382,7 @@
  "Mouth to the right": "Mund nach rechts",
  "Mouth “O” (funnel)": "Mund „O“ (Trichter)",
  "Move down": "Nach unten",
- "Move on without saving audio for this chunk (S)": "Weiter, ohne Audio für diesen Block zu speichern (S)",
+ "Move on without saving audio for this passage (S)": "Weiter, ohne Audio für diesen Block zu speichern (S)",
  "Move this card (drag, or use the arrow keys)": "Diese Karte verschieben (ziehen oder Pfeiltasten)",
  "Move this queue left": "Diese Warteschlange nach links",
  "Move this queue right": "Diese Warteschlange nach rechts",
@@ -2409,7 +2405,7 @@
  "Name of the merged queue": "Name der zusammengeführten Warteschlange",
  "Name the new crosshair:": "Name für das neue Fadenkreuz:",
  "Name": "Name",
- "Narrate it yourself in one sitting: read chunk after chunk, pause to advance — each take is trimmed, cleaned and filed automatically": "Selbst in einem Durchgang einsprechen: Block für Block lesen, pausieren zum Weitergehen — jede Aufnahme wird automatisch gekürzt, bereinigt und abgelegt",
+ "Narrate it yourself in one sitting: read passage after passage, pause to advance — each take is trimmed, cleaned and filed automatically": "Selbst in einem Durchgang einsprechen: Block für Block lesen, pausieren zum Weitergehen — jede Aufnahme wird automatisch gekürzt, bereinigt und abgelegt",
  "Narrate the section title with the current voice": "Den Abschnittstitel mit der aktuellen Stimme vertonen",
  "Narrate": "Vertonen",
  "Narrated the title “{title}”.": "Titel „{title}“ vertont.",
@@ -2427,7 +2423,7 @@
  "Needs a Chromium browser (Chrome, Edge, Brave)": "Benötigt einen Chromium-Browser (Chrome, Edge, Brave)",
  "Needs a Chromium browser.": "Benötigt einen Chromium-Browser.",
  "Neighbourhood": "Umgebung",
- "Neighbouring chunks to show": "Anzuzeigende Nachbarabschnitte",
+ "Neighbouring passages to show": "Anzuzeigende Nachbarabschnitte",
  "Neon": "Neon",
  "Net WPM and accuracy over runs": "Netto-WPM und Genauigkeit über die Läufe",
  "Net WPM counts words over active (recording) time, pauses included — the honest output rate. Recognition uses your browser’s Web Speech API — in Chrome and Edge the audio is sent to the browser maker’s servers to transcribe; this app itself uploads nothing.": "Netto-WPM zählt Wörter über die aktive (Aufnahme-)Zeit, Pausen eingeschlossen — die ehrliche Ausgaberate. Die Erkennung nutzt die Web Speech API Ihres Browsers — in Chrome und Edge wird das Audio zur Transkription an die Server des Browserherstellers gesendet; diese App selbst lädt nichts hoch.",
@@ -2464,7 +2460,6 @@
  "New-tab defaults": "Standards für neue Tabs",
  "Next EPUB section": "Nächster EPUB-Abschnitt",
  "Next PDF page": "Nächste PDF-Seite",
- "Next chunk": "Nächster Block",
  "Next grab in a moment · page {page}/{total}": "Nächste Erfassung gleich · Seite {page}/{total}",
  "Next grabbed page": "Nächste erfasste Seite",
  "Next line (Down)": "Nächste Zeile (Unten)",
@@ -2494,7 +2489,6 @@
  "No audio yet": "Noch kein Audio",
  "No backspace": "Keine Rücktaste",
  "No book groups yet — group edition files under Library → Book Groups, then link each group to its tracker book here.": "Noch keine Buchgruppen — gruppieren Sie Ausgabe-Dateien unter Bibliothek → Buchgruppen und verknüpfen Sie dann hier jede Gruppe mit ihrem Tracker-Buch.",
- "No book has any narration yet. Tick “No narration yet” to list your books and pick one.": "Noch kein Buch hat eine Vertonung. Haken Sie „Noch keine Vertonung“ an, um Ihre Bücher aufzulisten und eines zu wählen.",
  "No book matches these filters.": "Kein Buch passt zu diesen Filtern.",
  "No book open here. Pick one in 📚 Library — any book, whether or not it is open in a reading tab.": "Hier ist kein Buch geöffnet. Wählen Sie eines in 📚 Bibliothek — jedes Buch, ob es in einem Lese-Tab offen ist oder nicht.",
  "No books match these filters.": "Keine Bücher entsprechen diesen Filtern.",
@@ -2558,7 +2552,6 @@
  "No microphone found.": "Kein Mikrofon gefunden.",
  "No microphone: {error}": "Kein Mikrofon: {error}",
  "No multi-book series in your tracker yet — set the Series field (and #) on books to group them here.": "Noch keine mehrbändigen Reihen in Ihrem Tracker — setzen Sie das Feld Reihe (und #) bei Büchern, um sie hier zu gruppieren.",
- "No narration yet ({n})": "Noch keine Vertonung ({n})",
  "No new rare words found in this document.": "In diesem Dokument wurden keine neuen seltenen Wörter gefunden.",
  "No notes match. Document notes come from the reader (Reader → Notes & Annotations); book, AI and shared notes live on your tracker books.": "Keine passenden Notizen. Dokumentnotizen stammen aus dem Leser (Lesen → Notizen & Anmerkungen); Buch-, KI- und geteilte Notizen liegen bei Ihren Tracker-Büchern.",
  "No notes section was auto-found — you can still select the region by hand.": "Kein Anmerkungsabschnitt automatisch gefunden — Sie können den Bereich trotzdem von Hand wählen.",
@@ -2665,7 +2658,7 @@
  "Nothing is uploaded. It takes a while: roughly as long as the audio itself on a typical laptop with the fast model.": "Nichts wird hochgeladen. Es dauert eine Weile: auf einem typischen Laptop mit dem schnellen Modell etwa so lange wie das Audio selbst.",
  "Nothing leaves your device.": "Nichts verlässt Ihr Gerät.",
  "Nothing left to play here — get the latest.": "Hier gibt es nichts mehr abzuspielen — holen Sie Neues.",
- "Nothing matches that — no chunks to (re)generate.": "Nichts passt — keine Blöcke zum (Neu-)Erzeugen.",
+ "Nothing matches that — no passages to (re)generate.": "Nichts passt — keine Blöcke zum (Neu-)Erzeugen.",
  "Nothing matches the current filters.": "Nichts passt zu den aktuellen Filtern.",
  "Nothing new found in the document’s front matter.": "In der Titelei des Dokuments nichts Neues gefunden.",
  "Nothing on the preview to ignore yet.": "Noch nichts in der Vorschau zum Ignorieren.",
@@ -2680,11 +2673,11 @@
   "one": "Nichts zu komprimieren — {n} Clip ist bereits kompakt.",
   "other": "Nichts zu komprimieren — {n} Clips sind bereits kompakt."
  },
- "Nothing to do for “{book}” — that pass matches no chunks.": "Nichts zu tun für „{book}“ — dieser Durchgang trifft keine Blöcke.",
+ "Nothing to do for “{book}” — that pass matches no passages.": "Nichts zu tun für „{book}“ — dieser Durchgang trifft keine Blöcke.",
  "Nothing to export yet.": "Noch nichts zu exportieren.",
  "Nothing to play on this device yet.": "Auf diesem Gerät gibt es noch nichts abzuspielen.",
  "Nothing to queue — every book already matches that pass or is waiting for it.": "Nichts einzureihen — jedes Buch passt schon zu diesem Durchgang oder wartet darauf.",
- "Nothing to read — every chunk already has audio.": "Nichts zu lesen — jeder Block hat schon Audio.",
+ "Nothing to read — every passage already has audio.": "Nichts zu lesen — jeder Block hat schon Audio.",
  "Nothing to recognize.": "Nichts zu erkennen.",
  "Nothing was left open.": "Nichts blieb geöffnet.",
  "Nothing — just a space": "Nichts — nur ein Leerzeichen",
@@ -2747,7 +2740,7 @@
  "One BIOMETRIC button in the controls bar unifies it all: its popup toggles voice/clap commands, camera watching (attention & doze) and hand gestures, and links to the full Biometric Controls page and the live feed. While any source is active, a single status-bar badge (📷 🖐 🎤) shows what’s running and opens the feed.": "Eine BIOMETRIE-Schaltfläche in der Steuerleiste vereint alles: Ihr Popup schaltet Sprach-/Klatschbefehle, Kamerabeobachtung (Aufmerksamkeit & Einnicken) und Handgesten um und verlinkt auf die vollständige Seite Biometrische Steuerung und den Live-Feed. Solange eine Quelle aktiv ist, zeigt ein einzelnes Statusleisten-Abzeichen (📷 🖐 🎤), was läuft, und öffnet den Feed.",
  "One audiobook file (AAC, 96 kbps) with a chapter at every track — what audiobook apps and Apple Books expect. Encoded on this device.": "Eine Hörbuchdatei (AAC, 96 kbps) mit einem Kapitel an jedem Track — was Hörbuch-Apps und Apple Books erwarten. Auf diesem Gerät kodiert.",
  "One compact record per reading-aloud session: words advanced, how exactly they were read, average voice scores and a per-minute trend (no audio, no transcripts).": "Ein kompakter Eintrag pro Vorlesesitzung: vorgerückte Wörter, wie genau sie gelesen wurden, durchschnittliche Stimmwerte und ein Verlauf pro Minute (kein Audio, keine Transkripte).",
- "One continuous recording session: the chunk to read is shown big, you read it, pause, and it advances by itself — each take is trimmed to your speech, long mid-take gaps are shortened, and the clip is filed against its chunk. Space also advances, R redoes a fumbled chunk, S skips it, B takes a break (break audio is discarded).": "Eine durchgehende Aufnahmesitzung: Der zu lesende Block wird groß angezeigt, Sie lesen ihn, pausieren, und es geht von selbst weiter — jede Aufnahme wird auf Ihre Sprache gekürzt, lange Pausen werden verkürzt und der Clip wird seinem Block zugeordnet. Die Leertaste geht ebenfalls weiter, R wiederholt einen verpatzten Block, S überspringt ihn, B macht eine Pause (Pausen-Audio wird verworfen).",
+ "One continuous recording session: the passage to read is shown big, you read it, pause, and it advances by itself — each take is trimmed to your speech, long mid-take gaps are shortened, and the clip is filed against its passage. Space also advances, R redoes a fumbled passage, S skips it, B takes a break (break audio is discarded).": "Eine durchgehende Aufnahmesitzung: Der zu lesende Block wird groß angezeigt, Sie lesen ihn, pausieren, und es geht von selbst weiter — jede Aufnahme wird auf Ihre Sprache gekürzt, lange Pausen werden verkürzt und der Clip wird seinem Block zugeordnet. Die Leertaste geht ebenfalls weiter, R wiederholt einen verpatzten Block, S überspringt ihn, B macht eine Pause (Pausen-Audio wird verworfen).",
  "One cycle = how long the current display line (the visual line under your eye, not the file line) would take at your auto pace — WPM, speed unit and word multipliers included — even when auto play is off. The preview above uses a 3s stand-in.": "Ein Zyklus = wie lange die aktuelle Anzeigezeile (die sichtbare Zeile unter Ihrem Auge, nicht die Dateizeile) bei Ihrem Auto-Tempo dauern würde — inklusive WPM, Geschwindigkeitseinheit und Wortmultiplikatoren — auch wenn die automatische Wiedergabe aus ist. Die Vorschau oben verwendet einen Platzhalter von 3 s.",
  "One emoji or character each.": "Je ein Emoji oder Zeichen.",
  "One entry per line — edit the split below (add or remove line breaks until each contents entry is on its own line). A trailing page number after each title is read automatically.": "Ein Eintrag pro Zeile — die Aufteilung unten bearbeiten (Zeilenumbrüche hinzufügen oder entfernen, bis jeder Inhaltseintrag in einer eigenen Zeile steht). Eine Seitenzahl nach jedem Titel wird automatisch erkannt.",
@@ -2767,11 +2760,12 @@
  "One-file .m4b isn’t offered here: this browser can’t encode AAC (Chrome on Windows/Linux). Chrome on Android/macOS or Edge can; separate tracks work everywhere.": "Eine .m4b-Einzeldatei wird hier nicht angeboten: Dieser Browser kann kein AAC kodieren (Chrome unter Windows/Linux). Chrome unter Android/macOS oder Edge kann es; einzelne Tracks funktionieren überall.",
  "Online catalogs (OPDS)": "Online-Kataloge (OPDS)",
  "Only Tachyread’s own data goes: the other apps on this site keep theirs.": "Nur Tachyreads eigene Daten werden gelöscht: Die anderen Apps auf dieser Website behalten ihre.",
- "Only chunks whose current audio uses a different voice": "Nur Blöcke, deren aktuelles Audio eine andere Stimme nutzt",
- "Only chunks without audio yet ({n} of {total})": "Nur Blöcke ohne Audio ({n} von {total})",
  "Only correct glyphs the engine is less sure about than this": "Nur Glyphen korrigieren, bei denen die Engine unsicherer ist als dieser Wert",
  "Only files not already opened or tracked (showing those too)": "Nur Dateien, die noch nicht geöffnet oder erfasst sind (diese werden auch angezeigt)",
  "Only files not already opened or tracked": "Nur Dateien, die noch nicht geöffnet oder erfasst sind",
+ "Only passages not in my voice yet ({n})": "Nur Passagen, die noch nicht in meiner Stimme sind ({n})",
+ "Only passages whose current audio uses a different voice": "Nur Blöcke, deren aktuelles Audio eine andere Stimme nutzt",
+ "Only passages without audio yet ({n} of {total})": "Nur Blöcke ohne Audio ({n} von {total})",
  "Only show this many words past the one you're typing — trains reading ahead while you type (all → 3 → 2 → 1 → current only)": "Nur so viele Wörter nach dem aktuellen zeigen — trainiert das Vorauslesen beim Tippen (alle → 3 → 2 → 1 → nur aktuelles)",
  "Only {n} entry found — if this book’s contents are squashed onto one line, click ✂ One line? Split manually and break them apart yourself.|Only {n} entries found — if this book’s contents are squashed onto one line, click ✂ One line? Split manually and break them apart yourself.": {
   "one": "Nur {n} Eintrag gefunden — wenn das Inhaltsverzeichnis dieses Buches in eine Zeile gequetscht ist, klicken Sie auf ✂ Nur eine Zeile? Manuell aufteilen und trennen Sie die Einträge selbst.",
@@ -2815,6 +2809,7 @@
  "Open in a tab": "In einem Tab öffnen",
  "Open in reader": "Im Reader öffnen",
  "Open in the Library": "In der Bibliothek öffnen",
+ "Open in the reader": "Im Leser öffnen",
  "Open it": "Öffnen",
  "Open next in “{queue}”: {title}": "Nächstes in „{queue}“ öffnen: {title}",
  "Open now": "Jetzt öffnen",
@@ -2829,10 +2824,9 @@
  "Open the jaw a finger-width and finish every word ending.": "Den Kiefer einen Finger breit öffnen und jede Wortendung aussprechen.",
  "Open the library with this saved view": "Bibliothek mit dieser gespeicherten Ansicht öffnen",
  "Open the page in your browser, select all ({selectAll}) and copy ({copy}), then paste below. Pasting the page’s HTML source works too and keeps the original layout in the Source view.": "Öffnen Sie die Seite in Ihrem Browser, alles markieren ({selectAll}) und kopieren ({copy}), dann unten einfügen. Das Einfügen des HTML-Quelltexts der Seite funktioniert auch und behält das Originallayout in der Quellansicht.",
+ "Open this book here: passage by passage, your own recordings, section music and export": "Dieses Buch hier öffnen: Passage für Passage, deine eigenen Aufnahmen, Abschnittsmusik und Export",
  "Open this book in Trackyread": "Dieses Buch in Trackyread öffnen",
- "Open this book in a reading tab": "Dieses Buch in einem Lese-Tab öffnen",
- "Open this book’s chunk-by-chunk editor": "Den Block-für-Block-Editor dieses Buches öffnen",
- "Open this book’s chunk-by-chunk editor: per-chunk clips, your own recordings, section music and export": "Den Block-für-Block-Editor dieses Buches öffnen: Clips pro Block, eigene Aufnahmen, Abschnittsmusik und Export",
+ "Open this book’s passage-by-passage editor": "Den Block-für-Block-Editor dieses Buches öffnen",
  "Open this document and show its matches": "Dieses Dokument öffnen und seine Treffer anzeigen",
  "Open this document in the reader — uses the copy saved on this device (or focuses it if it's already open)": "Dieses Dokument im Leser öffnen — verwendet die auf diesem Gerät gespeicherte Kopie (oder holt es nach vorn, wenn es schon offen ist)",
  "Open this document in the reader": "Dieses Dokument im Leser öffnen",
@@ -2969,7 +2963,13 @@
  "Pass mark: minimum net WPM to move on (0 = none) — a set below it has to be redone": "Bestehensgrenze: Mindest-Netto-WPM zum Weitergehen (0 = keine) — eine Serie darunter muss wiederholt werden",
  "Pass mark: minimum net WPM": "Bestehensgrenze: Mindest-Netto-WPM",
  "Pass": "Durchgang",
+ "Passage count unknown until this book is queued or opened": "Anzahl der Blöcke unbekannt, bis dieses Buch eingereiht oder geöffnet wird",
+ "Passage {lines}": "Block {lines}",
+ "Passage {n} / {total}": "Block {n} / {total}",
  "Passage": "Passage",
+ "Passage-by-passage editor for “{book}”": "Block-für-Block-Editor für „{book}“",
+ "Passages you haven't pre-generated are narrated with a Kokoro voice as you reach them (the next one is prepared while the current one plays) and saved, so they're ready next time. Needs a reasonably fast device; the ~90 MB model downloads once.": "Nicht vorab erzeugte Blöcke werden mit einer Kokoro-Stimme vertont, sobald Sie sie erreichen (der nächste wird vorbereitet, während der aktuelle läuft) und gespeichert, damit sie beim nächsten Mal bereit sind. Braucht ein recht schnelles Gerät; das ~90-MB-Modell wird einmal geladen.",
+ "Passages": "Blöcke",
  "Past 7 days: {words} words over {n} day|Past 7 days: {words} words over {n} days": {
   "one": "Letzte 7 Tage: {words} Wörter an {n} Tag",
   "other": "Letzte 7 Tage: {words} Wörter an {n} Tagen"
@@ -3089,7 +3089,6 @@
  "Previous / next word": "Vorheriges / nächstes Wort",
  "Previous EPUB section": "Vorheriger EPUB-Abschnitt",
  "Previous PDF page": "Vorherige PDF-Seite",
- "Previous chunk": "Vorheriger Block",
  "Previous grabbed page": "Vorherige erfasste Seite",
  "Previous line (Up)": "Vorherige Zeile (Oben)",
  "Previous line (↑)": "Vorherige Zeile (↑)",
@@ -3162,23 +3161,21 @@
  "Question for the agent": "Frage an den Agenten",
  "Queue (new)": "Warteschlange (neu)",
  "Queue (on deck): shows total words, ≈sentences and ≈lines plus per-book time and projected finish dates. Quickly enqueue recently-read and currently-open files, or Queue-all at once.": "Warteschlange (Als Nächstes): zeigt Gesamtwörter, ≈Sätze und ≈Zeilen sowie Zeit pro Buch und voraussichtliche Fertigstellungsdaten. Reihen Sie zuletzt gelesene und aktuell geöffnete Dateien schnell ein oder alle auf einmal.",
- "Queue a fresh render for every non-recorded chunk": "Eine neue Erzeugung für jeden nicht aufgenommenen Block einreihen",
- "Queue a fresh render of every chunk that is not one of your recordings": "Eine neue Erzeugung jedes Blocks einreihen, der keine Ihrer Aufnahmen ist",
- "Queue a gaps pass for every book in the table below — any book, open or not": "Einen Lückendurchgang für jedes Buch in der Tabelle unten einreihen — jedes Buch, offen oder nicht",
+ "Queue a fresh render for every non-recorded passage": "Eine neue Erzeugung für jeden nicht aufgenommenen Block einreihen",
  "Queue a voice-match pass for every narrated book in the table below": "Einen Stimmangleichungsdurchgang für jedes vertonte Buch in der Tabelle unten einreihen",
  "Queue add": "Zur Warteschlange hinzufügen",
- "Queue every chunk that has no audio yet": "Jeden Block ohne Audio einreihen",
+ "Queue every passage that has no audio yet": "Jeden Block ohne Audio einreihen",
  "Queue finished — nothing more to listen to on this device.": "Warteschlange beendet — auf diesem Gerät gibt es nichts mehr zu hören.",
  "Queue it": "Einreihen",
  "Queue move": "Warteschlange wechseln",
  "Queue name, e.g. AI lore": "Name der Warteschlange, z. B. KI-Wissen",
  "Queue name": "Name der Warteschlange",
- "Queue only chunks whose current audio uses a different voice": "Nur Blöcke einreihen, deren aktuelles Audio eine andere Stimme nutzt",
- "Queue only the chunks whose audio uses a different voice from the one selected": "Nur die Blöcke einreihen, deren Audio eine andere als die gewählte Stimme nutzt",
+ "Queue only passages whose current audio uses a different voice": "Nur Blöcke einreihen, deren aktuelles Audio eine andere Stimme nutzt",
  "Queue order": "Reihenfolge der Warteschlange",
+ "Queue the passages with no audio yet, for every book below that already has some narration": "Die Passagen ohne Audio einreihen, für jedes Buch unten, das schon etwas Vertonung hat",
  "Queue the whole book for narration": "Das ganze Buch zur Vertonung einreihen",
  "Queue this pass again — re-planned against what the book has now": "Diesen Durchgang erneut einreihen — neu geplant nach dem aktuellen Stand des Buches",
- "Queue {n} chunk|Queue {n} chunks": {
+ "Queue {n} passage|Queue {n} passages": {
   "one": "{n} Block einreihen",
   "other": "{n} Blöcke einreihen"
  },
@@ -3195,7 +3192,7 @@
   "one": "Stimmangleichung für {n} Buch eingereiht ({voice}).",
   "other": "Stimmangleichung für {n} Bücher eingereiht ({voice})."
  },
- "Queued {n} chunk of “{book}” ({voice}).|Queued {n} chunks of “{book}” ({voice}).": {
+ "Queued {n} passage of “{book}” ({voice}).|Queued {n} passages of “{book}” ({voice}).": {
   "one": "{n} Block von „{book}“ eingereiht ({voice}).",
   "other": "{n} Blöcke von „{book}“ eingereiht ({voice})."
  },
@@ -3275,11 +3272,11 @@
  "Read-aloud voice + how much of this book is pre-generated as an audiobook. Pre-generate more in Listen → Audiobook Manager for lock-screen playback (ungenerated parts use the light native voice).": "Vorlesestimme + wie viel dieses Buches vorab als Hörbuch erzeugt ist. Unter Anhören → Hörbuch-Manager mehr vorab erzeugen für die Wiedergabe auf dem Sperrbildschirm (nicht erzeugte Teile nutzen die leichte native Stimme).",
  "Read-next list ({n})": "Als-Nächstes-lesen-Liste ({n})",
  "Read-next list": "Als-Nächstes-lesen-Liste",
- "Read-through: {n} chunk recorded, {skipped} skipped.|Read-through: {n} chunks recorded, {skipped} skipped.": {
+ "Read-through: {n} passage recorded, {skipped} skipped.|Read-through: {n} passages recorded, {skipped} skipped.": {
   "one": "Durchlesen: {n} Block aufgenommen, {skipped} übersprungen.",
   "other": "Durchlesen: {n} Blöcke aufgenommen, {skipped} übersprungen."
  },
- "Read-through: {n} chunk recorded.|Read-through: {n} chunks recorded.": {
+ "Read-through: {n} passage recorded.|Read-through: {n} passages recorded.": {
   "one": "Durchlesen: {n} Block aufgenommen.",
   "other": "Durchlesen: {n} Blöcke aufgenommen."
  },
@@ -3410,11 +3407,11 @@
  "Record / import a clip…": "Clip aufnehmen / importieren…",
  "Record / import…": "Aufnehmen / importieren…",
  "Record again": "Erneut aufnehmen",
- "Record clip — chunk {lines}": "Clip aufnehmen — Block {lines}",
+ "Record clip — passage {lines}": "Clip aufnehmen — Block {lines}",
  "Record or import a spoken title": "Einen gesprochenen Titel aufnehmen oder importieren",
  "Record this…": "Dies aufnehmen…",
  "Record what you say and use it as the phrase": "Aufnehmen, was Sie sagen, und als Phrase verwenden",
- "Record with your mic or import an audio file for this chunk": "Mit Ihrem Mikro aufnehmen oder eine Audiodatei für diesen Block importieren",
+ "Record with your mic or import an audio file for this passage": "Mit Ihrem Mikro aufnehmen oder eine Audiodatei für diesen Block importieren",
  "Record with your mic, or import an existing audio file (WAV / MP3 / M4A / WebM). You can trim it before saving.": "Mit Ihrem Mikro aufnehmen oder eine vorhandene Audiodatei importieren (WAV / MP3 / M4A / WebM). Sie können sie vor dem Speichern zuschneiden.",
  "Record": "Aufnehmen",
  "Recorded before scoring existed": "Aufgenommen, bevor es Wertungen gab",
@@ -3616,7 +3613,7 @@
  "Running hot — a touch more distance.": "Zu heiß — etwas mehr Abstand.",
  "Running selected actions…": "Ausgewählte Aktionen werden ausgeführt…",
  "Running smoothly — ~{fps} fps": "Läuft flüssig — ~{fps} fps",
- "Runs on-device — budget a few seconds per chunk. Existing clips are kept (a new one is added); recordings are never touched.": "Läuft auf dem Gerät — rechnen Sie mit einigen Sekunden pro Block. Vorhandene Clips bleiben (ein neuer kommt hinzu); Aufnahmen werden nie angetastet.",
+ "Runs on-device — budget a few seconds per passage. Existing clips are kept (a new one is added); recordings are never touched.": "Läuft auf dem Gerät — rechnen Sie mit einigen Sekunden pro Block. Vorhandene Clips bleiben (ein neuer kommt hinzu); Aufnahmen werden nie angetastet.",
  "Runs this session": "Läufe in dieser Sitzung",
  "Runs": "Läufe",
  "Rushed ({wpm} wpm) — audiobooks sit near 150.": "Gehetzt ({wpm} wpm) — Hörbücher liegen bei etwa 150.",
@@ -3652,13 +3649,13 @@
  "Save tab": "Tab speichern",
  "Save the current filters and sort as a named view you can re-apply (or pin to the dashboard)": "Aktuelle Filter und Sortierung als benannte Ansicht speichern, die Sie erneut anwenden (oder ans Dashboard anheften) können",
  "Save the current settings as a new profile": "Aktuelle Einstellungen als neues Profil speichern",
- "Save the finished narration as standalone tracks to copy onto your phone and play in any audiobook / podcast app. Chunks are grouped into sensible tracks — not one giant file, not thousands of tiny ones.": "Die fertige Vertonung als eigenständige Tracks speichern, um sie aufs Handy zu kopieren und in jeder Hörbuch- / Podcast-App abzuspielen. Blöcke werden zu sinnvollen Tracks gruppiert — keine riesige Datei, keine Tausende winziger.",
+ "Save the finished narration as standalone tracks to copy onto your phone and play in any audiobook / podcast app. Passages are grouped into sensible tracks — not one giant file, not thousands of tiny ones.": "Die fertige Vertonung als eigenständige Tracks speichern, um sie aufs Handy zu kopieren und in jeder Hörbuch- / Podcast-App abzuspielen. Blöcke werden zu sinnvollen Tracks gruppiert — keine riesige Datei, keine Tausende winziger.",
  "Save the generated narration as standalone audio tracks (WAV/MP3 + playlist) to play on your phone": "Die erzeugte Vertonung als eigenständige Audiotracks (WAV/MP3 + Playlist) speichern, um sie auf dem Handy abzuspielen",
  "Save the recognized text to a file — pick the name and location": "Den erkannten Text in eine Datei speichern — Namen und Speicherort wählen",
  "Save these settings as a profile named:": "Diese Einstellungen als Profil speichern mit dem Namen:",
  "Save this book’s clips as a Tachyread transfer file for another device": "Die Clips dieses Buches als Tachyread-Übertragungsdatei für ein anderes Gerät speichern",
- "Save this chunk's take and move on (Space)": "Die Aufnahme dieses Blocks speichern und weitergehen (Leertaste)",
  "Save this grab’s text to a file": "Den Text dieser Erfassung in eine Datei speichern",
+ "Save this passage's take and move on (Space)": "Die Aufnahme dieses Blocks speichern und weitergehen (Leertaste)",
  "Save this replay as a WAV file": "Diese Wiedergabe als WAV-Datei speichern",
  "Save to file…": "In Datei speichern…",
  "Save view": "Ansicht speichern",
@@ -3983,9 +3980,9 @@
  "Soften your gaze or close your eyes. Blink gently, breathe slow.": "Entspannen Sie den Blick oder schließen Sie die Augen. Blinzeln Sie sanft, atmen Sie langsam.",
  "Solid. A little more next time.": "Solide. Nächstes Mal etwas mehr.",
  "Sonar": "Sonar",
- "Sort by chunks with audio": "Nach Blöcken mit Audio sortieren",
  "Sort by narration length": "Nach Vertonungslänge sortieren",
- "Sort by share of chunks narrated": "Nach Anteil vertonter Blöcke sortieren",
+ "Sort by passages with audio": "Nach Blöcken mit Audio sortieren",
+ "Sort by share of passages narrated": "Nach Anteil vertonter Blöcke sortieren",
  "Sort by when audio was last added": "Danach sortieren, wann zuletzt Audio hinzukam",
  "Sort by {column}": "Nach {column} sortieren",
  "Sort by": "Sortieren nach",
@@ -4088,7 +4085,7 @@
  "Steps": "Schritte",
  "Still to prepare: {n} passages, about {d} of listening": "Noch vorzubereiten: {n} Passagen, etwa {d} Hörzeit",
  "Stop & score": "Stopp & bewerten",
- "Stop after the current chunk and leave the rest queued": "Nach dem aktuellen Block anhalten, der Rest bleibt eingereiht",
+ "Stop after the current passage and leave the rest queued": "Nach dem aktuellen Block anhalten, der Rest bleibt eingereiht",
  "Stop excluding": "Nicht mehr ausschließen",
  "Stop failed: {error}": "Anhalten fehlgeschlagen: {error}",
  "Stop following my voice": "Meiner Stimme nicht mehr folgen",
@@ -4111,7 +4108,7 @@
   "one": "Gestoppt — {n} Seite abgerufen.",
   "other": "Gestoppt — {n} Seiten abgerufen."
  },
- "Stopped — {ok} of {n} chunk of “{book}” generated.|Stopped — {ok} of {n} chunks of “{book}” generated.": {
+ "Stopped — {ok} of {n} passage of “{book}” generated.|Stopped — {ok} of {n} passages of “{book}” generated.": {
   "one": "Gestoppt — {ok} von {n} Block von „{book}“ erzeugt.",
   "other": "Gestoppt — {ok} von {n} Blöcken von „{book}“ erzeugt."
  },
@@ -4228,7 +4225,7 @@
  "Take a Break Now": "Jetzt eine Pause machen",
  "Take over as sync machine": "Als Sync-Gerät übernehmen",
  "Take {pct}": "{pct} übernehmen",
- "Taking longer than this run’s usual pace for a chunk this size.": "Dauert länger als das übliche Tempo dieses Laufs für einen Block dieser Größe.",
+ "Taking longer than this run’s usual pace for a passage this size.": "Dauert länger als das übliche Tempo dieses Laufs für einen Block dieser Größe.",
  "Tap to lock portrait (ignore the phone’s auto-rotate)": "Tippen, um Hochformat zu sperren (automatische Drehung des Telefons ignorieren)",
  "Tap ▶ to start playing.": "Tippe auf ▶, um die Wiedergabe zu starten.",
  "Tap": "Tippen",
@@ -4397,7 +4394,6 @@
  "This browser can’t use that sync target — see File → Backup & Data.": "Dieser Browser kann dieses Synchronisierungsziel nicht nutzen — siehe Datei → Sicherung & Daten.",
  "This can’t be undone.": "Dies kann nicht rückgängig gemacht werden.",
  "This catalogue doesn’t let browsers download its files directly — use ⬇ Download, then drop the file into Tachyread.": "Dieser Katalog lässt Browser seine Dateien nicht direkt herunterladen — nutzen Sie ⬇ Herunterladen und ziehen Sie die Datei dann in Tachyread.",
- "This chunk is far past its expected time — the voice engine may have stalled. Skip this book or stop the queue; a Piper run recycles its worker on restart.": "Dieser Block liegt weit über der erwarteten Zeit — die Sprach-Engine hängt eventuell. Überspringen Sie dieses Buch oder halten Sie die Warteschlange an; ein Piper-Lauf startet seinen Worker beim Neustart neu.",
  "This device is the sync machine": "Dieses Gerät ist das Sync-Gerät",
  "This device only — no cloud copy yet": "Nur dieses Gerät — noch keine Cloud-Kopie",
  "This device only — open each book on every device (or keep the files in a synced folder)": "Nur dieses Gerät — jedes Buch auf jedem Gerät öffnen (oder die Dateien in einem synchronisierten Ordner halten)",
@@ -4416,6 +4412,7 @@
  "This learns your palm's rest, top and bottom heights so the scroll joystick fits your reach: holding your open palm above rest scrolls up, below scrolls down — farther means faster. Keep your open palm facing the camera through three short steps.": "Dies lernt die Ruhe-, obere und untere Höhe Ihrer Handfläche, damit der Scroll-Joystick zu Ihrer Reichweite passt: Die offene Handfläche über der Ruheposition scrollt nach oben, darunter nach unten — weiter heißt schneller. Halten Sie Ihre offene Handfläche während drei kurzer Schritte zur Kamera gerichtet.",
  "This looks new.": "Das sieht neu aus.",
  "This month": "Dieser Monat",
+ "This passage is far past its expected time — the voice engine may have stalled. Skip this book or stop the queue; a Piper run recycles its worker on restart.": "Dieser Block liegt weit über der erwarteten Zeit — die Sprach-Engine hängt eventuell. Überspringen Sie dieses Buch oder halten Sie die Warteschlange an; ein Piper-Lauf startet seinen Worker beim Neustart neu.",
  "This passage isn’t on this device and the cloud can’t be reached — get the latest on Wi-Fi first.": "Diese Passage ist nicht auf diesem Gerät und die Cloud ist nicht erreichbar — holen Sie zuerst per WLAN Neues.",
  "This preset is already in effect": "Diese Voreinstellung ist bereits aktiv",
  "This profile already holds these exact settings": "Dieses Profil enthält bereits genau diese Einstellungen",
@@ -4863,7 +4860,7 @@
  "You look engaged — keep going. Bars show what would pull focus down: a cluster of re-reads, missed comprehension checks, or jumpy pacing.": "Sie wirken engagiert — weiter so. Die Balken zeigen, was den Fokus senken würde: gehäuftes Nachlesen, verfehlte Verständnischecks oder sprunghaftes Tempo.",
  "You outran the voice!": "Sie haben die Stimme abgehängt!",
  "You reached the goal before the ghost": "Sie haben das Ziel vor dem Geist erreicht",
- "You've read this chunk as text before": "Sie haben diesen Block schon als Text gelesen",
+ "You've read this passage as text before": "Sie haben diesen Block schon als Text gelesen",
  "You": "Sie",
  "Your application & biometric settings are device-specific and stay put (they’re tuned to each device’s screen, camera and habits).": "Ihre Anwendungs- & biometrischen Einstellungen sind gerätespezifisch und bleiben bestehen (sie sind auf Bildschirm, Kamera und Gewohnheiten jedes Geräts abgestimmt).",
  "Your book groups": "Ihre Buchgruppen",
@@ -4899,7 +4896,7 @@
  "You’ll get there. Run it back.": "Sie schaffen das. Noch einmal.",
  "You’re on a small screen, so the camera settings below are inactive until you tick that box.": "Sie sind auf einem kleinen Bildschirm, daher sind die Kameraeinstellungen unten inaktiv, bis Sie dieses Kästchen anhaken.",
  "You’ve been looking away. Look back to silence it, or tap to dismiss.": "Sie haben weggeschaut. Schauen Sie zurück, um es stummzuschalten, oder tippen Sie zum Schließen.",
- "You’ve read this chunk as text ({pct}%) — it should be familiar": "Sie haben diesen Block als Text gelesen ({pct}%) — er sollte vertraut sein",
+ "You’ve read this passage as text ({pct}%) — it should be familiar": "Sie haben diesen Block als Text gelesen ({pct}%) — er sollte vertraut sein",
  "Z → A": "Z → A",
  "Zap": "Zap",
  "Zombie": "Zombie",
@@ -5034,18 +5031,6 @@
  "checked against your last request": "mit Ihrer letzten Anfrage abgeglichen",
  "checking…": "prüfe…",
  "chevron": "Winkel",
- "chunk narrated|chunks narrated": {
-  "one": "Block vertont",
-  "other": "Blöcke vertont"
- },
- "chunk to go|chunks to go": {
-  "one": "Block übrig",
-  "other": "Blöcke übrig"
- },
- "chunk {i}/{total} @ line {line}": "Block {i}/{total} @ Zeile {line}",
- "chunks generated": "erzeugte Blöcke",
- "chunks with audio": "Blöcke mit Audio",
- "chunks": "Blöcke",
  "circle": "Kreis",
  "clear filters": "Filter löschen",
  "clear {n} ignored": "{n} ignorierte löschen",
@@ -5055,7 +5040,6 @@
  "clipping {n}%": "Übersteuerung {n}%",
  "clips": "Clips",
  "cloud · {how}": "Cloud · {how}",
- "cloud: {chunks} passages, {mb} MB": "Cloud: {chunks} Passagen, {mb} MB",
  "comma, separated": "durch Komma getrennt",
  "compact layout": "kompaktes Layout",
  "complete": "vollständig",
@@ -5380,13 +5364,25 @@
  "part {n}/{total}": "Teil {n}/{total}",
  "pass mark {marks}": "Bestehensgrenze {marks}",
  "pass": "bestanden",
+ "passage narrated|passages narrated": {
+  "one": "Block vertont",
+  "other": "Blöcke vertont"
+ },
+ "passage to go|passages to go": {
+  "one": "Block übrig",
+  "other": "Blöcke übrig"
+ },
+ "passage {i}/{total} @ line {line}": "Block {i}/{total} @ Zeile {line}",
+ "passages generated": "erzeugte Blöcke",
+ "passages with audio": "Blöcke mit Audio",
+ "passages": "Blöcke",
  "past every window": "alle Fenster überschritten",
  "patch for unknown book {id}": "Änderung für unbekanntes Buch {id}",
  "peak {n} dB": "Spitze {n} dB",
  "peek": "spähen",
  "peeking": "späht",
  "per 100 words read": "pro 100 gelesene Wörter",
- "per-take details in each chunk’s clip list.": "Details pro Aufnahme in der Clipliste jedes Blocks.",
+ "per-take details in each passage’s clip list.": "Details pro Aufnahme in der Clipliste jedes Blocks.",
  "personal best": "persönliche Bestleistung",
  "pick the steps…": "Schritte wählen…",
  "plan step {mode}": "Planschritt {mode}",
@@ -5689,7 +5685,7 @@
   "one": "{count} Wort",
   "other": "{count} Wörter"
  },
- "{covered} / {n} chunk has audio ({pct}%)|{covered} / {n} chunks have audio ({pct}%)": {
+ "{covered} / {n} passage has audio ({pct}%)|{covered} / {n} passages have audio ({pct}%)": {
   "one": "{covered} / {n} Block hat Audio ({pct}%)",
   "other": "{covered} / {n} Blöcke haben Audio ({pct}%)"
  },
@@ -5850,29 +5846,9 @@
  },
  "{n} captured": "{n} aufgenommen",
  "{n} changes — applied in pages of up to {cap}": "{n} Änderungen — angewendet in Portionen von bis zu {cap}",
- "{n} chunk each side|{n} chunks each side": {
-  "one": "{n} Abschnitt je Seite",
-  "other": "{n} Abschnitte je Seite"
- },
- "{n} chunk recorded, {skipped} skipped.|{n} chunks recorded, {skipped} skipped.": {
-  "one": "{n} Block aufgenommen, {skipped} übersprungen.",
-  "other": "{n} Blöcke aufgenommen, {skipped} übersprungen."
- },
- "{n} chunk recorded.|{n} chunks recorded.": {
-  "one": "{n} Block aufgenommen.",
-  "other": "{n} Blöcke aufgenommen."
- },
- "{n} chunk|{n} chunks": {
-  "one": "{n} Block",
-  "other": "{n} Blöcke"
- },
  "{n} clap|{n} claps": {
   "one": "{n}× Klatschen",
   "other": "{n}× Klatschen"
- },
- "{n} clip across {chunks} · {size} in this browser’s storage (IndexedDB — there’s no file path to open; use Export above to save a real file).|{n} clips across {chunks} · {size} in this browser’s storage (IndexedDB — there’s no file path to open; use Export above to save a real file).": {
-  "one": "{n} Clip in {chunks} · {size} im Speicher dieses Browsers (IndexedDB — es gibt keinen Dateipfad zum Öffnen; nutzen Sie Export oben, um eine echte Datei zu speichern).",
-  "other": "{n} Clips in {chunks} · {size} im Speicher dieses Browsers (IndexedDB — es gibt keinen Dateipfad zum Öffnen; nutzen Sie Export oben, um eine echte Datei zu speichern)."
  },
  "{n} couldn’t be read.|{n} couldn’t be read.": {
   "one": "{n} konnte nicht gelesen werden.",
@@ -6040,9 +6016,25 @@
   "one": "{n} Paar vom Cowork-Agenten vorgeschlagen — im Scan enthalten",
   "other": "{n} Paare vom Cowork-Agenten vorgeschlagen — im Scan enthalten"
  },
+ "{n} passage each side|{n} passages each side": {
+  "one": "{n} Abschnitt je Seite",
+  "other": "{n} Abschnitte je Seite"
+ },
  "{n} passage kept|{n} passages kept": {
   "one": "{n} Passage behalten",
   "other": "{n} Passagen behalten"
+ },
+ "{n} passage recorded, {skipped} skipped.|{n} passages recorded, {skipped} skipped.": {
+  "one": "{n} Block aufgenommen, {skipped} übersprungen.",
+  "other": "{n} Blöcke aufgenommen, {skipped} übersprungen."
+ },
+ "{n} passage recorded.|{n} passages recorded.": {
+  "one": "{n} Block aufgenommen.",
+  "other": "{n} Blöcke aufgenommen."
+ },
+ "{n} passage|{n} passages": {
+  "one": "{n} Block",
+  "other": "{n} Blöcke"
  },
  "{n} pp": "{n} S.",
  "{n} proper names entry.|{n} proper names entries.": {
@@ -6299,7 +6291,7 @@
  "“{book}” is already waiting for that pass.": "„{book}“ wartet bereits auf diesen Durchgang.",
  "“{book}” stopped after {max} failures in a row ({ok} generated, {failed} failed): {reasons}. See Data Management → Diagnostic log.": "„{book}“ nach {max} Fehlern in Folge gestoppt ({ok} erzeugt, {failed} fehlgeschlagen): {reasons}. Siehe Datenverwaltung → Diagnoseprotokoll.",
  "“{book}” track {n}/{total} — {label}…": "„{book}“ Track {n}/{total} — {label}…",
- "“{book}”: generated {n} chunk with {voice}.|“{book}”: generated {n} chunks with {voice}.": {
+ "“{book}”: generated {n} passage with {voice}.|“{book}”: generated {n} passages with {voice}.": {
   "one": "„{book}“: {n} Block mit {voice} erzeugt.",
   "other": "„{book}“: {n} Blöcke mit {voice} erzeugt."
  },

@@ -48,9 +48,9 @@
   "one": "+{n} لفظ",
   "other": "+{n} الفاظ"
  },
- "1 chunk @ line {line}": "1 ٹکڑا @ سطر {line}",
- "1 chunk": "1 ٹکڑا",
  "1 hour read": "1 گھنٹہ پڑھائی",
+ "1 passage @ line {line}": "1 ٹکڑا @ سطر {line}",
+ "1 passage": "1 ٹکڑا",
  "1 word": "1 لفظ",
  "1 — one beat per word": "1 — ہر لفظ پر ایک تھاپ",
  "10 hours": "10 گھنٹے",
@@ -75,7 +75,7 @@
  "A detail with nothing to say (no parent, no sub-sections, an only child) is left out rather than shown empty, and progress only appears once you’ve reached the section.": "جس تفصیل میں کچھ بتانے کو نہ ہو (نہ والد، نہ ذیلی حصے، اکلوتا حصہ) وہ خالی دکھانے کے بجائے چھوڑ دی جاتی ہے، اور پیش رفت تب ہی دکھتی ہے جب آپ اس حصے تک پہنچ جائیں۔",
  "A document with only one heading level looks the same in every mode — there is nothing to stack or rotate through.": "جس دستاویز میں سرخی کی صرف ایک سطح ہو وہ ہر موڈ میں ایک جیسی دکھتی ہے — تہہ کرنے یا گھمانے کو کچھ نہیں۔",
  "A document's text never leaves the device it was opened on — only your reading record syncs. Name the folders your files live in and ▶ can find them on any device.": "دستاویز کا متن کبھی اس آلے سے باہر نہیں جاتا جس پر اسے کھولا گیا — صرف آپ کا مطالعے کا ریکارڈ ہم آہنگ ہوتا ہے۔ ان فولڈرز کے نام بتائیں جن میں آپ کی فائلیں ہیں اور ▶ انہیں کسی بھی آلے پر ڈھونڈ لے گا۔",
- "A fresh render for every chunk that is not a recording": "ہر اس ٹکڑے کی نئی تیاری جو ریکارڈنگ نہیں",
+ "A fresh render for every passage that is not a recording": "ہر اس ٹکڑے کی نئی تیاری جو ریکارڈنگ نہیں",
  "A hand-picked, hand-ordered list — a book can sit in several": "ہاتھ سے چنی اور ترتیب دی گئی فہرست — ایک کتاب کئی فہرستوں میں ہو سکتی ہے",
  "A key/endpoint stays on this device; the text of lines being translated is sent to the service.": "کلید/اینڈ پوائنٹ اسی ڈیوائس پر رہتا ہے؛ ترجمہ ہونے والی سطروں کا متن سروس کو بھیجا جاتا ہے۔",
  "A little quiet.": "تھوڑا دھیما۔",
@@ -83,11 +83,11 @@
  "A locked book is never changed by any cowork operation (fills, rescoring, notes, duplicates) — those changes are discarded before review": "مقفل کتاب کو کوئی cowork عمل کبھی نہیں بدلتا (بھرائی، دوبارہ اسکورنگ، نوٹس، نقول) — ایسی تبدیلیاں جائزے سے پہلے رد کر دی جاتی ہیں",
  "A marker moves through the passage at a steady speed (your last run, your best, or a custom WPM) — try to stay ahead of it. Click to cycle.": "ایک نشان عبارت میں یکساں رفتار سے چلتا ہے (آپ کا پچھلا دور، بہترین، یا اپنی مرضی کا WPM) — اس سے آگے رہنے کی کوشش کریں۔ بدلنے کے لیے کلک کریں۔",
  "A metronome click locked to your current WPM — a rhythm to read along with.": "آپ کی موجودہ WPM پر بندھی میٹرونوم کی کلک — ساتھ پڑھنے کے لیے ایک تال۔",
- "A more complete audiobook — {n} chunk — exists on another device.|A more complete audiobook — {n} chunks — exists on another device.": {
+ "A more complete audiobook — {n} passage — exists on another device.|A more complete audiobook — {n} passages — exists on another device.": {
   "one": "زیادہ مکمل آڈیو بک — {n} ٹکڑا — کسی اور ڈیوائس پر موجود ہے۔",
   "other": "زیادہ مکمل آڈیو بک — {n} ٹکڑے — کسی اور ڈیوائس پر موجود ہے۔"
  },
- "A more complete audiobook — {n} chunk — exists on {device}.|A more complete audiobook — {n} chunks — exists on {device}.": {
+ "A more complete audiobook — {n} passage — exists on {device}.|A more complete audiobook — {n} passages — exists on {device}.": {
   "one": "زیادہ مکمل آڈیو بک — {n} ٹکڑا — {device} پر موجود ہے۔",
   "other": "زیادہ مکمل آڈیو بک — {n} ٹکڑے — {device} پر موجود ہے۔"
  },
@@ -103,7 +103,7 @@
  "A small frame-rate / “working hard” readout in the status bar": "اسٹیٹس بار میں فریم ریٹ / “سخت محنت” کی چھوٹی ریڈنگ",
  "A speech model listens to it on this device, works out where every word is, and lines that up with the text — then read-aloud plays your audiobook and the reading position follows it.": "ایک اسپیچ ماڈل اسے اسی ڈیوائس پر سنتا ہے، ہر لفظ کی جگہ معلوم کرتا ہے اور اسے متن سے ملاتا ہے — پھر بلند خوانی آپ کی آڈیو بک چلاتی ہے اور پڑھنے کی جگہ اس کے ساتھ چلتی ہے۔",
  "A steady pace cue at your current WPM — a cadence to read along with.": "آپ کی موجودہ WPM پر یکساں رفتار کا اشارہ — ساتھ پڑھنے کے لیے ایک لے۔",
- "A subtitle file beside each track, one cue per narrated chunk timed to the audio — for video captions, read-along players or other tools": "ہر ٹریک کے ساتھ ایک سب ٹائٹل فائل، ہر نیریٹ کیے گئے ٹکڑے کے لیے آڈیو سے ہم وقت ایک کیو — ویڈیو کیپشنز، ساتھ پڑھنے والے پلیئرز یا دیگر ٹولز کے لیے",
+ "A subtitle file beside each track, one cue per narrated passage timed to the audio — for video captions, read-along players or other tools": "ہر ٹریک کے ساتھ ایک سب ٹائٹل فائل، ہر نیریٹ کیے گئے ٹکڑے کے لیے آڈیو سے ہم وقت ایک کیو — ویڈیو کیپشنز، ساتھ پڑھنے والے پلیئرز یا دیگر ٹولز کے لیے",
  "A tick when the hold enters a window (let go now), a lower one when it drops into a gap, a buzz once you’re past them all.": "جب پکڑ کسی کھڑکی میں داخل ہو تو ایک ٹک (اب چھوڑ دیں)، خلا میں گرے تو ایک دھیمی ٹک، اور سب سے آگے نکل جائیں تو ایک بھنبھناہٹ۔",
  "A window under {ms}ms is very hard to hit": "{ms}ms سے کم کی کھڑکی پر پہنچنا بہت مشکل ہے",
  "A wrong key is refused (it still costs an error), and space only commits a complete word — the classic accuracy-discipline mode": "غلط کلید رد ہو جاتی ہے (پھر بھی غلطی شمار ہوتی ہے)، اور اسپیس صرف مکمل لفظ کو آگے بڑھاتی ہے — درستی کی پابندی کا کلاسیکی موڈ",
@@ -287,7 +287,6 @@
  "Also capture a margin around your region (header / footer / page margins). It’s saved with the image and shown in Source, but kept out of OCR. Needs a region drawn.": "اپنے حصے کے گرد حاشیہ بھی لیں (ہیڈر / فوٹر / صفحے کے حاشیے)۔ یہ تصویر کے ساتھ محفوظ ہوتا ہے اور ماخذ میں دکھتا ہے، مگر OCR سے باہر رہتا ہے۔ اس کے لیے ایک حصہ کھینچا ہوا ہونا چاہیے۔",
  "Also in book group {group} (Library → Book Groups).": "کتابوں کے گروپ {group} میں بھی ہے (لائبریری → کتابوں کے گروپ)۔",
  "Also keep the last few minutes of camera video (with sound) to see how you look while reading — memory only, same length as the slider": "پڑھتے ہوئے آپ کیسے دکھتے ہیں یہ دیکھنے کے لیے کیمرا ویڈیو (آواز کے ساتھ) کے آخری چند منٹ بھی رکھیں — صرف میموری میں، سلائیڈر جتنی لمبائی",
- "Also list every known book that has no narration at all": "ہر وہ معلوم کتاب بھی دکھائیں جس کی کوئی نیریشن نہیں",
  "Also open on another device": "کسی اور ڈیوائس پر بھی کھلا ہے",
  "Also open on {devices} (as of the last sync)": "{devices} پر بھی کھلا ہے (آخری ہم آہنگی کے مطابق)",
  "Alternate unread sentence colours": "غیر پڑھے جملوں کے رنگ باری باری",
@@ -408,7 +407,7 @@
  "Audiobook audio (clips, synced audiobooks)": "آڈیو بک آڈیو (کلپس، ہم آہنگ آڈیو بکس)",
  "Audiobook clips are usually most of a backup’s size. Without them the file is small; restoring it leaves the audio on the device you restore to untouched.": "آڈیو بک کلپس عموماً بیک اپ کا زیادہ تر حصہ ہوتے ہیں۔ ان کے بغیر فائل چھوٹی رہتی ہے؛ اسے بحال کرنے سے جس ڈیوائس پر بحال کریں وہاں کی آڈیو ویسی ہی رہتی ہے۔",
  "Audiobook clips": "آڈیو بک کلپس",
- "Audiobook export can also write a SUBTITLE file (.srt or .vtt) beside each track — one cue per narrated chunk, timed to the audio — for video captions, read-along players or other tools.": "آڈیو بک برآمد ہر ٹریک کے ساتھ ذیلی عنوان فائل (.srt یا .vtt) بھی لکھ سکتی ہے — ہر پڑھے گئے ٹکڑے کا ایک اشارہ، آڈیو کے مطابق وقت پر — ویڈیو کیپشنز، ساتھ پڑھنے والے پلیئرز یا دوسرے ٹولز کے لیے۔",
+ "Audiobook export can also write a SUBTITLE file (.srt or .vtt) beside each track — one cue per narrated passage, timed to the audio — for video captions, read-along players or other tools.": "آڈیو بک برآمد ہر ٹریک کے ساتھ ذیلی عنوان فائل (.srt یا .vtt) بھی لکھ سکتی ہے — ہر پڑھے گئے ٹکڑے کا ایک اشارہ، آڈیو کے مطابق وقت پر — ویڈیو کیپشنز، ساتھ پڑھنے والے پلیئرز یا دوسرے ٹولز کے لیے۔",
  "Audiobook export → “One .m4b audiobook with chapters” saves the whole book as a single M4B (AAC, encoded on this device) with a chapter at every track and the book’s Trackyread cover when it has one — the format audiobook apps and Apple Books expect.": "آڈیو بک برآمد → “ابواب کے ساتھ ایک .m4b آڈیو بک” پوری کتاب کو ایک M4B (AAC، اسی آلے پر انکوڈ) کے طور پر محفوظ کرتی ہے، ہر ٹریک پر ایک باب اور اگر ہو تو کتاب کا Trackyread سرورق — وہ فارمیٹ جس کی آڈیو بک ایپس اور Apple Books توقع کرتی ہیں۔",
  "Audiobook files": "آڈیو بک فائلیں",
  "Audiobook index": "آڈیو بک انڈیکس",
@@ -729,12 +728,6 @@
  "Choosing folders needs a Chromium browser (Chrome, Edge, Brave).": "فولڈر منتخب کرنے کے لیے Chromium براؤزر (Chrome، Edge، Brave) درکار ہے۔",
  "Chrome hides plain keyboards from this chooser for security — only boards that also publish a vendor channel (QMK/VIA, Keychron, Logitech, Razer…) appear. A laptop’s built-in keyboard never will; name it by hand instead.": "Chrome حفاظت کے لیے عام کی بورڈز کو اس فہرست سے چھپاتا ہے — صرف وہ بورڈز نظر آتے ہیں جو وینڈر چینل بھی شائع کرتے ہیں (QMK/VIA، Keychron، Logitech، Razer…)۔ لیپ ٹاپ کا بلٹ اِن کی بورڈ کبھی نظر نہیں آئے گا؛ اس کے بجائے اسے خود نام دیں۔",
  "Chromium-only feature": "صرف Chromium کی خصوصیت",
- "Chunk count unknown until this book is queued or opened": "یہ کتاب قطار میں لگنے یا کھلنے تک ٹکڑوں کی تعداد نامعلوم",
- "Chunk {lines}": "ٹکڑا {lines}",
- "Chunk {n} / {total}": "ٹکڑا {n} / {total}",
- "Chunk-by-chunk editor for “{book}”": "“{book}” کا ٹکڑا بہ ٹکڑا ایڈیٹر",
- "Chunks you haven't pre-generated are narrated with a Kokoro voice as you reach them (the next one is prepared while the current one plays) and saved, so they're ready next time. Needs a reasonably fast device; the ~90 MB model downloads once.": "جو ٹکڑے آپ نے پہلے سے تیار نہیں کیے وہ آپ کے وہاں پہنچنے پر Kokoro آواز میں نیریٹ ہوتے ہیں (موجودہ چلتے وقت اگلا تیار ہوتا ہے) اور محفوظ ہو جاتے ہیں، تاکہ اگلی بار تیار ہوں۔ کافی تیز ڈیوائس درکار ہے؛ ~90 MB ماڈل ایک بار ڈاؤن لوڈ ہوتا ہے۔",
- "Chunks": "ٹکڑے",
  "Claps · active": "تالیاں · فعال",
  "Claps · off": "تالیاں · بند",
  "Claps → command": "تالیاں → حکم",
@@ -780,7 +773,7 @@
  "Click to enlarge": "بڑا کرنے کے لیے کلک کریں",
  "Click to jump to this section (asks to confirm)": "اس حصے پر جانے کے لیے کلک کریں (تصدیق پوچھے گا)",
  "Click to jump to where this session started (asks to confirm)": "جہاں یہ سیشن شروع ہوا وہاں جانے کے لیے کلک کریں (تصدیق پوچھے گا)",
- "Click to read the full chunk text": "پورے ٹکڑے کا متن پڑھنے کے لیے کلک کریں",
+ "Click to read the full passage text": "پورے ٹکڑے کا متن پڑھنے کے لیے کلک کریں",
  "Click to show the surrounding lines": "آس پاس کی سطریں دیکھنے کے لیے کلک کریں",
  "Click to sort (again to reverse)": "ترتیب کے لیے کلک کریں (الٹنے کے لیے دوبارہ)",
  "Click to sort (click again to flip)": "ترتیب کے لیے کلک کریں (الٹنے کے لیے دوبارہ کلک کریں)",
@@ -792,7 +785,7 @@
  "Clipboard read failed: {error}": "کلپ بورڈ پڑھنے میں ناکامی: {error}",
  "Clipping — back off the mic or lower the input gain.": "کلپنگ — مائیک سے دور ہوں یا ان پٹ گین کم کریں۔",
  "Clips ({n})": "کلپس ({n})",
- "Clips — chunk {n}": "کلپس — ٹکڑا {n}",
+ "Clips — passage {n}": "کلپس — ٹکڑا {n}",
  "Clips": "کلپس",
  "Clock": "گھڑی",
  "Close All Tabs": "تمام ٹیبز بند کریں",
@@ -1044,7 +1037,7 @@
  "Define “{word}”": "“{word}” کی تعریف",
  "Definition of {word}": "{word} کی تعریف",
  "Delete all audio for this book…": "اس کتاب کی ساری آڈیو حذف کریں…",
- "Delete all clips for this chunk": "اس ٹکڑے کے سب کلپس حذف کریں",
+ "Delete all clips for this passage": "اس ٹکڑے کے سب کلپس حذف کریں",
  "Delete entry": "اندراج حذف کریں",
  "Delete everything…": "سب کچھ حذف کریں…",
  "Delete profile": "پروفائل حذف کریں",
@@ -1102,7 +1095,7 @@
  "Discard & close": "رد کریں اور بند کریں",
  "Discard changes": "تبدیلیاں رد کریں",
  "Discard reply": "جواب رد کریں",
- "Discard this chunk's take and read it again (R)": "اس ٹکڑے کا ٹیک رد کریں اور دوبارہ پڑھیں (R)",
+ "Discard this passage's take and read it again (R)": "اس ٹکڑے کا ٹیک رد کریں اور دوبارہ پڑھیں (R)",
  "Discard this session": "یہ سیشن رد کریں",
  "Discard": "رد کریں",
  "Discipline modes: 🛑 stop-on-error refuses wrong keys (they still cost an error) and only commits complete words; 🚫⌫ confidence mode disables backspace entirely; 🙈 blind mode hides the per-character verdicts while you type — the numbers tell the tale at the end.": "پابندی کے موڈ: 🛑 غلطی پر رکنا غلط کلیدیں قبول نہیں کرتا (پھر بھی غلطی شمار ہوتی ہے) اور صرف مکمل الفاظ درج کرتا ہے؛ 🚫⌫ اعتماد موڈ بیک اسپیس مکمل بند کر دیتا ہے؛ 🙈 اندھا موڈ ٹائپ کرتے وقت ہر حرف کے فیصلے چھپا دیتا ہے — آخر میں اعداد سب بتا دیتے ہیں۔",
@@ -1269,19 +1262,19 @@
  "Every book already in your library — this only creates new ones.": "آپ کی لائبریری کی ہر موجودہ کتاب — یہ صرف نئی بناتا ہے۔",
  "Every book in view already has a cover": "منظر میں ہر کتاب کا پہلے سے سرورق ہے",
  "Every book’s narration coverage, and what to queue next": "ہر کتاب کی نیریشن کا احاطہ، اور آگے کیا قطار میں لگانا ہے",
- "Every chunk that has no audio yet": "ہر وہ ٹکڑا جس کی ابھی آڈیو نہیں",
  "Every document note, highlight and book note as one Markdown file, grouped by book": "ہر دستاویزی نوٹ، نمایاں حصہ اور کتابی نوٹ ایک Markdown فائل میں، کتاب وار گروپ",
  "Every forward scroll restarts it from your new word; it keeps going while you don’t scroll, up to 250 words ahead.": "ہر آگے کا اسکرول اسے آپ کے نئے لفظ سے دوبارہ شروع کرتا ہے؛ جب تک آپ اسکرول نہ کریں یہ چلتا رہتا ہے، 250 الفاظ آگے تک۔",
  "Every opened file is already linked.": "ہر کھولی گئی فائل پہلے سے منسلک ہے۔",
  "Every operation, the whole reply and the full history": "ہر عمل، پورا جواب اور مکمل تاریخ",
  "Every page is recognized. Flag a page (🚩) to re-scan it.": "ہر صفحہ پہچان لیا گیا۔ دوبارہ اسکین کے لیے صفحے پر جھنڈا (🚩) لگائیں۔",
+ "Every passage that has no audio yet": "ہر وہ ٹکڑا جس کی ابھی آڈیو نہیں",
  "Every proposed value is a row (book, field, — → new value) you can untick before applying. Undo restores the books exactly.": "ہر مجوزہ قدر ایک سطر ہے (کتاب، خانہ، — → نئی قدر) جس کا نشان آپ لاگو کرنے سے پہلے ہٹا سکتے ہیں۔ واپس کریں کتابوں کو بالکل پہلے جیسا بحال کرتا ہے۔",
  "Every queue at a glance (view only)": "تمام قطاریں ایک نظر میں (صرف دیکھنے کے لیے)",
  "Every record’s content type matches its evidence.": "ہر ریکارڈ کی مواد کی قسم اس کے شواہد سے میل کھاتی ہے۔",
  "Every run as a spreadsheet (CSV) — raw numbers, not the adjusted view": "ہر دور ایک اسپریڈشیٹ (CSV) میں — خام اعداد، ایڈجسٹ شدہ منظر نہیں",
  "Every run is stamped with the keyboard you typed it on, so Typing Progress can compare them. Detection is best-effort: the web hides keyboard hardware from key events, so Tachyread reads your OS layout (a QWERTY board is told apart from an AZERTY or QWERTZ one, not from another QWERTY) — link the hardware below to tell same-layout boards apart, and rename either way.": "ہر دور پر اس کی بورڈ کی مہر لگتی ہے جس پر آپ نے ٹائپ کیا، تاکہ ٹائپنگ کی پیش رفت ان کا موازنہ کر سکے۔ پہچان بہترین کوشش پر مبنی ہے: ویب کلیدی واقعات سے کی بورڈ کا ہارڈویئر چھپاتا ہے، اس لیے Tachyread آپ کے OS کا لے آؤٹ پڑھتا ہے (QWERTY بورڈ کو AZERTY یا QWERTZ سے الگ پہچانا جاتا ہے، دوسرے QWERTY سے نہیں) — ایک جیسے لے آؤٹ والے بورڈز الگ کرنے کے لیے نیچے ہارڈویئر لنک کریں، اور دونوں صورتوں میں نام بدل سکتے ہیں۔",
  "Every settings page (Tab, Application, Biometric, Audio, Comfort, Typing) has a Profiles bar with BUILT-IN presets optimized for desktop, phone and tablet — load one to apply sensible defaults for that device class (only the settings it covers change; built-ins can’t be edited, but Save as… copies one into your own profile).": "ہر ترتیبات صفحے (ٹیب، ایپلیکیشن، بایومیٹرک، آڈیو، آرام، ٹائپنگ) میں ایک پروفائلز پٹی ہے جس میں ڈیسک ٹاپ، فون اور ٹیبلیٹ کے لیے بہتر بنائے گئے پہلے سے موجود پری سیٹس ہیں — اس قسم کے آلے کے لیے معقول طے شدہ اقدار لاگو کرنے کے لیے ایک لوڈ کریں (صرف وہی ترتیبات بدلتی ہیں جو اس میں شامل ہیں؛ پہلے سے موجود پری سیٹس میں ترمیم نہیں ہو سکتی، مگر “بطور محفوظ کریں…” ایک کو آپ کی اپنی پروفائل میں نقل کر دیتا ہے)۔",
- "Every take was trimmed to your speech and filed against its chunk — recordings outrank generated audio automatically. Play any chunk in the manager to check a take; Rec… on a chunk re-records just that one.": "ہر ٹیک کو آپ کی آواز تک تراش کر اس کے ٹکڑے کے ساتھ محفوظ کیا گیا — ریکارڈنگز خودبخود تیار شدہ آڈیو پر فوقیت رکھتی ہیں۔ ٹیک جانچنے کے لیے مینیجر میں کوئی بھی ٹکڑا چلائیں؛ کسی ٹکڑے پر Rec… صرف اسی کو دوبارہ ریکارڈ کرتا ہے۔",
+ "Every take was trimmed to your speech and filed against its passage — recordings outrank generated audio automatically. Play any passage in the manager to check a take; Rec… on a passage re-records just that one.": "ہر ٹیک کو آپ کی آواز تک تراش کر اس کے ٹکڑے کے ساتھ محفوظ کیا گیا — ریکارڈنگز خودبخود تیار شدہ آڈیو پر فوقیت رکھتی ہیں۔ ٹیک جانچنے کے لیے مینیجر میں کوئی بھی ٹکڑا چلائیں؛ کسی ٹکڑے پر Rec… صرف اسی کو دوبارہ ریکارڈ کرتا ہے۔",
  "Every {n} min of reading · keeps your eyes fresh.": "پڑھائی کے ہر {n} منٹ بعد · آپ کی آنکھیں تازہ رکھتا ہے۔",
  "Everything Tachyread stores lives in this browser, on this device.": "Tachyread جو کچھ محفوظ کرتا ہے وہ اسی براؤزر میں، اسی ڈیوائس پر رہتا ہے۔",
  "Everything in the window is prepared.": "ونڈو میں سب کچھ تیار ہے۔",
@@ -1458,7 +1451,9 @@
  "Fill blanks": "خالی جگہیں بھریں",
  "Fill dynamic queues": "متحرک قطاریں بھریں",
  "Fill from linked document": "منسلک دستاویز سے بھریں",
+ "Fill gaps in all ({n})": "سب میں خالی جگہیں بھریں ({n})",
  "Fill gaps with Kokoro": "خالی جگہیں Kokoro سے بھریں",
+ "Fill gaps": "خالی جگہیں بھریں",
  "Fill missing content types": "غائب مواد کی اقسام بھریں",
  "Fill missing descriptions / synopses": "غائب تفصیلات / خلاصے بھریں",
  "Fill missing genre / subgenre": "غائب صنف / ذیلی صنف بھریں",
@@ -1469,6 +1464,7 @@
  "Filter books…": "کتابیں فلٹر کریں…",
  "Filter by Trackyread link": "Trackyread ربط سے فلٹر کریں",
  "Filter by content type": "مواد کی قسم سے فلٹر کریں",
+ "Filter by coverage, size, length, voice, folder or date": "احاطے، سائز، طوالت، آواز، فولڈر یا تاریخ کے لحاظ سے فلٹر کریں",
  "Filter by device": "آلے کے لحاظ سے فلٹر",
  "Filter by file link": "فائل کے ربط سے فلٹر کریں",
  "Filter by genre": "صنف سے فلٹر کریں",
@@ -1636,7 +1632,7 @@
  "From the book’s printed index": "کتاب کے چھپے اشاریے سے",
  "From the cast list (Dramatis Personae)": "کرداروں کی فہرست سے (Dramatis Personae)",
  "From the document: {fields} — review, then Save.": "دستاویز سے: {fields} — جائزہ لیں، پھر محفوظ کریں۔",
- "From the speech recogniser: words of this chunk said so far": "اسپیچ ریکگنائزر سے: اس ٹکڑے کے اب تک کہے گئے الفاظ",
+ "From the speech recogniser: words of this passage said so far": "اسپیچ ریکگنائزر سے: اس ٹکڑے کے اب تک کہے گئے الفاظ",
  "From word": "لفظ سے",
  "From {url}": "{url} سے",
  "Front camera on phones & tablets": "فون اور ٹیبلیٹ پر سامنے کا کیمرہ",
@@ -1651,18 +1647,12 @@
  "Full-screen reading fills the screen with just the Lines pane (desktop ⛶ or menu) or the Source pane (⛶🗐), hiding all chrome. On phones the reading area fills edge to edge. Esc or the small ⛶ overlay exits.": "پوری اسکرین پڑھائی اسکرین کو صرف Lines پین (ڈیسک ٹاپ ⛶ یا مینو) یا ماخذ پین (⛶🗐) سے بھرتی ہے، سارا اضافی حصہ چھپا کر۔ فون پر پڑھنے کا حصہ کنارے سے کنارے تک بھرتا ہے۔ Esc یا چھوٹا ⛶ اوورلے باہر نکالتا ہے۔",
  "Full-screen the current view — hides all menus and controls (tap the small ⛶ overlay to exit)": "موجودہ منظر فل اسکرین کریں — تمام مینو اور کنٹرول چھپ جاتے ہیں (باہر نکلنے کے لیے چھوٹے ⛶ پر ٹیپ کریں)",
  "Full-screen the current view": "موجودہ منظر فل اسکرین کریں",
- "Fully generated — {n} chunk|Fully generated — {n} chunks": {
-  "one": "مکمل تیار — {n} ٹکڑا",
-  "other": "مکمل تیار — {n} ٹکڑے"
- },
- "Fully recorded — {n} chunk|Fully recorded — {n} chunks": {
-  "one": "مکمل ریکارڈ شدہ — {n} ٹکڑا",
-  "other": "مکمل ریکارڈ شدہ — {n} ٹکڑے"
+ "Fully narrated — {n} passage|Fully narrated — {n} passages": {
+  "one": "مکمل نیریشن — {n} حصہ",
+  "other": "مکمل نیریشن — {n} حصے"
  },
  "Fuzzy content fingerprint (5-word shingles) — survives edition changes and re-split chapters": "دھندلا مواد فنگرپرنٹ (5 لفظی ٹکڑے) — ایڈیشن کی تبدیلی اور دوبارہ تقسیم شدہ ابواب کے باوجود قائم رہتا ہے",
  "GOAL": "ہدف",
- "Gaps · all ({n})": "خالی جگہیں · سب ({n})",
- "Gaps": "خالی جگہیں",
  "Gathering audiobook clips…": "آڈیو بک کلپس جمع ہو رہے ہیں…",
  "Gaze (held, head still)": "نظر (ٹھہری ہوئی، سر ساکن)",
  "Gaze far left (held)": "بہت بائیں دیکھیں (رکے رہیں)",
@@ -1689,15 +1679,16 @@
  "Generate Proper Names — review": "اسمائے خاص بنائیں — جائزہ",
  "Generate a stylised cover for {n} book(s) in view without one — no API": "منظر میں بغیر سرورق کی {n} کتاب(وں) کے لیے آرائشی سرورق بنائیں — API کے بغیر",
  "Generate a stylised cover from the book's own details — no API needed": "کتاب کی اپنی تفصیلات سے آرائشی سرورق بنائیں — API کی ضرورت نہیں",
+ "Generate everything again": "سب کچھ دوبارہ بنائیں",
  "Generate gaps": "خالی جگہیں تیار کریں",
  "Generate narration": "نیریشن تیار کریں",
  "Generate the table of contents (wizard)": "فہرستِ مضامین بنائیں (وزرڈ)",
- "Generate this chunk": "یہ ٹکڑا تیار کریں",
- "Generate {n} chunk (~{words} words) with {voice} (replacing other-voice renders).|Generate {n} chunks (~{words} words) with {voice} (replacing other-voice renders).": {
+ "Generate this passage": "یہ ٹکڑا تیار کریں",
+ "Generate {n} passage (~{words} words) with {voice} (replacing other-voice renders).|Generate {n} passages (~{words} words) with {voice} (replacing other-voice renders).": {
   "one": "{voice} سے {n} ٹکڑا (~{words} الفاظ) تیار کریں (دوسری آواز کی تیاریوں کی جگہ)۔",
   "other": "{voice} سے {n} ٹکڑے (~{words} الفاظ) تیار کریں (دوسری آواز کی تیاریوں کی جگہ)۔"
  },
- "Generate {n} chunk (~{words} words) with {voice}.|Generate {n} chunks (~{words} words) with {voice}.": {
+ "Generate {n} passage (~{words} words) with {voice}.|Generate {n} passages (~{words} words) with {voice}.": {
   "one": "{voice} سے {n} ٹکڑا (~{words} الفاظ) تیار کریں۔",
   "other": "{voice} سے {n} ٹکڑے (~{words} الفاظ) تیار کریں۔"
  },
@@ -1836,6 +1827,7 @@
  "Hide Fast Reader pane": "Fast Reader پین چھپائیں",
  "Hide menu & tabs — more room for text": "مینو اور ٹیبز چھپائیں — متن کے لیے زیادہ جگہ",
  "Hide menu and tabs": "مینو اور ٹیبز چھپائیں",
+ "Hide the passages already recorded in your own voice — what is left is what Follow my voice did not keep, or you have not read aloud yet": "آپ کی اپنی آواز میں پہلے سے ریکارڈ شدہ حصے چھپائیں — جو باقی رہتا ہے وہ ہے جسے “میری آواز کے ساتھ چلیں” نے نہیں رکھا، یا جسے آپ نے ابھی تک بلند آواز سے نہیں پڑھا",
  "Hide": "چھپائیں",
  "High contrast": "زیادہ تضاد",
  "High volume, broad, keeps turning pages.": "زیادہ مقدار، وسیع، صفحے پلٹتے رہتے ہیں۔",
@@ -2074,7 +2066,7 @@
  "Kokoro here: {x}× real-time on {dev} — fine for rendering ahead": "یہاں Kokoro: {dev} پر {x}× حقیقی وقت — پہلے سے تیار کرنے کے لیے ٹھیک",
  "Kokoro here: {x}× real-time on {dev} — slower than playback; let the sync machine render and pull here": "یہاں Kokoro: {dev} پر {x}× حقیقی وقت — چلانے سے سست؛ ہم آہنگی والی مشین کو تیار کرنے دیں اور یہاں کھینچ لیں",
  "Kokoro here: {x}× real-time on {dev} — usable for rendering while charging": "یہاں Kokoro: {dev} پر {x}× حقیقی وقت — چارجنگ کے دوران تیار کرنے کے قابل",
- "Kokoro voices (Audiobook Command Centre → Voice → “Offline (Kokoro)”): a higher-quality on-device voice for narration. The model (~90 MB) downloads once from Hugging Face and the browser keeps it; everything is generated on this device. With the offline voice on, Audio Settings → “Fill gaps with Kokoro” narrates chunks you haven’t pre-generated as you reach them and saves them (on a slow device you may hear a short pause between chunks the first time).": "Kokoro آوازیں (آڈیو بک کمانڈ سینٹر → آواز → “آف لائن (Kokoro)”): قرأت کے لیے آلے پر چلنے والی بہتر معیار کی آواز۔ ماڈل (~90 MB) ایک بار Hugging Face سے ڈاؤن لوڈ ہوتا ہے اور براؤزر اسے رکھ لیتا ہے؛ سب کچھ اسی آلے پر تیار ہوتا ہے۔ آف لائن آواز آن ہو تو آڈیو کی ترتیبات → “خالی جگہیں Kokoro سے بھریں” وہ ٹکڑے جو آپ نے پہلے سے تیار نہیں کیے، وہاں پہنچتے ہی پڑھتا اور محفوظ کرتا ہے (سست آلے پر پہلی بار ٹکڑوں کے درمیان مختصر وقفہ سنائی دے سکتا ہے)۔",
+ "Kokoro voices (Audiobook Command Centre → Voice → “Offline (Kokoro)”): a higher-quality on-device voice for narration. The model (~90 MB) downloads once from Hugging Face and the browser keeps it; everything is generated on this device. With the offline voice on, Audio Settings → “Fill gaps with Kokoro” narrates passages you haven’t pre-generated as you reach them and saves them (on a slow device you may hear a short pause between passages the first time).": "Kokoro آوازیں (آڈیو بک کمانڈ سینٹر → آواز → “آف لائن (Kokoro)”): قرأت کے لیے آلے پر چلنے والی بہتر معیار کی آواز۔ ماڈل (~90 MB) ایک بار Hugging Face سے ڈاؤن لوڈ ہوتا ہے اور براؤزر اسے رکھ لیتا ہے؛ سب کچھ اسی آلے پر تیار ہوتا ہے۔ آف لائن آواز آن ہو تو آڈیو کی ترتیبات → “خالی جگہیں Kokoro سے بھریں” وہ ٹکڑے جو آپ نے پہلے سے تیار نہیں کیے، وہاں پہنچتے ہی پڑھتا اور محفوظ کرتا ہے (سست آلے پر پہلی بار ٹکڑوں کے درمیان مختصر وقفہ سنائی دے سکتا ہے)۔",
  "Language of the documents you read — drives OCR, dictation & read-along speech recognition, and TTS voice matching.": "آپ جو دستاویزات پڑھتے ہیں ان کی زبان — OCR، املا اور ساتھ پڑھنے کی آواز کی شناخت، اور TTS آواز کے انتخاب کو چلاتی ہے۔",
  "Language": "زبان",
  "Languages": "زبانیں",
@@ -2291,7 +2283,7 @@
  "Make this the sync machine": "اسے سنک مشین بنائیں",
  "Make this the top clip of its kind": "اسے اپنی قسم کا سب سے اوپر والا کلپ بنائیں",
  "Man": "آدمی",
- "Manage the clips for this chunk": "اس ٹکڑے کے کلپس کا انتظام کریں",
+ "Manage the clips for this passage": "اس ٹکڑے کے کلپس کا انتظام کریں",
  "Manually: arrow keys step words (←→) and lines (↑↓); Ctrl+↑↓ hops paragraphs; PgUp/PgDn pages by a screenful. After a page jump, the line that was at the edge is highlighted for ten seconds so you don’t lose your place.": "دستی طور پر: تیر کی کلیدیں الفاظ (←→) اور سطروں (↑↓) میں چلاتی ہیں؛ Ctrl+↑↓ پیراگراف پھلانگتا ہے؛ PgUp/PgDn ایک اسکرین بھر صفحہ بدلتا ہے۔ صفحے کی چھلانگ کے بعد کنارے والی سطر دس سیکنڈ نمایاں رہتی ہے تاکہ آپ جگہ نہ کھوئیں۔",
  "Map scroll up / down to holding a gesture for longer than a threshold: once the hold crosses it, the Lines pane scrolls steadily until you let go. A gesture used here is owned by hold-to-scroll — its one-shot command mapping above won’t fire (the profile check flags it).": "اوپر / نیچے اسکرول کو کسی اشارے کو حد سے زیادہ دیر تھامنے سے میپ کریں: پکڑ حد پار کرتے ہی Lines پین مسلسل اسکرول کرتا ہے جب تک آپ چھوڑ نہ دیں۔ یہاں استعمال شدہ اشارہ اسکرول کے لیے تھامنے کا ہو جاتا ہے — اوپر اس کی ایک بار کی حکم میپنگ نہیں چلے گی (پروفائل جانچ اسے نشان زد کرتی ہے)۔",
  "Map the Scroll up/down a tick commands to any voice, gesture, clap or eye/face gesture in Biometric Controls for hands-free scrolling.": "ہاتھ لگائے بغیر اسکرول کے لیے بایومیٹرک کنٹرولز میں ایک ٹک اوپر/نیچے اسکرول کے احکام کو کسی بھی آواز، اشارے، تالی یا آنکھ/چہرے کے اشارے سے جوڑیں۔",
@@ -2319,9 +2311,10 @@
  "Master cover (shown on tiles)": "مرکزی سرورق (ٹائلوں پر دکھایا جاتا ہے)",
  "Master volume for the typing sound effects": "ٹائپنگ کی صوتی اثرات کا مرکزی والیوم",
  "Match current tab": "موجودہ ٹیب جیسا کریں",
+ "Match the selected voice": "منتخب آواز سے ملائیں",
  "Match this voice": "اس آواز سے ملائیں",
  "Match to text": "متن سے ملائیں",
- "Match · all": "ملائیں · سب",
+ "Match voice in all": "سب میں آواز ملائیں",
  "Match — click for context": "میل — سیاق کے لیے کلک کریں",
  "Match": "مماثلت",
  "Matched words needed per word the text moves — higher stops one right word carrying it through a sentence": "متن کے ہر لفظ آگے بڑھنے کے لیے درکار ملتے الفاظ — زیادہ ہو تو ایک درست لفظ پورا جملہ پار نہیں کرا سکتا",
@@ -2371,8 +2364,11 @@
  "Mono": "مونو",
  "Monospace": "مونو اسپیس",
  "More accurate (~80 MB)": "زیادہ درست (~80 MB)",
+ "More actions for “{book}”": "“{book}” کے لیے مزید کارروائیاں",
+ "More actions": "مزید کارروائیاں",
  "More apps by this maker —": "اسی بنانے والے کی مزید ایپس —",
  "More controls pages": "مزید کنٹرول صفحات",
+ "More filters": "مزید فلٹر",
  "More page padding": "صفحے کا زیادہ حاشیہ",
  "More settings": "مزید ترتیبات",
  "More": "مزید",
@@ -2386,7 +2382,7 @@
  "Mouth to the right": "منہ دائیں",
  "Mouth “O” (funnel)": "منہ “O” (قیف)",
  "Move down": "نیچے لے جائیں",
- "Move on without saving audio for this chunk (S)": "اس ٹکڑے کی آڈیو محفوظ کیے بغیر آگے بڑھیں (S)",
+ "Move on without saving audio for this passage (S)": "اس ٹکڑے کی آڈیو محفوظ کیے بغیر آگے بڑھیں (S)",
  "Move this card (drag, or use the arrow keys)": "یہ کارڈ منتقل کریں (گھسیٹیں، یا تیر والی کلیدیں استعمال کریں)",
  "Move this queue left": "اس قطار کو بائیں منتقل کریں",
  "Move this queue right": "اس قطار کو دائیں منتقل کریں",
@@ -2409,7 +2405,7 @@
  "Name of the merged queue": "ضم شدہ قطار کا نام",
  "Name the new crosshair:": "نئے کراس ہیئر کا نام رکھیں:",
  "Name": "نام",
- "Narrate it yourself in one sitting: read chunk after chunk, pause to advance — each take is trimmed, cleaned and filed automatically": "ایک ہی نشست میں خود نیریٹ کریں: ٹکڑا بہ ٹکڑا پڑھیں، آگے بڑھنے کے لیے رکیں — ہر ٹیک خودبخود تراشا، صاف اور محفوظ ہوتا ہے",
+ "Narrate it yourself in one sitting: read passage after passage, pause to advance — each take is trimmed, cleaned and filed automatically": "ایک ہی نشست میں خود نیریٹ کریں: ٹکڑا بہ ٹکڑا پڑھیں، آگے بڑھنے کے لیے رکیں — ہر ٹیک خودبخود تراشا، صاف اور محفوظ ہوتا ہے",
  "Narrate the section title with the current voice": "حصے کا عنوان موجودہ آواز میں نیریٹ کریں",
  "Narrate": "نیریٹ کریں",
  "Narrated the title “{title}”.": "عنوان “{title}” نیریٹ ہو گیا۔",
@@ -2427,7 +2423,7 @@
  "Needs a Chromium browser (Chrome, Edge, Brave)": "Chromium براؤزر چاہیے (Chrome، Edge، Brave)",
  "Needs a Chromium browser.": "Chromium براؤزر درکار ہے۔",
  "Neighbourhood": "آس پاس",
- "Neighbouring chunks to show": "دکھانے کے لیے پڑوسی ٹکڑے",
+ "Neighbouring passages to show": "دکھانے کے لیے پڑوسی ٹکڑے",
  "Neon": "نیون",
  "Net WPM and accuracy over runs": "ادوار کے دوران نیٹ WPM اور درستی",
  "Net WPM counts words over active (recording) time, pauses included — the honest output rate. Recognition uses your browser’s Web Speech API — in Chrome and Edge the audio is sent to the browser maker’s servers to transcribe; this app itself uploads nothing.": "نیٹ WPM فعال (ریکارڈنگ) وقت میں الفاظ گنتا ہے، وقفوں سمیت — دیانت دار پیداوار کی شرح۔ پہچان آپ کے براؤزر کی Web Speech API استعمال کرتی ہے — Chrome اور Edge میں آڈیو تحریر کے لیے براؤزر بنانے والے کے سرورز کو بھیجی جاتی ہے؛ یہ ایپ خود کچھ اپ لوڈ نہیں کرتی۔",
@@ -2464,7 +2460,6 @@
  "New-tab defaults": "نئے ٹیب کے طے شدہ",
  "Next EPUB section": "اگلا EPUB حصہ",
  "Next PDF page": "اگلا PDF صفحہ",
- "Next chunk": "اگلا ٹکڑا",
  "Next grab in a moment · page {page}/{total}": "اگلا اٹھانا ایک لمحے میں · صفحہ {page}/{total}",
  "Next grabbed page": "اگلا لیا گیا صفحہ",
  "Next line (Down)": "اگلی سطر (Down)",
@@ -2494,7 +2489,6 @@
  "No audio yet": "ابھی کوئی آڈیو نہیں",
  "No backspace": "بیک اسپیس نہیں",
  "No book groups yet — group edition files under Library → Book Groups, then link each group to its tracker book here.": "ابھی کوئی کتابوں کا گروپ نہیں — ایڈیشن فائلوں کو لائبریری → کتابوں کے گروپ میں جمع کریں، پھر یہاں ہر گروپ کو اس کی ٹریکر کتاب سے منسلک کریں۔",
- "No book has any narration yet. Tick “No narration yet” to list your books and pick one.": "ابھی کسی کتاب کی نیریشن نہیں۔ اپنی کتابیں دیکھنے اور ایک چننے کے لیے “ابھی کوئی نیریشن نہیں” پر نشان لگائیں۔",
  "No book matches these filters.": "کوئی کتاب ان فلٹرز سے مماثل نہیں۔",
  "No book open here. Pick one in 📚 Library — any book, whether or not it is open in a reading tab.": "یہاں کوئی کتاب کھلی نہیں۔ 📚 لائبریری میں سے ایک چنیں — کوئی بھی کتاب، چاہے وہ پڑھنے کے ٹیب میں کھلی ہو یا نہیں۔",
  "No books match these filters.": "ان فلٹرز سے کوئی کتاب میل نہیں کھاتی۔",
@@ -2558,7 +2552,6 @@
  "No microphone found.": "کوئی مائیکروفون نہیں ملا۔",
  "No microphone: {error}": "مائیکروفون نہیں: {error}",
  "No multi-book series in your tracker yet — set the Series field (and #) on books to group them here.": "ابھی آپ کے ٹریکر میں کئی کتابوں والا کوئی سلسلہ نہیں — یہاں جمع کرنے کے لیے کتابوں پر سلسلہ کا خانہ (اور #) بھریں۔",
- "No narration yet ({n})": "ابھی کوئی نیریشن نہیں ({n})",
  "No new rare words found in this document.": "اس دستاویز میں کوئی نئے نایاب الفاظ نہیں ملے۔",
  "No notes match. Document notes come from the reader (Reader → Notes & Annotations); book, AI and shared notes live on your tracker books.": "کوئی نوٹ نہیں ملا۔ دستاویزی نوٹس ریڈر سے آتے ہیں (پڑھیں → نوٹس اور تشریحات)؛ کتابی، AI اور مشترکہ نوٹس آپ کی ٹریکر کتابوں میں ہیں۔",
  "No notes section was auto-found — you can still select the region by hand.": "نوٹس کا حصہ خود نہیں ملا — آپ پھر بھی ہاتھ سے حصہ منتخب کر سکتے ہیں۔",
@@ -2665,7 +2658,7 @@
  "Nothing is uploaded. It takes a while: roughly as long as the audio itself on a typical laptop with the fast model.": "کچھ بھی اپ لوڈ نہیں ہوتا۔ اس میں وقت لگتا ہے: تیز ماڈل کے ساتھ عام لیپ ٹاپ پر تقریباً خود آڈیو جتنا۔",
  "Nothing leaves your device.": "آپ کی ڈیوائس سے کچھ باہر نہیں جاتا۔",
  "Nothing left to play here — get the latest.": "یہاں چلانے کو کچھ باقی نہیں — تازہ ترین لائیں۔",
- "Nothing matches that — no chunks to (re)generate.": "اس سے کچھ مماثل نہیں — (دوبارہ) تیار کرنے کو کوئی ٹکڑا نہیں۔",
+ "Nothing matches that — no passages to (re)generate.": "اس سے کچھ مماثل نہیں — (دوبارہ) تیار کرنے کو کوئی ٹکڑا نہیں۔",
  "Nothing matches the current filters.": "موجودہ فلٹرز سے کچھ نہیں ملتا۔",
  "Nothing new found in the document’s front matter.": "دستاویز کے ابتدائی حصے میں کچھ نیا نہیں ملا۔",
  "Nothing on the preview to ignore yet.": "پیش نظارے میں ابھی نظرانداز کرنے کو کچھ نہیں۔",
@@ -2680,11 +2673,11 @@
   "one": "کمپریس کرنے کو کچھ نہیں — {n} کلپ پہلے سے مختصر ہے۔",
   "other": "کمپریس کرنے کو کچھ نہیں — {n} کلپس پہلے سے مختصر ہیں۔"
  },
- "Nothing to do for “{book}” — that pass matches no chunks.": "“{book}” کے لیے کرنے کو کچھ نہیں — یہ دور کسی ٹکڑے سے مماثل نہیں۔",
+ "Nothing to do for “{book}” — that pass matches no passages.": "“{book}” کے لیے کرنے کو کچھ نہیں — یہ دور کسی ٹکڑے سے مماثل نہیں۔",
  "Nothing to export yet.": "ابھی برآمد کرنے کو کچھ نہیں۔",
  "Nothing to play on this device yet.": "اس ڈیوائس پر ابھی چلانے کو کچھ نہیں ہے۔",
  "Nothing to queue — every book already matches that pass or is waiting for it.": "قطار میں لگانے کو کچھ نہیں — ہر کتاب پہلے سے اس دور سے مماثل ہے یا اس کی منتظر ہے۔",
- "Nothing to read — every chunk already has audio.": "پڑھنے کو کچھ نہیں — ہر ٹکڑے کی پہلے سے آڈیو ہے۔",
+ "Nothing to read — every passage already has audio.": "پڑھنے کو کچھ نہیں — ہر ٹکڑے کی پہلے سے آڈیو ہے۔",
  "Nothing to recognize.": "پہچاننے کو کچھ نہیں۔",
  "Nothing was left open.": "کچھ کھلا نہیں چھوڑا گیا تھا۔",
  "Nothing — just a space": "کچھ نہیں — صرف خالی جگہ",
@@ -2747,7 +2740,7 @@
  "One BIOMETRIC button in the controls bar unifies it all: its popup toggles voice/clap commands, camera watching (attention & doze) and hand gestures, and links to the full Biometric Controls page and the live feed. While any source is active, a single status-bar badge (📷 🖐 🎤) shows what’s running and opens the feed.": "کنٹرولز پٹی میں ایک بایومیٹرک بٹن سب کچھ یکجا کرتا ہے: اس کا پاپ اپ آواز/تالی کے احکام، کیمرہ نگرانی (توجہ اور اونگھ) اور ہاتھ کے اشارے بدلتا ہے، اور مکمل بایومیٹرک کنٹرولز صفحے اور براہِ راست فیڈ سے جوڑتا ہے۔ جب کوئی ذریعہ فعال ہو، اسٹیٹس بار کا ایک نشان (📷 🖐 🎤) دکھاتا ہے کہ کیا چل رہا ہے اور فیڈ کھولتا ہے۔",
  "One audiobook file (AAC, 96 kbps) with a chapter at every track — what audiobook apps and Apple Books expect. Encoded on this device.": "ایک آڈیو بک فائل (AAC، 96 kbps) جس میں ہر ٹریک پر ایک باب ہو — جیسا آڈیو بک ایپس اور Apple Books توقع کرتی ہیں۔ اسی ڈیوائس پر انکوڈ ہوتی ہے۔",
  "One compact record per reading-aloud session: words advanced, how exactly they were read, average voice scores and a per-minute trend (no audio, no transcripts).": "ہر بلند خوانی سیشن کا ایک مختصر ریکارڈ: آگے بڑھے الفاظ، وہ کتنی درستی سے پڑھے گئے، آواز کے اوسط اسکور اور فی منٹ رجحان (نہ آڈیو، نہ ٹرانسکرپٹ)۔",
- "One continuous recording session: the chunk to read is shown big, you read it, pause, and it advances by itself — each take is trimmed to your speech, long mid-take gaps are shortened, and the clip is filed against its chunk. Space also advances, R redoes a fumbled chunk, S skips it, B takes a break (break audio is discarded).": "ایک مسلسل ریکارڈنگ سیشن: پڑھنے والا ٹکڑا بڑا دکھایا جاتا ہے، آپ اسے پڑھتے ہیں، رکتے ہیں، اور یہ خود آگے بڑھ جاتا ہے — ہر ٹیک آپ کی آواز تک تراشا جاتا ہے، ٹیک کے درمیان لمبے وقفے مختصر ہوتے ہیں، اور کلپ اس کے ٹکڑے کے ساتھ محفوظ ہوتا ہے۔ Space بھی آگے بڑھاتا ہے، R بگڑا ہوا ٹکڑا دوبارہ کرتا ہے، S اسے چھوڑتا ہے، B وقفہ لیتا ہے (وقفے کی آڈیو رد ہوتی ہے)۔",
+ "One continuous recording session: the passage to read is shown big, you read it, pause, and it advances by itself — each take is trimmed to your speech, long mid-take gaps are shortened, and the clip is filed against its passage. Space also advances, R redoes a fumbled passage, S skips it, B takes a break (break audio is discarded).": "ایک مسلسل ریکارڈنگ سیشن: پڑھنے والا ٹکڑا بڑا دکھایا جاتا ہے، آپ اسے پڑھتے ہیں، رکتے ہیں، اور یہ خود آگے بڑھ جاتا ہے — ہر ٹیک آپ کی آواز تک تراشا جاتا ہے، ٹیک کے درمیان لمبے وقفے مختصر ہوتے ہیں، اور کلپ اس کے ٹکڑے کے ساتھ محفوظ ہوتا ہے۔ Space بھی آگے بڑھاتا ہے، R بگڑا ہوا ٹکڑا دوبارہ کرتا ہے، S اسے چھوڑتا ہے، B وقفہ لیتا ہے (وقفے کی آڈیو رد ہوتی ہے)۔",
  "One cycle = how long the current display line (the visual line under your eye, not the file line) would take at your auto pace — WPM, speed unit and word multipliers included — even when auto play is off. The preview above uses a 3s stand-in.": "ایک چکر = موجودہ دکھائی سطر (آنکھ کے نیچے کی بصری سطر، فائل کی سطر نہیں) آپ کی خودکار رفتار پر کتنا وقت لے گی — WPM، رفتار کی اکائی اور الفاظ کے ضارب سمیت — خودکار پلے بند ہونے پر بھی۔ اوپر کا پیش نظارہ 3 سیکنڈ کا متبادل استعمال کرتا ہے۔",
  "One emoji or character each.": "ہر ایک کے لیے ایک ایموجی یا حرف۔",
  "One entry per line — edit the split below (add or remove line breaks until each contents entry is on its own line). A trailing page number after each title is read automatically.": "ہر سطر میں ایک اندراج — نیچے تقسیم میں ترمیم کریں (سطر کے وقفے شامل یا ختم کریں جب تک ہر اندراج اپنی سطر پر نہ ہو)۔ ہر عنوان کے بعد صفحہ نمبر خود پڑھا جاتا ہے۔",
@@ -2767,11 +2760,12 @@
  "One-file .m4b isn’t offered here: this browser can’t encode AAC (Chrome on Windows/Linux). Chrome on Android/macOS or Edge can; separate tracks work everywhere.": "ایک فائل .m4b یہاں دستیاب نہیں: یہ براؤزر AAC انکوڈ نہیں کر سکتا (Windows/Linux پر Chrome)۔ Android/macOS پر Chrome یا Edge کر سکتے ہیں؛ الگ ٹریکس ہر جگہ چلتے ہیں۔",
  "Online catalogs (OPDS)": "آن لائن کیٹلاگ (OPDS)",
  "Only Tachyread’s own data goes: the other apps on this site keep theirs.": "صرف Tachyread کا اپنا ڈیٹا جاتا ہے: اس سائٹ کی دوسری ایپس اپنا ڈیٹا رکھتی ہیں۔",
- "Only chunks whose current audio uses a different voice": "صرف وہ ٹکڑے جن کی موجودہ آڈیو کسی اور آواز میں ہے",
- "Only chunks without audio yet ({n} of {total})": "صرف بغیر آڈیو والے ٹکڑے ({total} میں سے {n})",
  "Only correct glyphs the engine is less sure about than this": "صرف وہ اشکال درست کریں جن کے بارے میں انجن اس سے کم یقینی رکھتا ہو",
  "Only files not already opened or tracked (showing those too)": "صرف وہ فائلیں جو پہلے نہ کھلی ہوں نہ ٹریک ہوں (وہ بھی دکھا رہے ہیں)",
  "Only files not already opened or tracked": "صرف وہ فائلیں جو پہلے نہ کھلی ہوں نہ ٹریک ہوں",
+ "Only passages not in my voice yet ({n})": "صرف وہ حصے جو ابھی میری آواز میں نہیں ہیں ({n})",
+ "Only passages whose current audio uses a different voice": "صرف وہ ٹکڑے جن کی موجودہ آڈیو کسی اور آواز میں ہے",
+ "Only passages without audio yet ({n} of {total})": "صرف بغیر آڈیو والے ٹکڑے ({total} میں سے {n})",
  "Only show this many words past the one you're typing — trains reading ahead while you type (all → 3 → 2 → 1 → current only)": "جو لفظ آپ ٹائپ کر رہے ہیں اس کے بعد صرف اتنے الفاظ دکھائیں — ٹائپ کرتے ہوئے آگے پڑھنے کی تربیت (سب → 3 → 2 → 1 → صرف موجودہ)",
  "Only {n} entry found — if this book’s contents are squashed onto one line, click ✂ One line? Split manually and break them apart yourself.|Only {n} entries found — if this book’s contents are squashed onto one line, click ✂ One line? Split manually and break them apart yourself.": {
   "one": "صرف {n} اندراج ملا — اگر اس کتاب کی فہرست ایک سطر میں دبی ہے تو ✂ ایک سطر؟ خود تقسیم کریں پر کلک کر کے خود الگ کریں۔",
@@ -2815,6 +2809,7 @@
  "Open in a tab": "ٹیب میں کھولیں",
  "Open in reader": "ریڈر میں کھولیں",
  "Open in the Library": "لائبریری میں کھولیں",
+ "Open in the reader": "ریڈر میں کھولیں",
  "Open it": "اسے کھولیں",
  "Open next in “{queue}”: {title}": "“{queue}” میں اگلا کھولیں: {title}",
  "Open now": "ابھی کھولیں",
@@ -2829,10 +2824,9 @@
  "Open the jaw a finger-width and finish every word ending.": "جبڑا ایک انگلی کی چوڑائی کھولیں اور ہر لفظ کا آخر پورا ادا کریں۔",
  "Open the library with this saved view": "اس محفوظ منظر کے ساتھ لائبریری کھولیں",
  "Open the page in your browser, select all ({selectAll}) and copy ({copy}), then paste below. Pasting the page’s HTML source works too and keeps the original layout in the Source view.": "صفحہ اپنے براؤزر میں کھولیں، سب منتخب کریں ({selectAll}) اور کاپی کریں ({copy})، پھر نیچے چسپاں کریں۔ صفحے کا HTML ماخذ چسپاں کرنا بھی کام کرتا ہے اور ماخذ منظر میں اصل ترتیب رکھتا ہے۔",
+ "Open this book here: passage by passage, your own recordings, section music and export": "یہ کتاب یہاں کھولیں: حصہ بہ حصہ، آپ کی اپنی ریکارڈنگز، سیکشن کی موسیقی اور ایکسپورٹ",
  "Open this book in Trackyread": "یہ کتاب Trackyread میں کھولیں",
- "Open this book in a reading tab": "یہ کتاب پڑھنے کے ٹیب میں کھولیں",
- "Open this book’s chunk-by-chunk editor": "اس کتاب کا ٹکڑا بہ ٹکڑا ایڈیٹر کھولیں",
- "Open this book’s chunk-by-chunk editor: per-chunk clips, your own recordings, section music and export": "اس کتاب کا ٹکڑا بہ ٹکڑا ایڈیٹر کھولیں: ہر ٹکڑے کے کلپس، آپ کی اپنی ریکارڈنگز، حصوں کی موسیقی اور برآمد",
+ "Open this book’s passage-by-passage editor": "اس کتاب کا ٹکڑا بہ ٹکڑا ایڈیٹر کھولیں",
  "Open this document and show its matches": "یہ دستاویز کھولیں اور اس کے نتائج دکھائیں",
  "Open this document in the reader — uses the copy saved on this device (or focuses it if it's already open)": "یہ دستاویز ریڈر میں کھولیں — اس آلے پر محفوظ نقل استعمال کرتا ہے (یا پہلے سے کھلی ہو تو اس پر لے جاتا ہے)",
  "Open this document in the reader": "یہ دستاویز ریڈر میں کھولیں",
@@ -2969,7 +2963,13 @@
  "Pass mark: minimum net WPM to move on (0 = none) — a set below it has to be redone": "پاس مارک: آگے بڑھنے کے لیے کم از کم نیٹ WPM (0 = کوئی نہیں) — اس سے نیچے والا سیٹ دوبارہ کرنا ہوگا",
  "Pass mark: minimum net WPM": "پاس مارک: کم از کم نیٹ WPM",
  "Pass": "دور",
+ "Passage count unknown until this book is queued or opened": "یہ کتاب قطار میں لگنے یا کھلنے تک ٹکڑوں کی تعداد نامعلوم",
+ "Passage {lines}": "ٹکڑا {lines}",
+ "Passage {n} / {total}": "ٹکڑا {n} / {total}",
  "Passage": "عبارت",
+ "Passage-by-passage editor for “{book}”": "“{book}” کا ٹکڑا بہ ٹکڑا ایڈیٹر",
+ "Passages you haven't pre-generated are narrated with a Kokoro voice as you reach them (the next one is prepared while the current one plays) and saved, so they're ready next time. Needs a reasonably fast device; the ~90 MB model downloads once.": "جو ٹکڑے آپ نے پہلے سے تیار نہیں کیے وہ آپ کے وہاں پہنچنے پر Kokoro آواز میں نیریٹ ہوتے ہیں (موجودہ چلتے وقت اگلا تیار ہوتا ہے) اور محفوظ ہو جاتے ہیں، تاکہ اگلی بار تیار ہوں۔ کافی تیز ڈیوائس درکار ہے؛ ~90 MB ماڈل ایک بار ڈاؤن لوڈ ہوتا ہے۔",
+ "Passages": "ٹکڑے",
  "Past 7 days: {words} words over {n} day|Past 7 days: {words} words over {n} days": {
   "one": "پچھلے 7 دن: {n} دن میں {words} الفاظ",
   "other": "پچھلے 7 دن: {n} دنوں میں {words} الفاظ"
@@ -3089,7 +3089,6 @@
  "Previous / next word": "پچھلا / اگلا لفظ",
  "Previous EPUB section": "پچھلا EPUB حصہ",
  "Previous PDF page": "پچھلا PDF صفحہ",
- "Previous chunk": "پچھلا ٹکڑا",
  "Previous grabbed page": "پچھلا لیا گیا صفحہ",
  "Previous line (Up)": "پچھلی سطر (Up)",
  "Previous line (↑)": "پچھلی سطر (↑)",
@@ -3162,23 +3161,21 @@
  "Question for the agent": "ایجنٹ کے لیے سوال",
  "Queue (new)": "قطار (نئی)",
  "Queue (on deck): shows total words, ≈sentences and ≈lines plus per-book time and projected finish dates. Quickly enqueue recently-read and currently-open files, or Queue-all at once.": "قطار (اگلی باری): کل الفاظ، ≈جملے اور ≈سطریں اور ہر کتاب کا وقت اور متوقع اختتامی تاریخیں دکھاتی ہے۔ حال ہی میں پڑھی اور ابھی کھلی فائلیں جلدی قطار میں ڈالیں، یا سب ایک ساتھ قطار میں ڈالیں۔",
- "Queue a fresh render for every non-recorded chunk": "ہر غیر ریکارڈ شدہ ٹکڑے کی نئی تیاری قطار میں لگائیں",
- "Queue a fresh render of every chunk that is not one of your recordings": "ہر اس ٹکڑے کی نئی تیاری قطار میں لگائیں جو آپ کی ریکارڈنگ نہیں",
- "Queue a gaps pass for every book in the table below — any book, open or not": "نیچے جدول کی ہر کتاب کے لیے خالی جگہوں کا دور قطار میں لگائیں — کوئی بھی کتاب، کھلی ہو یا نہیں",
+ "Queue a fresh render for every non-recorded passage": "ہر غیر ریکارڈ شدہ ٹکڑے کی نئی تیاری قطار میں لگائیں",
  "Queue a voice-match pass for every narrated book in the table below": "نیچے جدول کی ہر نیریٹ شدہ کتاب کے لیے آواز ملانے کا دور قطار میں لگائیں",
  "Queue add": "قطار میں اضافہ",
- "Queue every chunk that has no audio yet": "ہر وہ ٹکڑا قطار میں لگائیں جس کی ابھی آڈیو نہیں",
+ "Queue every passage that has no audio yet": "ہر وہ ٹکڑا قطار میں لگائیں جس کی ابھی آڈیو نہیں",
  "Queue finished — nothing more to listen to on this device.": "قطار ختم — اس آلے پر سننے کو مزید کچھ نہیں۔",
  "Queue it": "قطار میں لگائیں",
  "Queue move": "قطار کی منتقلی",
  "Queue name, e.g. AI lore": "قطار کا نام، مثلاً AI کہانیاں",
  "Queue name": "قطار کا نام",
- "Queue only chunks whose current audio uses a different voice": "صرف وہ ٹکڑے قطار میں لگائیں جن کی موجودہ آڈیو کسی اور آواز میں ہے",
- "Queue only the chunks whose audio uses a different voice from the one selected": "صرف وہ ٹکڑے قطار میں لگائیں جن کی آڈیو منتخب آواز سے مختلف آواز میں ہے",
+ "Queue only passages whose current audio uses a different voice": "صرف وہ ٹکڑے قطار میں لگائیں جن کی موجودہ آڈیو کسی اور آواز میں ہے",
  "Queue order": "قطار کی ترتیب",
+ "Queue the passages with no audio yet, for every book below that already has some narration": "نیچے کی ہر اس کتاب کے لیے جس میں پہلے سے کچھ نیریشن ہے، بغیر آڈیو والے حصے قطار میں لگائیں",
  "Queue the whole book for narration": "پوری کتاب نیریشن کے لیے قطار میں لگائیں",
  "Queue this pass again — re-planned against what the book has now": "یہ دور دوبارہ قطار میں لگائیں — کتاب کی موجودہ حالت کے مطابق نئی منصوبہ بندی کے ساتھ",
- "Queue {n} chunk|Queue {n} chunks": {
+ "Queue {n} passage|Queue {n} passages": {
   "one": "{n} ٹکڑا قطار میں لگائیں",
   "other": "{n} ٹکڑے قطار میں لگائیں"
  },
@@ -3195,7 +3192,7 @@
   "one": "{n} کتاب کے لیے آواز ملانا قطار میں لگایا ({voice})۔",
   "other": "{n} کتابوں کے لیے آواز ملانا قطار میں لگایا ({voice})۔"
  },
- "Queued {n} chunk of “{book}” ({voice}).|Queued {n} chunks of “{book}” ({voice}).": {
+ "Queued {n} passage of “{book}” ({voice}).|Queued {n} passages of “{book}” ({voice}).": {
   "one": "“{book}” کا {n} ٹکڑا قطار میں لگایا ({voice})۔",
   "other": "“{book}” کے {n} ٹکڑے قطار میں لگائے ({voice})۔"
  },
@@ -3275,11 +3272,11 @@
  "Read-aloud voice + how much of this book is pre-generated as an audiobook. Pre-generate more in Listen → Audiobook Manager for lock-screen playback (ungenerated parts use the light native voice).": "بلند خوانی کی آواز + اس کتاب کا کتنا حصہ پہلے سے آڈیو بک بنا ہوا ہے۔ لاک اسکرین پر سننے کے لیے سنیں → آڈیو بک مینیجر میں مزید بنائیں (نہ بنے حصے ہلکی مقامی آواز استعمال کرتے ہیں)۔",
  "Read-next list ({n})": "اگلی پڑھنے کی فہرست ({n})",
  "Read-next list": "اگلی پڑھنے کی فہرست",
- "Read-through: {n} chunk recorded, {skipped} skipped.|Read-through: {n} chunks recorded, {skipped} skipped.": {
+ "Read-through: {n} passage recorded, {skipped} skipped.|Read-through: {n} passages recorded, {skipped} skipped.": {
   "one": "مکمل پڑھائی: {n} ٹکڑا ریکارڈ، {skipped} چھوڑے۔",
   "other": "مکمل پڑھائی: {n} ٹکڑے ریکارڈ، {skipped} چھوڑے۔"
  },
- "Read-through: {n} chunk recorded.|Read-through: {n} chunks recorded.": {
+ "Read-through: {n} passage recorded.|Read-through: {n} passages recorded.": {
   "one": "مکمل پڑھائی: {n} ٹکڑا ریکارڈ ہوا۔",
   "other": "مکمل پڑھائی: {n} ٹکڑے ریکارڈ ہوئے۔"
  },
@@ -3410,11 +3407,11 @@
  "Record / import a clip…": "کلپ ریکارڈ / درآمد کریں…",
  "Record / import…": "ریکارڈ / درآمد…",
  "Record again": "دوبارہ ریکارڈ کریں",
- "Record clip — chunk {lines}": "کلپ ریکارڈ کریں — ٹکڑا {lines}",
+ "Record clip — passage {lines}": "کلپ ریکارڈ کریں — ٹکڑا {lines}",
  "Record or import a spoken title": "بولا گیا عنوان ریکارڈ یا درآمد کریں",
  "Record this…": "یہ ریکارڈ کریں…",
  "Record what you say and use it as the phrase": "جو آپ کہیں اسے ریکارڈ کریں اور بطور فقرہ استعمال کریں",
- "Record with your mic or import an audio file for this chunk": "اس ٹکڑے کے لیے اپنے مائیک سے ریکارڈ کریں یا آڈیو فائل درآمد کریں",
+ "Record with your mic or import an audio file for this passage": "اس ٹکڑے کے لیے اپنے مائیک سے ریکارڈ کریں یا آڈیو فائل درآمد کریں",
  "Record with your mic, or import an existing audio file (WAV / MP3 / M4A / WebM). You can trim it before saving.": "اپنے مائیک سے ریکارڈ کریں، یا موجودہ آڈیو فائل درآمد کریں (WAV / MP3 / M4A / WebM)۔ محفوظ کرنے سے پہلے اسے تراش سکتے ہیں۔",
  "Record": "ریکارڈ",
  "Recorded before scoring existed": "اسکورنگ شروع ہونے سے پہلے ریکارڈ ہوا",
@@ -3616,7 +3613,7 @@
  "Running hot — a touch more distance.": "آواز تیز ہے — تھوڑا اور فاصلہ رکھیں۔",
  "Running selected actions…": "منتخب کارروائیاں چل رہی ہیں…",
  "Running smoothly — ~{fps} fps": "ہموار چل رہا ہے — ~{fps} fps",
- "Runs on-device — budget a few seconds per chunk. Existing clips are kept (a new one is added); recordings are never touched.": "ڈیوائس پر چلتا ہے — ہر ٹکڑے کے لیے چند سیکنڈ رکھیں۔ موجودہ کلپس رہتے ہیں (ایک نیا شامل ہوتا ہے)؛ ریکارڈنگز کو کبھی نہیں چھیڑا جاتا۔",
+ "Runs on-device — budget a few seconds per passage. Existing clips are kept (a new one is added); recordings are never touched.": "ڈیوائس پر چلتا ہے — ہر ٹکڑے کے لیے چند سیکنڈ رکھیں۔ موجودہ کلپس رہتے ہیں (ایک نیا شامل ہوتا ہے)؛ ریکارڈنگز کو کبھی نہیں چھیڑا جاتا۔",
  "Runs this session": "اس سیشن کے ادوار",
  "Runs": "ادوار",
  "Rushed ({wpm} wpm) — audiobooks sit near 150.": "جلدبازی ({wpm} wpm) — آڈیو بکس تقریباً 150 کے قریب رہتی ہیں۔",
@@ -3652,13 +3649,13 @@
  "Save tab": "ٹیب محفوظ کریں",
  "Save the current filters and sort as a named view you can re-apply (or pin to the dashboard)": "موجودہ فلٹرز اور ترتیب کو نام والے منظر کے طور پر محفوظ کریں جو دوبارہ لاگو ہو سکے (یا ڈیش بورڈ پر پن ہو)",
  "Save the current settings as a new profile": "موجودہ ترتیبات نئی پروفائل کے طور پر محفوظ کریں",
- "Save the finished narration as standalone tracks to copy onto your phone and play in any audiobook / podcast app. Chunks are grouped into sensible tracks — not one giant file, not thousands of tiny ones.": "مکمل نیریشن کو الگ ٹریکس کے طور پر محفوظ کریں تاکہ فون پر کاپی کر کے کسی بھی آڈیو بک / پوڈکاسٹ ایپ میں چلائیں۔ ٹکڑوں کو مناسب ٹریکس میں جمع کیا جاتا ہے — نہ ایک بہت بڑی فائل، نہ ہزاروں چھوٹی۔",
+ "Save the finished narration as standalone tracks to copy onto your phone and play in any audiobook / podcast app. Passages are grouped into sensible tracks — not one giant file, not thousands of tiny ones.": "مکمل نیریشن کو الگ ٹریکس کے طور پر محفوظ کریں تاکہ فون پر کاپی کر کے کسی بھی آڈیو بک / پوڈکاسٹ ایپ میں چلائیں۔ ٹکڑوں کو مناسب ٹریکس میں جمع کیا جاتا ہے — نہ ایک بہت بڑی فائل، نہ ہزاروں چھوٹی۔",
  "Save the generated narration as standalone audio tracks (WAV/MP3 + playlist) to play on your phone": "تیار شدہ نیریشن کو الگ آڈیو ٹریکس (WAV/MP3 + پلے لسٹ) کے طور پر محفوظ کریں تاکہ فون پر چلائیں",
  "Save the recognized text to a file — pick the name and location": "پہچانا گیا متن فائل میں محفوظ کریں — نام اور جگہ چنیں",
  "Save these settings as a profile named:": "یہ ترتیبات اس نام کی پروفائل کے طور پر محفوظ کریں:",
  "Save this book’s clips as a Tachyread transfer file for another device": "اس کتاب کے کلپس کو دوسری ڈیوائس کے لیے Tachyread منتقلی فائل کے طور پر محفوظ کریں",
- "Save this chunk's take and move on (Space)": "اس ٹکڑے کا ٹیک محفوظ کریں اور آگے بڑھیں (Space)",
  "Save this grab’s text to a file": "اس اٹھائے گئے کا متن فائل میں محفوظ کریں",
+ "Save this passage's take and move on (Space)": "اس ٹکڑے کا ٹیک محفوظ کریں اور آگے بڑھیں (Space)",
  "Save this replay as a WAV file": "یہ ری پلے WAV فائل کے طور پر محفوظ کریں",
  "Save to file…": "فائل میں محفوظ کریں…",
  "Save view": "منظر محفوظ کریں",
@@ -3983,9 +3980,9 @@
  "Soften your gaze or close your eyes. Blink gently, breathe slow.": "نظر نرم کریں یا آنکھیں بند کریں۔ آہستہ پلک جھپکیں، آہستہ سانس لیں۔",
  "Solid. A little more next time.": "ٹھوس۔ اگلی بار تھوڑا اور۔",
  "Sonar": "سونار",
- "Sort by chunks with audio": "آڈیو والے ٹکڑوں کے لحاظ سے ترتیب دیں",
  "Sort by narration length": "نیریشن کی لمبائی کے لحاظ سے ترتیب دیں",
- "Sort by share of chunks narrated": "نیریٹ شدہ ٹکڑوں کے تناسب کے لحاظ سے ترتیب دیں",
+ "Sort by passages with audio": "آڈیو والے ٹکڑوں کے لحاظ سے ترتیب دیں",
+ "Sort by share of passages narrated": "نیریٹ شدہ ٹکڑوں کے تناسب کے لحاظ سے ترتیب دیں",
  "Sort by when audio was last added": "آخری بار آڈیو شامل ہونے کے لحاظ سے ترتیب دیں",
  "Sort by {column}": "{column} کے لحاظ سے ترتیب دیں",
  "Sort by": "ترتیب بلحاظ",
@@ -4088,7 +4085,7 @@
  "Steps": "قدم",
  "Still to prepare: {n} passages, about {d} of listening": "ابھی تیار ہونا باقی: {n} حصے، تقریباً {d} سننے کا وقت",
  "Stop & score": "روکیں اور اسکور کریں",
- "Stop after the current chunk and leave the rest queued": "موجودہ ٹکڑے کے بعد رکیں اور باقی قطار میں رہنے دیں",
+ "Stop after the current passage and leave the rest queued": "موجودہ ٹکڑے کے بعد رکیں اور باقی قطار میں رہنے دیں",
  "Stop excluding": "خارج کرنا بند کریں",
  "Stop failed: {error}": "روکنا ناکام: {error}",
  "Stop following my voice": "میری آواز کے ساتھ چلنا بند کریں",
@@ -4111,7 +4108,7 @@
   "one": "رک گیا — {n} صفحہ لایا گیا۔",
   "other": "رک گیا — {n} صفحات لائے گئے۔"
  },
- "Stopped — {ok} of {n} chunk of “{book}” generated.|Stopped — {ok} of {n} chunks of “{book}” generated.": {
+ "Stopped — {ok} of {n} passage of “{book}” generated.|Stopped — {ok} of {n} passages of “{book}” generated.": {
   "one": "رک گیا — “{book}” کے {n} ٹکڑے میں سے {ok} تیار ہوا۔",
   "other": "رک گیا — “{book}” کے {n} ٹکڑوں میں سے {ok} تیار ہوئے۔"
  },
@@ -4228,7 +4225,7 @@
  "Take a Break Now": "ابھی وقفہ لیں",
  "Take over as sync machine": "ہم آہنگی مشین کا کردار سنبھالیں",
  "Take {pct}": "{pct} لیں",
- "Taking longer than this run’s usual pace for a chunk this size.": "اس سائز کے ٹکڑے کے لیے اس دور کی معمول کی رفتار سے زیادہ وقت لگ رہا ہے۔",
+ "Taking longer than this run’s usual pace for a passage this size.": "اس سائز کے ٹکڑے کے لیے اس دور کی معمول کی رفتار سے زیادہ وقت لگ رہا ہے۔",
  "Tap to lock portrait (ignore the phone’s auto-rotate)": "عمودی رخ مقفل کرنے کے لیے ٹیپ کریں (فون کی خودکار گردش نظر انداز)",
  "Tap ▶ to start playing.": "چلانا شروع کرنے کے لیے ▶ دبائیں۔",
  "Tap": "ٹیپ",
@@ -4397,7 +4394,6 @@
  "This browser can’t use that sync target — see File → Backup & Data.": "یہ براؤزر وہ ہم آہنگی ہدف استعمال نہیں کر سکتا — فائل → بیک اپ اور ڈیٹا دیکھیں۔",
  "This can’t be undone.": "اسے واپس نہیں کیا جا سکتا۔",
  "This catalogue doesn’t let browsers download its files directly — use ⬇ Download, then drop the file into Tachyread.": "یہ کیٹلاگ براؤزرز کو براہِ راست فائلیں ڈاؤن لوڈ کرنے نہیں دیتا — ⬇ ڈاؤن لوڈ استعمال کریں، پھر فائل Tachyread میں ڈالیں۔",
- "This chunk is far past its expected time — the voice engine may have stalled. Skip this book or stop the queue; a Piper run recycles its worker on restart.": "یہ ٹکڑا اپنے متوقع وقت سے بہت آگے نکل گیا — شاید آواز انجن اٹک گیا ہے۔ یہ کتاب چھوڑیں یا قطار روکیں؛ Piper دور دوبارہ شروع ہونے پر اپنا ورکر نیا کرتا ہے۔",
  "This device is the sync machine": "یہ آلہ ہم آہنگی مشین ہے",
  "This device only — no cloud copy yet": "صرف یہ ڈیوائس — ابھی کلاؤڈ کاپی نہیں",
  "This device only — open each book on every device (or keep the files in a synced folder)": "صرف یہ ڈیوائس — ہر کتاب ہر ڈیوائس پر کھولیں (یا فائلیں ہم آہنگ فولڈر میں رکھیں)",
@@ -4416,6 +4412,7 @@
  "This learns your palm's rest, top and bottom heights so the scroll joystick fits your reach: holding your open palm above rest scrolls up, below scrolls down — farther means faster. Keep your open palm facing the camera through three short steps.": "یہ آپ کی ہتھیلی کی آرام، اوپر اور نیچے کی اونچائیاں سیکھتا ہے تاکہ اسکرول جوائے اسٹک آپ کی پہنچ کے مطابق ہو: کھلی ہتھیلی آرام سے اوپر رکھنا اوپر اسکرول کرتا ہے، نیچے رکھنا نیچے — جتنا دور اتنا تیز۔ تین مختصر قدموں میں کھلی ہتھیلی کیمرے کی طرف رکھیں۔",
  "This looks new.": "یہ نیا لگتا ہے۔",
  "This month": "اس مہینے",
+ "This passage is far past its expected time — the voice engine may have stalled. Skip this book or stop the queue; a Piper run recycles its worker on restart.": "یہ ٹکڑا اپنے متوقع وقت سے بہت آگے نکل گیا — شاید آواز انجن اٹک گیا ہے۔ یہ کتاب چھوڑیں یا قطار روکیں؛ Piper دور دوبارہ شروع ہونے پر اپنا ورکر نیا کرتا ہے۔",
  "This passage isn’t on this device and the cloud can’t be reached — get the latest on Wi-Fi first.": "یہ عبارت اس ڈیوائس پر نہیں ہے اور کلاؤڈ تک رسائی نہیں ہو رہی — پہلے Wi-Fi پر تازہ ترین لائیں۔",
  "This preset is already in effect": "یہ پری سیٹ پہلے سے نافذ ہے",
  "This profile already holds these exact settings": "اس پروفائل میں پہلے سے بالکل یہی ترتیبات ہیں",
@@ -4863,7 +4860,7 @@
  "You look engaged — keep going. Bars show what would pull focus down: a cluster of re-reads, missed comprehension checks, or jumpy pacing.": "آپ مصروف لگتے ہیں — جاری رکھیں۔ بارز دکھاتی ہیں کہ توجہ کس سے کم ہوگی: بار بار دوبارہ پڑھنا، فہم کی جانچ میں چوک، یا بے ترتیب رفتار۔",
  "You outran the voice!": "آپ آواز سے آگے نکل گئے!",
  "You reached the goal before the ghost": "آپ گھوسٹ سے پہلے ہدف تک پہنچ گئے",
- "You've read this chunk as text before": "آپ یہ ٹکڑا پہلے متن کے طور پر پڑھ چکے ہیں",
+ "You've read this passage as text before": "آپ یہ ٹکڑا پہلے متن کے طور پر پڑھ چکے ہیں",
  "You": "آپ",
  "Your application & biometric settings are device-specific and stay put (they’re tuned to each device’s screen, camera and habits).": "آپ کی ایپلیکیشن اور بایومیٹرک ترتیبات ڈیوائس کے لحاظ سے ہیں اور ویسی ہی رہتی ہیں (ہر ڈیوائس کی اسکرین، کیمرے اور عادات کے مطابق)۔",
  "Your book groups": "آپ کے کتابی گروپ",
@@ -4899,7 +4896,7 @@
  "You’ll get there. Run it back.": "آپ پہنچ جائیں گے۔ دوبارہ چلائیں۔",
  "You’re on a small screen, so the camera settings below are inactive until you tick that box.": "آپ چھوٹی اسکرین پر ہیں، اس لیے نیچے کیمرے کی ترتیبات تب تک غیر فعال ہیں جب تک آپ وہ خانہ نشان زد نہ کریں۔",
  "You’ve been looking away. Look back to silence it, or tap to dismiss.": "آپ نظر ہٹائے ہوئے ہیں۔ خاموش کرنے کے لیے واپس دیکھیں، یا ہٹانے کے لیے ٹیپ کریں۔",
- "You’ve read this chunk as text ({pct}%) — it should be familiar": "آپ یہ ٹکڑا متن کے طور پر پڑھ چکے ہیں ({pct}%) — یہ جانا پہچانا ہونا چاہیے",
+ "You’ve read this passage as text ({pct}%) — it should be familiar": "آپ یہ ٹکڑا متن کے طور پر پڑھ چکے ہیں ({pct}%) — یہ جانا پہچانا ہونا چاہیے",
  "Z → A": "Z → A",
  "Zap": "زیپ",
  "Zombie": "زومبی",
@@ -5034,18 +5031,6 @@
  "checked against your last request": "آپ کی آخری درخواست سے جانچا گیا",
  "checking…": "جانچ ہو رہی ہے…",
  "chevron": "شیورون",
- "chunk narrated|chunks narrated": {
-  "one": "نیریٹ شدہ ٹکڑا",
-  "other": "نیریٹ شدہ ٹکڑے"
- },
- "chunk to go|chunks to go": {
-  "one": "ٹکڑا باقی",
-  "other": "ٹکڑے باقی"
- },
- "chunk {i}/{total} @ line {line}": "ٹکڑا {i}/{total} @ سطر {line}",
- "chunks generated": "تیار شدہ ٹکڑے",
- "chunks with audio": "آڈیو والے ٹکڑے",
- "chunks": "ٹکڑے",
  "circle": "دائرہ",
  "clear filters": "فلٹرز صاف کریں",
  "clear {n} ignored": "{n} نظرانداز صاف کریں",
@@ -5055,7 +5040,6 @@
  "clipping {n}%": "کلپنگ {n}%",
  "clips": "کلپس",
  "cloud · {how}": "کلاؤڈ · {how}",
- "cloud: {chunks} passages, {mb} MB": "کلاؤڈ: {chunks} عبارتیں، {mb} MB",
  "comma, separated": "کوما سے، الگ کریں",
  "compact layout": "مختصر ترتیب",
  "complete": "مکمل",
@@ -5380,13 +5364,25 @@
  "part {n}/{total}": "حصہ {n}/{total}",
  "pass mark {marks}": "پاس مارک {marks}",
  "pass": "کامیاب",
+ "passage narrated|passages narrated": {
+  "one": "نیریٹ شدہ ٹکڑا",
+  "other": "نیریٹ شدہ ٹکڑے"
+ },
+ "passage to go|passages to go": {
+  "one": "ٹکڑا باقی",
+  "other": "ٹکڑے باقی"
+ },
+ "passage {i}/{total} @ line {line}": "ٹکڑا {i}/{total} @ سطر {line}",
+ "passages generated": "تیار شدہ ٹکڑے",
+ "passages with audio": "آڈیو والے ٹکڑے",
+ "passages": "ٹکڑے",
  "past every window": "ہر کھڑکی سے آگے",
  "patch for unknown book {id}": "نامعلوم کتاب {id} کی تبدیلی",
  "peak {n} dB": "عروج {n} dB",
  "peek": "جھانکیں",
  "peeking": "جھانک رہا ہے",
  "per 100 words read": "فی 100 پڑھے گئے الفاظ",
- "per-take details in each chunk’s clip list.": "ہر ٹیک کی تفصیل ہر ٹکڑے کی کلپ فہرست میں۔",
+ "per-take details in each passage’s clip list.": "ہر ٹیک کی تفصیل ہر ٹکڑے کی کلپ فہرست میں۔",
  "personal best": "ذاتی ریکارڈ",
  "pick the steps…": "قدم چنیں…",
  "plan step {mode}": "منصوبے کا مرحلہ {mode}",
@@ -5689,7 +5685,7 @@
   "one": "{count} لفظ",
   "other": "{count} الفاظ"
  },
- "{covered} / {n} chunk has audio ({pct}%)|{covered} / {n} chunks have audio ({pct}%)": {
+ "{covered} / {n} passage has audio ({pct}%)|{covered} / {n} passages have audio ({pct}%)": {
   "one": "{covered} / {n} ٹکڑے کی آڈیو ہے ({pct}%)",
   "other": "{covered} / {n} ٹکڑوں کی آڈیو ہے ({pct}%)"
  },
@@ -5850,29 +5846,9 @@
  },
  "{n} captured": "{n} لیے گئے",
  "{n} changes — applied in pages of up to {cap}": "{n} تبدیلیاں — {cap} تک کے صفحات میں لاگو",
- "{n} chunk each side|{n} chunks each side": {
-  "one": "ہر طرف {n} ٹکڑا",
-  "other": "ہر طرف {n} ٹکڑے"
- },
- "{n} chunk recorded, {skipped} skipped.|{n} chunks recorded, {skipped} skipped.": {
-  "one": "{n} ٹکڑا ریکارڈ، {skipped} چھوڑے۔",
-  "other": "{n} ٹکڑے ریکارڈ، {skipped} چھوڑے۔"
- },
- "{n} chunk recorded.|{n} chunks recorded.": {
-  "one": "{n} ٹکڑا ریکارڈ ہوا۔",
-  "other": "{n} ٹکڑے ریکارڈ ہوئے۔"
- },
- "{n} chunk|{n} chunks": {
-  "one": "{n} ٹکڑا",
-  "other": "{n} ٹکڑے"
- },
  "{n} clap|{n} claps": {
   "one": "{n} تالی",
   "other": "{n} تالیاں"
- },
- "{n} clip across {chunks} · {size} in this browser’s storage (IndexedDB — there’s no file path to open; use Export above to save a real file).|{n} clips across {chunks} · {size} in this browser’s storage (IndexedDB — there’s no file path to open; use Export above to save a real file).": {
-  "one": "{chunks} میں {n} کلپ · اس براؤزر کے اسٹوریج میں {size} (IndexedDB — کھولنے کو کوئی فائل پاتھ نہیں؛ اصل فائل محفوظ کرنے کے لیے اوپر برآمد استعمال کریں)۔",
-  "other": "{chunks} میں {n} کلپس · اس براؤزر کے اسٹوریج میں {size} (IndexedDB — کھولنے کو کوئی فائل پاتھ نہیں؛ اصل فائل محفوظ کرنے کے لیے اوپر برآمد استعمال کریں)۔"
  },
  "{n} couldn’t be read.|{n} couldn’t be read.": {
   "one": "{n} پڑھی نہیں جا سکی۔",
@@ -6040,9 +6016,25 @@
   "one": "cowork ایجنٹ کا تجویز کردہ {n} جوڑا — اسکین میں شامل",
   "other": "cowork ایجنٹ کے تجویز کردہ {n} جوڑے — اسکین میں شامل"
  },
+ "{n} passage each side|{n} passages each side": {
+  "one": "ہر طرف {n} ٹکڑا",
+  "other": "ہر طرف {n} ٹکڑے"
+ },
  "{n} passage kept|{n} passages kept": {
   "one": "{n} حصہ رکھا گیا",
   "other": "{n} حصے رکھے گئے"
+ },
+ "{n} passage recorded, {skipped} skipped.|{n} passages recorded, {skipped} skipped.": {
+  "one": "{n} ٹکڑا ریکارڈ، {skipped} چھوڑے۔",
+  "other": "{n} ٹکڑے ریکارڈ، {skipped} چھوڑے۔"
+ },
+ "{n} passage recorded.|{n} passages recorded.": {
+  "one": "{n} ٹکڑا ریکارڈ ہوا۔",
+  "other": "{n} ٹکڑے ریکارڈ ہوئے۔"
+ },
+ "{n} passage|{n} passages": {
+  "one": "{n} ٹکڑا",
+  "other": "{n} ٹکڑے"
  },
  "{n} pp": "{n} ص",
  "{n} proper names entry.|{n} proper names entries.": {
@@ -6299,7 +6291,7 @@
  "“{book}” is already waiting for that pass.": "“{book}” پہلے سے اس دور کی منتظر ہے۔",
  "“{book}” stopped after {max} failures in a row ({ok} generated, {failed} failed): {reasons}. See Data Management → Diagnostic log.": "“{book}” مسلسل {max} ناکامیوں کے بعد رک گئی ({ok} تیار، {failed} ناکام): {reasons}۔ ڈیٹا مینجمنٹ → تشخیصی لاگ دیکھیں۔",
  "“{book}” track {n}/{total} — {label}…": "“{book}” ٹریک {n}/{total} — {label}…",
- "“{book}”: generated {n} chunk with {voice}.|“{book}”: generated {n} chunks with {voice}.": {
+ "“{book}”: generated {n} passage with {voice}.|“{book}”: generated {n} passages with {voice}.": {
   "one": "“{book}”: {voice} سے {n} ٹکڑا تیار کیا۔",
   "other": "“{book}”: {voice} سے {n} ٹکڑے تیار کیے۔"
  },

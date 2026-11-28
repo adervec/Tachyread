@@ -48,9 +48,9 @@
   "one": "+neno {n}",
   "other": "+maneno {n}"
  },
- "1 chunk @ line {line}": "Kipande 1 @ mstari {line}",
- "1 chunk": "Kipande 1",
  "1 hour read": "Saa 1 ya kusoma",
+ "1 passage @ line {line}": "Kipande 1 @ mstari {line}",
+ "1 passage": "Kipande 1",
  "1 word": "Neno 1",
  "1 — one beat per word": "1 — mdundo mmoja kwa kila neno",
  "10 hours": "Saa 10",
@@ -75,7 +75,7 @@
  "A detail with nothing to say (no parent, no sub-sections, an only child) is left out rather than shown empty, and progress only appears once you’ve reached the section.": "Maelezo yasiyo na cha kuonyesha (hayana mzazi, hayana vifungu vidogo, mtoto pekee) huachwa badala ya kuonyeshwa tupu, na maendeleo huonekana tu baada ya kufikia sehemu hiyo.",
  "A document with only one heading level looks the same in every mode — there is nothing to stack or rotate through.": "Hati yenye kiwango kimoja tu cha vichwa huonekana sawa katika kila hali — hakuna cha kupanga juu ya kingine au kuzungusha.",
  "A document's text never leaves the device it was opened on — only your reading record syncs. Name the folders your files live in and ▶ can find them on any device.": "Maandishi ya hati hayaondoki kamwe kwenye kifaa yalipofunguliwa — ni rekodi yako ya kusoma tu inayosawazishwa. Taja folda zilipo faili zako na ▶ inaweza kuzipata kwenye kifaa chochote.",
- "A fresh render for every chunk that is not a recording": "Utengenezaji mpya kwa kila kipande kisicho rekodi",
+ "A fresh render for every passage that is not a recording": "Utengenezaji mpya kwa kila kipande kisicho rekodi",
  "A hand-picked, hand-ordered list — a book can sit in several": "Orodha iliyochaguliwa na kupangwa kwa mkono — kitabu kinaweza kuwa katika kadhaa",
  "A key/endpoint stays on this device; the text of lines being translated is sent to the service.": "Ufunguo/kiungo hubaki kwenye kifaa hiki; maandishi ya mistari inayotafsiriwa hutumwa kwa huduma.",
  "A little quiet.": "Kimya kidogo.",
@@ -83,11 +83,11 @@
  "A locked book is never changed by any cowork operation (fills, rescoring, notes, duplicates) — those changes are discarded before review": "Kitabu kilichofungwa hakibadilishwi kamwe na operesheni yoyote ya Cowork (kujaza, kupima upya, madokezo, nakala) — mabadiliko hayo hutupwa kabla ya kukaguliwa",
  "A marker moves through the passage at a steady speed (your last run, your best, or a custom WPM) — try to stay ahead of it. Click to cycle.": "Alama husogea kwenye kifungu kwa kasi thabiti (zoezi lako la mwisho, bora lako, au WPM maalum) — jaribu kukaa mbele yake. Bofya kubadilisha.",
  "A metronome click locked to your current WPM — a rhythm to read along with.": "Mbofyo wa metronomu uliofungwa kwa WPM yako ya sasa — mdundo wa kusoma pamoja nao.",
- "A more complete audiobook — {n} chunk — exists on another device.|A more complete audiobook — {n} chunks — exists on another device.": {
+ "A more complete audiobook — {n} passage — exists on another device.|A more complete audiobook — {n} passages — exists on another device.": {
   "one": "Kitabu cha sauti kamili zaidi — kipande {n} — kipo kwenye kifaa kingine.",
   "other": "Kitabu cha sauti kamili zaidi — vipande {n} — kipo kwenye kifaa kingine."
  },
- "A more complete audiobook — {n} chunk — exists on {device}.|A more complete audiobook — {n} chunks — exists on {device}.": {
+ "A more complete audiobook — {n} passage — exists on {device}.|A more complete audiobook — {n} passages — exists on {device}.": {
   "one": "Kitabu cha sauti kamili zaidi — kipande {n} — kipo kwenye {device}.",
   "other": "Kitabu cha sauti kamili zaidi — vipande {n} — kipo kwenye {device}."
  },
@@ -103,7 +103,7 @@
  "A small frame-rate / “working hard” readout in the status bar": "Kiashiria kidogo cha kasi ya fremu / “inafanya kazi kwa bidii” kwenye upau wa hali",
  "A speech model listens to it on this device, works out where every word is, and lines that up with the text — then read-aloud plays your audiobook and the reading position follows it.": "Modeli ya usemi inakisikiliza kwenye kifaa hiki, inatambua kila neno lilipo, na kulinganisha na maandishi — kisha kusoma kwa sauti kunacheza kitabu chako cha sauti na nafasi ya kusoma inafuata.",
  "A steady pace cue at your current WPM — a cadence to read along with.": "Ishara thabiti ya kasi kwa WPM yako ya sasa — mwendo wa kusoma pamoja nao.",
- "A subtitle file beside each track, one cue per narrated chunk timed to the audio — for video captions, read-along players or other tools": "Faili ya manukuu kando ya kila wimbo, kidokezo kimoja kwa kila kipande kilichosimuliwa kilichopangwa kwa muda wa sauti — kwa manukuu ya video, vichezaji vya kusoma-pamoja au zana nyingine",
+ "A subtitle file beside each track, one cue per narrated passage timed to the audio — for video captions, read-along players or other tools": "Faili ya manukuu kando ya kila wimbo, kidokezo kimoja kwa kila kipande kilichosimuliwa kilichopangwa kwa muda wa sauti — kwa manukuu ya video, vichezaji vya kusoma-pamoja au zana nyingine",
  "A tick when the hold enters a window (let go now), a lower one when it drops into a gap, a buzz once you’re past them all.": "Mlio mdogo wakati ushikaji unaingia kwenye dirisha (achilia sasa), wa chini zaidi unapoangukia kwenye pengo, na mvumo mara unapopita yote.",
  "A window under {ms}ms is very hard to hit": "Dirisha la chini ya {ms}ms ni gumu sana kulipata",
  "A wrong key is refused (it still costs an error), and space only commits a complete word — the classic accuracy-discipline mode": "Kitufe kisicho sahihi kinakataliwa (bado ni kosa), na nafasi hukubali neno kamili tu — hali ya kawaida ya nidhamu ya usahihi",
@@ -287,7 +287,6 @@
  "Also capture a margin around your region (header / footer / page margins). It’s saved with the image and shown in Source, but kept out of OCR. Needs a region drawn.": "Pia nasa ukingo kuzunguka eneo lako (kichwa / kijachini / pambizo za ukurasa). Huhifadhiwa pamoja na picha na kuonyeshwa katika Chanzo, lakini huwekwa nje ya OCR. Inahitaji eneo lililochorwa.",
  "Also in book group {group} (Library → Book Groups).": "Pia katika kikundi cha vitabu {group} (Maktaba → Vikundi vya Vitabu).",
  "Also keep the last few minutes of camera video (with sound) to see how you look while reading — memory only, same length as the slider": "Pia hifadhi dakika chache za mwisho za video ya kamera (pamoja na sauti) kuona unavyoonekana unaposoma — kwenye kumbukumbu tu, urefu sawa na kitelezi",
- "Also list every known book that has no narration at all": "Pia orodhesha kila kitabu kinachojulikana kisicho na usimulizi kabisa",
  "Also open on another device": "Pia imefunguliwa kwenye kifaa kingine",
  "Also open on {devices} (as of the last sync)": "Pia imefunguliwa kwenye {devices} (kufikia usawazishaji wa mwisho)",
  "Alternate unread sentence colours": "Badilisha rangi za sentensi ambazo hazijasomwa kwa zamu",
@@ -408,7 +407,7 @@
  "Audiobook audio (clips, synced audiobooks)": "Sauti ya vitabu vya sauti (vipande, vitabu vya sauti vilivyosawazishwa)",
  "Audiobook clips are usually most of a backup’s size. Without them the file is small; restoring it leaves the audio on the device you restore to untouched.": "Vipande vya vitabu vya sauti kwa kawaida ndivyo sehemu kubwa ya ukubwa wa nakala rudufu. Bila hivyo faili ni dogo; kuirejesha huacha sauti kwenye kifaa unachorejeshea bila kuguswa.",
  "Audiobook clips": "Vipande vya vitabu vya sauti",
- "Audiobook export can also write a SUBTITLE file (.srt or .vtt) beside each track — one cue per narrated chunk, timed to the audio — for video captions, read-along players or other tools.": "Uhamishaji wa kitabu cha sauti pia unaweza kuandika faili ya MANUKUU (.srt au .vtt) kando ya kila wimbo — ishara moja kwa kila kipande kilichosimuliwa, iliyopangwa kwa wakati wa sauti — kwa manukuu ya video, vichezaji vya kusoma pamoja au zana nyingine.",
+ "Audiobook export can also write a SUBTITLE file (.srt or .vtt) beside each track — one cue per narrated passage, timed to the audio — for video captions, read-along players or other tools.": "Uhamishaji wa kitabu cha sauti pia unaweza kuandika faili ya MANUKUU (.srt au .vtt) kando ya kila wimbo — ishara moja kwa kila kipande kilichosimuliwa, iliyopangwa kwa wakati wa sauti — kwa manukuu ya video, vichezaji vya kusoma pamoja au zana nyingine.",
  "Audiobook export → “One .m4b audiobook with chapters” saves the whole book as a single M4B (AAC, encoded on this device) with a chapter at every track and the book’s Trackyread cover when it has one — the format audiobook apps and Apple Books expect.": "Uhamishaji wa kitabu cha sauti → “Kitabu kimoja cha sauti .m4b chenye sura” huhifadhi kitabu kizima kama M4B moja (AAC, iliyosimbwa kwenye kifaa hiki) chenye sura kwenye kila wimbo na jalada la Trackyread la kitabu kinapokuwa nalo — muundo ambao programu za vitabu vya sauti na Apple Books zinatarajia.",
  "Audiobook files": "Faili za kitabu cha sauti",
  "Audiobook index": "Faharasa ya vitabu vya sauti",
@@ -729,12 +728,6 @@
  "Choosing folders needs a Chromium browser (Chrome, Edge, Brave).": "Kuchagua folda kunahitaji kivinjari cha Chromium (Chrome, Edge, Brave).",
  "Chrome hides plain keyboards from this chooser for security — only boards that also publish a vendor channel (QMK/VIA, Keychron, Logitech, Razer…) appear. A laptop’s built-in keyboard never will; name it by hand instead.": "Chrome huficha kibodi za kawaida kwenye kichaguzi hiki kwa usalama — ni kibodi zinazochapisha pia chaneli ya mtengenezaji tu (QMK/VIA, Keychron, Logitech, Razer…) zinazoonekana. Kibodi iliyojengwa ndani ya kompyuta mpakato haitaonekana kamwe; ipe jina mwenyewe badala yake.",
  "Chromium-only feature": "Kipengele cha Chromium pekee",
- "Chunk count unknown until this book is queued or opened": "Idadi ya vipande haijulikani hadi kitabu hiki kiwekwe kwenye foleni au kifunguliwe",
- "Chunk {lines}": "Kipande {lines}",
- "Chunk {n} / {total}": "Kipande {n} / {total}",
- "Chunk-by-chunk editor for “{book}”": "Kihariri cha kipande kwa kipande cha “{book}”",
- "Chunks you haven't pre-generated are narrated with a Kokoro voice as you reach them (the next one is prepared while the current one plays) and saved, so they're ready next time. Needs a reasonably fast device; the ~90 MB model downloads once.": "Vipande ambavyo hujatengeneza mapema vinasimuliwa kwa sauti ya Kokoro unapovifikia (kinachofuata kinaandaliwa wakati cha sasa kinacheza) na kuhifadhiwa, ili viwe tayari wakati ujao. Kinahitaji kifaa chenye kasi ya kutosha; modeli ya ~90 MB inapakuliwa mara moja.",
- "Chunks": "Vipande",
  "Claps · active": "Makofi · hai",
  "Claps · off": "Makofi · zimezimwa",
  "Claps → command": "Makofi → amri",
@@ -780,7 +773,7 @@
  "Click to enlarge": "Bofya ili kukuza",
  "Click to jump to this section (asks to confirm)": "Bofya kuruka hadi sehemu hii (huomba uthibitisho)",
  "Click to jump to where this session started (asks to confirm)": "Bofya kuruka hadi kipindi hiki kilipoanzia (huomba uthibitisho)",
- "Click to read the full chunk text": "Bofya kusoma maandishi kamili ya kipande",
+ "Click to read the full passage text": "Bofya kusoma maandishi kamili ya kipande",
  "Click to show the surrounding lines": "Bofya kuonyesha mistari inayozunguka",
  "Click to sort (again to reverse)": "Bofya kupanga (tena kugeuza)",
  "Click to sort (click again to flip)": "Bofya kupanga (bofya tena kugeuza)",
@@ -792,7 +785,7 @@
  "Clipboard read failed: {error}": "Imeshindwa kusoma ubao wa kunakili: {error}",
  "Clipping — back off the mic or lower the input gain.": "Sauti inakatika — sogea mbali na maikrofoni au punguza nguvu ya sauti ya kuingiza.",
  "Clips ({n})": "Klipu ({n})",
- "Clips — chunk {n}": "Klipu — kipande {n}",
+ "Clips — passage {n}": "Klipu — kipande {n}",
  "Clips": "Klipu",
  "Clock": "Saa",
  "Close All Tabs": "Funga Vichupo Vyote",
@@ -1044,7 +1037,7 @@
  "Define “{word}”": "Fafanua “{word}”",
  "Definition of {word}": "Maana ya {word}",
  "Delete all audio for this book…": "Futa sauti yote ya kitabu hiki…",
- "Delete all clips for this chunk": "Futa klipu zote za kipande hiki",
+ "Delete all clips for this passage": "Futa klipu zote za kipande hiki",
  "Delete entry": "Futa ingizo",
  "Delete everything…": "Futa kila kitu…",
  "Delete profile": "Futa wasifu",
@@ -1102,7 +1095,7 @@
  "Discard & close": "Tupa na ufunge",
  "Discard changes": "Tupa mabadiliko",
  "Discard reply": "Tupa jibu",
- "Discard this chunk's take and read it again (R)": "Tupa rekodi ya kipande hiki na ukisome tena (R)",
+ "Discard this passage's take and read it again (R)": "Tupa rekodi ya kipande hiki na ukisome tena (R)",
  "Discard this session": "Tupa kipindi hiki",
  "Discard": "Tupa",
  "Discipline modes: 🛑 stop-on-error refuses wrong keys (they still cost an error) and only commits complete words; 🚫⌫ confidence mode disables backspace entirely; 🙈 blind mode hides the per-character verdicts while you type — the numbers tell the tale at the end.": "Hali za nidhamu: 🛑 simama-kwenye-kosa hukataa vitufe visivyo sahihi (bado vinagharimu kosa) na huthibitisha maneno kamili tu; 🚫⌫ hali ya kujiamini huzima backspace kabisa; 🙈 hali ya upofu huficha hukumu za kila herufi unapoandika — namba husimulia hadithi mwishoni.",
@@ -1269,19 +1262,19 @@
  "Every book already in your library — this only creates new ones.": "Kila kitabu kilicho tayari kwenye maktaba yako — hii huunda vipya tu.",
  "Every book in view already has a cover": "Kila kitabu kinachoonekana tayari kina jalada",
  "Every book’s narration coverage, and what to queue next": "Ufunikaji wa usimulizi wa kila kitabu, na cha kuweka kwenye foleni baadaye",
- "Every chunk that has no audio yet": "Kila kipande ambacho bado hakina sauti",
  "Every document note, highlight and book note as one Markdown file, grouped by book": "Kila dokezo la hati, uangaziaji na dokezo la kitabu kama faili moja la Markdown, vimepangwa kwa kitabu",
  "Every forward scroll restarts it from your new word; it keeps going while you don’t scroll, up to 250 words ahead.": "Kila usogezaji mbele huianzisha upya kutoka neno lako jipya; huendelea usiposogeza, hadi maneno 250 mbele.",
  "Every opened file is already linked.": "Kila faili lililofunguliwa tayari limeunganishwa.",
  "Every operation, the whole reply and the full history": "Kila operesheni, jibu zima na historia kamili",
  "Every page is recognized. Flag a page (🚩) to re-scan it.": "Kila ukurasa umetambuliwa. Weka alama kwenye ukurasa (🚩) ili kuuchanganua upya.",
+ "Every passage that has no audio yet": "Kila kipande ambacho bado hakina sauti",
  "Every proposed value is a row (book, field, — → new value) you can untick before applying. Undo restores the books exactly.": "Kila thamani iliyopendekezwa ni safu (kitabu, sehemu, — → thamani mpya) unayoweza kuondoa alama kabla ya kutumia. Tendua hurejesha vitabu kama vilivyokuwa hasa.",
  "Every queue at a glance (view only)": "Kila foleni kwa mtazamo mmoja (kuangalia tu)",
  "Every record’s content type matches its evidence.": "Aina ya maudhui ya kila rekodi inalingana na ushahidi wake.",
  "Every run as a spreadsheet (CSV) — raw numbers, not the adjusted view": "Kila zoezi kama lahajedwali (CSV) — namba ghafi, si mwonekano uliorekebishwa",
  "Every run is stamped with the keyboard you typed it on, so Typing Progress can compare them. Detection is best-effort: the web hides keyboard hardware from key events, so Tachyread reads your OS layout (a QWERTY board is told apart from an AZERTY or QWERTZ one, not from another QWERTY) — link the hardware below to tell same-layout boards apart, and rename either way.": "Kila zoezi hupigwa muhuri wa kibodi uliyoliandikia, ili Maendeleo ya Kuandika yaweze kuzilinganisha. Ugunduzi ni wa jitihada bora: wavuti huficha vifaa vya kibodi kutoka matukio ya vitufe, kwa hiyo Tachyread husoma mpangilio wa mfumo wako (kibodi ya QWERTY hutofautishwa na ya AZERTY au QWERTZ, si na QWERTY nyingine) — unganisha kifaa hapa chini ili kutofautisha kibodi za mpangilio mmoja, na badilisha jina kwa njia yoyote.",
  "Every settings page (Tab, Application, Biometric, Audio, Comfort, Typing) has a Profiles bar with BUILT-IN presets optimized for desktop, phone and tablet — load one to apply sensible defaults for that device class (only the settings it covers change; built-ins can’t be edited, but Save as… copies one into your own profile).": "Kila ukurasa wa mipangilio (Kichupo, Programu, Bayometriki, Sauti, Starehe, Kuandika) una upau wa Wasifu wenye mipangilio iliyowekwa TAYARI iliyoboreshwa kwa kompyuta, simu na kompyuta kibao — pakia mmoja ili kutumia chaguo-msingi zenye busara kwa aina hiyo ya kifaa (mipangilio inayoshughulikiwa nao tu ndiyo hubadilika; zilizowekwa tayari haziwezi kuhaririwa, lakini Hifadhi kama… hunakili mmoja kwenye wasifu wako mwenyewe).",
- "Every take was trimmed to your speech and filed against its chunk — recordings outrank generated audio automatically. Play any chunk in the manager to check a take; Rec… on a chunk re-records just that one.": "Kila rekodi ilipunguzwa hadi usemi wako na kuwekwa kwenye kipande chake — rekodi hupewa kipaumbele juu ya sauti iliyotengenezwa kiotomatiki. Cheza kipande chochote kwenye kidhibiti kukagua rekodi; Rek… kwenye kipande hurekodi upya hicho tu.",
+ "Every take was trimmed to your speech and filed against its passage — recordings outrank generated audio automatically. Play any passage in the manager to check a take; Rec… on a passage re-records just that one.": "Kila rekodi ilipunguzwa hadi usemi wako na kuwekwa kwenye kipande chake — rekodi hupewa kipaumbele juu ya sauti iliyotengenezwa kiotomatiki. Cheza kipande chochote kwenye kidhibiti kukagua rekodi; Rek… kwenye kipande hurekodi upya hicho tu.",
  "Every {n} min of reading · keeps your eyes fresh.": "Kila dak {n} za kusoma · huweka macho yako safi.",
  "Everything Tachyread stores lives in this browser, on this device.": "Kila kitu ambacho Tachyread huhifadhi kiko kwenye kivinjari hiki, kwenye kifaa hiki.",
  "Everything in the window is prepared.": "Kila kitu kwenye dirisha kimeandaliwa.",
@@ -1458,7 +1451,9 @@
  "Fill blanks": "Jaza nafasi zilizo wazi",
  "Fill dynamic queues": "Jaza foleni zinazobadilika",
  "Fill from linked document": "Jaza kutoka hati iliyounganishwa",
+ "Fill gaps in all ({n})": "Jaza mapengo katika vyote ({n})",
  "Fill gaps with Kokoro": "Jaza mapengo kwa Kokoro",
+ "Fill gaps": "Jaza mapengo",
  "Fill missing content types": "Jaza aina za maudhui zinazokosekana",
  "Fill missing descriptions / synopses": "Jaza maelezo / muhtasari unaokosekana",
  "Fill missing genre / subgenre": "Jaza aina / aina ndogo inayokosekana",
@@ -1469,6 +1464,7 @@
  "Filter books…": "Chuja vitabu…",
  "Filter by Trackyread link": "Chuja kwa kiungo cha Trackyread",
  "Filter by content type": "Chuja kwa aina ya maudhui",
+ "Filter by coverage, size, length, voice, folder or date": "Chuja kwa ufunikaji, ukubwa, urefu, sauti, folda au tarehe",
  "Filter by device": "Chuja kwa kifaa",
  "Filter by file link": "Chuja kwa kiungo cha faili",
  "Filter by genre": "Chuja kwa aina",
@@ -1636,7 +1632,7 @@
  "From the book’s printed index": "Kutoka faharasa iliyochapishwa ya kitabu",
  "From the cast list (Dramatis Personae)": "Kutoka orodha ya wahusika (Dramatis Personae)",
  "From the document: {fields} — review, then Save.": "Kutoka kwenye hati: {fields} — kagua, kisha Hifadhi.",
- "From the speech recogniser: words of this chunk said so far": "Kutoka kwa kitambuzi cha usemi: maneno ya kipande hiki yaliyosemwa hadi sasa",
+ "From the speech recogniser: words of this passage said so far": "Kutoka kwa kitambuzi cha usemi: maneno ya kipande hiki yaliyosemwa hadi sasa",
  "From word": "Kutoka neno",
  "From {url}": "Kutoka {url}",
  "Front camera on phones & tablets": "Kamera ya mbele kwenye simu na kompyuta kibao",
@@ -1651,18 +1647,12 @@
  "Full-screen reading fills the screen with just the Lines pane (desktop ⛶ or menu) or the Source pane (⛶🗐), hiding all chrome. On phones the reading area fills edge to edge. Esc or the small ⛶ overlay exits.": "Kusoma kwa skrini nzima hujaza skrini kwa kidirisha cha Lines pekee (⛶ kwenye kompyuta au menyu) au kidirisha cha Chanzo (⛶🗐), na kuficha vipengele vingine vyote. Kwenye simu eneo la kusoma hujaa ukingo hadi ukingo. Esc au kiwekelo kidogo cha ⛶ hutoka.",
  "Full-screen the current view — hides all menus and controls (tap the small ⛶ overlay to exit)": "Weka mwonekano wa sasa kwenye skrini nzima — huficha menyu na vidhibiti vyote (gusa kiwekelo kidogo ⛶ kutoka)",
  "Full-screen the current view": "Weka mwonekano wa sasa kwenye skrini nzima",
- "Fully generated — {n} chunk|Fully generated — {n} chunks": {
-  "one": "Kimetengenezwa kikamilifu — kipande {n}",
-  "other": "Kimetengenezwa kikamilifu — vipande {n}"
- },
- "Fully recorded — {n} chunk|Fully recorded — {n} chunks": {
-  "one": "Kimerekodiwa kikamilifu — kipande {n}",
-  "other": "Kimerekodiwa kikamilifu — vipande {n}"
+ "Fully narrated — {n} passage|Fully narrated — {n} passages": {
+  "one": "Kimesimuliwa kikamilifu — kifungu {n}",
+  "other": "Kimesimuliwa kikamilifu — vifungu {n}"
  },
  "Fuzzy content fingerprint (5-word shingles) — survives edition changes and re-split chapters": "Alama ya kidole ya maudhui isiyo kamili (vipande vya maneno 5) — hustahimili mabadiliko ya toleo na sura zilizogawanywa upya",
  "GOAL": "LENGO",
- "Gaps · all ({n})": "Mapengo · yote ({n})",
- "Gaps": "Mapengo",
  "Gathering audiobook clips…": "Inakusanya klipu za kitabu cha sauti…",
  "Gaze (held, head still)": "Mtazamo (ulioshikiliwa, kichwa kimetulia)",
  "Gaze far left (held)": "Tazama kushoto kabisa (kwa muda)",
@@ -1689,15 +1679,16 @@
  "Generate Proper Names — review": "Tengeneza Majina Halisi — ukaguzi",
  "Generate a stylised cover for {n} book(s) in view without one — no API": "Tengeneza jalada la mtindo kwa vitabu {n} vinavyoonekana visivyo na jalada — bila API",
  "Generate a stylised cover from the book's own details — no API needed": "Tengeneza jalada la mtindo kutoka maelezo ya kitabu chenyewe — hakuna API inayohitajika",
+ "Generate everything again": "Tengeneza kila kitu upya",
  "Generate gaps": "Tengeneza mapengo",
  "Generate narration": "Tengeneza usimulizi",
  "Generate the table of contents (wizard)": "Tengeneza Yaliyomo (msaidizi)",
- "Generate this chunk": "Tengeneza kipande hiki",
- "Generate {n} chunk (~{words} words) with {voice} (replacing other-voice renders).|Generate {n} chunks (~{words} words) with {voice} (replacing other-voice renders).": {
+ "Generate this passage": "Tengeneza kipande hiki",
+ "Generate {n} passage (~{words} words) with {voice} (replacing other-voice renders).|Generate {n} passages (~{words} words) with {voice} (replacing other-voice renders).": {
   "one": "Tengeneza kipande {n} (maneno ~{words}) kwa {voice} (ukibadilisha utengenezaji wa sauti nyingine).",
   "other": "Tengeneza vipande {n} (maneno ~{words}) kwa {voice} (ukibadilisha utengenezaji wa sauti nyingine)."
  },
- "Generate {n} chunk (~{words} words) with {voice}.|Generate {n} chunks (~{words} words) with {voice}.": {
+ "Generate {n} passage (~{words} words) with {voice}.|Generate {n} passages (~{words} words) with {voice}.": {
   "one": "Tengeneza kipande {n} (maneno ~{words}) kwa {voice}.",
   "other": "Tengeneza vipande {n} (maneno ~{words}) kwa {voice}."
  },
@@ -1836,6 +1827,7 @@
  "Hide Fast Reader pane": "Ficha kidirisha cha Fast Reader",
  "Hide menu & tabs — more room for text": "Ficha menyu na vichupo — nafasi zaidi kwa maandishi",
  "Hide menu and tabs": "Ficha menyu na vichupo",
+ "Hide the passages already recorded in your own voice — what is left is what Follow my voice did not keep, or you have not read aloud yet": "Ficha vifungu vilivyokwisha rekodiwa kwa sauti yako mwenyewe — kinachobaki ni kile ambacho “Fuata sauti yangu” haikuhifadhi, au ambacho bado hujakisoma kwa sauti",
  "Hide": "Ficha",
  "High contrast": "Utofautishaji wa juu",
  "High volume, broad, keeps turning pages.": "Wingi mkubwa, upana, huendelea kufungua kurasa.",
@@ -2074,7 +2066,7 @@
  "Kokoro here: {x}× real-time on {dev} — fine for rendering ahead": "Kokoro hapa: {x}× wakati halisi kwenye {dev} — inafaa kutengeneza mapema",
  "Kokoro here: {x}× real-time on {dev} — slower than playback; let the sync machine render and pull here": "Kokoro hapa: {x}× wakati halisi kwenye {dev} — polepole kuliko uchezaji; acha mashine ya usawazishaji itengeneze na uvute hapa",
  "Kokoro here: {x}× real-time on {dev} — usable for rendering while charging": "Kokoro hapa: {x}× wakati halisi kwenye {dev} — inatumika kutengeneza wakati wa kuchaji",
- "Kokoro voices (Audiobook Command Centre → Voice → “Offline (Kokoro)”): a higher-quality on-device voice for narration. The model (~90 MB) downloads once from Hugging Face and the browser keeps it; everything is generated on this device. With the offline voice on, Audio Settings → “Fill gaps with Kokoro” narrates chunks you haven’t pre-generated as you reach them and saves them (on a slow device you may hear a short pause between chunks the first time).": "Sauti za Kokoro (Kituo cha Amri cha Vitabu vya Sauti → Sauti → “Nje ya mtandao (Kokoro)”): sauti ya ubora wa juu zaidi kwenye kifaa kwa usimulizi. Modeli (~90 MB) hupakuliwa mara moja kutoka Hugging Face na kivinjari huihifadhi; kila kitu huzalishwa kwenye kifaa hiki. Sauti ya nje ya mtandao ikiwa imewashwa, Mipangilio ya Sauti → “Jaza mapengo kwa Kokoro” husimulia vipande ambavyo hujavizalisha mapema unapovifikia na kuvihifadhi (kwenye kifaa cha polepole unaweza kusikia kituo kifupi kati ya vipande mara ya kwanza).",
+ "Kokoro voices (Audiobook Command Centre → Voice → “Offline (Kokoro)”): a higher-quality on-device voice for narration. The model (~90 MB) downloads once from Hugging Face and the browser keeps it; everything is generated on this device. With the offline voice on, Audio Settings → “Fill gaps with Kokoro” narrates passages you haven’t pre-generated as you reach them and saves them (on a slow device you may hear a short pause between passages the first time).": "Sauti za Kokoro (Kituo cha Amri cha Vitabu vya Sauti → Sauti → “Nje ya mtandao (Kokoro)”): sauti ya ubora wa juu zaidi kwenye kifaa kwa usimulizi. Modeli (~90 MB) hupakuliwa mara moja kutoka Hugging Face na kivinjari huihifadhi; kila kitu huzalishwa kwenye kifaa hiki. Sauti ya nje ya mtandao ikiwa imewashwa, Mipangilio ya Sauti → “Jaza mapengo kwa Kokoro” husimulia vipande ambavyo hujavizalisha mapema unapovifikia na kuvihifadhi (kwenye kifaa cha polepole unaweza kusikia kituo kifupi kati ya vipande mara ya kwanza).",
  "Language of the documents you read — drives OCR, dictation & read-along speech recognition, and TTS voice matching.": "Lugha ya hati unazosoma — huendesha OCR, imla na utambuzi wa usemi wa kusoma pamoja, na kulinganisha sauti ya TTS.",
  "Language": "Lugha",
  "Languages": "Lugha",
@@ -2291,7 +2283,7 @@
  "Make this the sync machine": "Fanya hiki kiwe kifaa cha usawazishaji",
  "Make this the top clip of its kind": "Fanya hii klipu ya juu ya aina yake",
  "Man": "Mwanamume",
- "Manage the clips for this chunk": "Simamia klipu za kipande hiki",
+ "Manage the clips for this passage": "Simamia klipu za kipande hiki",
  "Manually: arrow keys step words (←→) and lines (↑↓); Ctrl+↑↓ hops paragraphs; PgUp/PgDn pages by a screenful. After a page jump, the line that was at the edge is highlighted for ten seconds so you don’t lose your place.": "Kwa mkono: vitufe vya mishale husogeza maneno (←→) na mistari (↑↓); Ctrl+↑↓ huruka aya; PgUp/PgDn husogeza kwa skrini nzima. Baada ya kuruka ukurasa, mstari uliokuwa ukingoni huangaziwa kwa sekunde kumi ili usipoteze ulipofika.",
  "Map scroll up / down to holding a gesture for longer than a threshold: once the hold crosses it, the Lines pane scrolls steadily until you let go. A gesture used here is owned by hold-to-scroll — its one-shot command mapping above won’t fire (the profile check flags it).": "Weka ramani ya kusogeza juu / chini kuwa kushikilia ishara kwa muda mrefu kuliko kizingiti: mara kushikilia kunapokivuka, kidirisha cha Lines husogea kwa utulivu hadi uachilie. Ishara inayotumika hapa inamilikiwa na shikilia-kusogeza — ramani yake ya amri ya mara moja iliyo juu haitafanya kazi (ukaguzi wa wasifu huiwekea alama).",
  "Map the Scroll up/down a tick commands to any voice, gesture, clap or eye/face gesture in Biometric Controls for hands-free scrolling.": "Panga amri za Sogeza juu/chini tiki moja kwa sauti, ishara, kofi au ishara ya jicho/uso yoyote katika Vidhibiti vya Bayometriki kwa kusogeza bila mikono.",
@@ -2319,9 +2311,10 @@
  "Master cover (shown on tiles)": "Jalada kuu (huonyeshwa kwenye vigae)",
  "Master volume for the typing sound effects": "Sauti kuu ya madoido ya sauti ya kuandika",
  "Match current tab": "Linganisha na kichupo cha sasa",
+ "Match the selected voice": "Linganisha na sauti iliyochaguliwa",
  "Match this voice": "Linganisha sauti hii",
  "Match to text": "Linganisha na maandishi",
- "Match · all": "Linganisha · zote",
+ "Match voice in all": "Linganisha sauti katika vyote",
  "Match — click for context": "Ulinganisho — bofya kwa muktadha",
  "Match": "Ulinganifu",
  "Matched words needed per word the text moves — higher stops one right word carrying it through a sentence": "Maneno yanayolingana yanayohitajika kwa kila neno maandishi yanaposonga — juu zaidi huzuia neno moja sahihi kuyabeba katika sentensi nzima",
@@ -2371,8 +2364,11 @@
  "Mono": "Mono",
  "Monospace": "Monospace",
  "More accurate (~80 MB)": "Sahihi zaidi (~80 MB)",
+ "More actions for “{book}”": "Vitendo zaidi vya “{book}”",
+ "More actions": "Vitendo zaidi",
  "More apps by this maker —": "Programu zaidi za mtengenezaji huyu —",
  "More controls pages": "Kurasa zaidi za vidhibiti",
+ "More filters": "Vichujio zaidi",
  "More page padding": "Nafasi kubwa ya ukingo wa ukurasa",
  "More settings": "Mipangilio zaidi",
  "More": "Zaidi",
@@ -2386,7 +2382,7 @@
  "Mouth to the right": "Mdomo kulia",
  "Mouth “O” (funnel)": "Mdomo “O” (faneli)",
  "Move down": "Shusha chini",
- "Move on without saving audio for this chunk (S)": "Endelea bila kuhifadhi sauti ya kipande hiki (S)",
+ "Move on without saving audio for this passage (S)": "Endelea bila kuhifadhi sauti ya kipande hiki (S)",
  "Move this card (drag, or use the arrow keys)": "Hamisha kadi hii (buruta, au tumia vitufe vya mishale)",
  "Move this queue left": "Hamisha foleni hii kushoto",
  "Move this queue right": "Hamisha foleni hii kulia",
@@ -2409,7 +2405,7 @@
  "Name of the merged queue": "Jina la foleni iliyounganishwa",
  "Name the new crosshair:": "Ipe jina msalaba mpya wa kulenga:",
  "Name": "Jina",
- "Narrate it yourself in one sitting: read chunk after chunk, pause to advance — each take is trimmed, cleaned and filed automatically": "Isimulie mwenyewe kwa kikao kimoja: soma kipande baada ya kipande, simama ili kuendelea — kila rekodi inapunguzwa, kusafishwa na kuwekwa kiotomatiki",
+ "Narrate it yourself in one sitting: read passage after passage, pause to advance — each take is trimmed, cleaned and filed automatically": "Isimulie mwenyewe kwa kikao kimoja: soma kipande baada ya kipande, simama ili kuendelea — kila rekodi inapunguzwa, kusafishwa na kuwekwa kiotomatiki",
  "Narrate the section title with the current voice": "Simulia kichwa cha sehemu kwa sauti ya sasa",
  "Narrate": "Simulia",
  "Narrated the title “{title}”.": "Kichwa “{title}” kimesimuliwa.",
@@ -2427,7 +2423,7 @@
  "Needs a Chromium browser (Chrome, Edge, Brave)": "Inahitaji kivinjari cha Chromium (Chrome, Edge, Brave)",
  "Needs a Chromium browser.": "Inahitaji kivinjari cha Chromium.",
  "Neighbourhood": "Ujirani",
- "Neighbouring chunks to show": "Vipande jirani vya kuonyesha",
+ "Neighbouring passages to show": "Vipande jirani vya kuonyesha",
  "Neon": "Neon",
  "Net WPM and accuracy over runs": "WPM net na usahihi katika mazoezi",
  "Net WPM counts words over active (recording) time, pauses included — the honest output rate. Recognition uses your browser’s Web Speech API — in Chrome and Edge the audio is sent to the browser maker’s servers to transcribe; this app itself uploads nothing.": "WPM net huhesabu maneno kwa muda amilifu (wa kurekodi), pamoja na mapumziko — kasi halisi ya matokeo. Utambuzi hutumia Web Speech API ya kivinjari chako — katika Chrome na Edge sauti hutumwa kwenye seva za mtengenezaji wa kivinjari ili kunukuliwa; programu hii yenyewe haipakii chochote.",
@@ -2464,7 +2460,6 @@
  "New-tab defaults": "Chaguo-msingi za kichupo kipya",
  "Next EPUB section": "Sehemu ifuatayo ya EPUB",
  "Next PDF page": "Ukurasa unaofuata wa PDF",
- "Next chunk": "Kipande kinachofuata",
  "Next grab in a moment · page {page}/{total}": "Unaso unaofuata baada ya muda mfupi · ukurasa {page}/{total}",
  "Next grabbed page": "Ukurasa unaofuata uliochukuliwa",
  "Next line (Down)": "Mstari unaofuata (Chini)",
@@ -2494,7 +2489,6 @@
  "No audio yet": "Bado hakuna sauti",
  "No backspace": "Bila backspace",
  "No book groups yet — group edition files under Library → Book Groups, then link each group to its tracker book here.": "Bado hakuna vikundi vya vitabu — panga faili za matoleo chini ya Maktaba → Vikundi vya Vitabu, kisha unganisha kila kikundi na kitabu chake cha kifuatiliaji hapa.",
- "No book has any narration yet. Tick “No narration yet” to list your books and pick one.": "Bado hakuna kitabu chenye usimulizi. Weka alama “Bado hakuna usimulizi” ili kuorodhesha vitabu vyako na uchague kimoja.",
  "No book matches these filters.": "Hakuna kitabu kinacholingana na vichujio hivi.",
  "No book open here. Pick one in 📚 Library — any book, whether or not it is open in a reading tab.": "Hakuna kitabu kilichofunguliwa hapa. Chagua kimoja katika 📚 Maktaba — kitabu chochote, kiwe kimefunguliwa kwenye kichupo cha kusoma au la.",
  "No books match these filters.": "Hakuna vitabu vinavyolingana na vichujio hivi.",
@@ -2558,7 +2552,6 @@
  "No microphone found.": "Hakuna maikrofoni iliyopatikana.",
  "No microphone: {error}": "Hakuna maikrofoni: {error}",
  "No multi-book series in your tracker yet — set the Series field (and #) on books to group them here.": "Bado hakuna mifululizo ya vitabu vingi kwenye kifuatiliaji chako — weka sehemu ya Mfululizo (na #) kwenye vitabu ili kuvipanga hapa.",
- "No narration yet ({n})": "Bado hakuna usimulizi ({n})",
  "No new rare words found in this document.": "Hakuna maneno adimu mapya yaliyopatikana katika hati hii.",
  "No notes match. Document notes come from the reader (Reader → Notes & Annotations); book, AI and shared notes live on your tracker books.": "Hakuna madokezo yanayolingana. Madokezo ya hati hutoka kwa msomaji (Soma → Madokezo na Maelezo); madokezo ya kitabu, AI na yaliyoshirikiwa huwa kwenye vitabu vyako vya kifuatiliaji.",
  "No notes section was auto-found — you can still select the region by hand.": "Hakuna sehemu ya madokezo iliyopatikana kiotomatiki — bado unaweza kuchagua eneo mwenyewe.",
@@ -2665,7 +2658,7 @@
  "Nothing is uploaded. It takes a while: roughly as long as the audio itself on a typical laptop with the fast model.": "Hakuna kinachopakiwa. Inachukua muda: takriban sawa na urefu wa sauti yenyewe kwenye kompyuta ndogo ya kawaida na modeli ya haraka.",
  "Nothing leaves your device.": "Hakuna kinachoondoka kwenye kifaa chako.",
  "Nothing left to play here — get the latest.": "Hakuna kilichobaki cha kucheza hapa — pata vipya.",
- "Nothing matches that — no chunks to (re)generate.": "Hakuna kinacholingana na hilo — hakuna vipande vya kutengeneza (upya).",
+ "Nothing matches that — no passages to (re)generate.": "Hakuna kinacholingana na hilo — hakuna vipande vya kutengeneza (upya).",
  "Nothing matches the current filters.": "Hakuna kinacholingana na vichujio vya sasa.",
  "Nothing new found in the document’s front matter.": "Hakuna jipya lililopatikana kwenye kurasa za mwanzo za hati.",
  "Nothing on the preview to ignore yet.": "Bado hakuna kitu kwenye onyesho la kuchungulia cha kupuuza.",
@@ -2680,11 +2673,11 @@
   "one": "Hakuna cha kubana — kipande {n} tayari ni kidogo.",
   "other": "Hakuna cha kubana — vipande {n} tayari ni vidogo."
  },
- "Nothing to do for “{book}” — that pass matches no chunks.": "Hakuna cha kufanya kwa “{book}” — mzunguko huo haulingani na kipande chochote.",
+ "Nothing to do for “{book}” — that pass matches no passages.": "Hakuna cha kufanya kwa “{book}” — mzunguko huo haulingani na kipande chochote.",
  "Nothing to export yet.": "Bado hakuna cha kuhamisha.",
  "Nothing to play on this device yet.": "Bado hakuna cha kucheza kwenye kifaa hiki.",
  "Nothing to queue — every book already matches that pass or is waiting for it.": "Hakuna cha kuweka kwenye foleni — kila kitabu tayari kinalingana na mzunguko huo au kinausubiri.",
- "Nothing to read — every chunk already has audio.": "Hakuna cha kusoma — kila kipande tayari kina sauti.",
+ "Nothing to read — every passage already has audio.": "Hakuna cha kusoma — kila kipande tayari kina sauti.",
  "Nothing to recognize.": "Hakuna cha kutambua.",
  "Nothing was left open.": "Hakuna kilichobaki wazi.",
  "Nothing — just a space": "Hakuna — nafasi tu",
@@ -2747,7 +2740,7 @@
  "One BIOMETRIC button in the controls bar unifies it all: its popup toggles voice/clap commands, camera watching (attention & doze) and hand gestures, and links to the full Biometric Controls page and the live feed. While any source is active, a single status-bar badge (📷 🖐 🎤) shows what’s running and opens the feed.": "Kitufe kimoja cha BAYOMETRIKI kwenye upau wa vidhibiti huunganisha yote: kidirisha chake huwasha/kuzima amri za sauti/makofi, utazamaji wa kamera (umakini na kusinzia) na ishara za mkono, na huunganisha kwenye ukurasa kamili wa Vidhibiti vya Bayometriki na mlisho wa moja kwa moja. Chanzo chochote kikiwa hai, beji moja kwenye upau wa hali (📷 🖐 🎤) huonyesha kinachoendeshwa na hufungua mlisho.",
  "One audiobook file (AAC, 96 kbps) with a chapter at every track — what audiobook apps and Apple Books expect. Encoded on this device.": "Faili moja ya kitabu cha sauti (AAC, 96 kbps) yenye sura kwenye kila wimbo — kile programu za vitabu vya sauti na Apple Books zinatarajia. Inasimbwa kwenye kifaa hiki.",
  "One compact record per reading-aloud session: words advanced, how exactly they were read, average voice scores and a per-minute trend (no audio, no transcripts).": "Rekodi moja fupi kwa kila kipindi cha kusoma kwa sauti: maneno yaliyosonga, jinsi yalivyosomwa kwa usahihi, alama za wastani za sauti na mwenendo kwa dakika (bila sauti, bila manukuu).",
- "One continuous recording session: the chunk to read is shown big, you read it, pause, and it advances by itself — each take is trimmed to your speech, long mid-take gaps are shortened, and the clip is filed against its chunk. Space also advances, R redoes a fumbled chunk, S skips it, B takes a break (break audio is discarded).": "Kikao kimoja endelevu cha kurekodi: kipande cha kusoma kinaonyeshwa kikubwa, unakisoma, unasimama, na kinaendelea chenyewe — kila rekodi inapunguzwa hadi usemi wako, mapengo marefu katikati yanafupishwa, na klipu inawekwa kwenye kipande chake. Space pia inaendeleza, R inarudia kipande kilichokosewa, S inakiruka, B inachukua pumziko (sauti ya pumziko inatupwa).",
+ "One continuous recording session: the passage to read is shown big, you read it, pause, and it advances by itself — each take is trimmed to your speech, long mid-take gaps are shortened, and the clip is filed against its passage. Space also advances, R redoes a fumbled passage, S skips it, B takes a break (break audio is discarded).": "Kikao kimoja endelevu cha kurekodi: kipande cha kusoma kinaonyeshwa kikubwa, unakisoma, unasimama, na kinaendelea chenyewe — kila rekodi inapunguzwa hadi usemi wako, mapengo marefu katikati yanafupishwa, na klipu inawekwa kwenye kipande chake. Space pia inaendeleza, R inarudia kipande kilichokosewa, S inakiruka, B inachukua pumziko (sauti ya pumziko inatupwa).",
  "One cycle = how long the current display line (the visual line under your eye, not the file line) would take at your auto pace — WPM, speed unit and word multipliers included — even when auto play is off. The preview above uses a 3s stand-in.": "Mzunguko mmoja = muda ambao mstari wa sasa unaoonyeshwa (mstari unaoonekana chini ya jicho lako, si mstari wa faili) ungechukua kwa kasi yako ya otomatiki — WPM, kipimo cha kasi na vizidishi vya maneno vimejumuishwa — hata uchezaji wa otomatiki ukiwa umezimwa. Onyesho la juu hutumia mbadala wa sekunde 3.",
  "One emoji or character each.": "Emoji au herufi moja kila moja.",
  "One entry per line — edit the split below (add or remove line breaks until each contents entry is on its own line). A trailing page number after each title is read automatically.": "Ingizo moja kwa kila mstari — hariri mgawanyo hapa chini (ongeza au ondoa mivunjo ya mistari hadi kila ingizo la Yaliyomo liwe kwenye mstari wake). Namba ya ukurasa baada ya kila kichwa husomwa kiotomatiki.",
@@ -2767,11 +2760,12 @@
  "One-file .m4b isn’t offered here: this browser can’t encode AAC (Chrome on Windows/Linux). Chrome on Android/macOS or Edge can; separate tracks work everywhere.": "Faili moja .m4b haitolewi hapa: kivinjari hiki hakiwezi kusimba AAC (Chrome kwenye Windows/Linux). Chrome kwenye Android/macOS au Edge zinaweza; nyimbo tofauti zinafanya kazi kila mahali.",
  "Online catalogs (OPDS)": "Katalogi za mtandaoni (OPDS)",
  "Only Tachyread’s own data goes: the other apps on this site keep theirs.": "Data ya Tachyread pekee ndiyo inaondoka: programu nyingine kwenye tovuti hii zinabaki na zao.",
- "Only chunks whose current audio uses a different voice": "Vipande tu ambavyo sauti yake ya sasa inatumia sauti tofauti",
- "Only chunks without audio yet ({n} of {total})": "Vipande tu visivyo na sauti bado ({n} kati ya {total})",
  "Only correct glyphs the engine is less sure about than this": "Sahihisha tu maumbo ambayo injini haina uhakika nayo kuliko hiki",
  "Only files not already opened or tracked (showing those too)": "Faili ambazo hazijafunguliwa wala kufuatiliwa pekee (zinaonyeshwa pia)",
  "Only files not already opened or tracked": "Faili ambazo hazijafunguliwa wala kufuatiliwa pekee",
+ "Only passages not in my voice yet ({n})": "Vifungu ambavyo bado si kwa sauti yangu tu ({n})",
+ "Only passages whose current audio uses a different voice": "Vipande tu ambavyo sauti yake ya sasa inatumia sauti tofauti",
+ "Only passages without audio yet ({n} of {total})": "Vipande tu visivyo na sauti bado ({n} kati ya {total})",
  "Only show this many words past the one you're typing — trains reading ahead while you type (all → 3 → 2 → 1 → current only)": "Onyesha maneno haya tu baada ya lile unaloandika — huzoeza kusoma mbele unapoandika (yote → 3 → 2 → 1 → la sasa tu)",
  "Only {n} entry found — if this book’s contents are squashed onto one line, click ✂ One line? Split manually and break them apart yourself.|Only {n} entries found — if this book’s contents are squashed onto one line, click ✂ One line? Split manually and break them apart yourself.": {
   "one": "Ingizo {n} pekee limepatikana — ikiwa Yaliyomo ya kitabu hiki yamebanwa kwenye mstari mmoja, bofya ✂ Mstari mmoja? Gawanya mwenyewe na uyatenganishe.",
@@ -2815,6 +2809,7 @@
  "Open in a tab": "Fungua kwenye kichupo",
  "Open in reader": "Fungua kwenye kisomaji",
  "Open in the Library": "Fungua kwenye Maktaba",
+ "Open in the reader": "Fungua kwenye kisomaji",
  "Open it": "Ifungue",
  "Open next in “{queue}”: {title}": "Fungua kinachofuata katika “{queue}”: {title}",
  "Open now": "Fungua sasa",
@@ -2829,10 +2824,9 @@
  "Open the jaw a finger-width and finish every word ending.": "Fungua taya kwa upana wa kidole na umalize kila mwisho wa neno.",
  "Open the library with this saved view": "Fungua maktaba kwa mwonekano huu uliohifadhiwa",
  "Open the page in your browser, select all ({selectAll}) and copy ({copy}), then paste below. Pasting the page’s HTML source works too and keeps the original layout in the Source view.": "Fungua ukurasa kwenye kivinjari chako, chagua yote ({selectAll}) na unakili ({copy}), kisha ubandike hapa chini. Kubandika chanzo cha HTML cha ukurasa pia kunafanya kazi na huhifadhi mpangilio asili katika mwonekano wa Chanzo.",
+ "Open this book here: passage by passage, your own recordings, section music and export": "Fungua kitabu hiki hapa: kifungu kwa kifungu, rekodi zako mwenyewe, muziki wa sehemu na uhamishaji",
  "Open this book in Trackyread": "Fungua kitabu hiki katika Trackyread",
- "Open this book in a reading tab": "Fungua kitabu hiki kwenye kichupo cha kusoma",
- "Open this book’s chunk-by-chunk editor": "Fungua kihariri cha kipande kwa kipande cha kitabu hiki",
- "Open this book’s chunk-by-chunk editor: per-chunk clips, your own recordings, section music and export": "Fungua kihariri cha kipande kwa kipande cha kitabu hiki: klipu kwa kila kipande, rekodi zako mwenyewe, muziki wa sehemu na uhamishaji",
+ "Open this book’s passage-by-passage editor": "Fungua kihariri cha kipande kwa kipande cha kitabu hiki",
  "Open this document and show its matches": "Fungua hati hii na uonyeshe yanayolingana",
  "Open this document in the reader — uses the copy saved on this device (or focuses it if it's already open)": "Fungua hati hii kwa msomaji — hutumia nakala iliyohifadhiwa kwenye kifaa hiki (au huileta mbele ikiwa tayari imefunguliwa)",
  "Open this document in the reader": "Fungua hati hii kwa msomaji",
@@ -2969,7 +2963,13 @@
  "Pass mark: minimum net WPM to move on (0 = none) — a set below it has to be redone": "Kiwango cha kufaulu: WPM net ya chini ili kuendelea (0 = hakuna) — seti iliyo chini yake lazima irudiwe",
  "Pass mark: minimum net WPM": "Kiwango cha kufaulu: WPM net ya chini",
  "Pass": "Mzunguko",
+ "Passage count unknown until this book is queued or opened": "Idadi ya vipande haijulikani hadi kitabu hiki kiwekwe kwenye foleni au kifunguliwe",
+ "Passage {lines}": "Kipande {lines}",
+ "Passage {n} / {total}": "Kipande {n} / {total}",
  "Passage": "Kifungu",
+ "Passage-by-passage editor for “{book}”": "Kihariri cha kipande kwa kipande cha “{book}”",
+ "Passages you haven't pre-generated are narrated with a Kokoro voice as you reach them (the next one is prepared while the current one plays) and saved, so they're ready next time. Needs a reasonably fast device; the ~90 MB model downloads once.": "Vipande ambavyo hujatengeneza mapema vinasimuliwa kwa sauti ya Kokoro unapovifikia (kinachofuata kinaandaliwa wakati cha sasa kinacheza) na kuhifadhiwa, ili viwe tayari wakati ujao. Kinahitaji kifaa chenye kasi ya kutosha; modeli ya ~90 MB inapakuliwa mara moja.",
+ "Passages": "Vipande",
  "Past 7 days: {words} words over {n} day|Past 7 days: {words} words over {n} days": {
   "one": "Siku 7 zilizopita: maneno {words} katika siku {n}",
   "other": "Siku 7 zilizopita: maneno {words} katika siku {n}"
@@ -3089,7 +3089,6 @@
  "Previous / next word": "Neno lililotangulia / linalofuata",
  "Previous EPUB section": "Sehemu iliyotangulia ya EPUB",
  "Previous PDF page": "Ukurasa uliotangulia wa PDF",
- "Previous chunk": "Kipande kilichotangulia",
  "Previous grabbed page": "Ukurasa uliotangulia uliochukuliwa",
  "Previous line (Up)": "Mstari uliotangulia (Juu)",
  "Previous line (↑)": "Mstari uliotangulia (↑)",
@@ -3162,23 +3161,21 @@
  "Question for the agent": "Swali kwa wakala",
  "Queue (new)": "Foleni (mpya)",
  "Queue (on deck): shows total words, ≈sentences and ≈lines plus per-book time and projected finish dates. Quickly enqueue recently-read and currently-open files, or Queue-all at once.": "Foleni (inayofuata): huonyesha jumla ya maneno, ≈sentensi na ≈mistari pamoja na muda wa kila kitabu na tarehe zinazotarajiwa za kumaliza. Ongeza haraka kwenye foleni faili zilizosomwa karibuni na zilizo wazi sasa, au Weka-zote-foleni kwa mara moja.",
- "Queue a fresh render for every non-recorded chunk": "Weka kwenye foleni utengenezaji mpya kwa kila kipande kisichorekodiwa",
- "Queue a fresh render of every chunk that is not one of your recordings": "Weka kwenye foleni utengenezaji mpya wa kila kipande kisicho moja ya rekodi zako",
- "Queue a gaps pass for every book in the table below — any book, open or not": "Weka kwenye foleni mzunguko wa mapengo kwa kila kitabu kwenye jedwali hapa chini — kitabu chochote, kiwe kimefunguliwa au la",
+ "Queue a fresh render for every non-recorded passage": "Weka kwenye foleni utengenezaji mpya kwa kila kipande kisichorekodiwa",
  "Queue a voice-match pass for every narrated book in the table below": "Weka kwenye foleni mzunguko wa kulinganisha sauti kwa kila kitabu kilichosimuliwa kwenye jedwali hapa chini",
  "Queue add": "Kuongeza kwenye foleni",
- "Queue every chunk that has no audio yet": "Weka kwenye foleni kila kipande ambacho bado hakina sauti",
+ "Queue every passage that has no audio yet": "Weka kwenye foleni kila kipande ambacho bado hakina sauti",
  "Queue finished — nothing more to listen to on this device.": "Foleni imekamilika — hakuna zaidi cha kusikiliza kwenye kifaa hiki.",
  "Queue it": "Iweke kwenye foleni",
  "Queue move": "Kuhamisha foleni",
  "Queue name, e.g. AI lore": "Jina la foleni, k.m. Maarifa ya AI",
  "Queue name": "Jina la foleni",
- "Queue only chunks whose current audio uses a different voice": "Weka kwenye foleni vipande tu ambavyo sauti yake ya sasa inatumia sauti tofauti",
- "Queue only the chunks whose audio uses a different voice from the one selected": "Weka kwenye foleni vipande tu ambavyo sauti yake inatumia sauti tofauti na iliyochaguliwa",
+ "Queue only passages whose current audio uses a different voice": "Weka kwenye foleni vipande tu ambavyo sauti yake ya sasa inatumia sauti tofauti",
  "Queue order": "Mpangilio wa foleni",
+ "Queue the passages with no audio yet, for every book below that already has some narration": "Weka kwenye foleni vifungu ambavyo bado havina sauti, kwa kila kitabu hapa chini ambacho tayari kina usimulizi fulani",
  "Queue the whole book for narration": "Weka kitabu chote kwenye foleni ya usimulizi",
  "Queue this pass again — re-planned against what the book has now": "Weka mzunguko huu kwenye foleni tena — umepangwa upya kulingana na kile kitabu kilicho nacho sasa",
- "Queue {n} chunk|Queue {n} chunks": {
+ "Queue {n} passage|Queue {n} passages": {
   "one": "Weka kipande {n} kwenye foleni",
   "other": "Weka vipande {n} kwenye foleni"
  },
@@ -3195,7 +3192,7 @@
   "one": "Kulinganisha sauti kumewekwa kwenye foleni kwa kitabu {n} ({voice}).",
   "other": "Kulinganisha sauti kumewekwa kwenye foleni kwa vitabu {n} ({voice})."
  },
- "Queued {n} chunk of “{book}” ({voice}).|Queued {n} chunks of “{book}” ({voice}).": {
+ "Queued {n} passage of “{book}” ({voice}).|Queued {n} passages of “{book}” ({voice}).": {
   "one": "Kipande {n} cha “{book}” kimewekwa kwenye foleni ({voice}).",
   "other": "Vipande {n} vya “{book}” vimewekwa kwenye foleni ({voice})."
  },
@@ -3275,11 +3272,11 @@
  "Read-aloud voice + how much of this book is pre-generated as an audiobook. Pre-generate more in Listen → Audiobook Manager for lock-screen playback (ungenerated parts use the light native voice).": "Sauti ya kusoma kwa sauti + kiasi cha kitabu hiki kilichotengenezwa mapema kama kitabu cha sauti. Tengeneza zaidi katika Sikiliza → Kidhibiti cha Vitabu vya Sauti kwa uchezaji kwenye skrini iliyofungwa (sehemu zisizotengenezwa hutumia sauti nyepesi ya asili).",
  "Read-next list ({n})": "Orodha ya kusoma kifuatacho ({n})",
  "Read-next list": "Orodha ya kusoma kifuatacho",
- "Read-through: {n} chunk recorded, {skipped} skipped.|Read-through: {n} chunks recorded, {skipped} skipped.": {
+ "Read-through: {n} passage recorded, {skipped} skipped.|Read-through: {n} passages recorded, {skipped} skipped.": {
   "one": "Kusoma kote: kipande {n} kimerekodiwa, {skipped} vimerukwa.",
   "other": "Kusoma kote: vipande {n} vimerekodiwa, {skipped} vimerukwa."
  },
- "Read-through: {n} chunk recorded.|Read-through: {n} chunks recorded.": {
+ "Read-through: {n} passage recorded.|Read-through: {n} passages recorded.": {
   "one": "Kusoma kote: kipande {n} kimerekodiwa.",
   "other": "Kusoma kote: vipande {n} vimerekodiwa."
  },
@@ -3410,11 +3407,11 @@
  "Record / import a clip…": "Rekodi / ingiza klipu…",
  "Record / import…": "Rekodi / ingiza…",
  "Record again": "Rekodi tena",
- "Record clip — chunk {lines}": "Rekodi klipu — kipande {lines}",
+ "Record clip — passage {lines}": "Rekodi klipu — kipande {lines}",
  "Record or import a spoken title": "Rekodi au ingiza kichwa kinachotamkwa",
  "Record this…": "Rekodi hiki…",
  "Record what you say and use it as the phrase": "Rekodi unachosema na ukitumie kama kirai",
- "Record with your mic or import an audio file for this chunk": "Rekodi kwa maikrofoni yako au ingiza faili ya sauti kwa kipande hiki",
+ "Record with your mic or import an audio file for this passage": "Rekodi kwa maikrofoni yako au ingiza faili ya sauti kwa kipande hiki",
  "Record with your mic, or import an existing audio file (WAV / MP3 / M4A / WebM). You can trim it before saving.": "Rekodi kwa maikrofoni yako, au ingiza faili ya sauti iliyopo (WAV / MP3 / M4A / WebM). Unaweza kuipunguza kabla ya kuhifadhi.",
  "Record": "Rekodi",
  "Recorded before scoring existed": "Ilirekodiwa kabla ya alama kuwepo",
@@ -3616,7 +3613,7 @@
  "Running hot — a touch more distance.": "Sauti kali mno — sogea mbali kidogo.",
  "Running selected actions…": "Inaendesha vitendo vilivyochaguliwa…",
  "Running smoothly — ~{fps} fps": "Inaenda vizuri — ~{fps} fps",
- "Runs on-device — budget a few seconds per chunk. Existing clips are kept (a new one is added); recordings are never touched.": "Inaendeshwa kwenye kifaa — tenga sekunde chache kwa kila kipande. Klipu zilizopo zinahifadhiwa (mpya inaongezwa); rekodi haziguswi kamwe.",
+ "Runs on-device — budget a few seconds per passage. Existing clips are kept (a new one is added); recordings are never touched.": "Inaendeshwa kwenye kifaa — tenga sekunde chache kwa kila kipande. Klipu zilizopo zinahifadhiwa (mpya inaongezwa); rekodi haziguswi kamwe.",
  "Runs this session": "Mazoezi ya kipindi hiki",
  "Runs": "Mazoezi",
  "Rushed ({wpm} wpm) — audiobooks sit near 150.": "Kwa haraka mno ({wpm} wpm) — vitabu vya sauti viko karibu na 150.",
@@ -3652,13 +3649,13 @@
  "Save tab": "Hifadhi kichupo",
  "Save the current filters and sort as a named view you can re-apply (or pin to the dashboard)": "Hifadhi vichujio na mpangilio wa sasa kama mwonekano wenye jina unaoweza kutumia tena (au kubandika kwenye dashibodi)",
  "Save the current settings as a new profile": "Hifadhi mipangilio ya sasa kama wasifu mpya",
- "Save the finished narration as standalone tracks to copy onto your phone and play in any audiobook / podcast app. Chunks are grouped into sensible tracks — not one giant file, not thousands of tiny ones.": "Hifadhi usimulizi uliokamilika kama nyimbo zinazojitegemea za kunakili kwenye simu yako na kucheza katika programu yoyote ya vitabu vya sauti / podikasti. Vipande vinapangwa katika nyimbo zenye maana — si faili moja kubwa, si maelfu ya ndogo.",
+ "Save the finished narration as standalone tracks to copy onto your phone and play in any audiobook / podcast app. Passages are grouped into sensible tracks — not one giant file, not thousands of tiny ones.": "Hifadhi usimulizi uliokamilika kama nyimbo zinazojitegemea za kunakili kwenye simu yako na kucheza katika programu yoyote ya vitabu vya sauti / podikasti. Vipande vinapangwa katika nyimbo zenye maana — si faili moja kubwa, si maelfu ya ndogo.",
  "Save the generated narration as standalone audio tracks (WAV/MP3 + playlist) to play on your phone": "Hifadhi usimulizi uliotengenezwa kama nyimbo za sauti zinazojitegemea (WAV/MP3 + orodha ya kucheza) za kucheza kwenye simu yako",
  "Save the recognized text to a file — pick the name and location": "Hifadhi maandishi yaliyotambuliwa kwenye faili — chagua jina na mahali",
  "Save these settings as a profile named:": "Hifadhi mipangilio hii kama wasifu unaoitwa:",
  "Save this book’s clips as a Tachyread transfer file for another device": "Hifadhi klipu za kitabu hiki kama faili ya uhamisho ya Tachyread kwa kifaa kingine",
- "Save this chunk's take and move on (Space)": "Hifadhi rekodi ya kipande hiki na uendelee (Space)",
  "Save this grab’s text to a file": "Hifadhi maandishi ya unaso huu kwenye faili",
+ "Save this passage's take and move on (Space)": "Hifadhi rekodi ya kipande hiki na uendelee (Space)",
  "Save this replay as a WAV file": "Hifadhi marudio haya kama faili ya WAV",
  "Save to file…": "Hifadhi kwenye faili…",
  "Save view": "Hifadhi mwonekano",
@@ -3983,9 +3980,9 @@
  "Soften your gaze or close your eyes. Blink gently, breathe slow.": "Lainisha mtazamo wako au funga macho. Pepesa taratibu, pumua polepole.",
  "Solid. A little more next time.": "Imara. Kidogo zaidi wakati ujao.",
  "Sonar": "Sonar",
- "Sort by chunks with audio": "Panga kwa vipande vyenye sauti",
  "Sort by narration length": "Panga kwa urefu wa usimulizi",
- "Sort by share of chunks narrated": "Panga kwa sehemu ya vipande vilivyosimuliwa",
+ "Sort by passages with audio": "Panga kwa vipande vyenye sauti",
+ "Sort by share of passages narrated": "Panga kwa sehemu ya vipande vilivyosimuliwa",
  "Sort by when audio was last added": "Panga kwa wakati sauti ilipoongezwa mwisho",
  "Sort by {column}": "Panga kwa {column}",
  "Sort by": "Panga kwa",
@@ -4088,7 +4085,7 @@
  "Steps": "Hatua",
  "Still to prepare: {n} passages, about {d} of listening": "Bado kuandaliwa: vifungu {n}, takriban {d} za kusikiliza",
  "Stop & score": "Simamisha na upime",
- "Stop after the current chunk and leave the rest queued": "Simama baada ya kipande cha sasa na uache vingine kwenye foleni",
+ "Stop after the current passage and leave the rest queued": "Simama baada ya kipande cha sasa na uache vingine kwenye foleni",
  "Stop excluding": "Acha kuondoa",
  "Stop failed: {error}": "Kusimamisha kumeshindwa: {error}",
  "Stop following my voice": "Acha kufuata sauti yangu",
@@ -4111,7 +4108,7 @@
   "one": "Imesimamishwa — ukurasa {n} umeletwa.",
   "other": "Imesimamishwa — kurasa {n} zimeletwa."
  },
- "Stopped — {ok} of {n} chunk of “{book}” generated.|Stopped — {ok} of {n} chunks of “{book}” generated.": {
+ "Stopped — {ok} of {n} passage of “{book}” generated.|Stopped — {ok} of {n} passages of “{book}” generated.": {
   "one": "Imesimamishwa — {ok} kati ya kipande {n} cha “{book}” kimetengenezwa.",
   "other": "Imesimamishwa — {ok} kati ya vipande {n} vya “{book}” vimetengenezwa."
  },
@@ -4228,7 +4225,7 @@
  "Take a Break Now": "Pumzika Sasa",
  "Take over as sync machine": "Chukua nafasi ya mashine ya usawazishaji",
  "Take {pct}": "Chukua {pct}",
- "Taking longer than this run’s usual pace for a chunk this size.": "Inachukua muda mrefu kuliko kasi ya kawaida ya mzunguko huu kwa kipande cha ukubwa huu.",
+ "Taking longer than this run’s usual pace for a passage this size.": "Inachukua muda mrefu kuliko kasi ya kawaida ya mzunguko huu kwa kipande cha ukubwa huu.",
  "Tap to lock portrait (ignore the phone’s auto-rotate)": "Gusa kufunga wima (puuza kuzunguka kiotomatiki kwa simu)",
  "Tap ▶ to start playing.": "Gusa ▶ ili kuanza kucheza.",
  "Tap": "Mguso",
@@ -4397,7 +4394,6 @@
  "This browser can’t use that sync target — see File → Backup & Data.": "Kivinjari hiki hakiwezi kutumia lengo hilo la usawazishaji — tazama Faili → Nakala Rudufu na Data.",
  "This can’t be undone.": "Hili haliwezi kutenduliwa.",
  "This catalogue doesn’t let browsers download its files directly — use ⬇ Download, then drop the file into Tachyread.": "Katalogi hii hairuhusu vivinjari kupakua faili zake moja kwa moja — tumia ⬇ Pakua, kisha angusha faili ndani ya Tachyread.",
- "This chunk is far past its expected time — the voice engine may have stalled. Skip this book or stop the queue; a Piper run recycles its worker on restart.": "Kipande hiki kimepita sana muda wake unaotarajiwa — injini ya sauti huenda imekwama. Ruka kitabu hiki au simamisha foleni; mzunguko wa Piper unaanzisha upya worker wake.",
  "This device is the sync machine": "Kifaa hiki ndicho mashine ya usawazishaji",
  "This device only — no cloud copy yet": "Kifaa hiki pekee — bado hakuna nakala ya wingu",
  "This device only — open each book on every device (or keep the files in a synced folder)": "Kifaa hiki pekee — fungua kila kitabu kwenye kila kifaa (au weka faili kwenye folda iliyosawazishwa)",
@@ -4416,6 +4412,7 @@
  "This learns your palm's rest, top and bottom heights so the scroll joystick fits your reach: holding your open palm above rest scrolls up, below scrolls down — farther means faster. Keep your open palm facing the camera through three short steps.": "Hii hujifunza kimo cha pumziko, juu na chini cha kiganja chako ili kijiti cha kusogeza kilingane na ufikiaji wako: kushikilia kiganja wazi juu ya pumziko husogeza juu, chini husogeza chini — mbali zaidi ni haraka zaidi. Weka kiganja chako wazi kikielekea kamera katika hatua tatu fupi.",
  "This looks new.": "Hii inaonekana mpya.",
  "This month": "Mwezi huu",
+ "This passage is far past its expected time — the voice engine may have stalled. Skip this book or stop the queue; a Piper run recycles its worker on restart.": "Kipande hiki kimepita sana muda wake unaotarajiwa — injini ya sauti huenda imekwama. Ruka kitabu hiki au simamisha foleni; mzunguko wa Piper unaanzisha upya worker wake.",
  "This passage isn’t on this device and the cloud can’t be reached — get the latest on Wi-Fi first.": "Kifungu hiki hakipo kwenye kifaa hiki na wingu halifikiki — pata vipya kupitia Wi-Fi kwanza.",
  "This preset is already in effect": "Mpangilio huu wa awali tayari unatumika",
  "This profile already holds these exact settings": "Wasifu huu tayari una mipangilio hii hasa",
@@ -4863,7 +4860,7 @@
  "You look engaged — keep going. Bars show what would pull focus down: a cluster of re-reads, missed comprehension checks, or jumpy pacing.": "Unaonekana makini — endelea. Pau zinaonyesha kinachoweza kupunguza umakini: mkusanyiko wa kusoma tena, ukaguzi wa ufahamu uliokosa, au kasi isiyo thabiti.",
  "You outran the voice!": "Umeishinda sauti!",
  "You reached the goal before the ghost": "Ulifikia lengo kabla ya mzimu",
- "You've read this chunk as text before": "Umewahi kusoma kipande hiki kama maandishi",
+ "You've read this passage as text before": "Umewahi kusoma kipande hiki kama maandishi",
  "You": "Wewe",
  "Your application & biometric settings are device-specific and stay put (they’re tuned to each device’s screen, camera and habits).": "Mipangilio yako ya programu na bayometriki ni mahususi kwa kifaa na hubaki (imerekebishwa kwa skrini, kamera na mazoea ya kila kifaa).",
  "Your book groups": "Vikundi vyako vya vitabu",
@@ -4899,7 +4896,7 @@
  "You’ll get there. Run it back.": "Utafika. Rudia tena.",
  "You’re on a small screen, so the camera settings below are inactive until you tick that box.": "Uko kwenye skrini ndogo, kwa hiyo mipangilio ya kamera iliyo hapa chini haitumiki hadi uweke tiki kwenye kisanduku hicho.",
  "You’ve been looking away. Look back to silence it, or tap to dismiss.": "Umekuwa ukitazama pembeni. Tazama tena kuinyamazisha, au gusa kuondoa.",
- "You’ve read this chunk as text ({pct}%) — it should be familiar": "Umesoma kipande hiki kama maandishi ({pct}%) — kinapaswa kuwa kinajulikana",
+ "You’ve read this passage as text ({pct}%) — it should be familiar": "Umesoma kipande hiki kama maandishi ({pct}%) — kinapaswa kuwa kinajulikana",
  "Z → A": "Z → A",
  "Zap": "Zap",
  "Zombie": "Zombi",
@@ -5034,18 +5031,6 @@
  "checked against your last request": "imekaguliwa dhidi ya ombi lako la mwisho",
  "checking…": "inakagua…",
  "chevron": "alama ya pembe",
- "chunk narrated|chunks narrated": {
-  "one": "kipande kilichosimuliwa",
-  "other": "vipande vilivyosimuliwa"
- },
- "chunk to go|chunks to go": {
-  "one": "kipande kilichobaki",
-  "other": "vipande vilivyobaki"
- },
- "chunk {i}/{total} @ line {line}": "kipande {i}/{total} @ mstari {line}",
- "chunks generated": "vipande vilivyotengenezwa",
- "chunks with audio": "vipande vyenye sauti",
- "chunks": "vipande",
  "circle": "duara",
  "clear filters": "futa vichujio",
  "clear {n} ignored": "futa {n} zilizopuuzwa",
@@ -5055,7 +5040,6 @@
  "clipping {n}%": "kukatika {n}%",
  "clips": "klipu",
  "cloud · {how}": "wingu · {how}",
- "cloud: {chunks} passages, {mb} MB": "wingu: vifungu {chunks}, MB {mb}",
  "comma, separated": "koma, zimetenganishwa",
  "compact layout": "mpangilio mfupi",
  "complete": "kamili",
@@ -5380,13 +5364,25 @@
  "part {n}/{total}": "sehemu {n}/{total}",
  "pass mark {marks}": "kiwango cha kufaulu {marks}",
  "pass": "pita",
+ "passage narrated|passages narrated": {
+  "one": "kipande kilichosimuliwa",
+  "other": "vipande vilivyosimuliwa"
+ },
+ "passage to go|passages to go": {
+  "one": "kipande kilichobaki",
+  "other": "vipande vilivyobaki"
+ },
+ "passage {i}/{total} @ line {line}": "kipande {i}/{total} @ mstari {line}",
+ "passages generated": "vipande vilivyotengenezwa",
+ "passages with audio": "vipande vyenye sauti",
+ "passages": "vipande",
  "past every window": "imepita kila dirisha",
  "patch for unknown book {id}": "kiraka kwa kitabu kisichojulikana {id}",
  "peak {n} dB": "kilele {n} dB",
  "peek": "chungulia",
  "peeking": "inachungulia",
  "per 100 words read": "kwa kila maneno 100 yaliyosomwa",
- "per-take details in each chunk’s clip list.": "maelezo ya kila rekodi katika orodha ya klipu ya kila kipande.",
+ "per-take details in each passage’s clip list.": "maelezo ya kila rekodi katika orodha ya klipu ya kila kipande.",
  "personal best": "rekodi bora",
  "pick the steps…": "chagua hatua…",
  "plan step {mode}": "hatua ya mpango {mode}",
@@ -5689,7 +5685,7 @@
   "one": "neno {count}",
   "other": "maneno {count}"
  },
- "{covered} / {n} chunk has audio ({pct}%)|{covered} / {n} chunks have audio ({pct}%)": {
+ "{covered} / {n} passage has audio ({pct}%)|{covered} / {n} passages have audio ({pct}%)": {
   "one": "{covered} / kipande {n} kina sauti ({pct}%)",
   "other": "{covered} / vipande {n} vina sauti ({pct}%)"
  },
@@ -5850,29 +5846,9 @@
  },
  "{n} captured": "{n} zimenaswa",
  "{n} changes — applied in pages of up to {cap}": "mabadiliko {n} — hutumiwa kwa kurasa za hadi {cap}",
- "{n} chunk each side|{n} chunks each side": {
-  "one": "kipande {n} kila upande",
-  "other": "vipande {n} kila upande"
- },
- "{n} chunk recorded, {skipped} skipped.|{n} chunks recorded, {skipped} skipped.": {
-  "one": "Kipande {n} kimerekodiwa, {skipped} vimerukwa.",
-  "other": "Vipande {n} vimerekodiwa, {skipped} vimerukwa."
- },
- "{n} chunk recorded.|{n} chunks recorded.": {
-  "one": "Kipande {n} kimerekodiwa.",
-  "other": "Vipande {n} vimerekodiwa."
- },
- "{n} chunk|{n} chunks": {
-  "one": "Kipande {n}",
-  "other": "Vipande {n}"
- },
  "{n} clap|{n} claps": {
   "one": "kofi {n}",
   "other": "makofi {n}"
- },
- "{n} clip across {chunks} · {size} in this browser’s storage (IndexedDB — there’s no file path to open; use Export above to save a real file).|{n} clips across {chunks} · {size} in this browser’s storage (IndexedDB — there’s no file path to open; use Export above to save a real file).": {
-  "one": "Klipu {n} katika {chunks} · {size} kwenye hifadhi ya kivinjari hiki (IndexedDB — hakuna njia ya faili ya kufungua; tumia Hamisha hapo juu kuhifadhi faili halisi).",
-  "other": "Klipu {n} katika {chunks} · {size} kwenye hifadhi ya kivinjari hiki (IndexedDB — hakuna njia ya faili ya kufungua; tumia Hamisha hapo juu kuhifadhi faili halisi)."
  },
  "{n} couldn’t be read.|{n} couldn’t be read.": {
   "one": "{n} haikuweza kusomwa.",
@@ -6040,9 +6016,25 @@
   "one": "jozi {n} iliyopendekezwa na wakala wa Cowork — imejumuishwa kwenye uchanganuzi",
   "other": "jozi {n} zilizopendekezwa na wakala wa Cowork — zimejumuishwa kwenye uchanganuzi"
  },
+ "{n} passage each side|{n} passages each side": {
+  "one": "kipande {n} kila upande",
+  "other": "vipande {n} kila upande"
+ },
  "{n} passage kept|{n} passages kept": {
   "one": "Kifungu {n} kimehifadhiwa",
   "other": "Vifungu {n} vimehifadhiwa"
+ },
+ "{n} passage recorded, {skipped} skipped.|{n} passages recorded, {skipped} skipped.": {
+  "one": "Kipande {n} kimerekodiwa, {skipped} vimerukwa.",
+  "other": "Vipande {n} vimerekodiwa, {skipped} vimerukwa."
+ },
+ "{n} passage recorded.|{n} passages recorded.": {
+  "one": "Kipande {n} kimerekodiwa.",
+  "other": "Vipande {n} vimerekodiwa."
+ },
+ "{n} passage|{n} passages": {
+  "one": "Kipande {n}",
+  "other": "Vipande {n}"
  },
  "{n} pp": "kur {n}",
  "{n} proper names entry.|{n} proper names entries.": {
@@ -6299,7 +6291,7 @@
  "“{book}” is already waiting for that pass.": "“{book}” tayari kinasubiri mzunguko huo.",
  "“{book}” stopped after {max} failures in a row ({ok} generated, {failed} failed): {reasons}. See Data Management → Diagnostic log.": "“{book}” kilisimama baada ya kushindwa {max} mfululizo ({ok} vimetengenezwa, {failed} vimeshindwa): {reasons}. Angalia Usimamizi wa Data → Kumbukumbu ya uchunguzi.",
  "“{book}” track {n}/{total} — {label}…": "“{book}” wimbo {n}/{total} — {label}…",
- "“{book}”: generated {n} chunk with {voice}.|“{book}”: generated {n} chunks with {voice}.": {
+ "“{book}”: generated {n} passage with {voice}.|“{book}”: generated {n} passages with {voice}.": {
   "one": "“{book}”: kipande {n} kimetengenezwa kwa {voice}.",
   "other": "“{book}”: vipande {n} vimetengenezwa kwa {voice}."
  },

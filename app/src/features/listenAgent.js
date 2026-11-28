@@ -127,7 +127,7 @@ export async function runListenNow() {
         }
         await snap();
         if (!machine) notes.push(t('rendered {made} for this device (not the sync machine — nothing uploaded)', { made }));
-        else if (books.length) notes.push(t('rendered {made}, uploaded {uploaded}', { made, uploaded }) + (r ? ` · ${t('cloud: {chunks} passages, {mb} MB', { chunks: r.chunks, mb: fmtNum(r.bytes / 1e6, 0, 0) })}` : ''));
+        else if (books.length) notes.push(t('rendered {made}, uploaded {uploaded}', { made, uploaded }) + (r ? ` · ${t('cloud: {passages} passages, {mb} MB', { chunks: r.chunks, mb: fmtNum(r.bytes / 1e6, 0, 0) })}` : ''));
       }
     }
     if (g.listenPull) {

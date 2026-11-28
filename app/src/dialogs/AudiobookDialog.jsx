@@ -190,7 +190,8 @@ export default function AudiobookDialog({ onClose }) {
   const [qf, setQf] = useState(NO_QF);
   const [fldF, setFldF] = useState(NO_FF);
   const [fAddQ, setFAddQ] = useState({}); // folder id → "add a book" search text
-  const [showNoAudio, setShowNoAudio] = useState(false);
+  const [moreF, setMoreF] = useState(false); // the per-column filter row
+  const [notMine, setNotMine] = useState(false); // book view: only passages with no clip in my voice
   const queueRef = useRef(queue);
   queueRef.current = queue;
   const drainingRef = useRef(false);   // a drain loop is live
@@ -402,8 +403,19 @@ export default function AudiobookDialog({ onClose }) {
       const [mans, files] = await Promise.all([allAudiobookManifests(), allFiles()]);
       const names = {};
       for (const f of files) if (f.checksum) names[f.checksum] = f.fileName || names[f.checksum];
-      const rows = bookRows(mans, names);
+      let rows = bookRows(mans, names);
       setLibrary(rows);
+      // A book that was narrated but never queued or opened here has no passage count yet, so its
+      // coverage read "?": count once (stamped on the manifest, so later loads are instant).
+      const blank = rows.filter((r) => r.coverage == null);
+      if (blank.length) {
+        for (const r of blank) {
+          const book = await resolveBook(r.checksum).catch(() => null);
+          if (book) await setAudiobookMeta(r.checksum, { chunks: audiobookChunks(book.doc).length, fileName: book.fileName, words: book.doc.words.length });
+        }
+        rows = bookRows(await allAudiobookManifests(), names);
+        setLibrary(rows);
+      }
       const have = new Set(rows.map((r) => r.checksum));
       setOtherBooks(files.filter((f) => f.checksum && !have.has(f.checksum) && (f.totalWords || 0) > 0)
         .sort((a, b) => (b.lastOpened || 0) - (a.lastOpened || 0)));
@@ -462,7 +474,7 @@ export default function AudiobookDialog({ onClose }) {
     await setAudiobookMeta(cs, { chunks: list.length, fileName: book.fileName, words: book.doc.words.length });
     const man = await getAudiobookManifest(cs);
     const targets = lines ? list.filter((c) => lines.includes(c.startLine)) : targetsFor(kind, list, man, voiceId);
-    if (!targets.length) { if (!quiet) { setMsg(t('Nothing to do for “{book}” — that pass matches no chunks.', { book: book.fileName })); refreshLibrary(); } return false; }
+    if (!targets.length) { if (!quiet) { setMsg(t('Nothing to do for “{book}” — that pass matches no passages.', { book: book.fileName })); refreshLibrary(); } return false; }
     const job = makeJob({
       checksum: cs, fileName: book.fileName, kind, voiceId, voiceLabel: labelVoice(voiceId), lines,
       total: targets.length, charsTotal: totalChars(targets), seq, queuedAt: Date.now(),
@@ -472,7 +484,7 @@ export default function AudiobookDialog({ onClose }) {
     if (q === queueRef.current) { if (!quiet) setMsg(t('“{book}” is already waiting for that pass.', { book: book.fileName })); return false; }
     commitQueue(q);
     queueRef.current = q;
-    if (!quiet) { setMsg('➕ ' + t.n('Queued {n} chunk of “{book}” ({voice}).', 'Queued {n} chunks of “{book}” ({voice}).', targets.length, { book: book.fileName, voice: labelVoice(voiceId) })); refreshLibrary(); }
+    if (!quiet) { setMsg('➕ ' + t.n('Queued {n} passage of “{book}” ({voice}).', 'Queued {n} passages of “{book}” ({voice}).', targets.length, { book: book.fileName, voice: labelVoice(voiceId) })); refreshLibrary(); }
     if (start) drainQueue();
     return true;
   }
@@ -482,7 +494,7 @@ export default function AudiobookDialog({ onClose }) {
   async function enqueueAll(kind) {
     let n = 0;
     for (const r of libRows) {
-      if (r.noAudio && kind !== 'fill') continue; // nothing to match or re-render in a silent book
+      if (r.noAudio) continue; // the bulk buttons are for books already being narrated: a silent book is started from its own row
       if (await enqueue(r.checksum, kind, { start: false, quiet: true })) n++;
     }
     setMsg(n
@@ -571,7 +583,7 @@ export default function AudiobookDialog({ onClose }) {
   // code path, and a long run keeps going while you look at another book's chunk list.
   function askGenerate(kind) {
     const targets = targetsFor(kind, chunks, manifest, voiceId);
-    if (!targets.length) { setMsg(t('Nothing matches that — no chunks to (re)generate.')); return; }
+    if (!targets.length) { setMsg(t('Nothing matches that — no passages to (re)generate.')); return; }
     const secHit = sections.filter((s) => s.chunks.some((c) => targets.includes(c))).map((s) => s.title);
     const words = targets.reduce((n, c) => n + (c.text || '').split(/\s+/).filter(Boolean).length, 0);
     setConfirmJob({ kind, targets, sections: secHit, words });
@@ -671,8 +683,8 @@ export default function AudiobookDialog({ onClose }) {
     if (job.checksum === checksum) refresh();
     if (!errors.length) {
       setMsg(stopped
-        ? '■ ' + t.n('Stopped — {ok} of {n} chunk of “{book}” generated.', 'Stopped — {ok} of {n} chunks of “{book}” generated.', targets.length, { ok, book: job.fileName })
-        : '✓ ' + t.n('“{book}”: generated {n} chunk with {voice}.', '“{book}”: generated {n} chunks with {voice}.', ok, { book: job.fileName, voice: job.voiceLabel }));
+        ? '■ ' + t.n('Stopped — {ok} of {n} passage of “{book}” generated.', 'Stopped — {ok} of {n} passages of “{book}” generated.', targets.length, { ok, book: job.fileName })
+        : '✓ ' + t.n('“{book}”: generated {n} passage with {voice}.', '“{book}”: generated {n} passages with {voice}.', ok, { book: job.fileName, voice: job.voiceLabel }));
     } else if (bailed) setMsg('⚠ ' + t('“{book}” stopped after {max} failures in a row ({ok} generated, {failed} failed): {reasons}. See Data Management → Diagnostic log.', { book: job.fileName, max: CONSEC_ABORT, ok, failed: errors.length, reasons }));
     else setMsg(t('“{book}”: {ok} generated, {failed} failed: {reasons}. See Data Management → Diagnostic log.', { book: job.fileName, ok, failed: errors.length, reasons }));
     if (errors.length) appendAppLog('audiobook', `${job.fileName}: ${ok} ok, ${errors.length} failed of ${targets.length} (${job.voiceLabel})`);
@@ -820,16 +832,19 @@ export default function AudiobookDialog({ onClose }) {
     && (!voiceT || voiceT(r.voices.map((v) => labelVoice(v.voice)).join(', ')))
     && (!folderT || folderT(foldersForBook(folders, r.checksum).map((f) => f.name).join(', ')))
     && inDates(r.lastAt ? new Date(r.lastAt).toISOString() : '', ...abF.last);
-  const libRows = sortRows(
+  const sortedRows = sortRows(
     [
       ...library,
-      ...(showNoAudio ? otherBooks.map((f) => ({
+      ...otherBooks.map((f) => ({
         checksum: f.checksum, fileName: f.fileName || 'Document', words: f.totalWords || 0, noAudio: true,
         chunks: null, chunksWithAudio: null, coverage: null, clips: null, bytes: null, durationMs: null, lastAt: null, mic: 0, voices: [],
-      })) : []),
+      })),
     ].filter(abOk),
     libSort.key, libSort.dir,
   );
+  // Books with no narration yet are always listed, after the narrated ones whatever the sort.
+  const libRows = [...sortedRows.filter((r) => !r.noAudio), ...sortedRows.filter((r) => r.noAudio)];
+  const narratedRows = libRows.filter((r) => !r.noAudio);
   // A sortable column header. Names sort A→Z first; every numeric column starts biggest-first.
   const sortTh = (key, label, title) => {
     const on = libSort.key === key;
@@ -849,7 +864,7 @@ export default function AudiobookDialog({ onClose }) {
     ['folders', `📁 ${t('Folders')}${folders.length ? ` (${folders.length})` : ''}`, t('Download folders that receive ready-to-play tracks, kept in sync as narration is generated')],
     ['stats', `📈 ${t('Analytics')}`, t('How generation is actually going: throughput, voices, recent runs')],
     // The editor tab exists only while a book is open IN it — the console has no "current book".
-    ...(sel ? [['book', `📖 ${sel.fileName.length > 20 ? sel.fileName.slice(0, 19) + '…' : sel.fileName}`, t('Chunk-by-chunk editor for “{book}”', { book: sel.fileName })]] : []),
+    ...(sel ? [['book', `📖 ${sel.fileName.length > 20 ? sel.fileName.slice(0, 19) + '…' : sel.fileName}`, t('Passage-by-passage editor for “{book}”', { book: sel.fileName })]] : []),
   ];
 
   // The live generation panel — shared by the Queue view and the per-book toolbar so a run reads the
@@ -874,14 +889,14 @@ export default function AudiobookDialog({ onClose }) {
         {cur && (
           <>
             <div className="abg-line">
-              {PHASE[cur.phase] || cur.phase} · {t('chunk {i}/{total} @ line {line}', { i: cur.index + 1, total: gen.total, line: cur.line + 1 })} · {t('{chars} chars', { chars: cur.chars })} · {fmtNum(curMs / 1000, 1, 1)}s
+              {PHASE[cur.phase] || cur.phase} · {t('passage {i}/{total} @ line {line}', { i: cur.index + 1, total: gen.total, line: cur.line + 1 })} · {t('{chars} chars', { chars: cur.chars })} · {fmtNum(curMs / 1000, 1, 1)}s
             </div>
             <div className="abg-text" title={cur.preview}>“{cur.preview}”</div>
             {health !== 'ok' && (
               <div className="abg-warn" role="status">
                 {health === 'stalled'
-                  ? '⚠ ' + t('This chunk is far past its expected time — the voice engine may have stalled. Skip this book or stop the queue; a Piper run recycles its worker on restart.')
-                  : '⏳ ' + t('Taking longer than this run’s usual pace for a chunk this size.')}
+                  ? '⚠ ' + t('This passage is far past its expected time — the voice engine may have stalled. Skip this book or stop the queue; a Piper run recycles its worker on restart.')
+                  : '⏳ ' + t('Taking longer than this run’s usual pace for a passage this size.')}
               </div>
             )}
           </>
@@ -943,7 +958,7 @@ export default function AudiobookDialog({ onClose }) {
             {voicePicker()}
             {active || drainingRef.current
               ? <>
-                  <button className="grab-trash" onClick={stopQueue} title={t('Stop after the current chunk and leave the rest queued')}>■ {t('Stop queue')}</button>
+                  <button className="grab-trash" onClick={stopQueue} title={t('Stop after the current passage and leave the rest queued')}>■ {t('Stop queue')}</button>
                   <button onClick={skipCurrent} title={t('Abandon the book being generated and move on to the next job')}>⏭ {t('Skip book')}</button>
                 </>
               : <button className="toggle-on" disabled={!totals.queued || !canTTS} onClick={drainQueue} title={t('Work through the queue, one book at a time')}>▶ {t('Start queue')}</button>}
@@ -953,7 +968,7 @@ export default function AudiobookDialog({ onClose }) {
 
           <div className="ab-queue-stats">
             <div className="ab-stat"><b>{totals.queued + totals.running}</b><span>{t.n('job outstanding', 'jobs outstanding', totals.queued + totals.running)}</span></div>
-            <div className="ab-stat"><b>{fmtNum(totals.chunks - totals.chunksDone)}</b><span>{t.n('chunk to go', 'chunks to go', totals.chunks - totals.chunksDone)}</span></div>
+            <div className="ab-stat"><b>{fmtNum(totals.chunks - totals.chunksDone)}</b><span>{t.n('passage to go', 'passages to go', totals.chunks - totals.chunksDone)}</span></div>
             <div className="ab-stat"><b>{queueEta != null ? fmtEta(queueEta) : '—'}</b><span>{thr.runs ? t('whole queue') : t('whole queue (needs a run first)')}</span></div>
             <div className="ab-stat"><b>{thr.charsPerSec ? Math.round(thr.charsPerSec) : '—'}</b><span>{t('chars/s measured')}</span></div>
           </div>
@@ -969,7 +984,7 @@ export default function AudiobookDialog({ onClose }) {
               <table className="ab-table ab-queue-table">
                 <thead>
                   <tr>
-                    <th title={t('Status')}></th><th>{t('Book')}</th><th>{t('Pass')}</th><th>{t('Voice')}</th><th>{t('Progress')}</th><th>{t('Chunks')}</th>
+                    <th title={t('Status')}></th><th>{t('Book')}</th><th>{t('Pass')}</th><th>{t('Voice')}</th><th>{t('Progress')}</th><th>{t('Passages')}</th>
                     <th>{t('Chars')}</th><th title={t('Time left at the measured rate')}>{t('ETA')}</th><th>{t('Queued')}</th><th>{t('Finished')}</th><th>{anySet(qf) && <button className="ab-clearf" onClick={() => setQf(NO_QF)} title={t('Clear these filters')}>✕</button>}</th>
                   </tr>
                   <tr className="ab-filter-row">
@@ -982,7 +997,7 @@ export default function AudiobookDialog({ onClose }) {
                     <th><TextF value={qf.pass} onChange={(v) => setQf({ ...qf, pass: v })} label={t('pass')} /></th>
                     <th><TextF value={qf.voice} onChange={(v) => setQf({ ...qf, voice: v })} label={t('voice')} /></th>
                     <th><RangeF value={qf.pct} onChange={(v) => setQf({ ...qf, pct: v })} label={t('progress %')} /></th>
-                    <th><RangeF value={qf.chunks} onChange={(v) => setQf({ ...qf, chunks: v })} label={t('chunks')} /></th>
+                    <th><RangeF value={qf.chunks} onChange={(v) => setQf({ ...qf, chunks: v })} label={t('passages')} /></th>
                     <th><RangeF value={qf.chars} onChange={(v) => setQf({ ...qf, chars: v })} label={t('characters')} unit="k" /></th>
                     <th />
                     <th><DateF value={qf.queued} onChange={(v) => setQf({ ...qf, queued: v })} label={t('Queued')} /></th>
@@ -996,7 +1011,7 @@ export default function AudiobookDialog({ onClose }) {
                     const tq = (k) => textMatcher(qf[k]).test;
                     const iso = (ts) => (ts ? new Date(ts).toISOString() : '');
                     if ((qf.status !== 'all' && j.status !== qf.status) || (tq('book') && !tq('book')(j.fileName || ''))
-                      || (tq('pass') && !tq('pass')(j.lines ? t('1 chunk @ line {line}', { line: j.lines[0] + 1 }) : JOB_KIND_LABEL[j.kind] || j.kind || ''))
+                      || (tq('pass') && !tq('pass')(j.lines ? t('1 passage @ line {line}', { line: j.lines[0] + 1 }) : JOB_KIND_LABEL[j.kind] || j.kind || ''))
                       || (tq('voice') && !tq('voice')(j.voiceLabel || '')) || !inRange(pctJ, ...qf.pct) || !inRange(j.total, ...qf.chunks)
                       || !inRange(j.charsTotal, ...qf.chars, 1000) || !inDates(iso(j.queuedAt), ...qf.queued) || !inDates(iso(j.finishedAt), ...qf.finished)) return null;
                     const ICON = { queued: '◌', running: '●', done: '✓', error: '⚠', stopped: '■' };
@@ -1009,7 +1024,7 @@ export default function AudiobookDialog({ onClose }) {
                         <tr className={`st-${j.status}`}>
                           <td className="ab-st" title={STATUS[j.status] || j.status}>{ICON[j.status] || '·'}</td>
                           <td className="ab-td-name" title={j.fileName}>{j.fileName}</td>
-                          <td className="ab-td-name">{j.lines ? t('1 chunk @ line {line}', { line: j.lines[0] + 1 }) : JOB_KIND_LABEL[j.kind] || j.kind}</td>
+                          <td className="ab-td-name">{j.lines ? t('1 passage @ line {line}', { line: j.lines[0] + 1 }) : JOB_KIND_LABEL[j.kind] || j.kind}</td>
                           <td className="ab-td-name" title={t('Voice this job was queued with: {voice}', { voice: j.voiceLabel })}>{j.voiceLabel}</td>
                           <td className="ab-td-bar"><div className="imp-bar ab-job-bar" title={`${pctJ}%`}><div className="imp-fill" style={{ width: `${pctJ}%` }} /></div>{pctJ}%</td>
                           <td>{j.done}/{j.total}{j.failed > 0 && <> · <span className="ab-job-fail">{j.failed}✗</span></>}</td>
@@ -1023,7 +1038,7 @@ export default function AudiobookDialog({ onClose }) {
                             <button disabled={i === queue.length - 1 || pinned} onClick={() => commitQueue(moveJob(queue, j.id, 1))} title={t('Do this one later')}>↓</button>
                             <button disabled={i === queue.length - 1 || pinned} onClick={() => commitQueue(moveJobTo(queue, j.id, 'bottom'))} title={t('Do this one last')}>⤓</button>
                             {fin && <button disabled={!canTTS} onClick={() => requeue(j)} title={t('Queue this pass again — re-planned against what the book has now')}>↻ {t('Re-queue')}</button>}
-                            <button onClick={() => openBook(j.checksum)} title={t('Open this book’s chunk-by-chunk editor')}>📖</button>
+                            <button onClick={() => openBook(j.checksum)} title={t('Open this book’s passage-by-passage editor')}>📖</button>
                             <button className="grab-trash" onClick={() => { if (pinned) skipCurrent(); commitQueue(removeJob(queue, j.id)); }} title={pinned ? t('Abandon this job and drop it from the queue') : t('Remove from the queue')}>✕</button>
                           </td>
                         </tr>
@@ -1045,12 +1060,10 @@ export default function AudiobookDialog({ onClose }) {
           <div className="ab-queue-head">
             {voicePicker()}
             <input type="search" className="ab-filter" placeholder={t('Filter books…')} aria-label={t('Filter books by name')} value={libQ} onChange={(e) => setLibQ(e.target.value)} />
-            <label className="inline-check" title={t('Also list every known book that has no narration at all')}>
-              <input type="checkbox" checked={showNoAudio} onChange={(e) => setShowNoAudio(e.target.checked)} /> {t('No narration yet ({n})', { n: otherBooks.length })}
-            </label>
+            <button aria-expanded={moreF || anySet(abF)} className={moreF || anySet(abF) ? 'toggle-on' : ''} onClick={() => setMoreF((v) => !v)} title={t('Filter by coverage, size, length, voice, folder or date')}>{t('More filters')}</button>
             <span className="grow" />
-            <button disabled={!canTTS || !libRows.length} onClick={() => enqueueAll('fill')} title={t('Queue a gaps pass for every book in the table below — any book, open or not')}>🎙 {t('Gaps · all ({n})', { n: libRows.length })}</button>
-            <button disabled={!canTTS || !libRows.some((r) => !r.noAudio)} onClick={() => enqueueAll('othervoice')} title={t('Queue a voice-match pass for every narrated book in the table below')}>🎚 {t('Match · all')}</button>
+            <button disabled={!canTTS || !narratedRows.length} onClick={() => enqueueAll('fill')} title={t('Queue the passages with no audio yet, for every book below that already has some narration')}>🎙 {t('Fill gaps in all ({n})', { n: narratedRows.length })}</button>
+            <button disabled={!canTTS || !narratedRows.length} onClick={() => enqueueAll('othervoice')} title={t('Queue a voice-match pass for every narrated book in the table below')}>🎚 {t('Match voice in all')}</button>
             <button onClick={refreshLibrary} disabled={libBusy} title={t('Re-read every book’s manifest')}>{libBusy ? '…' : `↻ ${t('Refresh')}`}</button>
           </div>
 
@@ -1061,15 +1074,14 @@ export default function AudiobookDialog({ onClose }) {
             <div className="ab-stat"><b>{fmtEta(libTotals.durationMs / 1000)}</b><span>{t('of narration')}</span></div>
           </div>
 
-          {!library.length && !showNoAudio && <p className="settings-note">{t('No book has any narration yet. Tick “No narration yet” to list your books and pick one.')}</p>}
           {(libRows.length > 0 || libQ || anySet(abF)) && (
             <div className="ab-scroll">
               <table className="ab-table ab-lib-table">
                 <thead>
                   <tr>
                     {sortTh('fileName', t('Book'))}
-                    {sortTh('coverage', t('Coverage'), t('Sort by share of chunks narrated'))}
-                    {sortTh('chunksWithAudio', t('Chunks'), t('Sort by chunks with audio'))}
+                    {sortTh('coverage', t('Coverage'), t('Sort by share of passages narrated'))}
+                    {sortTh('chunksWithAudio', t('Passages'), t('Sort by passages with audio'))}
                     {sortTh('clips', t('Clips'))}
                     {sortTh('bytes', t('Size'))}
                     {sortTh('durationMs', t('Length'), t('Sort by narration length'))}
@@ -1079,10 +1091,10 @@ export default function AudiobookDialog({ onClose }) {
                     {sortTh('lastAt', t('Last'), t('Sort by when audio was last added'))}
                     <th></th>
                   </tr>
-                  <tr className="ab-filter-row">
+                  {(moreF || anySet(abF)) && <tr className="ab-filter-row">
                     <th><TextF value={libQ} onChange={setLibQ} label={t('book name')} /></th>
                     <th><RangeF value={abF.coverage} onChange={setAb('coverage')} label={t('coverage %')} /></th>
-                    <th><RangeF value={abF.chunks} onChange={setAb('chunks')} label={t('chunks with audio')} /></th>
+                    <th><RangeF value={abF.chunks} onChange={setAb('chunks')} label={t('passages with audio')} /></th>
                     <th><RangeF value={abF.clips} onChange={setAb('clips')} label={t('clips')} /></th>
                     <th><RangeF value={abF.size} onChange={setAb('size')} label={t('size')} unit=" MB" /></th>
                     <th><RangeF value={abF.length} onChange={setAb('length')} label={t('length')} unit=" min" /></th>
@@ -1091,7 +1103,7 @@ export default function AudiobookDialog({ onClose }) {
                     <th><TextF value={abF.folders} onChange={setAb('folders')} label={t('folders')} /></th>
                     <th><DateF value={abF.last} onChange={setAb('last')} label={t('Last audio added')} /></th>
                     <th>{(libQ || anySet(abF)) && <button onClick={() => { setLibQ(''); setAbF(NO_ABF); }} title={t('Clear every column filter')}>✕</button>}</th>
-                  </tr>
+                  </tr>}
                 </thead>
                 <tbody>
                   {libRows.map((r) => {
@@ -1105,18 +1117,18 @@ export default function AudiobookDialog({ onClose }) {
                           {openChecksums.has(r.checksum) && <span className="ab-lib-tag" title={t('This book is open in a reading tab')}>{t('open')}</span>}
                           {cpct === 100 && <span className="ab-lib-tag done">{t('complete')}</span>}
                         </td>
-                        <td className="ab-td-bar" title={r.noAudio ? t('No audio yet') : cpct == null ? t('Chunk count unknown until this book is queued or opened') : `${cpct}%`}>
+                        <td className="ab-td-bar" title={r.noAudio ? t('No audio yet') : cpct == null ? t('Passage count unknown until this book is queued or opened') : `${cpct}%`}>
                           {r.noAudio ? <span className="ab-dim">{t('none')}</span> : <><div className="imp-bar ab-lib-bar"><div className="imp-fill" style={{ width: `${cpct ?? 0}%` }} /></div>{cpct == null ? '?' : `${cpct}%`}</>}
                         </td>
-                        <td>{r.noAudio ? '—' : `${r.chunksWithAudio} / ${cpct == null ? '?' : r.chunks}`}</td>
-                        <td>{r.noAudio ? '—' : r.clips}{r.mic > 0 && <span title={t.n('{n} recorded by you', '{n} recorded by you', r.mic)}> · 🎤{r.mic}</span>}</td>
-                        <td>{r.noAudio ? '—' : fmtBytes(r.bytes)}</td>
-                        <td>{r.noAudio ? '—' : fmtEta(r.durationMs / 1000)}</td>
-                        <td>{r.words ? fmtNum(r.words) : '—'}</td>
-                        <td className="ab-td-name" title={r.voices.map((v) => `${labelVoice(v.voice)} ×${v.n}`).join('\n')}>
+                        <td data-label={t('Passages')}>{r.noAudio ? '—' : `${r.chunksWithAudio} / ${cpct == null ? '?' : r.chunks}`}</td>
+                        <td data-label={t('Clips')}>{r.noAudio ? '—' : r.clips}{r.mic > 0 && <span title={t.n('{n} recorded by you', '{n} recorded by you', r.mic)}> · 🎤{r.mic}</span>}</td>
+                        <td data-label={t('Size')}>{r.noAudio ? '—' : fmtBytes(r.bytes)}</td>
+                        <td data-label={t('Length')}>{r.noAudio ? '—' : fmtEta(r.durationMs / 1000)}</td>
+                        <td data-label={t('Words')}>{r.words ? fmtNum(r.words) : '—'}</td>
+                        <td data-label={t('Voices')} className="ab-td-name" title={r.voices.map((v) => `${labelVoice(v.voice)} ×${v.n}`).join('\n')}>
                           {r.voices.slice(0, 2).map((v) => labelVoice(v.voice)).join(', ')}{r.voices.length > 2 ? ` +${r.voices.length - 2}` : ''}{!r.voices.length && '—'}
                         </td>
-                        <td className="ab-td-name ab-td-folders" title={inFolders.map((f) => f.name).join('\n')}>
+                        <td data-label={t('Folders')} className="ab-td-name ab-td-folders" title={inFolders.map((f) => f.name).join('\n')}>
                           {inFolders.map((f) => f.name).join(', ') || (folders.length ? '' : '—')}
                           {missing.length > 0 && (
                             <select value="" aria-label={t('Add “{book}” to a download folder', { book: r.fileName })} title={t('Add this book to a download folder (or every folder at once)')}
@@ -1127,13 +1139,17 @@ export default function AudiobookDialog({ onClose }) {
                             </select>
                           )}
                         </td>
-                        <td>{r.lastAt ? fmtWhen(r.lastAt) : '—'}</td>
+                        <td data-label={t('Last')}>{r.lastAt ? fmtWhen(r.lastAt) : '—'}</td>
                         <td className="ab-actions">
-                          <button className={r.noAudio ? 'toggle-on' : ''} disabled={!canTTS} onClick={() => enqueue(r.checksum, 'fill')} title={r.noAudio ? t('Queue the whole book for narration') : t('Queue every chunk that has no audio yet')}>{r.noAudio ? `🎙 ${t('Narrate')}` : `🎙 ${t('Gaps')}`}</button>
-                          <button disabled={!canTTS || r.noAudio} onClick={() => enqueue(r.checksum, 'othervoice')} title={t('Queue only the chunks whose audio uses a different voice from the one selected')}>🎚 {t('Match')}</button>
-                          <button disabled={!canTTS || r.noAudio} onClick={() => enqueue(r.checksum, 'all')} title={t('Queue a fresh render of every chunk that is not one of your recordings')}>↻ {t('All')}</button>
-                          <button onClick={() => openBook(r.checksum)} title={t('Open this book’s chunk-by-chunk editor: per-chunk clips, your own recordings, section music and export')}>📖 {t('Chunks')}</button>
-                          {!openChecksums.has(r.checksum) && <button onClick={() => openRecent(r.checksum)} title={t('Open this book in a reading tab')}>📂</button>}
+                          <button className={r.noAudio ? 'toggle-on' : ''} disabled={!canTTS} onClick={() => enqueue(r.checksum, 'fill')} title={r.noAudio ? t('Queue the whole book for narration') : t('Queue every passage that has no audio yet')}>🎙 {r.noAudio ? t('Narrate') : t('Fill gaps')}</button>
+                          <button onClick={() => openBook(r.checksum)} title={t('Open this book here: passage by passage, your own recordings, section music and export')}>📖 {t('Open')}</button>
+                          <select value="" aria-label={t('More actions for “{book}”', { book: r.fileName })} title={t('More actions')}
+                            onChange={(e) => { const v = e.target.value; if (v === 'read') openRecent(r.checksum); else if (v) enqueue(r.checksum, v); }}>
+                            <option value="">⋯</option>
+                            <option value="othervoice" disabled={!canTTS || r.noAudio}>{t('Match the selected voice')}</option>
+                            <option value="all" disabled={!canTTS || r.noAudio}>{t('Generate everything again')}</option>
+                            {!openChecksums.has(r.checksum) && <option value="read">{t('Open in the reader')}</option>}
+                          </select>
                         </td>
                       </tr>
                     );
@@ -1227,7 +1243,7 @@ export default function AudiobookDialog({ onClose }) {
                                 <td className="ab-actions">
                                   <button disabled={!!fsync} onClick={() => syncOneBook(f.id, cs)} title={t('Write anything missing or changed for this book')}>⟳ {t('Sync')}</button>
                                   <button disabled={!!fsync || !b.syncedAt} onClick={() => resyncBook(f.id, cs)} title={t('Rewrite every track of this book from scratch — for a folder that was emptied by hand')}>⟲ {t('Rewrite')}</button>
-                                  <button onClick={() => openBook(cs)} title={t('Open this book’s chunk-by-chunk editor')}>📖</button>
+                                  <button onClick={() => openBook(cs)} title={t('Open this book’s passage-by-passage editor')}>📖</button>
                                   <button className="grab-trash" onClick={() => commitFolders(unassignBook(folders, f.id, cs))} title={t('Stop syncing this book here — its files stay on disk')}>✕</button>
                                 </td>
                               </tr>
@@ -1268,7 +1284,7 @@ export default function AudiobookDialog({ onClose }) {
             <div className="ab-stat"><b>{thr.runs}</b><span>{t.n('run recorded', 'runs recorded', thr.runs)}</span></div>
             <div className="ab-stat"><b>{thr.charsPerSec ? Math.round(thr.charsPerSec) : '—'}</b><span>{t('chars/s overall')}</span></div>
             <div className="ab-stat"><b>{fmtEta(thr.ms / 1000)}</b><span>{t('time spent generating')}</span></div>
-            <div className="ab-stat"><b>{fmtNum(libTotals.chunksWithAudio)}</b><span>{t.n('chunk narrated', 'chunks narrated', libTotals.chunksWithAudio)}</span></div>
+            <div className="ab-stat"><b>{fmtNum(libTotals.chunksWithAudio)}</b><span>{t.n('passage narrated', 'passages narrated', libTotals.chunksWithAudio)}</span></div>
           </div>
 
           {!thr.runs ? (
@@ -1316,13 +1332,13 @@ export default function AudiobookDialog({ onClose }) {
               <div className="field-section">{t('Recent runs')}</div>
               <table className="ab-table">
                 <thead>
-                  <tr><th>{t('When')}</th><th>{t('Book')}</th><th>{t('Pass')}</th><th>{t('Voice')}</th><th>{t('Chunks')}</th><th>{t('Rate')}</th><th>{anySet(rf) && <button className="ab-clearf" onClick={() => setRf(NO_RF)} title={t('Clear these filters')}>✕</button>}</th></tr>
+                  <tr><th>{t('When')}</th><th>{t('Book')}</th><th>{t('Pass')}</th><th>{t('Voice')}</th><th>{t('Passages')}</th><th>{t('Rate')}</th><th>{anySet(rf) && <button className="ab-clearf" onClick={() => setRf(NO_RF)} title={t('Clear these filters')}>✕</button>}</th></tr>
                   <tr className="ab-filter-row">
                     <th><DateF value={rf.when} onChange={(v) => setRf({ ...rf, when: v })} label={t('Run date')} /></th>
                     <th><TextF value={rf.book} onChange={(v) => setRf({ ...rf, book: v })} label={t('book')} /></th>
                     <th><TextF value={rf.pass} onChange={(v) => setRf({ ...rf, pass: v })} label={t('pass')} /></th>
                     <th><TextF value={rf.voice} onChange={(v) => setRf({ ...rf, voice: v })} label={t('voice')} /></th>
-                    <th><RangeF value={rf.chunks} onChange={(v) => setRf({ ...rf, chunks: v })} label={t('chunks generated')} /></th>
+                    <th><RangeF value={rf.chunks} onChange={(v) => setRf({ ...rf, chunks: v })} label={t('passages generated')} /></th>
                     <th><RangeF value={rf.rate} onChange={(v) => setRf({ ...rf, rate: v })} label={t('chars per second')} /></th>
                     <th>
                       <select value={rf.status} onChange={(e) => setRf({ ...rf, status: e.target.value })} aria-label={t('Filter by outcome')}>
@@ -1337,13 +1353,13 @@ export default function AudiobookDialog({ onClose }) {
                     const tm = (k) => textMatcher(rf[k]).test;
                     const st = r.status === 'done' || r.status === 'stopped' ? r.status : 'other';
                     return inDates(r.at ? new Date(r.at).toISOString() : '', ...rf.when) && (!tm('book') || tm('book')(r.fileName || ''))
-                      && (!tm('pass') || tm('pass')(r.lines ? t('1 chunk') : (JOB_KIND_LABEL[r.kind] || r.kind || ''))) && (!tm('voice') || tm('voice')(labelVoice(r.voiceId)))
+                      && (!tm('pass') || tm('pass')(r.lines ? t('1 passage') : (JOB_KIND_LABEL[r.kind] || r.kind || ''))) && (!tm('voice') || tm('voice')(labelVoice(r.voiceId)))
                       && inRange(r.ok, ...rf.chunks) && inRange(r.ms > 0 ? (r.charsDone / r.ms) * 1000 : null, ...rf.rate) && (rf.status === 'all' || st === rf.status);
                   }).slice(0, anySet(rf) ? 200 : 20).map((r, i) => (
                     <tr key={i}>
                       <td>{fmtWhen(r.at)}</td>
                       <td className="ab-td-name" title={r.fileName}>{r.fileName}</td>
-                      <td>{r.lines ? t('1 chunk') : (JOB_KIND_LABEL[r.kind] || r.kind)}</td>
+                      <td>{r.lines ? t('1 passage') : (JOB_KIND_LABEL[r.kind] || r.kind)}</td>
                       <td className="ab-td-name">{labelVoice(r.voiceId)}</td>
                       <td>{r.ok}/{r.total}{r.failed ? <> · <span className="ab-job-fail">{r.failed}✗</span></> : null}</td>
                       <td>{r.ms > 0 ? `${Math.round((r.charsDone / r.ms) * 1000)}/s` : '—'}</td>
@@ -1389,8 +1405,8 @@ export default function AudiobookDialog({ onClose }) {
         return (
           <div className="ab-coverage">
             {totalCovered >= chunks.length && chunks.length
-              ? <span className="ab-cov-done">✓ {selfMode ? t.n('Fully recorded — {n} chunk', 'Fully recorded — {n} chunks', chunks.length) : t.n('Fully generated — {n} chunk', 'Fully generated — {n} chunks', chunks.length)}</span>
-              : <span>{t.n('{covered} / {n} chunk has audio ({pct}%)', '{covered} / {n} chunks have audio ({pct}%)', chunks.length, { covered: totalCovered, pct })}</span>}
+              ? <span className="ab-cov-done">✓ {t.n('Fully narrated — {n} passage', 'Fully narrated — {n} passages', chunks.length)}</span>
+              : <span>{t.n('{covered} / {n} passage has audio ({pct}%)', '{covered} / {n} passages have audio ({pct}%)', chunks.length, { covered: totalCovered, pct })}</span>}
             {mixBar(m, 'ab-cov-bar')}
             <div className="ab-mix-legend">
               <span><i className="ab-mix-human" /> 🎤 {t('{n} by you', { n: m.human })}</span>
@@ -1412,13 +1428,13 @@ export default function AudiobookDialog({ onClose }) {
       {remoteHasMore && (
         <div className="ab-remote">
           🔊 {remote.device
-            ? t.n('A more complete audiobook — {n} chunk — exists on {device}.', 'A more complete audiobook — {n} chunks — exists on {device}.', remote.chunks, { device: remote.device })
-            : t.n('A more complete audiobook — {n} chunk — exists on another device.', 'A more complete audiobook — {n} chunks — exists on another device.', remote.chunks)}{' '}
+            ? t.n('A more complete audiobook — {n} passage — exists on {device}.', 'A more complete audiobook — {n} passages — exists on {device}.', remote.chunks, { device: remote.device })
+            : t.n('A more complete audiobook — {n} passage — exists on another device.', 'A more complete audiobook — {n} passages — exists on another device.', remote.chunks)}{' '}
           {t('Export it there and Import here to skip regenerating.')}
         </div>
       )}
 
-      {!selfMode && <details className="ab-group" open>
+      {!selfMode && <details className="ab-group" open={totalCovered < chunks.length || undefined}>
         <summary>🎙 {t('Generate narration')}</summary>
       {canTTS ? (
         <div className="ab-genbar">
@@ -1432,9 +1448,9 @@ export default function AudiobookDialog({ onClose }) {
             </>
           ) : (
             <>
-              <button className="toggle-on" onClick={() => askGenerate('fill')} title={t('Queue every chunk that has no audio yet')}>🎙 {t('Generate gaps')}</button>
-              <button onClick={() => askGenerate('all')} title={t('Queue a fresh render for every non-recorded chunk')}>↻ {t('Regenerate all')}</button>
-              <button onClick={() => askGenerate('othervoice')} title={t('Queue only chunks whose current audio uses a different voice')}>🎚 {t('Match this voice')}</button>
+              <button className="toggle-on" onClick={() => askGenerate('fill')} title={t('Queue every passage that has no audio yet')}>🎙 {t('Generate gaps')}</button>
+              <button onClick={() => askGenerate('all')} title={t('Queue a fresh render for every non-recorded passage')}>↻ {t('Regenerate all')}</button>
+              <button onClick={() => askGenerate('othervoice')} title={t('Queue only passages whose current audio uses a different voice')}>🎚 {t('Match this voice')}</button>
             </>
           )}
         </div>
@@ -1444,7 +1460,7 @@ export default function AudiobookDialog({ onClose }) {
       <details className="ab-group" key={selfMode ? 'self' : 'gen'} open={selfMode || undefined}>
         <summary>📖 {t('Record & export')}</summary>
       <div className="ab-genbar">
-        <button className="toggle-on" onClick={() => setReadThru(true)} title={t('Narrate it yourself in one sitting: read chunk after chunk, pause to advance — each take is trimmed, cleaned and filed automatically')}>📖 {t('Read it aloud yourself…')}</button>
+        <button className="toggle-on" onClick={() => setReadThru(true)} title={t('Narrate it yourself in one sitting: read passage after passage, pause to advance — each take is trimmed, cleaned and filed automatically')}>📖 {t('Read it aloud yourself…')}</button>
         <button className="toggle-on" onClick={() => setShowExport(true)} disabled={!totalCovered} title={t('Save the generated narration as standalone audio tracks (WAV/MP3 + playlist) to play on your phone')}>🎧 {t('Export as audiobook…')}</button>
         <button onClick={doExport} disabled={busy || !size.clips} title={t('Save this book’s clips as a Tachyread transfer file for another device')}>⬆ {t('Transfer file…')}</button>
         <button onClick={doImport} disabled={busy} title={t('Load an exported Tachyread audiobook transfer file')}>⬇ {t('Import…')}</button>
@@ -1471,9 +1487,9 @@ export default function AudiobookDialog({ onClose }) {
       <details className="ab-group ab-group-danger">
         <summary>💾 {t('Storage & delete')}</summary>
         <p className="settings-note" style={{ margin: 0 }}>
-          {t.n('{n} clip across {chunks} · {size} in this browser’s storage (IndexedDB — there’s no file path to open; use Export above to save a real file).',
-            '{n} clips across {chunks} · {size} in this browser’s storage (IndexedDB — there’s no file path to open; use Export above to save a real file).',
-            size.clips, { chunks: t.n('{n} chunk', '{n} chunks', size.chunks), size: fmtBytes(size.bytes) })}
+          {t.n('{n} clip across {passages} · {size} in this browser’s storage (IndexedDB — there’s no file path to open; use Export above to save a real file).',
+            '{n} clips across {passages} · {size} in this browser’s storage (IndexedDB — there’s no file path to open; use Export above to save a real file).',
+            size.clips, { chunks: t.n('{n} passage', '{n} passages', size.chunks), size: fmtBytes(size.bytes) })}
         </p>
         <div className="data-row" style={{ marginTop: 6 }}>
           {!wipeArm
@@ -1487,8 +1503,14 @@ export default function AudiobookDialog({ onClose }) {
       </div>
 
       {/* ToC-grouped chunk list */}
+      {(() => { const n = chunks.filter((c) => clipsFor(c.startLine)[0]?.source !== 'mic').length; return (
+        <label className="inline-check ab-mine" title={t('Hide the passages already recorded in your own voice — what is left is what Follow my voice did not keep, or you have not read aloud yet')}>
+          <input type="checkbox" checked={notMine} onChange={(e) => setNotMine(e.target.checked)} /> {t('Only passages not in my voice yet ({n})', { n })}
+        </label>
+      ); })()}
       <div className="ab-sections">
         {sections.map((sec) => {
+          if (notMine && sec.chunks.every((c) => clipsFor(c.startLine)[0]?.source === 'mic')) return null;
           const cov = covered(sec.chunks), tot = sec.chunks.length, spct = tot ? Math.round((cov / tot) * 100) : 0;
           const open = !collapsed.has(sec.id);
           return (
@@ -1537,7 +1559,7 @@ export default function AudiobookDialog({ onClose }) {
                     </div>
                     <table className="history-table ab-table">
                       <tbody>
-                        {sec.chunks.map((chunk) => {
+                        {sec.chunks.filter((c) => !notMine || clipsFor(c.startLine)[0]?.source !== 'mic').map((chunk) => {
                       const li = chunk.startLine;
                       const cl = clipsFor(li);
                       const top = cl[0];
@@ -1545,16 +1567,16 @@ export default function AudiobookDialog({ onClose }) {
                       const isPlaying = playingKey === `${li}`;
                       return (
                         <tr key={li}>
-                          <td className="ab-lines">{lineLabel}{readMark(chunk) && <span className="ab-readmark" title={t('You’ve read this chunk as text ({pct}%) — it should be familiar', { pct: Math.round(readShareOf(chunk) * 100) })}> 📖</span>}</td>
-                          <td className="ab-preview" title={t('Click to read the full chunk text')} onClick={() => setFullText(chunk)}>{chunk.text.slice(0, 80)}{chunk.text.length > 80 ? '…' : ''}</td>
+                          <td className="ab-lines">{lineLabel}{readMark(chunk) && <span className="ab-readmark" title={t('You’ve read this passage as text ({pct}%) — it should be familiar', { pct: Math.round(readShareOf(chunk) * 100) })}> 📖</span>}</td>
+                          <td className="ab-preview" title={t('Click to read the full passage text')} onClick={() => setFullText(chunk)}>{chunk.text.slice(0, 80)}{chunk.text.length > 80 ? '…' : ''}</td>
                           <td className="ab-voice">{top ? (top.source === 'mic' ? `🎤 ${t('you')}` : (top.voiceId?.startsWith('el:') ? <span title={labelVoice(top.voiceId)}>{labelVoice(top.voiceId)}</span> : <span title={voiceLabel(top.voiceId)}>🤖 {voiceLabel(top.voiceId).split(' · ')[0]}</span>)) : ''}{cl.length > 1 ? <span className="ab-clipcount"> ·{cl.length}</span> : ''}</td>
                           <td className="ab-dur">{top ? fmtDur(top.durationMs) : ''}</td>
                           <td className="ab-scores">{scoreCell(top)}</td>
                           <td className="ab-actions">
                             {top && <button className={isPlaying ? 'toggle-on' : ''} onClick={() => playClip(li)} title={isPlaying ? t('Stop') : t('Play')}>{isPlaying ? '■' : '▶'}</button>}{' '}
-                            {!selfMode && (piperSupported() || elVoices.length > 0) && <button onClick={() => setConfirmJob({ kind: 'one', targets: [chunk], sections: [sec.title], words: (chunk.text || '').split(/\s+/).filter(Boolean).length })} title={t('Generate this chunk')}>{t('Gen')}</button>}{' '}
-                            <button className={selfMode ? 'toggle-on' : ''} onClick={() => setRecWiz(chunk)} title={t('Record with your mic or import an audio file for this chunk')}>🎙 {t('Rec…')}</button>{' '}
-                            {cl.length > 0 && <button onClick={() => setClipMgr(chunk)} title={t('Manage the clips for this chunk')}>{t('Clips ({n})', { n: cl.length })}</button>}
+                            {!selfMode && (piperSupported() || elVoices.length > 0) && <button onClick={() => setConfirmJob({ kind: 'one', targets: [chunk], sections: [sec.title], words: (chunk.text || '').split(/\s+/).filter(Boolean).length })} title={t('Generate this passage')}>{t('Gen')}</button>}{' '}
+                            <button className={selfMode ? 'toggle-on' : ''} onClick={() => setRecWiz(chunk)} title={t('Record with your mic or import an audio file for this passage')}>🎙 {t('Rec…')}</button>{' '}
+                            {cl.length > 0 && <button onClick={() => setClipMgr(chunk)} title={t('Manage the clips for this passage')}>{t('Clips ({n})', { n: cl.length })}</button>}
                           </td>
                         </tr>
                       );
@@ -1578,7 +1600,7 @@ export default function AudiobookDialog({ onClose }) {
         return (
           <p className="settings-note" style={{ margin: '2px 0 0' }}>
             🎙 {t.n('Narration quality: ★ {avg} average across {n} recorded take', 'Narration quality: ★ {avg} average across {n} recorded takes', qs.length, { avg })}
-            {cons && <> · {t('pace & level {level}', { level: t(cons.label).toLowerCase() })}</>} — {t('per-take details in each chunk’s clip list.')}
+            {cons && <> · {t('pace & level {level}', { level: t(cons.label).toLowerCase() })}</>} — {t('per-take details in each passage’s clip list.')}
             {(() => {
               const v = averageVoice(qs.map((q) => q.voice));
               return v && (
@@ -1601,18 +1623,18 @@ export default function AudiobookDialog({ onClose }) {
             <button className="toggle-on" onClick={() => {
               const j = confirmJob; setConfirmJob(null);
               enqueue(checksum, j.kind, { lines: j.kind === 'one' ? j.targets.map((c) => c.startLine) : null });
-            }}>{t.n('Queue {n} chunk', 'Queue {n} chunks', confirmJob.targets.length)}</button>
+            }}>{t.n('Queue {n} passage', 'Queue {n} passages', confirmJob.targets.length)}</button>
             <button onClick={() => setConfirmJob(null)}>{t('Cancel')}</button>
           </>}>
           <p>{confirmJob.kind === 'othervoice'
-            ? t.n('Generate {n} chunk (~{words} words) with {voice} (replacing other-voice renders).', 'Generate {n} chunks (~{words} words) with {voice} (replacing other-voice renders).', confirmJob.targets.length, { words: fmtNum(confirmJob.words), voice: labelVoice(voiceId) })
-            : t.n('Generate {n} chunk (~{words} words) with {voice}.', 'Generate {n} chunks (~{words} words) with {voice}.', confirmJob.targets.length, { words: fmtNum(confirmJob.words), voice: labelVoice(voiceId) })}</p>
+            ? t.n('Generate {n} passage (~{words} words) with {voice} (replacing other-voice renders).', 'Generate {n} passages (~{words} words) with {voice} (replacing other-voice renders).', confirmJob.targets.length, { words: fmtNum(confirmJob.words), voice: labelVoice(voiceId) })
+            : t.n('Generate {n} passage (~{words} words) with {voice}.', 'Generate {n} passages (~{words} words) with {voice}.', confirmJob.targets.length, { words: fmtNum(confirmJob.words), voice: labelVoice(voiceId) })}</p>
           {confirmJob.sections?.length ? (
             <p className="settings-note" style={{ marginTop: 0 }}>{t('Sections: {list}', { list: confirmJob.sections.slice(0, 8).join(' · ') + (confirmJob.sections.length > 8 ? ' ' + t('+{n} more', { n: confirmJob.sections.length - 8 }) : '') })}</p>
           ) : null}
           {voiceId.startsWith('el:')
             ? <p className="settings-note" style={{ color: 'var(--ox-bright, #b0413e)' }}>☁ {t('Sends ~{words} words to ElevenLabs — spends your API quota. Existing clips are kept; recordings are never touched.', { words: fmtNum(confirmJob.words) })}</p>
-            : <p className="settings-note">{t('Runs on-device — budget a few seconds per chunk. Existing clips are kept (a new one is added); recordings are never touched.')}</p>}
+            : <p className="settings-note">{t('Runs on-device — budget a few seconds per passage. Existing clips are kept (a new one is added); recordings are never touched.')}</p>}
         </Dialog>
       )}
 
@@ -1621,10 +1643,10 @@ export default function AudiobookDialog({ onClose }) {
         (() => {
           const fi = chunks.findIndex((c) => c.startLine === fullText.startLine);
           return (
-            <Dialog title={t('Chunk {lines}', { lines: `${fullText.startLine + 1}${fullText.endLine > fullText.startLine ? `–${fullText.endLine + 1}` : ''}` })} onClose={() => setFullText(null)} width={560}
+            <Dialog title={t('Passage {lines}', { lines: `${fullText.startLine + 1}${fullText.endLine > fullText.startLine ? `–${fullText.endLine + 1}` : ''}` })} onClose={() => setFullText(null)} width={560}
               buttons={<>
-                <button disabled={fi <= 0} onClick={() => setFullText(chunks[fi - 1])}>◀ {t('Previous chunk')}</button>
-                <button disabled={fi < 0 || fi >= chunks.length - 1} onClick={() => setFullText(chunks[fi + 1])}>{t('Next chunk')} ▶</button>
+                <button disabled={fi <= 0} onClick={() => setFullText(chunks[fi - 1])}>◀ {t('Previous passage')}</button>
+                <button disabled={fi < 0 || fi >= chunks.length - 1} onClick={() => setFullText(chunks[fi + 1])}>{t('Next passage')} ▶</button>
                 <button onClick={() => { setRecWiz(fullText); setFullText(null); }}>🎙 {t('Record this…')}</button>
                 <button onClick={() => setFullText(null)}>{t('Close')}</button>
               </>}>
@@ -1657,7 +1679,7 @@ export default function AudiobookDialog({ onClose }) {
         };
         const firstOfKind = (i) => i === 0 || cl[i - 1].source !== cl[i].source;
         return (
-          <Dialog title={t('Clips — chunk {n}', { n: li + 1 })} onClose={() => setClipMgr(null)} width={680} buttons={<button onClick={() => setClipMgr(null)}>{t('Close')}</button>}>
+          <Dialog title={t('Clips — passage {n}', { n: li + 1 })} onClose={() => setClipMgr(null)} width={680} buttons={<button onClick={() => setClipMgr(null)}>{t('Close')}</button>}>
             <p className="settings-note" style={{ marginTop: 0 }}>{t('The top clip plays. Recordings (🎤) always outrank Piper renders. Reorder or delete stale clips.')}</p>
             {cl.length > 0 && (
               <table className="ab-table ab-clip-table">
@@ -1717,7 +1739,7 @@ export default function AudiobookDialog({ onClose }) {
             {cl.length === 0 && <p className="settings-note">{t('No clips.')}</p>}
             <div className="data-row" style={{ marginTop: 8 }}>
               <button className="toggle-on" onClick={() => setRecWiz(clipMgr)}>🎙 {t('Record / import a clip…')}</button>
-              {cl.length > 0 && <button className="grab-trash" onClick={async () => { stopPlay(); await deleteAudioChunk(checksum, li); await refresh(); setClipMgr(null); }}>{t('Delete all clips for this chunk')}</button>}
+              {cl.length > 0 && <button className="grab-trash" onClick={async () => { stopPlay(); await deleteAudioChunk(checksum, li); await refresh(); setClipMgr(null); }}>{t('Delete all clips for this passage')}</button>}
             </div>
           </Dialog>
         );
@@ -1742,7 +1764,7 @@ export default function AudiobookDialog({ onClose }) {
           onClose={() => setReadThru(false)}
           onTake={({ chunk, wpm }) => credit(chunk, wpm)}
           readMark={readMark}
-          onDone={({ saved, skipped }) => { setMsg('📖 ' + (skipped ? t.n('Read-through: {n} chunk recorded, {skipped} skipped.', 'Read-through: {n} chunks recorded, {skipped} skipped.', saved, { skipped }) : t.n('Read-through: {n} chunk recorded.', 'Read-through: {n} chunks recorded.', saved))); refresh(); }}
+          onDone={({ saved, skipped }) => { setMsg('📖 ' + (skipped ? t.n('Read-through: {n} passage recorded, {skipped} skipped.', 'Read-through: {n} passages recorded, {skipped} skipped.', saved, { skipped }) : t.n('Read-through: {n} passage recorded.', 'Read-through: {n} passages recorded.', saved))); refresh(); }}
         />
       )}
 

@@ -16,11 +16,11 @@ export function ContextPicker({ n, onChange }) {
   return (
     <label className="ck-pick">
       {t('Context')}
-      <select value={n} onChange={(e) => onChange(Number(e.target.value))} aria-label={t('Neighbouring chunks to show')}>
+      <select value={n} onChange={(e) => onChange(Number(e.target.value))} aria-label={t('Neighbouring passages to show')}>
         <option value={0}>{t('peek')}</option>
-        <option value={1}>{t.n('{n} chunk each side', '{n} chunks each side', 1)}</option>
-        <option value={2}>{t.n('{n} chunk each side', '{n} chunks each side', 2)}</option>
-        <option value={3}>{t.n('{n} chunk each side', '{n} chunks each side', 3)}</option>
+        <option value={1}>{t.n('{n} passage each side', '{n} passages each side', 1)}</option>
+        <option value={2}>{t.n('{n} passage each side', '{n} passages each side', 2)}</option>
+        <option value={3}>{t.n('{n} passage each side', '{n} passages each side', 3)}</option>
       </select>
     </label>
   );

@@ -12,9 +12,9 @@ import { t } from '../i18n.js';
 
 // What a pass covers. Mirrors the three buttons the per-book view has always had.
 export const JOB_KINDS = [
-  ['fill', t('🎙 Gaps only'), t('Every chunk that has no audio yet')],
-  ['all', t('↻ Everything'), t('A fresh render for every chunk that is not a recording')],
-  ['othervoice', t('🎚 Match voice'), t('Only chunks whose current audio uses a different voice')],
+  ['fill', t('🎙 Gaps only'), t('Every passage that has no audio yet')],
+  ['all', t('↻ Everything'), t('A fresh render for every passage that is not a recording')],
+  ['othervoice', t('🎚 Match voice'), t('Only passages whose current audio uses a different voice')],
 ];
 export const JOB_KIND_LABEL = Object.fromEntries(JOB_KINDS.map(([k, l]) => [k, l]));
 
