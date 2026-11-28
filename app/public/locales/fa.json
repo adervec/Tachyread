@@ -5040,6 +5040,7 @@
  "clipping {n}%": "بریدگی {n}%",
  "clips": "قطعه‌های صوتی",
  "cloud · {how}": "فضای ابری · {how}",
+ "cloud: {passages} passages, {mb} MB": "فضای ابری: {passages} قطعه، {mb} مگابایت",
  "comma, separated": "با ویرگول، جداشده",
  "compact layout": "چیدمان فشرده",
  "complete": "کامل",
@@ -5849,6 +5850,10 @@
  "{n} clap|{n} claps": {
   "one": "{n} دست زدن",
   "other": "{n} دست زدن"
+ },
+ "{n} clip across {passages} · {size} in this browser’s storage (IndexedDB — there’s no file path to open; use Export above to save a real file).|{n} clips across {passages} · {size} in this browser’s storage (IndexedDB — there’s no file path to open; use Export above to save a real file).": {
+  "one": "{n} قطعهٔ صوتی در {passages} · {size} در فضای ذخیرهٔ این مرورگر (IndexedDB — مسیر فایلی برای باز کردن نیست؛ برای ذخیرهٔ فایل واقعی از خروجی در بالا استفاده کنید).",
+  "other": "{n} قطعهٔ صوتی در {passages} · {size} در فضای ذخیرهٔ این مرورگر (IndexedDB — مسیر فایلی برای باز کردن نیست؛ برای ذخیرهٔ فایل واقعی از خروجی در بالا استفاده کنید)."
  },
  "{n} couldn’t be read.|{n} couldn’t be read.": {
   "one": "{n} مورد خوانده نشد.",

@@ -5040,6 +5040,7 @@
  "clipping {n}%": "ক্লিপিং {n}%",
  "clips": "ক্লিপ",
  "cloud · {how}": "ক্লাউড · {how}",
+ "cloud: {passages} passages, {mb} MB": "ক্লাউড: {passages}টি প্যাসেজ, {mb} MB",
  "comma, separated": "কমা, দিয়ে আলাদা",
  "compact layout": "সংক্ষিপ্ত লেআউট",
  "complete": "সম্পূর্ণ",
@@ -5849,6 +5850,10 @@
  "{n} clap|{n} claps": {
   "one": "{n}টি তালি",
   "other": "{n}টি তালি"
+ },
+ "{n} clip across {passages} · {size} in this browser’s storage (IndexedDB — there’s no file path to open; use Export above to save a real file).|{n} clips across {passages} · {size} in this browser’s storage (IndexedDB — there’s no file path to open; use Export above to save a real file).": {
+  "one": "{passages}-এ {n}টি ক্লিপ · এই ব্রাউজারের স্টোরেজে {size} (IndexedDB — খোলার মতো কোনো ফাইল পাথ নেই; আসল ফাইল সংরক্ষণ করতে উপরের রপ্তানি ব্যবহার করুন)।",
+  "other": "{passages}-এ {n}টি ক্লিপ · এই ব্রাউজারের স্টোরেজে {size} (IndexedDB — খোলার মতো কোনো ফাইল পাথ নেই; আসল ফাইল সংরক্ষণ করতে উপরের রপ্তানি ব্যবহার করুন)।"
  },
  "{n} couldn’t be read.|{n} couldn’t be read.": {
   "one": "{n}টি পড়া যায়নি।",

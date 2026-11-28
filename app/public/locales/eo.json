@@ -5040,6 +5040,7 @@
  "clipping {n}%": "tondado {n}%",
  "clips": "klipoj",
  "cloud · {how}": "nubo · {how}",
+ "cloud: {passages} passages, {mb} MB": "nubo: {passages} teksteroj, {mb} MB",
  "comma, separated": "komoj, apartigitaj",
  "compact layout": "kompakta aranĝo",
  "complete": "kompleta",
@@ -5849,6 +5850,10 @@
  "{n} clap|{n} claps": {
   "one": "{n} manfrapo",
   "other": "{n} manfrapoj"
+ },
+ "{n} clip across {passages} · {size} in this browser’s storage (IndexedDB — there’s no file path to open; use Export above to save a real file).|{n} clips across {passages} · {size} in this browser’s storage (IndexedDB — there’s no file path to open; use Export above to save a real file).": {
+  "one": "{n} klipo en {passages} · {size} en la konservejo de ĉi tiu retumilo (IndexedDB — ne estas dosiervojo por malfermi; uzu Eksporti supre por konservi veran dosieron).",
+  "other": "{n} klipoj en {passages} · {size} en la konservejo de ĉi tiu retumilo (IndexedDB — ne estas dosiervojo por malfermi; uzu Eksporti supre por konservi veran dosieron)."
  },
  "{n} couldn’t be read.|{n} couldn’t be read.": {
   "one": "{n} ne povis esti legita.",

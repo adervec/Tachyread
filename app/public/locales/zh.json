@@ -4920,6 +4920,7 @@
  "clipping {n}%": "削波 {n}%",
  "clips": "录音片段",
  "cloud · {how}": "云端 · {how}",
+ "cloud: {passages} passages, {mb} MB": "云端：{passages} 个段落，{mb} MB",
  "comma, separated": "逗号, 分隔",
  "compact layout": "紧凑布局",
  "complete": "完成",
@@ -5701,6 +5702,9 @@
  "{n} changes — applied in pages of up to {cap}": "{n} 项更改——每页最多 {cap} 项分批应用",
  "{n} clap|{n} claps": {
   "other": "{n} 次拍手"
+ },
+ "{n} clip across {passages} · {size} in this browser’s storage (IndexedDB — there’s no file path to open; use Export above to save a real file).|{n} clips across {passages} · {size} in this browser’s storage (IndexedDB — there’s no file path to open; use Export above to save a real file).": {
+  "other": "{n} 个录音片段，分布在 {passages} 中 · 在此浏览器的存储中占 {size}（IndexedDB——没有可打开的文件路径；使用上方的导出来保存真实文件）。"
  },
  "{n} couldn’t be read.|{n} couldn’t be read.": {
   "other": "{n} 个无法读取。"

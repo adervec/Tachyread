@@ -5160,6 +5160,7 @@
  "clipping {n}%": "izobličenje {n}%",
  "clips": "isječci",
  "cloud · {how}": "oblak · {how}",
+ "cloud: {passages} passages, {mb} MB": "oblak: {passages} odlomaka, {mb} MB",
  "comma, separated": "odvojeno, zarezom",
  "compact layout": "zbijeni raspored",
  "complete": "potpuno",
@@ -5997,6 +5998,11 @@
   "one": "{n} pljesak",
   "few": "{n} pljeska",
   "other": "{n} pljesaka"
+ },
+ "{n} clip across {passages} · {size} in this browser’s storage (IndexedDB — there’s no file path to open; use Export above to save a real file).|{n} clips across {passages} · {size} in this browser’s storage (IndexedDB — there’s no file path to open; use Export above to save a real file).": {
+  "one": "{n} isječak u {passages} · {size} u pohrani ovog preglednika (IndexedDB — nema putanje datoteke za otvaranje; koristite Izvoz iznad za spremanje prave datoteke).",
+  "few": "{n} isječka u {passages} · {size} u pohrani ovog preglednika (IndexedDB — nema putanje datoteke za otvaranje; koristite Izvoz iznad za spremanje prave datoteke).",
+  "other": "{n} isječaka u {passages} · {size} u pohrani ovog preglednika (IndexedDB — nema putanje datoteke za otvaranje; koristite Izvoz iznad za spremanje prave datoteke)."
  },
  "{n} couldn’t be read.|{n} couldn’t be read.": {
   "one": "{n} nije bilo moguće pročitati.",

@@ -5280,6 +5280,7 @@
  "clipping {n}%": "перевантаження {n}%",
  "clips": "кліпи",
  "cloud · {how}": "хмара · {how}",
+ "cloud: {passages} passages, {mb} MB": "хмара: {passages} уривків, {mb} МБ",
  "comma, separated": "через, кому",
  "compact layout": "компактний макет",
  "complete": "повністю",
@@ -6145,6 +6146,12 @@
   "few": "{n} оплески",
   "many": "{n} оплесків",
   "other": "{n} оплеску"
+ },
+ "{n} clip across {passages} · {size} in this browser’s storage (IndexedDB — there’s no file path to open; use Export above to save a real file).|{n} clips across {passages} · {size} in this browser’s storage (IndexedDB — there’s no file path to open; use Export above to save a real file).": {
+  "one": "{n} кліп у {passages} · {size} у сховищі цього браузера (IndexedDB — шляху до файлу немає; скористайтеся Експортом вище, щоб зберегти справжній файл).",
+  "few": "{n} кліпи у {passages} · {size} у сховищі цього браузера (IndexedDB — шляху до файлу немає; скористайтеся Експортом вище, щоб зберегти справжній файл).",
+  "many": "{n} кліпів у {passages} · {size} у сховищі цього браузера (IndexedDB — шляху до файлу немає; скористайтеся Експортом вище, щоб зберегти справжній файл).",
+  "other": "{n} кліпу у {passages} · {size} у сховищі цього браузера (IndexedDB — шляху до файлу немає; скористайтеся Експортом вище, щоб зберегти справжній файл)."
  },
  "{n} couldn’t be read.|{n} couldn’t be read.": {
   "one": "{n} не вдалося прочитати.",

@@ -4920,6 +4920,7 @@
  "clipping {n}%": "clipping {n}%",
  "clips": "klip",
  "cloud · {how}": "awan · {how}",
+ "cloud: {passages} passages, {mb} MB": "cloud: {passages} petikan, {mb} MB",
  "comma, separated": "pisahkan, dengan koma",
  "compact layout": "tata letak ringkas",
  "complete": "lengkap",
@@ -5701,6 +5702,9 @@
  "{n} changes — applied in pages of up to {cap}": "{n} perubahan — diterapkan per halaman hingga {cap}",
  "{n} clap|{n} claps": {
   "other": "{n} tepukan"
+ },
+ "{n} clip across {passages} · {size} in this browser’s storage (IndexedDB — there’s no file path to open; use Export above to save a real file).|{n} clips across {passages} · {size} in this browser’s storage (IndexedDB — there’s no file path to open; use Export above to save a real file).": {
+  "other": "{n} klip di {passages} · {size} di penyimpanan browser ini (IndexedDB — tidak ada jalur berkas untuk dibuka; pakai Ekspor di atas untuk menyimpan berkas sungguhan)."
  },
  "{n} couldn’t be read.|{n} couldn’t be read.": {
   "other": "{n} tidak bisa dibaca."

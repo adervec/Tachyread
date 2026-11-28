@@ -1489,7 +1489,7 @@ export default function AudiobookDialog({ onClose }) {
         <p className="settings-note" style={{ margin: 0 }}>
           {t.n('{n} clip across {passages} · {size} in this browser’s storage (IndexedDB — there’s no file path to open; use Export above to save a real file).',
             '{n} clips across {passages} · {size} in this browser’s storage (IndexedDB — there’s no file path to open; use Export above to save a real file).',
-            size.clips, { chunks: t.n('{n} passage', '{n} passages', size.chunks), size: fmtBytes(size.bytes) })}
+            size.clips, { passages: t.n('{n} passage', '{n} passages', size.chunks), size: fmtBytes(size.bytes) })}
         </p>
         <div className="data-row" style={{ marginTop: 6 }}>
           {!wipeArm

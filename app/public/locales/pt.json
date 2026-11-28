@@ -5160,6 +5160,7 @@
  "clipping {n}%": "saturação {n}%",
  "clips": "clipes",
  "cloud · {how}": "nuvem · {how}",
+ "cloud: {passages} passages, {mb} MB": "nuvem: {passages} passagens, {mb} MB",
  "comma, separated": "separado, por, vírgulas",
  "compact layout": "layout compacto",
  "complete": "completo",
@@ -5997,6 +5998,11 @@
   "one": "{n} palma",
   "many": "{n} palmas",
   "other": "{n} palmas"
+ },
+ "{n} clip across {passages} · {size} in this browser’s storage (IndexedDB — there’s no file path to open; use Export above to save a real file).|{n} clips across {passages} · {size} in this browser’s storage (IndexedDB — there’s no file path to open; use Export above to save a real file).": {
+  "one": "{n} clipe em {passages} · {size} no armazenamento deste navegador (IndexedDB — não há caminho de ficheiro para abrir; use Exportar acima para guardar um ficheiro real).",
+  "many": "{n} clipes em {passages} · {size} no armazenamento deste navegador (IndexedDB — não há caminho de ficheiro para abrir; use Exportar acima para guardar um ficheiro real).",
+  "other": "{n} clipes em {passages} · {size} no armazenamento deste navegador (IndexedDB — não há caminho de ficheiro para abrir; use Exportar acima para guardar um ficheiro real)."
  },
  "{n} couldn’t be read.|{n} couldn’t be read.": {
   "one": "{n} não pôde ser lido.",

@@ -5160,6 +5160,7 @@
  "clipping {n}%": "saturation {n} %",
  "clips": "extraits",
  "cloud · {how}": "cloud · {how}",
+ "cloud: {passages} passages, {mb} MB": "nuage : {passages} passages, {mb} Mo",
  "comma, separated": "séparés, par, des virgules",
  "compact layout": "disposition compacte",
  "complete": "complet",
@@ -5997,6 +5998,11 @@
   "one": "{n} claquement",
   "many": "{n} claquements",
   "other": "{n} claquements"
+ },
+ "{n} clip across {passages} · {size} in this browser’s storage (IndexedDB — there’s no file path to open; use Export above to save a real file).|{n} clips across {passages} · {size} in this browser’s storage (IndexedDB — there’s no file path to open; use Export above to save a real file).": {
+  "one": "{n} extrait sur {passages} · {size} dans le stockage de ce navigateur (IndexedDB — pas de chemin de fichier à ouvrir ; utilisez Exporter ci-dessus pour enregistrer un vrai fichier).",
+  "many": "{n} d’extraits sur {passages} · {size} dans le stockage de ce navigateur (IndexedDB — pas de chemin de fichier à ouvrir ; utilisez Exporter ci-dessus pour enregistrer un vrai fichier).",
+  "other": "{n} extraits sur {passages} · {size} dans le stockage de ce navigateur (IndexedDB — pas de chemin de fichier à ouvrir ; utilisez Exporter ci-dessus pour enregistrer un vrai fichier)."
  },
  "{n} couldn’t be read.|{n} couldn’t be read.": {
   "one": "{n} n’a pas pu être lu.",

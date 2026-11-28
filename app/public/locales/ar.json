@@ -5520,6 +5520,7 @@
  "clipping {n}%": "تشوّه الذروة {n}%",
  "clips": "المقاطع",
  "cloud · {how}": "السحابة · {how}",
+ "cloud: {passages} passages, {mb} MB": "السحابة: {passages} مقطعًا، {mb} ميغابايت",
  "comma, separated": "مفصولة، بفواصل",
  "compact layout": "تخطيط مضغوط",
  "complete": "مكتمل",
@@ -6441,6 +6442,14 @@
   "few": "{n} تصفيقات",
   "many": "{n} تصفيقة",
   "other": "{n} تصفيقة"
+ },
+ "{n} clip across {passages} · {size} in this browser’s storage (IndexedDB — there’s no file path to open; use Export above to save a real file).|{n} clips across {passages} · {size} in this browser’s storage (IndexedDB — there’s no file path to open; use Export above to save a real file).": {
+  "zero": "{n} مقطع عبر {passages} · {size} في تخزين هذا المتصفح (IndexedDB — لا يوجد مسار ملف لفتحه؛ استخدم التصدير أعلاه لحفظ ملف حقيقي).",
+  "one": "مقطع واحد عبر {passages} · {size} في تخزين هذا المتصفح (IndexedDB — لا يوجد مسار ملف لفتحه؛ استخدم التصدير أعلاه لحفظ ملف حقيقي).",
+  "two": "مقطعان عبر {passages} · {size} في تخزين هذا المتصفح (IndexedDB — لا يوجد مسار ملف لفتحه؛ استخدم التصدير أعلاه لحفظ ملف حقيقي).",
+  "few": "{n} مقاطع عبر {passages} · {size} في تخزين هذا المتصفح (IndexedDB — لا يوجد مسار ملف لفتحه؛ استخدم التصدير أعلاه لحفظ ملف حقيقي).",
+  "many": "{n} مقطعًا عبر {passages} · {size} في تخزين هذا المتصفح (IndexedDB — لا يوجد مسار ملف لفتحه؛ استخدم التصدير أعلاه لحفظ ملف حقيقي).",
+  "other": "{n} مقطع عبر {passages} · {size} في تخزين هذا المتصفح (IndexedDB — لا يوجد مسار ملف لفتحه؛ استخدم التصدير أعلاه لحفظ ملف حقيقي)."
  },
  "{n} couldn’t be read.|{n} couldn’t be read.": {
   "zero": "تعذّرت قراءة {n}.",
