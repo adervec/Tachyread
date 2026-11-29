@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-11-29",
+    "items": [
+      "Follow my voice (the text moves as you read aloud) is back on the BIOMETRIC button's quick list, as its first row. It is also still under Practice → Follow My Voice and on the R key."
+    ]
+  },
+  {
     "date": "2026-11-28",
     "items": [
       "Narration and reading-aloud sessions no longer write log files to the Tachyread folder's speech/ subfolder: they reach SpeechImprover through your cloud instead, on a phone too. Choose the Tachyread folder… is gone from the narration window.",

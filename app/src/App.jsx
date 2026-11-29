@@ -3535,6 +3535,7 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
             readAloud={!!activeTab.settings.readAloud}
             onToggleFocus={toggleFocusMode}
             onToggleReadAloud={toggleReadAloud}
+            onToggleSpeaking={toggleSpeaking}
             onPlayPause={playPause}
             onPrevWord={() => nav('prevWord')}
             onNextWord={() => nav('nextWord')}

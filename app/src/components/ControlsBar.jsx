@@ -29,7 +29,7 @@ function formatTime(secs) {
   return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
 }
 
-export default function ControlsBar({ tab, onPeek, peekIdx, onPlayPause, onPrevWord, onNextWord, onPrevLine, onNextLine, onPrevPara, onNextPara, onPageUp, onPageDown, onRestart, playing, readingMode = 'idle', modeIdleFrac = null, onToggleAudioCtrl, onToggleReadAloud, audioCtrl, readAloud, speaking = false, onConfirmFinished, onGoalComplete, goalKills, onTocIcon, onToggleFocus, onJumpToCurrent, onJumpToFrontier, onJumpToGap, onOpenBiometric, ghostRace = null, ghostGoal = null, onResetGhost }) {
+export default function ControlsBar({ tab, onPeek, peekIdx, onPlayPause, onPrevWord, onNextWord, onPrevLine, onNextLine, onPrevPara, onNextPara, onPageUp, onPageDown, onRestart, playing, readingMode = 'idle', modeIdleFrac = null, onToggleAudioCtrl, onToggleReadAloud, onToggleSpeaking, audioCtrl, readAloud, speaking = false, onConfirmFinished, onGoalComplete, goalKills, onTocIcon, onToggleFocus, onJumpToCurrent, onJumpToFrontier, onJumpToGap, onOpenBiometric, ghostRace = null, ghostGoal = null, onResetGhost }) {
   const { patchSettings, state, updateGlobal } = useApp();
   const isCompact = useIsCompact();
   // Mobile: the expanded dock shows the FULL controls immediately (no "more" disclosure) —
@@ -392,7 +392,7 @@ export default function ControlsBar({ tab, onPeek, peekIdx, onPlayPause, onPrevW
           {(() => {
             const g = state.global;
             // Every control that can be on has a row here, so the count always matches what is ticked.
-            const bioCount = [audioCtrl, g.webcamAttention, g.webcamDoze, g.webcamAwayAlarm, g.webcamDistanceNudge, g.webcamFocusStats, g.speakFace && speaking, g.handGestures, g.eyeGestures?.on].filter(Boolean).length;
+            const bioCount = [speaking, audioCtrl, g.webcamAttention, g.webcamDoze, g.webcamAwayAlarm, g.webcamDistanceNudge, g.webcamFocusStats, g.speakFace && speaking, g.handGestures, g.eyeGestures?.on].filter(Boolean).length;
             const row = (icon, label, on, toggle, extra) => (
               <label className="bio-quick-row">
                 <input type="checkbox" checked={on} onChange={toggle} />
@@ -414,6 +414,7 @@ export default function ControlsBar({ tab, onPeek, peekIdx, onPlayPause, onPrevW
                 </button>
                 {bioOpen && (
                   <div className="bio-quick-pop">
+                    {row('🗣️', t('Follow my voice'), !!speaking, onToggleSpeaking, !isCompact && <kbd className="key-hint">R</kbd>)}
                     {row('🎤', t('Voice / clap commands'), !!audioCtrl, onToggleAudioCtrl, !isCompact && <kbd className="key-hint">V</kbd>)}
                     {row('👀', t('Look-away pause'), !!g.webcamAttention, () => updateGlobal({ webcamAttention: !g.webcamAttention }))}
                     {row('😴', t('Doze detection'), !!g.webcamDoze, () => updateGlobal({ webcamDoze: !g.webcamDoze }))}
