@@ -557,6 +557,10 @@
  "Book Finished": "Libro finita",
  "Book Groups...": "Libro-grupoj...",
  "Book and session progress": "Progreso de libro kaj seanco",
+ "Book by book ({n} book)|Book by book ({n} books)": {
+  "one": "Libro post libro ({n} libro)",
+  "other": "Libro post libro ({n} libroj)"
+ },
  "Book field": "Libra kampo",
  "Book files, document text, grabbed pages and audiobook audio never leave this device — there is no cloud copy of them.": "Librodosieroj, dokumenta teksto, kaptitaj paĝoj kaj sonlibra aŭdio neniam forlasas ĉi tiun aparaton — ne ekzistas nuba kopio de ili.",
  "Book files": "Librodosieroj",
@@ -723,7 +727,6 @@
  "Choose file…": "Elekti dosieron…",
  "Choose folder…": "Elekti dosierujon…",
  "Choose keyboard…": "Elekti klavaron…",
- "Choose the Tachyread folder…": "Elekti la Tachyread-dosierujon…",
  "Choose what the reading-stats block (dock & floating chip) shows. Defaults match the original layout; the rest are extras.": "Elektu, kion montras la legostatistika bloko (doko kaj flosanta ero). Defaŭltoj kongruas kun la originala aranĝo; la ceteraj estas aldonaĵoj.",
  "Choosing folders needs a Chromium browser (Chrome, Edge, Brave).": "Elekti dosierujojn bezonas Chromium-retumilon (Chrome, Edge, Brave).",
  "Chrome hides plain keyboards from this chooser for security — only boards that also publish a vendor channel (QMK/VIA, Keychron, Logitech, Razer…) appear. A laptop’s built-in keyboard never will; name it by hand instead.": "Chrome kaŝas ordinarajn klavarojn el ĉi tiu elektilo pro sekureco — aperas nur klavaroj, kiuj ankaŭ publikigas fabrikantan kanalon (QMK/VIA, Keychron, Logitech, Razer…). La enkonstruita klavaro de tekkomputilo neniam aperos; nomu ĝin permane anstataŭe.",
@@ -1194,7 +1197,6 @@
  "ETA": "Restanta tempo",
  "Each book syncs as ready-to-play tracks + a playlist into folder/shelf/book/, where the shelf is its Trackyread status (Reading, On deck, To read, Finished, Abandoned — or Untracked). Only changed tracks are rewritten; a status change moves the book on its next sync.": "Ĉiu libro sinkroniĝas kiel lude-pretaj trakoj + ludlisto en dosierujo/breto/libro/, kie la breto estas ĝia Trackyread-stato (Legado, Venonta, Legota, Finita, Forlasita — aŭ Nesekvata). Nur ŝanĝitaj trakoj estas reskribataj; stata ŝanĝo movas la libron ĉe ĝia sekva sinkronigo.",
  "Each passage you read straight through, from its start, is saved as that passage’s audiobook clip in your voice. A passage you skip into, jump out of by hand, or that the follow-along could not match is left alone. Nothing is deleted: a new take goes on top of older ones.": "Ĉiu peco, kiun vi legas seninterrompe ekde ĝia komenco, estas konservata kiel la sonlibra tranĉaĵo de tiu peco per via voĉo. Peco, en kiun vi saltas meze, kiun vi forlasas permane, aŭ kiun la sekvado ne povis kongruigi, restas netuŝita. Nenio estas forigata: nova registraĵo metiĝas super la pli malnovaj.",
- "Each session writes a small JSON quality log to the Tachyread folder's speech/ subfolder; point SpeechImprover at it and narrations count as speech training": "Ĉiu seanco skribas malgrandan JSON-kvalitprotokolon en la subdosierujon speech/ de la Tachyread-dosierujo; direktu SpeechImprover al ĝi, kaj rakontadoj kalkuliĝas kiel parol-trejnado",
  "Each sync reads the cloud copy first and merges it item by item, so a device that was offline never overwrites newer reading from another.": "Ĉiu sinkronigo unue legas la nuban kopion kaj kunfandas ĝin ero post ero, do aparato kiu estis eksterreta neniam anstataŭigas pli novan legadon de alia.",
  "Earlier analysis": "Pli frua analizo",
  "Ease back a little — you’re close to the screen.": "Iom malproksimiĝu — vi estas proksime al la ekrano.",
@@ -1575,7 +1577,6 @@
  "Fold away ToC sections once you have finished reading them.": "Faldi sekciojn de la enhavtabelo post kiam vi finlegis ilin.",
  "Fold in & retire": "Kunfandi kaj retiri",
  "Folder comes from your search folders (the browser doesn’t say where a file was opened from) — 📁 Find folders fills it in; File is the linked document’s name.": "Dosierujo venas el viaj serĉdosierujoj (la retumilo ne diras, de kie dosiero estis malfermita) — 📁 Trovi dosierujojn plenigas ĝin; Dosiero estas la nomo de la ligita dokumento.",
- "Folder logging needs a Chromium browser.": "Dosieruja protokolado bezonas Chromium-retumilon.",
  "Folder": "Dosierujo",
  "Folders": "Dosierujoj",
  "Follow My Voice (read aloud to the app)": "Sekvi mian voĉon (laŭtlegu al la aplikaĵo)",
@@ -1955,7 +1956,6 @@
  "Improving": "Pliboniĝanta",
  "In Focus mode, fill the blacked-out other monitors with reading widgets instead of plain black": "En fokusreĝimo, plenigi la mallumigitajn aliajn ekranojn per legaj fenestraĵoj anstataŭ simpla nigro",
  "In Safari, use Share → Add to Dock (macOS) or Add to Home Screen (iOS).": "En Safari, uzu Kunhavigi → Aldoni al Doko (macOS) aŭ Aldoni al hejmekrano (iOS).",
- "In SpeechImprover, watch the same folder (Settings → Tachyread narration) to count this as speech training.": "En SpeechImprover, observu la saman dosierujon (Agordoj → Tachyread-rakontado) por ke tio kalkuliĝu kiel parol-trejnado.",
  "In Vocabulary": "En Vortprovizo",
  "In progress": "Progresanta",
  "In scroll mode, make the nav buttons and biometric nav commands scroll by uniform ticks (like the keyboard) instead of jumping by word/line/paragraph": "En rulumreĝimo, igi la navigajn butonojn kaj biometriajn navigajn komandojn rulumi per egalaj tikoj (kiel la klavaro) anstataŭ salti po vorto/linio/alineo",
@@ -2086,7 +2086,6 @@
  "Last": "Lasta",
  "Last: {date}": "Laste: {date}",
  "Last: {when}": "Lasta: {when}",
- "Later in the queues, beyond the next {n} hours: {titles}": "Poste en la vicoj, post la venontaj {n} horoj: {titles}",
  "Launch with no tab open, so a document isn’t shown until you pick its tab": "Lanĉi sen malfermita langeto, por ke dokumento ne montriĝu ĝis vi elektas ĝian langeton",
  "Layer colour": "Tavola koloro",
  "Layer size": "Tavola grandeco",
@@ -2106,7 +2105,6 @@
  "Left hand ~{left} wpm · right hand ~{right} wpm — your right hand is the slower one.": "Maldekstra mano ~{left} wpm · dekstra mano ~{right} wpm — via dekstra mano estas la pli malrapida.",
  "Left index": "Maldekstra montrofingro",
  "Left middle": "Maldekstra mezfingro",
- "Left out:": "Preterlasitaj:",
  "Left pinky": "Maldekstra etfingro",
  "Left ring": "Maldekstra ringfingro",
  "Left": "Maldekstre",
@@ -2237,9 +2235,7 @@
  "Log focus % and distractions per session into Reading History": "Registri fokuson % kaj distraĵojn po seanco en Legohistorio",
  "Log is empty — nothing has gone wrong lately.": "La protokolo estas malplena — nenio misiris lastatempe.",
  "Log re-read": "Registri relegadon",
- "Log write failed: {error}": "Skribo de protokolo malsukcesis: {error}",
  "Log": "Protokolo",
- "Logging quality to {folder} — SpeechImprover can watch this folder (change it under Data → Cloud sync).": "Kvalito protokoliĝas al {folder} — SpeechImprover povas observi ĉi tiun dosierujon (ŝanĝu ĝin sub Datumoj → Nuba sinkronigo).",
  "Logs focus % and distractions to Reading History": "Registras fokuson % kaj distraĵojn en Legohistorio",
  "Long / tomes": "Longaj / dikaj libroj",
  "Long genre series, read run by run.": "Longaj ĝenraj serioj, legataj sinsekve.",
@@ -4011,7 +4007,6 @@
  "Speech log": "Parolprotokolo",
  "Speech recognition error: {code}": "Eraro de parolrekono: {code}",
  "Speech recognition is unavailable.": "Parolrekono ne disponeblas.",
- "Speech training log": "Protokolo de parol-trejnado",
  "SpeechImprover-style voice scores (0–100), averaged over {n} take. Estimates from the audio, not clinical measurements.|SpeechImprover-style voice scores (0–100), averaged over {n} takes. Estimates from the audio, not clinical measurements.": {
   "one": "Voĉaj poentoj laŭ la stilo de SpeechImprover (0–100), mezumigitaj el {n} registraĵo. Taksoj el la sono, ne klinikaj mezuroj.",
   "other": "Voĉaj poentoj laŭ la stilo de SpeechImprover (0–100), mezumigitaj el {n} registraĵoj. Taksoj el la sono, ne klinikaj mezuroj."
@@ -5399,7 +5394,6 @@
  },
  "pulse (glow throb)": "pulso (bril-pulsado)",
  "q w e r t y u i o p drill.": "Ekzerco q w e r t y u i o p.",
- "quality log saved to {folder}": "kvalitprotokolo konservita en {folder}",
  "quality score": "kvalita poentaro",
  "queue is not dynamic": "vico ne estas dinamika",
  "queue order {id}": "vico-ordo {id}",
@@ -5798,6 +5792,10 @@
  "{name}: {count} books, {read} finished ({pct}%) — click to zoom in": "{name}: {count} libroj, {read} finitaj ({pct}%) — klaku por zomi",
  "{name}: {count} books, {read} finished ({pct}%) — click to zoom out": "{name}: {count} libroj, {read} finitaj ({pct}%) — klaku por malzomi",
  "{name}: {done} of {total} finished": "{name}: {done} el {total} finitaj",
+ "{name}: {n} book|{name}: {n} books": {
+  "one": "{name}: {n} libro",
+  "other": "{name}: {n} libroj"
+ },
  "{n} / {limit} words": "{n} / {limit} vortoj",
  "{n} WPM": "{n} WPM",
  "{n} already tracked.|{n} already tracked.": {
@@ -5815,6 +5813,14 @@
  "{n} book field|{n} book fields": {
   "one": "{n} libra kampo",
   "other": "{n} libraj kampoj"
+ },
+ "{n} book later in the queues, beyond the next {h} hours|{n} books later in the queues, beyond the next {h} hours": {
+  "one": "{n} libro poste en la vicoj, preter la sekvaj {h} horoj",
+  "other": "{n} libroj poste en la vicoj, preter la sekvaj {h} horoj"
+ },
+ "{n} book left out: {why}|{n} books left out: {why}": {
+  "one": "{n} libro ellasita: {why}",
+  "other": "{n} libroj ellasitaj: {why}"
  },
  "{n} book queued|{n} books queued": {
   "one": "{n} libro vicigita",

@@ -1866,7 +1866,6 @@
  "Last sync: {date}": "Last sync: {date}",
  "Last: {date}": "Last: {date}",
  "Last: {when}": "Last: {when}",
- "Later in the queues, beyond the next {n} hours: {titles}": "Later in the queues, beyond the next {n} hours: {titles}",
  "Launch with no tab open, so a document isn’t shown until you pick its tab": "Launch with no tab open, so a document isn’t shown until you pick its tab",
  "Layer colour": "Layer colour",
  "Layer size": "Layer size",
@@ -1887,7 +1886,6 @@
  "Left hand ~{left} wpm · right hand ~{right} wpm — your right hand is the slower one.": "Left hand ~{left} wpm · right hand ~{right} wpm — your right hand is the slower one.",
  "Left index": "Left index",
  "Left middle": "Left middle",
- "Left out:": "Left out:",
  "Left pinky": "Left pinky",
  "Left ring": "Left ring",
  "Left-hand override": "Left-hand override",
@@ -5587,6 +5585,10 @@
   "one": "Backed up {count} record ({size}) to {file}.",
   "other": "Backed up {count} records ({size}) to {file}."
  },
+ "Book by book ({n} book)|Book by book ({n} books)": {
+  "one": "Book by book ({n} book)",
+  "other": "Book by book ({n} books)"
+ },
  "Captured {n} page.|Captured {n} pages.": {
   "one": "Captured {n} page.",
   "other": "Captured {n} pages."
@@ -6047,6 +6049,10 @@
   "one": "{name} · {n} set",
   "other": "{name} · {n} sets"
  },
+ "{name}: {n} book|{name}: {n} books": {
+  "one": "{name}: {n} book",
+  "other": "{name}: {n} books"
+ },
  "{n} already tracked.|{n} already tracked.": {
   "one": "{n} already tracked.",
   "other": "{n} already tracked."
@@ -6062,6 +6068,14 @@
  "{n} book field|{n} book fields": {
   "one": "{n} book field",
   "other": "{n} book fields"
+ },
+ "{n} book later in the queues, beyond the next {h} hours|{n} books later in the queues, beyond the next {h} hours": {
+  "one": "{n} book later in the queues, beyond the next {h} hours",
+  "other": "{n} books later in the queues, beyond the next {h} hours"
+ },
+ "{n} book left out: {why}|{n} books left out: {why}": {
+  "one": "{n} book left out: {why}",
+  "other": "{n} books left out: {why}"
  },
  "{n} book queued|{n} books queued": {
   "one": "{n} book queued",

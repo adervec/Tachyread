@@ -557,6 +557,10 @@
  "Book Finished": "کتاب مکمل",
  "Book Groups...": "کتابوں کے گروپ...",
  "Book and session progress": "کتاب اور سیشن کی پیش رفت",
+ "Book by book ({n} book)|Book by book ({n} books)": {
+  "one": "ایک ایک کتاب ({n} کتاب)",
+  "other": "ایک ایک کتاب ({n} کتابیں)"
+ },
  "Book field": "کتاب کا خانہ",
  "Book files, document text, grabbed pages and audiobook audio never leave this device — there is no cloud copy of them.": "کتابوں کی فائلیں، دستاویز کا متن، اٹھائے گئے صفحات اور آڈیو بک آڈیو کبھی اس ڈیوائس سے باہر نہیں جاتے — ان کی کوئی کلاؤڈ کاپی نہیں۔",
  "Book files": "کتابوں کی فائلیں",
@@ -723,7 +727,6 @@
  "Choose file…": "فائل منتخب کریں…",
  "Choose folder…": "فولڈر چنیں…",
  "Choose keyboard…": "کی بورڈ منتخب کریں…",
- "Choose the Tachyread folder…": "Tachyread فولڈر منتخب کریں…",
  "Choose what the reading-stats block (dock & floating chip) shows. Defaults match the original layout; the rest are extras.": "چنیں کہ پڑھنے کے اعداد و شمار کا بلاک (ڈاک اور تیرتی چپ) کیا دکھائے۔ طے شدہ اصل ترتیب جیسا ہے؛ باقی اضافی ہیں۔",
  "Choosing folders needs a Chromium browser (Chrome, Edge, Brave).": "فولڈر منتخب کرنے کے لیے Chromium براؤزر (Chrome، Edge، Brave) درکار ہے۔",
  "Chrome hides plain keyboards from this chooser for security — only boards that also publish a vendor channel (QMK/VIA, Keychron, Logitech, Razer…) appear. A laptop’s built-in keyboard never will; name it by hand instead.": "Chrome حفاظت کے لیے عام کی بورڈز کو اس فہرست سے چھپاتا ہے — صرف وہ بورڈز نظر آتے ہیں جو وینڈر چینل بھی شائع کرتے ہیں (QMK/VIA، Keychron، Logitech، Razer…)۔ لیپ ٹاپ کا بلٹ اِن کی بورڈ کبھی نظر نہیں آئے گا؛ اس کے بجائے اسے خود نام دیں۔",
@@ -1194,7 +1197,6 @@
  "ETA": "متوقع وقت",
  "Each book syncs as ready-to-play tracks + a playlist into folder/shelf/book/, where the shelf is its Trackyread status (Reading, On deck, To read, Finished, Abandoned — or Untracked). Only changed tracks are rewritten; a status change moves the book on its next sync.": "ہر کتاب چلنے کے لیے تیار ٹریکس + ایک پلے لسٹ کے طور پر folder/shelf/book/ میں ہم آہنگ ہوتی ہے، جہاں shelf اس کی Trackyread حالت ہے (پڑھ رہے ہیں، اگلی باری، پڑھنا ہے، مکمل، چھوڑ دی — یا غیر ٹریک شدہ)۔ صرف بدلے ہوئے ٹریکس دوبارہ لکھے جاتے ہیں؛ حالت بدلنے پر کتاب اگلی ہم آہنگی میں منتقل ہو جاتی ہے۔",
  "Each passage you read straight through, from its start, is saved as that passage’s audiobook clip in your voice. A passage you skip into, jump out of by hand, or that the follow-along could not match is left alone. Nothing is deleted: a new take goes on top of older ones.": "ہر وہ حصہ جو آپ شروع سے مسلسل پڑھتے ہیں، آپ کی آواز میں اس حصے کے آڈیو بک کلپ کے طور پر محفوظ ہو جاتا ہے۔ جس حصے میں آپ درمیان سے داخل ہوں، جسے ہاتھ سے چھوڑ دیں، یا جسے ساتھ چلنے والا نظام ملا نہ سکے، وہ جوں کا توں رہتا ہے۔ کچھ بھی حذف نہیں ہوتا: نئی ریکارڈنگ پرانی کے اوپر رکھی جاتی ہے۔",
- "Each session writes a small JSON quality log to the Tachyread folder's speech/ subfolder; point SpeechImprover at it and narrations count as speech training": "ہر سیشن Tachyread فولڈر کے speech/ ذیلی فولڈر میں ایک چھوٹا JSON معیار لاگ لکھتا ہے؛ SpeechImprover کو اس کی طرف کریں تو نیریشن تقریر کی تربیت شمار ہوگی",
  "Each sync reads the cloud copy first and merges it item by item, so a device that was offline never overwrites newer reading from another.": "ہر سنک پہلے کلاؤڈ کی کاپی پڑھتا ہے اور اسے ایک ایک آئٹم کر کے ملاتا ہے، اس لیے جو ڈیوائس آف لائن تھی وہ کبھی کسی دوسری ڈیوائس کی نئی پڑھائی کو نہیں مٹاتی۔",
  "Earlier analysis": "پچھلا تجزیہ",
  "Ease back a little — you’re close to the screen.": "تھوڑا پیچھے ہٹیں — آپ اسکرین کے قریب ہیں۔",
@@ -1575,7 +1577,6 @@
  "Fold away ToC sections once you have finished reading them.": "پڑھ لینے کے بعد فہرستِ مضامین کے حصے سمیٹ دیں۔",
  "Fold in & retire": "ضم کریں اور ریٹائر کریں",
  "Folder comes from your search folders (the browser doesn’t say where a file was opened from) — 📁 Find folders fills it in; File is the linked document’s name.": "فولڈر آپ کے تلاش کے فولڈرز سے آتا ہے (براؤزر نہیں بتاتا کہ فائل کہاں سے کھولی گئی) — 📁 فولڈرز ڈھونڈیں اسے بھرتا ہے؛ فائل منسلک دستاویز کا نام ہے۔",
- "Folder logging needs a Chromium browser.": "فولڈر لاگنگ کے لیے Chromium براؤزر درکار ہے۔",
  "Folder": "فولڈر",
  "Folders": "فولڈرز",
  "Follow My Voice (read aloud to the app)": "میری آواز کے ساتھ چلیں (ایپ کو بلند آواز سے پڑھ کر سنائیں)",
@@ -1955,7 +1956,6 @@
  "Improving": "بہتر ہو رہا ہے",
  "In Focus mode, fill the blacked-out other monitors with reading widgets instead of plain black": "فوکس موڈ میں سیاہ کیے گئے دوسرے مانیٹر سادہ سیاہ کے بجائے پڑھنے کے وجیٹس سے بھریں",
  "In Safari, use Share → Add to Dock (macOS) or Add to Home Screen (iOS).": "Safari میں Share → Add to Dock (macOS) یا Add to Home Screen (iOS) استعمال کریں۔",
- "In SpeechImprover, watch the same folder (Settings → Tachyread narration) to count this as speech training.": "SpeechImprover میں یہی فولڈر دیکھیں (ترتیبات → Tachyread narration) تاکہ یہ تقریر کی تربیت شمار ہو۔",
  "In Vocabulary": "ذخیرۂ الفاظ میں",
  "In progress": "جاری",
  "In scroll mode, make the nav buttons and biometric nav commands scroll by uniform ticks (like the keyboard) instead of jumping by word/line/paragraph": "اسکرول موڈ میں نیویگیشن بٹن اور بایومیٹرک نیویگیشن احکام لفظ/سطر/پیراگراف کی چھلانگ کے بجائے یکساں ٹکس میں اسکرول کریں (کی بورڈ کی طرح)",
@@ -2086,7 +2086,6 @@
  "Last": "آخری",
  "Last: {date}": "آخری: {date}",
  "Last: {when}": "آخری: {when}",
- "Later in the queues, beyond the next {n} hours: {titles}": "قطاروں میں آگے، اگلے {n} گھنٹوں کے بعد: {titles}",
  "Launch with no tab open, so a document isn’t shown until you pick its tab": "کوئی ٹیب کھولے بغیر شروع کریں، تاکہ ٹیب چننے تک کوئی دستاویز نہ دکھے",
  "Layer colour": "تہہ کا رنگ",
  "Layer size": "تہہ کا سائز",
@@ -2106,7 +2105,6 @@
  "Left hand ~{left} wpm · right hand ~{right} wpm — your right hand is the slower one.": "بایاں ہاتھ ~{left} wpm · دایاں ہاتھ ~{right} wpm — آپ کا دایاں ہاتھ سست ہے۔",
  "Left index": "بائیں شہادت کی انگلی",
  "Left middle": "بائیں درمیانی انگلی",
- "Left out:": "چھوڑی گئیں:",
  "Left pinky": "بائیں چھنگلی",
  "Left ring": "بائیں انگوٹھی کی انگلی",
  "Left": "بائیں",
@@ -2237,9 +2235,7 @@
  "Log focus % and distractions per session into Reading History": "ہر سیشن کا فوکس % اور خلل پڑھائی کے تاریخچے میں درج کریں",
  "Log is empty — nothing has gone wrong lately.": "لاگ خالی ہے — حال میں کچھ غلط نہیں ہوا۔",
  "Log re-read": "دوبارہ مطالعہ درج کریں",
- "Log write failed: {error}": "لاگ لکھنا ناکام: {error}",
  "Log": "لاگ",
- "Logging quality to {folder} — SpeechImprover can watch this folder (change it under Data → Cloud sync).": "معیار {folder} میں لاگ ہو رہا ہے — SpeechImprover یہ فولڈر دیکھ سکتا ہے (ڈیٹا → کلاؤڈ ہم آہنگی میں بدلیں)۔",
  "Logs focus % and distractions to Reading History": "فوکس % اور خلل پڑھائی کے تاریخچے میں درج کرتا ہے",
  "Long / tomes": "طویل / ضخیم",
  "Long genre series, read run by run.": "طویل صنفی سلسلے، ایک ایک دور میں پڑھے گئے۔",
@@ -4011,7 +4007,6 @@
  "Speech log": "تقریر لاگ",
  "Speech recognition error: {code}": "اسپیچ ریکگنیشن خرابی: {code}",
  "Speech recognition is unavailable.": "آواز کی شناخت دستیاب نہیں۔",
- "Speech training log": "تقریر کی تربیت کا لاگ",
  "SpeechImprover-style voice scores (0–100), averaged over {n} take. Estimates from the audio, not clinical measurements.|SpeechImprover-style voice scores (0–100), averaged over {n} takes. Estimates from the audio, not clinical measurements.": {
   "one": "SpeechImprover طرز کے آواز اسکور (0–100)، {n} ٹیک کی اوسط۔ آڈیو سے اندازے، طبی پیمائشیں نہیں۔",
   "other": "SpeechImprover طرز کے آواز اسکور (0–100)، {n} ٹیکس کی اوسط۔ آڈیو سے اندازے، طبی پیمائشیں نہیں۔"
@@ -5399,7 +5394,6 @@
  },
  "pulse (glow throb)": "دھڑکن (چمکتی دھڑکن)",
  "q w e r t y u i o p drill.": "q w e r t y u i o p مشق۔",
- "quality log saved to {folder}": "معیار لاگ {folder} میں محفوظ",
  "quality score": "معیار اسکور",
  "queue is not dynamic": "قطار متحرک نہیں",
  "queue order {id}": "قطار کی ترتیب {id}",
@@ -5798,6 +5792,10 @@
  "{name}: {count} books, {read} finished ({pct}%) — click to zoom in": "{name}: {count} کتابیں، {read} مکمل ({pct}%) — زوم اِن کے لیے کلک کریں",
  "{name}: {count} books, {read} finished ({pct}%) — click to zoom out": "{name}: {count} کتابیں، {read} مکمل ({pct}%) — زوم آؤٹ کے لیے کلک کریں",
  "{name}: {done} of {total} finished": "{name}: {total} میں سے {done} مکمل",
+ "{name}: {n} book|{name}: {n} books": {
+  "one": "{name}: {n} کتاب",
+  "other": "{name}: {n} کتابیں"
+ },
  "{n} / {limit} words": "{n} / {limit} الفاظ",
  "{n} WPM": "{n} WPM",
  "{n} already tracked.|{n} already tracked.": {
@@ -5815,6 +5813,14 @@
  "{n} book field|{n} book fields": {
   "one": "کتاب کا {n} خانہ",
   "other": "کتاب کے {n} خانے"
+ },
+ "{n} book later in the queues, beyond the next {h} hours|{n} books later in the queues, beyond the next {h} hours": {
+  "one": "{n} کتاب قطاروں میں آگے ہے، اگلے {h} گھنٹوں کے بعد",
+  "other": "{n} کتابیں قطاروں میں آگے ہیں، اگلے {h} گھنٹوں کے بعد"
+ },
+ "{n} book left out: {why}|{n} books left out: {why}": {
+  "one": "{n} کتاب چھوڑ دی گئی: {why}",
+  "other": "{n} کتابیں چھوڑ دی گئیں: {why}"
  },
  "{n} book queued|{n} books queued": {
   "one": "{n} کتاب قطار میں لگی",

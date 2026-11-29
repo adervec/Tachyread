@@ -2,6 +2,7 @@
   {
     "date": "2026-11-29",
     "items": [
+      "The Listen window no longer makes you scroll through long lists. Each queue is one line with its totals, and its books open when you press it (they start open only when there are eight books or fewer). The books later in the queues and the books left out are counted on one line each, grouped by reason, and open on request. On the phone the book-by-book table is folded the same way.",
       "Follow my voice (the text moves as you read aloud) is back on the BIOMETRIC button's quick list, as its first row. It is also still under Practice → Follow My Voice and on the R key."
     ]
   },

@@ -5497,6 +5497,13 @@ input, textarea { -webkit-user-select: text; user-select: text; }
 .listen-table .listen-q th { text-align: start; background: color-mix(in srgb, var(--divider) 35%, transparent); }
 .listen-steps input[type="number"] { min-height: 32px; }
 .listen-skipped { margin: 4px 0; padding-inline-start: 1.2em; font-size: 13px; }
+.listen-more { margin: 4px 0; font-size: 13px; }
+.listen-more > summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; gap: 6px; }
+.listen-more > summary::before { content: '▸'; }
+.listen-more[open] > summary::before { content: '▾'; }
+.listen-fold { all: unset; cursor: pointer; font-weight: 600; min-height: 32px; display: inline-flex; align-items: center; gap: 6px; }
+.listen-fold:focus-visible { outline: 2px solid var(--toggle-active-bg); outline-offset: 2px; }
+.listen-table .listen-q td { background: color-mix(in srgb, var(--divider) 35%, transparent); font-weight: 600; }
 .settings-search { margin-inline-start: auto; align-self: center; min-height: 36px; min-width: 180px; max-width: 100%; }
 .settings-miss { display: none !important; }
 /* Phone: blocking pop-ups fill the screen (docked screens already do). */
@@ -5505,3 +5512,4 @@ input, textarea { -webkit-user-select: text; user-select: text; }
   .app > .dialog-backdrop > .dialog > .dialog-body { flex: 1; overflow: auto; }
 }
 .dialog-body[data-nomatch="1"]::before { content: attr(data-nomatch-text); display: block; padding: 8px 0; color: var(--status-fg); }
+.listen-table th:first-child, .listen-table td:first-child { min-width: 9em; }

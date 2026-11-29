@@ -535,6 +535,9 @@
  "Book Finished": "读完一本书",
  "Book Groups...": "书籍分组...",
  "Book and session progress": "书籍和本次进度",
+ "Book by book ({n} book)|Book by book ({n} books)": {
+  "other": "逐本处理（{n} 本书）"
+ },
  "Book field": "书籍字段",
  "Book files, document text, grabbed pages and audiobook audio never leave this device — there is no cloud copy of them.": "书籍文件、文档文本、抓取的页面和有声书音频永远不会离开本设备——它们没有云端副本。",
  "Book files": "书籍文件",
@@ -699,7 +702,6 @@
  "Choose file…": "选择文件…",
  "Choose folder…": "选择文件夹…",
  "Choose keyboard…": "选择键盘…",
- "Choose the Tachyread folder…": "选择 Tachyread 文件夹…",
  "Choose what the reading-stats block (dock & floating chip) shows. Defaults match the original layout; the rest are extras.": "选择阅读统计区块（停靠栏和浮签）显示的内容。默认值与原始布局一致；其余为附加项。",
  "Choosing folders needs a Chromium browser (Chrome, Edge, Brave).": "选择文件夹需要 Chromium 浏览器（Chrome、Edge、Brave）。",
  "Chrome hides plain keyboards from this chooser for security — only boards that also publish a vendor channel (QMK/VIA, Keychron, Logitech, Razer…) appear. A laptop’s built-in keyboard never will; name it by hand instead.": "出于安全考虑，Chrome 会在此选择器中隐藏普通键盘——只有同时公开厂商通道的键盘（QMK/VIA、Keychron、Logitech、Razer…）才会出现。笔记本电脑的内置键盘永远不会出现；请改为手动命名。",
@@ -1162,7 +1164,6 @@
  "ETA": "预计时间",
  "Each book syncs as ready-to-play tracks + a playlist into folder/shelf/book/, where the shelf is its Trackyread status (Reading, On deck, To read, Finished, Abandoned — or Untracked). Only changed tracks are rewritten; a status change moves the book on its next sync.": "每本书以可直接播放的音轨 + 播放列表同步到 文件夹/书架/书/ 中，书架即它在 Trackyread 中的状态（在读、待读首选、待读、已读完、已放弃——或未跟踪）。只重写有变化的音轨；状态变化会在下次同步时移动这本书。",
  "Each passage you read straight through, from its start, is saved as that passage’s audiobook clip in your voice. A passage you skip into, jump out of by hand, or that the follow-along could not match is left alone. Nothing is deleted: a new take goes on top of older ones.": "你从开头一口气读完的每个段落，都会保存为该段落的有声书片段，用的是你自己的声音。中途进入、手动跳出或跟读无法匹配的段落则保持不变。不会删除任何内容：新的录音会叠放在旧录音之上。",
- "Each session writes a small JSON quality log to the Tachyread folder's speech/ subfolder; point SpeechImprover at it and narrations count as speech training": "每次会话都会将一个小型 JSON 质量日志写入 Tachyread 文件夹的 speech/ 子文件夹；让 SpeechImprover 指向它，旁白即可计为语音训练",
  "Each sync reads the cloud copy first and merges it item by item, so a device that was offline never overwrites newer reading from another.": "每次同步都会先读取云端副本，并逐项合并，因此离线过的设备绝不会覆盖另一台设备上更新的阅读记录。",
  "Earlier analysis": "之前的分析",
  "Ease back a little — you’re close to the screen.": "稍微后退一点——你离屏幕太近了。",
@@ -1533,7 +1534,6 @@
  "Fold away ToC sections once you have finished reading them.": "读完目录中的章节后将其折叠。",
  "Fold in & retire": "并入并停用",
  "Folder comes from your search folders (the browser doesn’t say where a file was opened from) — 📁 Find folders fills it in; File is the linked document’s name.": "文件夹信息来自你的搜索文件夹（浏览器不会告知文件是从哪里打开的）——📁 查找文件夹会将其填入；文件是关联文档的名称。",
- "Folder logging needs a Chromium browser.": "文件夹日志需要 Chromium 浏览器。",
  "Folder": "文件夹",
  "Folders": "文件夹",
  "Follow My Voice (read aloud to the app)": "跟随我的声音（对着应用朗读）",
@@ -1902,7 +1902,6 @@
  "Improving": "进步中",
  "In Focus mode, fill the blacked-out other monitors with reading widgets instead of plain black": "在专注模式下，用阅读小部件填充被遮黑的其他显示器，而不是纯黑",
  "In Safari, use Share → Add to Dock (macOS) or Add to Home Screen (iOS).": "在 Safari 中，使用 共享 → 添加到程序坞（macOS）或 添加到主屏幕（iOS）。",
- "In SpeechImprover, watch the same folder (Settings → Tachyread narration) to count this as speech training.": "在 SpeechImprover 中监视同一文件夹（设置 → Tachyread 旁白），即可将其计为语音训练。",
  "In Vocabulary": "已在词汇表中",
  "In progress": "进行中",
  "In scroll mode, make the nav buttons and biometric nav commands scroll by uniform ticks (like the keyboard) instead of jumping by word/line/paragraph": "在滚动模式下，让导航按钮和生物识别导航命令按统一刻度滚动（与键盘相同），而不是按词/行/段落跳转",
@@ -2032,7 +2031,6 @@
  "Last": "上次",
  "Last: {date}": "最近：{date}",
  "Last: {when}": "上次：{when}",
- "Later in the queues, beyond the next {n} hours: {titles}": "队列中更靠后、超出接下来 {n} 小时的：{titles}",
  "Launch with no tab open, so a document isn’t shown until you pick its tab": "启动时不打开任何标签页，在你选择其标签页之前不显示文档",
  "Layer colour": "图层颜色",
  "Layer size": "图层大小",
@@ -2052,7 +2050,6 @@
  "Left hand ~{left} wpm · right hand ~{right} wpm — your right hand is the slower one.": "左手约 {left} wpm · 右手约 {right} wpm——你的右手较慢。",
  "Left index": "左手食指",
  "Left middle": "左手中指",
- "Left out:": "未包含：",
  "Left pinky": "左手小指",
  "Left ring": "左手无名指",
  "Left": "左",
@@ -2183,9 +2180,7 @@
  "Log focus % and distractions per session into Reading History": "将每次会话的专注度 % 和分心次数记录到阅读历史",
  "Log is empty — nothing has gone wrong lately.": "日志为空——最近没有出错。",
  "Log re-read": "记录重读",
- "Log write failed: {error}": "日志写入失败：{error}",
  "Log": "日志",
- "Logging quality to {folder} — SpeechImprover can watch this folder (change it under Data → Cloud sync).": "正在将质量记录到 {folder}——SpeechImprover 可以监视此文件夹（在 数据 → 云同步 中更改）。",
  "Logs focus % and distractions to Reading History": "将专注度 % 和分心次数记录到阅读历史",
  "Long / tomes": "长篇 / 大部头",
  "Long genre series, read run by run.": "长篇类型系列，一部接一部地读。",
@@ -3910,7 +3905,6 @@
  "Speech log": "语音日志",
  "Speech recognition error: {code}": "语音识别错误：{code}",
  "Speech recognition is unavailable.": "语音识别不可用。",
- "Speech training log": "语音训练日志",
  "SpeechImprover-style voice scores (0–100), averaged over {n} take. Estimates from the audio, not clinical measurements.|SpeechImprover-style voice scores (0–100), averaged over {n} takes. Estimates from the audio, not clinical measurements.": {
   "other": "SpeechImprover 风格的语音评分（0–100），基于 {n} 段录音的平均值。这是根据音频的估计，并非临床测量。"
  },
@@ -5275,7 +5269,6 @@
  },
  "pulse (glow throb)": "脉动（光晕跳动）",
  "q w e r t y u i o p drill.": "q w e r t y u i o p 练习。",
- "quality log saved to {folder}": "质量日志已保存到 {folder}",
  "quality score": "质量评分",
  "queue is not dynamic": "队列不是动态的",
  "queue order {id}": "队列顺序 {id}",
@@ -5661,6 +5654,9 @@
  "{name}: {count} books, {read} finished ({pct}%) — click to zoom in": "{name}：{count} 本书，已读完 {read}（{pct}%）——点击放大",
  "{name}: {count} books, {read} finished ({pct}%) — click to zoom out": "{name}：{count} 本书，已读完 {read}（{pct}%）——点击缩小",
  "{name}: {done} of {total} finished": "{name}：已读完 {done}/{total}",
+ "{name}: {n} book|{name}: {n} books": {
+  "other": "{name}：{n} 本书"
+ },
  "{n} / {limit} words": "{n} / {limit} 词",
  "{n} WPM": "{n} WPM",
  "{n} already tracked.|{n} already tracked.": {
@@ -5674,6 +5670,12 @@
  },
  "{n} book field|{n} book fields": {
   "other": "{n} 个书籍字段"
+ },
+ "{n} book later in the queues, beyond the next {h} hours|{n} books later in the queues, beyond the next {h} hours": {
+  "other": "{n} 本书在队列中更靠后，超出接下来的 {h} 小时"
+ },
+ "{n} book left out: {why}|{n} books left out: {why}": {
+  "other": "{n} 本书未包含：{why}"
  },
  "{n} book queued|{n} books queued": {
   "other": "{n} 本书已入队"

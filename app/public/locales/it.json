@@ -579,6 +579,11 @@
  "Book Finished": "Libro finito",
  "Book Groups...": "Gruppi di libri...",
  "Book and session progress": "Progressi del libro e della sessione",
+ "Book by book ({n} book)|Book by book ({n} books)": {
+  "one": "Libro per libro ({n} libro)",
+  "many": "Libro per libro ({n} libri)",
+  "other": "Libro per libro ({n} libri)"
+ },
  "Book field": "Campo del libro",
  "Book files, document text, grabbed pages and audiobook audio never leave this device — there is no cloud copy of them.": "File dei libri, testo dei documenti, pagine acquisite e audio degli audiolibri non lasciano mai questo dispositivo: non ne esiste una copia nel cloud.",
  "Book files": "File dei libri",
@@ -747,7 +752,6 @@
  "Choose file…": "Scegli file…",
  "Choose folder…": "Scegli cartella…",
  "Choose keyboard…": "Scegli tastiera…",
- "Choose the Tachyread folder…": "Scegli la cartella di Tachyread…",
  "Choose what the reading-stats block (dock & floating chip) shows. Defaults match the original layout; the rest are extras.": "Scegli cosa mostra il blocco delle statistiche di lettura (dock e chip fluttuante). I predefiniti corrispondono al layout originale; il resto sono extra.",
  "Choosing folders needs a Chromium browser (Chrome, Edge, Brave).": "Per scegliere le cartelle serve un browser Chromium (Chrome, Edge, Brave).",
  "Chrome hides plain keyboards from this chooser for security — only boards that also publish a vendor channel (QMK/VIA, Keychron, Logitech, Razer…) appear. A laptop’s built-in keyboard never will; name it by hand instead.": "Per sicurezza Chrome nasconde le tastiere semplici da questa scelta: compaiono solo quelle che pubblicano anche un canale del produttore (QMK/VIA, Keychron, Logitech, Razer…). La tastiera integrata di un portatile non comparirà mai; dalle invece un nome a mano.",
@@ -1226,7 +1230,6 @@
  "ETA": "Fine stimata",
  "Each book syncs as ready-to-play tracks + a playlist into folder/shelf/book/, where the shelf is its Trackyread status (Reading, On deck, To read, Finished, Abandoned — or Untracked). Only changed tracks are rewritten; a status change moves the book on its next sync.": "Ogni libro si sincronizza come tracce pronte da ascoltare + una playlist in cartella/scaffale/libro/, dove lo scaffale è il suo stato in Trackyread (In lettura, Prossimo, Da leggere, Finito, Abbandonato — o Non tracciato). Vengono riscritte solo le tracce modificate; un cambio di stato sposta il libro alla sincronizzazione successiva.",
  "Each passage you read straight through, from its start, is saved as that passage’s audiobook clip in your voice. A passage you skip into, jump out of by hand, or that the follow-along could not match is left alone. Nothing is deleted: a new take goes on top of older ones.": "Ogni passaggio che leggi tutto di seguito, dall’inizio, viene salvato come clip di audiolibro di quel passaggio con la tua voce. Un passaggio in cui entri a metà, da cui esci a mano o che la funzione di ascolto non è riuscita a riconoscere viene lasciato com’è. Non si cancella nulla: una nuova registrazione si aggiunge sopra le precedenti.",
- "Each session writes a small JSON quality log to the Tachyread folder's speech/ subfolder; point SpeechImprover at it and narrations count as speech training": "Ogni sessione scrive un piccolo registro di qualità JSON nella sottocartella speech/ della cartella di Tachyread; punta SpeechImprover lì e le narrazioni contano come allenamento vocale",
  "Each sync reads the cloud copy first and merges it item by item, so a device that was offline never overwrites newer reading from another.": "Ogni sincronizzazione legge prima la copia nel cloud e la unisce voce per voce, così un dispositivo rimasto offline non sovrascrive mai letture più recenti fatte su un altro.",
  "Earlier analysis": "Analisi precedente",
  "Ease back a little — you’re close to the screen.": "Allontanati un po' — sei vicino allo schermo.",
@@ -1617,7 +1620,6 @@
  "Fold away ToC sections once you have finished reading them.": "Comprimi le sezioni del sommario dopo averle lette.",
  "Fold in & retire": "Accorpa e ritira",
  "Folder comes from your search folders (the browser doesn’t say where a file was opened from) — 📁 Find folders fills it in; File is the linked document’s name.": "La cartella viene dalle tue cartelle di ricerca (il browser non dice da dove è stato aperto un file): 📁 Trova cartelle la compila; File è il nome del documento collegato.",
- "Folder logging needs a Chromium browser.": "Il registro su cartella richiede un browser Chromium.",
  "Folder": "Cartella",
  "Folders": "Cartelle",
  "Follow My Voice (read aloud to the app)": "Segui la mia voce (leggi ad alta voce all’app)",
@@ -2008,7 +2010,6 @@
  "Improving": "In miglioramento",
  "In Focus mode, fill the blacked-out other monitors with reading widgets instead of plain black": "In modalità concentrazione, riempi gli altri monitor oscurati con widget di lettura invece del nero",
  "In Safari, use Share → Add to Dock (macOS) or Add to Home Screen (iOS).": "In Safari, usa Condividi → Aggiungi al Dock (macOS) o Aggiungi alla schermata Home (iOS).",
- "In SpeechImprover, watch the same folder (Settings → Tachyread narration) to count this as speech training.": "In SpeechImprover, osserva la stessa cartella (Impostazioni → narrazione di Tachyread) per contarlo come allenamento vocale.",
  "In Vocabulary": "Nel Vocabolario",
  "In progress": "In corso",
  "In scroll mode, make the nav buttons and biometric nav commands scroll by uniform ticks (like the keyboard) instead of jumping by word/line/paragraph": "In modalità scorrimento, fai scorrere i pulsanti di navigazione e i comandi biometrici a scatti uniformi (come la tastiera) invece di saltare per parola/riga/paragrafo",
@@ -2140,7 +2141,6 @@
  "Last": "Ultimo",
  "Last: {date}": "Ultima: {date}",
  "Last: {when}": "Ultima: {when}",
- "Later in the queues, beyond the next {n} hours: {titles}": "Più avanti nelle code, oltre le prossime {n} ore: {titles}",
  "Launch with no tab open, so a document isn’t shown until you pick its tab": "Avvia senza schede aperte, così un documento appare solo quando scegli la sua scheda",
  "Layer colour": "Colore del livello",
  "Layer size": "Dimensione del livello",
@@ -2160,7 +2160,6 @@
  "Left hand ~{left} wpm · right hand ~{right} wpm — your right hand is the slower one.": "Mano sinistra ~{left} wpm · mano destra ~{right} wpm: la destra è la più lenta.",
  "Left index": "Indice sinistro",
  "Left middle": "Medio sinistro",
- "Left out:": "Esclusi:",
  "Left pinky": "Mignolo sinistro",
  "Left ring": "Anulare sinistro",
  "Left": "Sinistra",
@@ -2291,9 +2290,7 @@
  "Log focus % and distractions per session into Reading History": "Registra la % di concentrazione e le distrazioni per sessione nella Cronologia di lettura",
  "Log is empty — nothing has gone wrong lately.": "Il registro è vuoto: niente è andato storto ultimamente.",
  "Log re-read": "Registra rilettura",
- "Log write failed: {error}": "Scrittura del registro non riuscita: {error}",
  "Log": "Registro",
- "Logging quality to {folder} — SpeechImprover can watch this folder (change it under Data → Cloud sync).": "Registro della qualità in {folder} — SpeechImprover può osservare questa cartella (cambiala in Dati → Sincronizzazione cloud).",
  "Logs focus % and distractions to Reading History": "Registra la % di concentrazione e le distrazioni nella Cronologia di lettura",
  "Long / tomes": "Lunghi / tomi",
  "Long genre series, read run by run.": "Lunghe serie di genere, lette a cicli.",
@@ -4112,7 +4109,6 @@
  "Speech log": "Registro vocale",
  "Speech recognition error: {code}": "Errore di riconoscimento vocale: {code}",
  "Speech recognition is unavailable.": "Il riconoscimento vocale non è disponibile.",
- "Speech training log": "Registro di allenamento vocale",
  "SpeechImprover-style voice scores (0–100), averaged over {n} take. Estimates from the audio, not clinical measurements.|SpeechImprover-style voice scores (0–100), averaged over {n} takes. Estimates from the audio, not clinical measurements.": {
   "one": "Punteggi vocali in stile SpeechImprover (0–100), media su {n} take. Stime dall’audio, non misurazioni cliniche.",
   "many": "Punteggi vocali in stile SpeechImprover (0–100), media su {n} take. Stime dall’audio, non misurazioni cliniche.",
@@ -5523,7 +5519,6 @@
  },
  "pulse (glow throb)": "pulsazione (bagliore pulsante)",
  "q w e r t y u i o p drill.": "Esercizio q w e r t y u i o p.",
- "quality log saved to {folder}": "registro di qualità salvato in {folder}",
  "quality score": "punteggio di qualità",
  "queue is not dynamic": "la coda non è dinamica",
  "queue order {id}": "ordine della coda {id}",
@@ -5935,6 +5930,11 @@
  "{name}: {count} books, {read} finished ({pct}%) — click to zoom in": "{name}: {count} libri, {read} finiti ({pct}%): fai clic per ingrandire",
  "{name}: {count} books, {read} finished ({pct}%) — click to zoom out": "{name}: {count} libri, {read} finiti ({pct}%): fai clic per ridurre",
  "{name}: {done} of {total} finished": "{name}: {done} di {total} finiti",
+ "{name}: {n} book|{name}: {n} books": {
+  "one": "{name}: {n} libro",
+  "many": "{name}: {n} libri",
+  "other": "{name}: {n} libri"
+ },
  "{n} / {limit} words": "{n} / {limit} parole",
  "{n} WPM": "{n} WPM",
  "{n} already tracked.|{n} already tracked.": {
@@ -5956,6 +5956,16 @@
   "one": "{n} campo del libro",
   "many": "{n} campi dei libri",
   "other": "{n} campi dei libri"
+ },
+ "{n} book later in the queues, beyond the next {h} hours|{n} books later in the queues, beyond the next {h} hours": {
+  "one": "{n} libro più avanti nelle code, oltre le prossime {h} ore",
+  "many": "{n} libri più avanti nelle code, oltre le prossime {h} ore",
+  "other": "{n} libri più avanti nelle code, oltre le prossime {h} ore"
+ },
+ "{n} book left out: {why}|{n} books left out: {why}": {
+  "one": "{n} libro escluso: {why}",
+  "many": "{n} libri esclusi: {why}",
+  "other": "{n} libri esclusi: {why}"
  },
  "{n} book queued|{n} books queued": {
   "one": "{n} libro in coda",

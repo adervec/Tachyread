@@ -579,6 +579,11 @@
  "Book Finished": "Livre terminé",
  "Book Groups...": "Groupes de livres...",
  "Book and session progress": "Progression du livre et de la séance",
+ "Book by book ({n} book)|Book by book ({n} books)": {
+  "one": "Livre par livre ({n} livre)",
+  "many": "Livre par livre ({n} livres)",
+  "other": "Livre par livre ({n} livres)"
+ },
  "Book field": "Champ du livre",
  "Book files, document text, grabbed pages and audiobook audio never leave this device — there is no cloud copy of them.": "Les fichiers de livres, le texte des documents, les pages capturées et l’audio des livres audio ne quittent jamais cet appareil — il n’en existe aucune copie dans le cloud.",
  "Book files": "Fichiers de livres",
@@ -747,7 +752,6 @@
  "Choose file…": "Choisir un fichier…",
  "Choose folder…": "Choisir un dossier…",
  "Choose keyboard…": "Choisir un clavier…",
- "Choose the Tachyread folder…": "Choisir le dossier Tachyread…",
  "Choose what the reading-stats block (dock & floating chip) shows. Defaults match the original layout; the rest are extras.": "Choisissez ce qu’affiche le bloc de stats de lecture (dock et pastille flottante). Les valeurs par défaut reprennent la disposition d’origine ; le reste est en bonus.",
  "Choosing folders needs a Chromium browser (Chrome, Edge, Brave).": "Choisir des dossiers nécessite un navigateur Chromium (Chrome, Edge, Brave).",
  "Chrome hides plain keyboards from this chooser for security — only boards that also publish a vendor channel (QMK/VIA, Keychron, Logitech, Razer…) appear. A laptop’s built-in keyboard never will; name it by hand instead.": "Pour des raisons de sécurité, Chrome masque les claviers ordinaires dans ce sélecteur — seuls apparaissent ceux qui publient aussi un canal fabricant (QMK/VIA, Keychron, Logitech, Razer…). Le clavier intégré d’un portable n’apparaîtra jamais ; nommez-le plutôt à la main.",
@@ -1226,7 +1230,6 @@
  "ETA": "Fin estimée",
  "Each book syncs as ready-to-play tracks + a playlist into folder/shelf/book/, where the shelf is its Trackyread status (Reading, On deck, To read, Finished, Abandoned — or Untracked). Only changed tracks are rewritten; a status change moves the book on its next sync.": "Chaque livre se synchronise en pistes prêtes à écouter + une playlist dans dossier/étagère/livre/, l’étagère étant son statut Trackyread (En cours, Prochain, À lire, Terminé, Abandonné — ou Non suivi). Seules les pistes modifiées sont réécrites ; un changement de statut déplace le livre à sa prochaine synchro.",
  "Each passage you read straight through, from its start, is saved as that passage’s audiobook clip in your voice. A passage you skip into, jump out of by hand, or that the follow-along could not match is left alone. Nothing is deleted: a new take goes on top of older ones.": "Chaque passage lu d’une traite, depuis son début, est enregistré comme l’extrait de livre audio de ce passage, avec votre voix. Un passage pris en cours de route, quitté à la main ou que le suivi n’a pas pu reconnaître est laissé tel quel. Rien n’est supprimé : une nouvelle prise se place au-dessus des anciennes.",
- "Each session writes a small JSON quality log to the Tachyread folder's speech/ subfolder; point SpeechImprover at it and narrations count as speech training": "Chaque séance écrit un petit journal de qualité JSON dans le sous-dossier speech/ du dossier Tachyread ; pointez SpeechImprover dessus et les narrations comptent comme entraînement vocal",
  "Each sync reads the cloud copy first and merges it item by item, so a device that was offline never overwrites newer reading from another.": "Chaque synchronisation lit d’abord la copie du cloud et la fusionne élément par élément : un appareil resté hors ligne n’écrase jamais une lecture plus récente faite sur un autre.",
  "Earlier analysis": "Analyse précédente",
  "Ease back a little — you’re close to the screen.": "Reculez un peu — vous êtes près de l’écran.",
@@ -1617,7 +1620,6 @@
  "Fold away ToC sections once you have finished reading them.": "Replier les sections de la table des matières une fois lues.",
  "Fold in & retire": "Fusionner et retirer",
  "Folder comes from your search folders (the browser doesn’t say where a file was opened from) — 📁 Find folders fills it in; File is the linked document’s name.": "Le dossier vient de vos dossiers de recherche (le navigateur ne dit pas d’où un fichier a été ouvert) — 📁 Trouver les dossiers le remplit ; Fichier est le nom du document lié.",
- "Folder logging needs a Chromium browser.": "L’écriture du journal dans un dossier demande un navigateur Chromium.",
  "Folder": "Dossier",
  "Folders": "Dossiers",
  "Follow My Voice (read aloud to the app)": "Suivre ma voix (lisez à voix haute pour l’appli)",
@@ -2008,7 +2010,6 @@
  "Improving": "En progrès",
  "In Focus mode, fill the blacked-out other monitors with reading widgets instead of plain black": "En mode focus, remplir les autres écrans assombris de widgets de lecture au lieu du noir",
  "In Safari, use Share → Add to Dock (macOS) or Add to Home Screen (iOS).": "Dans Safari, utilisez Partager → Ajouter au Dock (macOS) ou Sur l’écran d’accueil (iOS).",
- "In SpeechImprover, watch the same folder (Settings → Tachyread narration) to count this as speech training.": "Dans SpeechImprover, surveillez le même dossier (Paramètres → narration Tachyread) pour compter ceci comme entraînement vocal.",
  "In Vocabulary": "Dans le vocabulaire",
  "In progress": "En cours",
  "In scroll mode, make the nav buttons and biometric nav commands scroll by uniform ticks (like the keyboard) instead of jumping by word/line/paragraph": "En mode défilement, faire défiler les boutons de navigation et les commandes biométriques par crans réguliers (comme le clavier) au lieu de sauter par mot/ligne/paragraphe",
@@ -2140,7 +2141,6 @@
  "Last": "Dernier",
  "Last: {date}": "Dernier : {date}",
  "Last: {when}": "Dernier : {when}",
- "Later in the queues, beyond the next {n} hours: {titles}": "Plus loin dans les files, au-delà des {n} prochaines heures : {titles}",
  "Launch with no tab open, so a document isn’t shown until you pick its tab": "Démarrer sans onglet ouvert, pour qu’aucun document ne s’affiche avant d’en choisir l’onglet",
  "Layer colour": "Couleur du calque",
  "Layer size": "Taille du calque",
@@ -2160,7 +2160,6 @@
  "Left hand ~{left} wpm · right hand ~{right} wpm — your right hand is the slower one.": "Main gauche ~{left} wpm · main droite ~{right} wpm — votre main droite est la plus lente.",
  "Left index": "Index gauche",
  "Left middle": "Majeur gauche",
- "Left out:": "Laissés de côté :",
  "Left pinky": "Auriculaire gauche",
  "Left ring": "Annulaire gauche",
  "Left": "Gauche",
@@ -2291,9 +2290,7 @@
  "Log focus % and distractions per session into Reading History": "Enregistrer le % de focus et les distractions de chaque session dans l’Historique de lecture",
  "Log is empty — nothing has gone wrong lately.": "Le journal est vide — rien ne s’est mal passé récemment.",
  "Log re-read": "Noter une relecture",
- "Log write failed: {error}": "Échec de l’écriture du journal : {error}",
  "Log": "Journal",
- "Logging quality to {folder} — SpeechImprover can watch this folder (change it under Data → Cloud sync).": "Journal de qualité écrit dans {folder} — SpeechImprover peut surveiller ce dossier (à changer dans Données → Synchro cloud).",
  "Logs focus % and distractions to Reading History": "Enregistre le % de focus et les distractions dans l’Historique de lecture",
  "Long / tomes": "Longs / pavés",
  "Long genre series, read run by run.": "Longues séries de genre, lues d’une traite.",
@@ -4112,7 +4109,6 @@
  "Speech log": "Journal vocal",
  "Speech recognition error: {code}": "Erreur de reconnaissance vocale : {code}",
  "Speech recognition is unavailable.": "La reconnaissance vocale n’est pas disponible.",
- "Speech training log": "Journal d’entraînement vocal",
  "SpeechImprover-style voice scores (0–100), averaged over {n} take. Estimates from the audio, not clinical measurements.|SpeechImprover-style voice scores (0–100), averaged over {n} takes. Estimates from the audio, not clinical measurements.": {
   "one": "Scores vocaux façon SpeechImprover (0–100), moyenne sur {n} prise. Des estimations tirées de l’audio, pas des mesures cliniques.",
   "many": "Scores vocaux façon SpeechImprover (0–100), moyenne sur {n} de prises. Des estimations tirées de l’audio, pas des mesures cliniques.",
@@ -5523,7 +5519,6 @@
  },
  "pulse (glow throb)": "pulsation (lueur battante)",
  "q w e r t y u i o p drill.": "Exercice q w e r t y u i o p.",
- "quality log saved to {folder}": "journal de qualité enregistré dans {folder}",
  "quality score": "score de qualité",
  "queue is not dynamic": "la file n’est pas dynamique",
  "queue order {id}": "ordre de file {id}",
@@ -5935,6 +5930,11 @@
  "{name}: {count} books, {read} finished ({pct}%) — click to zoom in": "{name} : {count} livres, {read} terminés ({pct} %) — cliquez pour zoomer",
  "{name}: {count} books, {read} finished ({pct}%) — click to zoom out": "{name} : {count} livres, {read} terminés ({pct} %) — cliquez pour dézoomer",
  "{name}: {done} of {total} finished": "{name} : {done} terminés sur {total}",
+ "{name}: {n} book|{name}: {n} books": {
+  "one": "{name} : {n} livre",
+  "many": "{name} : {n} livres",
+  "other": "{name} : {n} livres"
+ },
  "{n} / {limit} words": "{n} / {limit} mots",
  "{n} WPM": "{n} WPM",
  "{n} already tracked.|{n} already tracked.": {
@@ -5956,6 +5956,16 @@
   "one": "{n} champ de livre",
   "many": "{n} champs de livre",
   "other": "{n} champs de livre"
+ },
+ "{n} book later in the queues, beyond the next {h} hours|{n} books later in the queues, beyond the next {h} hours": {
+  "one": "{n} livre plus loin dans les files, au-delà des {h} prochaines heures",
+  "many": "{n} livres plus loin dans les files, au-delà des {h} prochaines heures",
+  "other": "{n} livres plus loin dans les files, au-delà des {h} prochaines heures"
+ },
+ "{n} book left out: {why}|{n} books left out: {why}": {
+  "one": "{n} livre exclu : {why}",
+  "many": "{n} livres exclus : {why}",
+  "other": "{n} livres exclus : {why}"
  },
  "{n} book queued|{n} books queued": {
   "one": "{n} livre mis en file",

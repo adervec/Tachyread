@@ -557,6 +557,10 @@
  "Book Finished": "کتاب تمام شد",
  "Book Groups...": "گروه‌های کتاب...",
  "Book and session progress": "پیشرفت کتاب و جلسه",
+ "Book by book ({n} book)|Book by book ({n} books)": {
+  "one": "کتاب به کتاب ({n} کتاب)",
+  "other": "کتاب به کتاب ({n} کتاب)"
+ },
  "Book field": "فیلد کتاب",
  "Book files, document text, grabbed pages and audiobook audio never leave this device — there is no cloud copy of them.": "فایل‌های کتاب، متن اسناد، صفحه‌های برداشته‌شده و صدای کتاب صوتی هرگز از این دستگاه خارج نمی‌شوند — نسخهٔ ابری از آن‌ها وجود ندارد.",
  "Book files": "فایل‌های کتاب",
@@ -723,7 +727,6 @@
  "Choose file…": "انتخاب فایل…",
  "Choose folder…": "انتخاب پوشه…",
  "Choose keyboard…": "انتخاب صفحه‌کلید…",
- "Choose the Tachyread folder…": "انتخاب پوشهٔ Tachyread…",
  "Choose what the reading-stats block (dock & floating chip) shows. Defaults match the original layout; the rest are extras.": "انتخاب کنید بلوک آمار خواندن (داک و تراشهٔ شناور) چه چیزی نشان دهد. پیش‌فرض‌ها مطابق چیدمان اصلی‌اند؛ بقیه اضافی‌اند.",
  "Choosing folders needs a Chromium browser (Chrome, Edge, Brave).": "انتخاب پوشه به مرورگر Chromium نیاز دارد (Chrome، Edge، Brave).",
  "Chrome hides plain keyboards from this chooser for security — only boards that also publish a vendor channel (QMK/VIA, Keychron, Logitech, Razer…) appear. A laptop’s built-in keyboard never will; name it by hand instead.": "Chrome برای امنیت، صفحه‌کلیدهای ساده را از این انتخابگر پنهان می‌کند — فقط صفحه‌کلیدهایی که کانال سازنده هم دارند (QMK/VIA، Keychron، Logitech، Razer…) نمایش داده می‌شوند. صفحه‌کلید داخلی لپ‌تاپ هرگز نمایش داده نمی‌شود؛ به‌جای آن نامش را دستی وارد کنید.",
@@ -1194,7 +1197,6 @@
  "ETA": "زمان باقی‌مانده",
  "Each book syncs as ready-to-play tracks + a playlist into folder/shelf/book/, where the shelf is its Trackyread status (Reading, On deck, To read, Finished, Abandoned — or Untracked). Only changed tracks are rewritten; a status change moves the book on its next sync.": "هر کتاب به‌صورت قطعه‌های آمادهٔ پخش + یک فهرست پخش در folder/shelf/book/ همگام می‌شود که shelf وضعیت آن در Trackyread است (در حال خواندن، نوبت بعد، برای خواندن، تمام‌شده، رهاشده — یا بدون پیگیری). فقط قطعه‌های تغییرکرده دوباره نوشته می‌شوند؛ تغییر وضعیت، کتاب را در همگام‌سازی بعدی جابه‌جا می‌کند.",
  "Each passage you read straight through, from its start, is saved as that passage’s audiobook clip in your voice. A passage you skip into, jump out of by hand, or that the follow-along could not match is left alone. Nothing is deleted: a new take goes on top of older ones.": "هر قطعه‌ای که از ابتدا و یک‌سره بخوانید، به‌عنوان کلیپ کتاب صوتی همان قطعه با صدای شما ذخیره می‌شود. قطعه‌ای که از میانه واردش شوید، دستی از آن بیرون بروید، یا دنبال‌کردن نتواند آن را تطبیق دهد، دست‌نخورده می‌ماند. چیزی حذف نمی‌شود: ضبط تازه روی ضبط‌های قدیمی‌تر قرار می‌گیرد.",
- "Each session writes a small JSON quality log to the Tachyread folder's speech/ subfolder; point SpeechImprover at it and narrations count as speech training": "هر جلسه یک گزارش کیفیت کوچک JSON در زیرپوشهٔ speech/ پوشهٔ Tachyread می‌نویسد؛ SpeechImprover را به آن وصل کنید تا روایت‌ها تمرین گفتار حساب شوند",
  "Each sync reads the cloud copy first and merges it item by item, so a device that was offline never overwrites newer reading from another.": "هر همگام‌سازی اول نسخهٔ ابری را می‌خواند و آن را مورد به مورد ادغام می‌کند، پس دستگاهی که آفلاین بوده هرگز خواندن تازه‌تر دستگاه دیگری را بازنویسی نمی‌کند.",
  "Earlier analysis": "تحلیل پیشین",
  "Ease back a little — you’re close to the screen.": "کمی عقب‌تر بنشینید — به صفحه نزدیک هستید.",
@@ -1575,7 +1577,6 @@
  "Fold away ToC sections once you have finished reading them.": "بخش‌های فهرست مطالب را پس از تمام کردن خواندنشان جمع کن.",
  "Fold in & retire": "ادغام و بازنشسته کردن",
  "Folder comes from your search folders (the browser doesn’t say where a file was opened from) — 📁 Find folders fills it in; File is the linked document’s name.": "پوشه از پوشه‌های جست‌وجوی شما می‌آید (مرورگر نمی‌گوید فایل از کجا باز شده) — 📁 یافتن پوشه‌ها آن را پر می‌کند؛ فایل نام سند پیوندی است.",
- "Folder logging needs a Chromium browser.": "ثبت در پوشه به مرورگر Chromium نیاز دارد.",
  "Folder": "پوشه",
  "Folders": "پوشه‌ها",
  "Follow My Voice (read aloud to the app)": "دنبال کردن صدای من (برای برنامه بلند بخوانید)",
@@ -1955,7 +1956,6 @@
  "Improving": "در حال بهبود",
  "In Focus mode, fill the blacked-out other monitors with reading widgets instead of plain black": "در حالت تمرکز، نمایشگرهای سیاه‌شدهٔ دیگر را به‌جای سیاهی ساده با ابزارک‌های خواندن پر کن",
  "In Safari, use Share → Add to Dock (macOS) or Add to Home Screen (iOS).": "در Safari از Share ← Add to Dock (macOS) یا Add to Home Screen (iOS) استفاده کنید.",
- "In SpeechImprover, watch the same folder (Settings → Tachyread narration) to count this as speech training.": "در SpeechImprover همین پوشه را زیر نظر بگیرید (تنظیمات ← روایت Tachyread) تا این تمرین گفتار حساب شود.",
  "In Vocabulary": "در واژگان",
  "In progress": "در حال انجام",
  "In scroll mode, make the nav buttons and biometric nav commands scroll by uniform ticks (like the keyboard) instead of jumping by word/line/paragraph": "در حالت اسکرول، دکمه‌های پیمایش و فرمان‌های زیست‌سنجی پیمایش با گام‌های یکنواخت اسکرول کنند (مانند صفحه‌کلید) به‌جای پرش کلمه/خط/بند",
@@ -2086,7 +2086,6 @@
  "Last": "آخرین",
  "Last: {date}": "آخرین: {date}",
  "Last: {when}": "آخرین: {when}",
- "Later in the queues, beyond the next {n} hours: {titles}": "بعدتر در صف‌ها، پس از {n} ساعت آینده: {titles}",
  "Launch with no tab open, so a document isn’t shown until you pick its tab": "اجرا بدون زبانهٔ باز، تا سندی نمایش داده نشود مگر زبانه‌اش را انتخاب کنید",
  "Layer colour": "رنگ لایه",
  "Layer size": "اندازهٔ لایه",
@@ -2106,7 +2105,6 @@
  "Left hand ~{left} wpm · right hand ~{right} wpm — your right hand is the slower one.": "دست چپ ~{left} wpm · دست راست ~{right} wpm — دست راست شما کندتر است.",
  "Left index": "اشارهٔ چپ",
  "Left middle": "میانی چپ",
- "Left out:": "کنار گذاشته‌شده:",
  "Left pinky": "کوچک چپ",
  "Left ring": "انگشتری چپ",
  "Left": "چپ",
@@ -2237,9 +2235,7 @@
  "Log focus % and distractions per session into Reading History": "ثبت درصد تمرکز و حواس‌پرتی‌ها برای هر جلسه در سابقهٔ خواندن",
  "Log is empty — nothing has gone wrong lately.": "گزارش خالی است — اخیراً مشکلی پیش نیامده.",
  "Log re-read": "ثبت بازخوانی",
- "Log write failed: {error}": "نوشتن گزارش ناموفق بود: {error}",
  "Log": "گزارش",
- "Logging quality to {folder} — SpeechImprover can watch this folder (change it under Data → Cloud sync).": "ثبت کیفیت در {folder} — SpeechImprover می‌تواند این پوشه را زیر نظر بگیرد (در داده‌ها ← همگام‌سازی ابری تغییرش دهید).",
  "Logs focus % and distractions to Reading History": "درصد تمرکز و حواس‌پرتی‌ها را در سابقهٔ خواندن ثبت می‌کند",
  "Long / tomes": "بلند / کتاب‌های قطور",
  "Long genre series, read run by run.": "مجموعه‌های بلند ژانری، که پشت سر هم خوانده می‌شوند.",
@@ -4011,7 +4007,6 @@
  "Speech log": "گزارش گفتار",
  "Speech recognition error: {code}": "خطای تشخیص گفتار: {code}",
  "Speech recognition is unavailable.": "تشخیص گفتار در دسترس نیست.",
- "Speech training log": "گزارش تمرین گفتار",
  "SpeechImprover-style voice scores (0–100), averaged over {n} take. Estimates from the audio, not clinical measurements.|SpeechImprover-style voice scores (0–100), averaged over {n} takes. Estimates from the audio, not clinical measurements.": {
   "one": "امتیازهای صدا به سبک SpeechImprover (۰ تا ۱۰۰)، میانگین {n} برداشت. برآوردهایی از صدا، نه اندازه‌گیری بالینی.",
   "other": "امتیازهای صدا به سبک SpeechImprover (۰ تا ۱۰۰)، میانگین {n} برداشت. برآوردهایی از صدا، نه اندازه‌گیری بالینی."
@@ -5399,7 +5394,6 @@
  },
  "pulse (glow throb)": "تپش (درخشش ضربان‌دار)",
  "q w e r t y u i o p drill.": "تمرین q w e r t y u i o p.",
- "quality log saved to {folder}": "گزارش کیفیت در {folder} ذخیره شد",
  "quality score": "امتیاز کیفیت",
  "queue is not dynamic": "صف پویا نیست",
  "queue order {id}": "ترتیب صف {id}",
@@ -5798,6 +5792,10 @@
  "{name}: {count} books, {read} finished ({pct}%) — click to zoom in": "{name}: {count} کتاب، {read} تمام‌شده ({pct}%) — برای بزرگ‌نمایی کلیک کنید",
  "{name}: {count} books, {read} finished ({pct}%) — click to zoom out": "{name}: {count} کتاب، {read} تمام‌شده ({pct}%) — برای کوچک‌نمایی کلیک کنید",
  "{name}: {done} of {total} finished": "{name}: {done} از {total} تمام‌شده",
+ "{name}: {n} book|{name}: {n} books": {
+  "one": "{name}: {n} کتاب",
+  "other": "{name}: {n} کتاب"
+ },
  "{n} / {limit} words": "{n} / {limit} کلمه",
  "{n} WPM": "{n} WPM",
  "{n} already tracked.|{n} already tracked.": {
@@ -5815,6 +5813,14 @@
  "{n} book field|{n} book fields": {
   "one": "{n} فیلد کتاب",
   "other": "{n} فیلد کتاب"
+ },
+ "{n} book later in the queues, beyond the next {h} hours|{n} books later in the queues, beyond the next {h} hours": {
+  "one": "{n} کتاب بعدتر در صف‌ها، فراتر از {h} ساعت آینده",
+  "other": "{n} کتاب بعدتر در صف‌ها، فراتر از {h} ساعت آینده"
+ },
+ "{n} book left out: {why}|{n} books left out: {why}": {
+  "one": "{n} کتاب کنار گذاشته شد: {why}",
+  "other": "{n} کتاب کنار گذاشته شد: {why}"
  },
  "{n} book queued|{n} books queued": {
   "one": "{n} کتاب به صف افزوده شد",

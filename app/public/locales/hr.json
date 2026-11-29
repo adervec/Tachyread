@@ -579,6 +579,11 @@
  "Book Finished": "Knjiga dovršena",
  "Book Groups...": "Grupe knjiga...",
  "Book and session progress": "Napredak knjige i sesije",
+ "Book by book ({n} book)|Book by book ({n} books)": {
+  "one": "Knjigu po knjigu ({n} knjiga)",
+  "few": "Knjigu po knjigu ({n} knjige)",
+  "other": "Knjigu po knjigu ({n} knjiga)"
+ },
  "Book field": "Polje knjige",
  "Book files, document text, grabbed pages and audiobook audio never leave this device — there is no cloud copy of them.": "Datoteke knjiga, tekst dokumenata, zahvaćene stranice i zvuk audioknjiga nikad ne napuštaju ovaj uređaj — ne postoji njihova kopija u oblaku.",
  "Book files": "Datoteke knjiga",
@@ -747,7 +752,6 @@
  "Choose file…": "Odaberi datoteku…",
  "Choose folder…": "Odaberi mapu…",
  "Choose keyboard…": "Odaberi tipkovnicu…",
- "Choose the Tachyread folder…": "Odaberite mapu Tachyread…",
  "Choose what the reading-stats block (dock & floating chip) shows. Defaults match the original layout; the rest are extras.": "Odaberite što prikazuje blok statistike čitanja (sidrište i plutajući čip). Zadane postavke odgovaraju izvornom rasporedu; ostalo su dodaci.",
  "Choosing folders needs a Chromium browser (Chrome, Edge, Brave).": "Odabir mapa zahtijeva preglednik Chromium (Chrome, Edge, Brave).",
  "Chrome hides plain keyboards from this chooser for security — only boards that also publish a vendor channel (QMK/VIA, Keychron, Logitech, Razer…) appear. A laptop’s built-in keyboard never will; name it by hand instead.": "Chrome iz sigurnosnih razloga skriva obične tipkovnice iz ovog izbornika — pojavljuju se samo one koje objavljuju i kanal proizvođača (QMK/VIA, Keychron, Logitech, Razer…). Ugrađena tipkovnica prijenosnika nikad se neće pojaviti; umjesto toga je imenujte ručno.",
@@ -1226,7 +1230,6 @@
  "ETA": "Preostalo",
  "Each book syncs as ready-to-play tracks + a playlist into folder/shelf/book/, where the shelf is its Trackyread status (Reading, On deck, To read, Finished, Abandoned — or Untracked). Only changed tracks are rewritten; a status change moves the book on its next sync.": "Svaka se knjiga sinkronizira kao zapisi spremni za reprodukciju + popis za reprodukciju u mapa/polica/knjiga/, gdje je polica njezin status u Trackyreadu (Čitam, Sljedeće na redu, Za čitanje, Dovršeno, Napušteno — ili Nepraćeno). Ponovno se zapisuju samo promijenjeni zapisi; promjena statusa premješta knjigu pri sljedećoj sinkronizaciji.",
  "Each passage you read straight through, from its start, is saved as that passage’s audiobook clip in your voice. A passage you skip into, jump out of by hand, or that the follow-along could not match is left alone. Nothing is deleted: a new take goes on top of older ones.": "Svaki odlomak koji pročitate u komadu, od njegova početka, sprema se kao isječak audioknjige tog odlomka vašim glasom. Odlomak u koji uđete usred teksta, iz kojeg ručno izađete ili koji praćenje nije uspjelo prepoznati ostaje netaknut. Ništa se ne briše: nova snimka dolazi povrh starijih.",
- "Each session writes a small JSON quality log to the Tachyread folder's speech/ subfolder; point SpeechImprover at it and narrations count as speech training": "Svaka sesija zapisuje mali JSON zapisnik kvalitete u podmapu speech/ mape Tachyread; usmjerite SpeechImprover na nju i naracije se računaju kao govorni trening",
  "Each sync reads the cloud copy first and merges it item by item, so a device that was offline never overwrites newer reading from another.": "Svaka sinkronizacija najprije pročita kopiju u oblaku i spaja je stavku po stavku, pa uređaj koji je bio izvan mreže nikad ne prepiše novije čitanje s drugog uređaja.",
  "Earlier analysis": "Ranija analiza",
  "Ease back a little — you’re close to the screen.": "Odmaknite se malo — preblizu ste zaslonu.",
@@ -1617,7 +1620,6 @@
  "Fold away ToC sections once you have finished reading them.": "Sklopi odjeljke sadržaja kad ih završite čitati.",
  "Fold in & retire": "Spoji i povuci",
  "Folder comes from your search folders (the browser doesn’t say where a file was opened from) — 📁 Find folders fills it in; File is the linked document’s name.": "Mapa dolazi iz vaših mapa za pretraživanje (preglednik ne kaže odakle je datoteka otvorena) — 📁 Pronađi mape je popunjava; Datoteka je naziv povezanog dokumenta.",
- "Folder logging needs a Chromium browser.": "Zapisivanje u mapu treba preglednik Chromium.",
  "Folder": "Mapa",
  "Folders": "Mape",
  "Follow My Voice (read aloud to the app)": "Prati moj glas (čitajte aplikaciji naglas)",
@@ -2008,7 +2010,6 @@
  "Improving": "Napreduje",
  "In Focus mode, fill the blacked-out other monitors with reading widgets instead of plain black": "U načinu fokusa ispuni zatamnjene ostale monitore widgetima za čitanje umjesto obične crne",
  "In Safari, use Share → Add to Dock (macOS) or Add to Home Screen (iOS).": "U Safariju upotrijebite Dijeli → Dodaj u Dock (macOS) ili Dodaj na početni zaslon (iOS).",
- "In SpeechImprover, watch the same folder (Settings → Tachyread narration) to count this as speech training.": "U SpeechImproveru pratite istu mapu (Postavke → Tachyread naracija) da se ovo računa kao govorni trening.",
  "In Vocabulary": "U Rječniku",
  "In progress": "U tijeku",
  "In scroll mode, make the nav buttons and biometric nav commands scroll by uniform ticks (like the keyboard) instead of jumping by word/line/paragraph": "U načinu pomicanja neka navigacijski gumbi i biometrijske naredbe pomiču za jednake korake (kao tipkovnica) umjesto skakanja po riječi/retku/odlomku",
@@ -2140,7 +2141,6 @@
  "Last": "Zadnje",
  "Last: {date}": "Zadnje: {date}",
  "Last: {when}": "Zadnje: {when}",
- "Later in the queues, beyond the next {n} hours: {titles}": "Kasnije u redovima, nakon sljedećih {n} sati: {titles}",
  "Launch with no tab open, so a document isn’t shown until you pick its tab": "Pokreni bez otvorene kartice, pa se dokument ne prikazuje dok ne odaberete njegovu karticu",
  "Layer colour": "Boja sloja",
  "Layer size": "Veličina sloja",
@@ -2160,7 +2160,6 @@
  "Left hand ~{left} wpm · right hand ~{right} wpm — your right hand is the slower one.": "Lijeva ruka ~{left} wpm · desna ruka ~{right} wpm — desna ruka je sporija.",
  "Left index": "Lijevi kažiprst",
  "Left middle": "Lijevi srednji",
- "Left out:": "Izostavljeno:",
  "Left pinky": "Lijevi mali prst",
  "Left ring": "Lijevi prstenjak",
  "Left": "Lijevo",
@@ -2291,9 +2290,7 @@
  "Log focus % and distractions per session into Reading History": "Bilježi % fokusa i ometanja po sesiji u Povijest čitanja",
  "Log is empty — nothing has gone wrong lately.": "Zapisnik je prazan — u posljednje vrijeme ništa nije pošlo po zlu.",
  "Log re-read": "Zabilježi ponovno čitanje",
- "Log write failed: {error}": "Zapisivanje zapisnika nije uspjelo: {error}",
  "Log": "Zapisnik",
- "Logging quality to {folder} — SpeechImprover can watch this folder (change it under Data → Cloud sync).": "Kvaliteta se zapisuje u {folder} — SpeechImprover može pratiti ovu mapu (promijenite je u Podaci → Sinkronizacija u oblaku).",
  "Logs focus % and distractions to Reading History": "Bilježi % fokusa i ometanja u Povijest čitanja",
  "Long / tomes": "Duge / opsežne",
  "Long genre series, read run by run.": "Duge žanrovske serije, čitane ciklus po ciklus.",
@@ -4112,7 +4109,6 @@
  "Speech log": "Govorni zapisnik",
  "Speech recognition error: {code}": "Pogreška prepoznavanja govora: {code}",
  "Speech recognition is unavailable.": "Prepoznavanje govora nije dostupno.",
- "Speech training log": "Zapisnik govornog treninga",
  "SpeechImprover-style voice scores (0–100), averaged over {n} take. Estimates from the audio, not clinical measurements.|SpeechImprover-style voice scores (0–100), averaged over {n} takes. Estimates from the audio, not clinical measurements.": {
   "one": "Ocjene glasa u stilu SpeechImprovera (0–100), prosjek kroz {n} snimku. Procjene iz zvuka, ne klinička mjerenja.",
   "few": "Ocjene glasa u stilu SpeechImprovera (0–100), prosjek kroz {n} snimke. Procjene iz zvuka, ne klinička mjerenja.",
@@ -5523,7 +5519,6 @@
  },
  "pulse (glow throb)": "puls (pulsirajući sjaj)",
  "q w e r t y u i o p drill.": "Vježba q w e r t y u i o p.",
- "quality log saved to {folder}": "zapisnik kvalitete spremljen u {folder}",
  "quality score": "ocjena kvalitete",
  "queue is not dynamic": "red nije dinamički",
  "queue order {id}": "redoslijed reda {id}",
@@ -5935,6 +5930,11 @@
  "{name}: {count} books, {read} finished ({pct}%) — click to zoom in": "{name}: {count} knjiga, {read} dovršeno ({pct}%) — kliknite za približavanje",
  "{name}: {count} books, {read} finished ({pct}%) — click to zoom out": "{name}: {count} knjiga, {read} dovršeno ({pct}%) — kliknite za udaljavanje",
  "{name}: {done} of {total} finished": "{name}: dovršeno {done} od {total}",
+ "{name}: {n} book|{name}: {n} books": {
+  "one": "{name}: {n} knjiga",
+  "few": "{name}: {n} knjige",
+  "other": "{name}: {n} knjiga"
+ },
  "{n} / {limit} words": "{n} / {limit} riječi",
  "{n} WPM": "{n} WPM",
  "{n} already tracked.|{n} already tracked.": {
@@ -5956,6 +5956,16 @@
   "one": "{n} polje knjige",
   "few": "{n} polja knjige",
   "other": "{n} polja knjige"
+ },
+ "{n} book later in the queues, beyond the next {h} hours|{n} books later in the queues, beyond the next {h} hours": {
+  "one": "{n} knjiga kasnije u redovima, nakon sljedećih {h} sati",
+  "few": "{n} knjige kasnije u redovima, nakon sljedećih {h} sati",
+  "other": "{n} knjiga kasnije u redovima, nakon sljedećih {h} sati"
+ },
+ "{n} book left out: {why}|{n} books left out: {why}": {
+  "one": "{n} knjiga izostavljena: {why}",
+  "few": "{n} knjige izostavljene: {why}",
+  "other": "{n} knjiga izostavljeno: {why}"
  },
  "{n} book queued|{n} books queued": {
   "one": "{n} knjiga stavljena u red",

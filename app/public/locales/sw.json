@@ -557,6 +557,10 @@
  "Book Finished": "Kitabu Kimekamilika",
  "Book Groups...": "Vikundi vya Vitabu...",
  "Book and session progress": "Maendeleo ya kitabu na kipindi",
+ "Book by book ({n} book)|Book by book ({n} books)": {
+  "one": "Kitabu kwa kitabu (kitabu {n})",
+  "other": "Kitabu kwa kitabu (vitabu {n})"
+ },
  "Book field": "Sehemu ya kitabu",
  "Book files, document text, grabbed pages and audiobook audio never leave this device — there is no cloud copy of them.": "Faili za vitabu, maandishi ya hati, kurasa zilizonaswa na sauti ya vitabu vya sauti haziondoki kamwe kwenye kifaa hiki — hakuna nakala yake kwenye wingu.",
  "Book files": "Faili za vitabu",
@@ -723,7 +727,6 @@
  "Choose file…": "Chagua faili…",
  "Choose folder…": "Chagua folda…",
  "Choose keyboard…": "Chagua kibodi…",
- "Choose the Tachyread folder…": "Chagua folda ya Tachyread…",
  "Choose what the reading-stats block (dock & floating chip) shows. Defaults match the original layout; the rest are extras.": "Chagua kile ambacho kizuizi cha takwimu za kusoma (gati na kibao kinachoelea) kinaonyesha. Chaguo-msingi zinalingana na mpangilio wa asili; vingine ni nyongeza.",
  "Choosing folders needs a Chromium browser (Chrome, Edge, Brave).": "Kuchagua folda kunahitaji kivinjari cha Chromium (Chrome, Edge, Brave).",
  "Chrome hides plain keyboards from this chooser for security — only boards that also publish a vendor channel (QMK/VIA, Keychron, Logitech, Razer…) appear. A laptop’s built-in keyboard never will; name it by hand instead.": "Chrome huficha kibodi za kawaida kwenye kichaguzi hiki kwa usalama — ni kibodi zinazochapisha pia chaneli ya mtengenezaji tu (QMK/VIA, Keychron, Logitech, Razer…) zinazoonekana. Kibodi iliyojengwa ndani ya kompyuta mpakato haitaonekana kamwe; ipe jina mwenyewe badala yake.",
@@ -1194,7 +1197,6 @@
  "ETA": "Muda uliobaki",
  "Each book syncs as ready-to-play tracks + a playlist into folder/shelf/book/, where the shelf is its Trackyread status (Reading, On deck, To read, Finished, Abandoned — or Untracked). Only changed tracks are rewritten; a status change moves the book on its next sync.": "Kila kitabu kinasawazishwa kama nyimbo zilizo tayari kuchezwa + orodha ya kucheza katika folda/rafu/kitabu/, ambapo rafu ni hali yake ya Trackyread (Inasomwa, Kinachofuata, Cha kusoma, Kimemalizika, Kimeachwa — au Hakifuatiliwi). Nyimbo zilizobadilika tu ndizo zinaandikwa upya; mabadiliko ya hali yanahamisha kitabu katika usawazishaji wake unaofuata.",
  "Each passage you read straight through, from its start, is saved as that passage’s audiobook clip in your voice. A passage you skip into, jump out of by hand, or that the follow-along could not match is left alone. Nothing is deleted: a new take goes on top of older ones.": "Kila kifungu unachosoma moja kwa moja, kuanzia mwanzo wake, huhifadhiwa kama klipu ya kitabu cha sauti ya kifungu hicho kwa sauti yako. Kifungu unachoingia katikati, unachotoka kwa mkono, au ambacho ufuatiliaji haukuweza kukilinganisha huachwa kilivyo. Hakuna kinachofutwa: rekodi mpya huwekwa juu ya zile za zamani.",
- "Each session writes a small JSON quality log to the Tachyread folder's speech/ subfolder; point SpeechImprover at it and narrations count as speech training": "Kila kipindi kinaandika kumbukumbu ndogo ya ubora ya JSON kwenye folda ndogo speech/ ya folda ya Tachyread; elekeza SpeechImprover huko na usimulizi utahesabiwa kama mazoezi ya usemi",
  "Each sync reads the cloud copy first and merges it item by item, so a device that was offline never overwrites newer reading from another.": "Kila usawazishaji husoma nakala ya wingu kwanza na kuiunganisha kipengele kwa kipengele, hivyo kifaa kilichokuwa nje ya mtandao hakifuti kamwe usomaji mpya zaidi wa kifaa kingine.",
  "Earlier analysis": "Uchambuzi wa awali",
  "Ease back a little — you’re close to the screen.": "Rudi nyuma kidogo — uko karibu na skrini.",
@@ -1575,7 +1577,6 @@
  "Fold away ToC sections once you have finished reading them.": "Kunja sehemu za Yaliyomo baada ya kumaliza kuzisoma.",
  "Fold in & retire": "Unganisha na ustaafishe",
  "Folder comes from your search folders (the browser doesn’t say where a file was opened from) — 📁 Find folders fills it in; File is the linked document’s name.": "Folda hutokana na folda zako za kutafuta (kivinjari hakisemi faili lilifunguliwa kutoka wapi) — 📁 Tafuta folda huijaza; Faili ni jina la hati iliyounganishwa.",
- "Folder logging needs a Chromium browser.": "Kuandika kumbukumbu kwenye folda kunahitaji kivinjari cha Chromium.",
  "Folder": "Folda",
  "Folders": "Folda",
  "Follow My Voice (read aloud to the app)": "Fuata Sauti Yangu (isomee programu kwa sauti)",
@@ -1955,7 +1956,6 @@
  "Improving": "Inaboreka",
  "In Focus mode, fill the blacked-out other monitors with reading widgets instead of plain black": "Katika hali ya umakini, jaza skrini nyingine zenye giza kwa wijeti za kusoma badala ya weusi mtupu",
  "In Safari, use Share → Add to Dock (macOS) or Add to Home Screen (iOS).": "Katika Safari, tumia Shiriki → Ongeza kwenye Dock (macOS) au Ongeza kwenye Skrini ya Nyumbani (iOS).",
- "In SpeechImprover, watch the same folder (Settings → Tachyread narration) to count this as speech training.": "Katika SpeechImprover, fuatilia folda hiyohiyo (Settings → Tachyread narration) ili hii ihesabiwe kama mazoezi ya usemi.",
  "In Vocabulary": "Katika Msamiati",
  "In progress": "Inaendelea",
  "In scroll mode, make the nav buttons and biometric nav commands scroll by uniform ticks (like the keyboard) instead of jumping by word/line/paragraph": "Katika hali ya kusogeza, fanya vitufe vya urambazaji na amri za urambazaji za bayometriki zisogeze kwa tiki sawa (kama kibodi) badala ya kuruka kwa neno/mstari/aya",
@@ -2086,7 +2086,6 @@
  "Last": "Mwisho",
  "Last: {date}": "Mwisho: {date}",
  "Last: {when}": "Mwisho: {when}",
- "Later in the queues, beyond the next {n} hours: {titles}": "Baadaye kwenye foleni, baada ya saa {n} zijazo: {titles}",
  "Launch with no tab open, so a document isn’t shown until you pick its tab": "Fungua bila kichupo chochote, ili hati isionyeshwe hadi uchague kichupo chake",
  "Layer colour": "Rangi ya tabaka",
  "Layer size": "Ukubwa wa tabaka",
@@ -2106,7 +2105,6 @@
  "Left hand ~{left} wpm · right hand ~{right} wpm — your right hand is the slower one.": "Mkono wa kushoto ~{left} wpm · mkono wa kulia ~{right} wpm — mkono wako wa kulia ndio wa polepole.",
  "Left index": "Shahada ya kushoto",
  "Left middle": "Kidole cha kati cha kushoto",
- "Left out:": "Vilivyoachwa:",
  "Left pinky": "Kidole kidogo cha kushoto",
  "Left ring": "Kidole cha pete cha kushoto",
  "Left": "Kushoto",
@@ -2237,9 +2235,7 @@
  "Log focus % and distractions per session into Reading History": "Rekodi % ya umakini na visumbufu kwa kila kipindi katika Historia ya Kusoma",
  "Log is empty — nothing has gone wrong lately.": "Kumbukumbu ni tupu — hakuna kilichoharibika hivi karibuni.",
  "Log re-read": "Rekodi usomaji upya",
- "Log write failed: {error}": "Kuandika kumbukumbu kumeshindwa: {error}",
  "Log": "Kumbukumbu",
- "Logging quality to {folder} — SpeechImprover can watch this folder (change it under Data → Cloud sync).": "Inaandika ubora kwenye {folder} — SpeechImprover inaweza kufuatilia folda hii (ibadilishe chini ya Data → Usawazishaji wa wingu).",
  "Logs focus % and distractions to Reading History": "Hurekodi % ya umakini na visumbufu katika Historia ya Kusoma",
  "Long / tomes": "Virefu / vitabu vikubwa",
  "Long genre series, read run by run.": "Mifululizo mirefu ya aina maalum, inayosomwa mfululizo.",
@@ -4011,7 +4007,6 @@
  "Speech log": "Kumbukumbu ya usemi",
  "Speech recognition error: {code}": "Hitilafu ya utambuzi wa usemi: {code}",
  "Speech recognition is unavailable.": "Utambuzi wa usemi haupatikani.",
- "Speech training log": "Kumbukumbu ya mazoezi ya usemi",
  "SpeechImprover-style voice scores (0–100), averaged over {n} take. Estimates from the audio, not clinical measurements.|SpeechImprover-style voice scores (0–100), averaged over {n} takes. Estimates from the audio, not clinical measurements.": {
   "one": "Alama za sauti za mtindo wa SpeechImprover (0–100), wastani wa rekodi {n}. Makadirio kutoka kwa sauti, si vipimo vya kitabibu.",
   "other": "Alama za sauti za mtindo wa SpeechImprover (0–100), wastani wa rekodi {n}. Makadirio kutoka kwa sauti, si vipimo vya kitabibu."
@@ -5399,7 +5394,6 @@
  },
  "pulse (glow throb)": "mdundo (mng'ao unaodunda)",
  "q w e r t y u i o p drill.": "Zoezi la q w e r t y u i o p.",
- "quality log saved to {folder}": "kumbukumbu ya ubora imehifadhiwa kwenye {folder}",
  "quality score": "alama ya ubora",
  "queue is not dynamic": "foleni haibadiliki",
  "queue order {id}": "mpangilio wa foleni {id}",
@@ -5798,6 +5792,10 @@
  "{name}: {count} books, {read} finished ({pct}%) — click to zoom in": "{name}: vitabu {count}, {read} vimekamilika ({pct}%) — bofya kukuza",
  "{name}: {count} books, {read} finished ({pct}%) — click to zoom out": "{name}: vitabu {count}, {read} vimekamilika ({pct}%) — bofya kupunguza",
  "{name}: {done} of {total} finished": "{name}: {done} kati ya {total} zimekamilika",
+ "{name}: {n} book|{name}: {n} books": {
+  "one": "{name}: kitabu {n}",
+  "other": "{name}: vitabu {n}"
+ },
  "{n} / {limit} words": "maneno {n} / {limit}",
  "{n} WPM": "{n} WPM",
  "{n} already tracked.|{n} already tracked.": {
@@ -5815,6 +5813,14 @@
  "{n} book field|{n} book fields": {
   "one": "sehemu {n} ya kitabu",
   "other": "sehemu {n} za vitabu"
+ },
+ "{n} book later in the queues, beyond the next {h} hours|{n} books later in the queues, beyond the next {h} hours": {
+  "one": "Kitabu {n} baadaye kwenye foleni, zaidi ya saa {h} zijazo",
+  "other": "Vitabu {n} baadaye kwenye foleni, zaidi ya saa {h} zijazo"
+ },
+ "{n} book left out: {why}|{n} books left out: {why}": {
+  "one": "Kitabu {n} kimeachwa: {why}",
+  "other": "Vitabu {n} vimeachwa: {why}"
  },
  "{n} book queued|{n} books queued": {
   "one": "kitabu {n} kimewekwa kwenye foleni",

@@ -557,6 +557,10 @@
  "Book Finished": "বই শেষ হয়েছে",
  "Book Groups...": "বইয়ের গ্রুপ...",
  "Book and session progress": "বই ও সেশনের অগ্রগতি",
+ "Book by book ({n} book)|Book by book ({n} books)": {
+  "one": "একটি একটি করে বই ({n}টি বই)",
+  "other": "একটি একটি করে বই ({n}টি বই)"
+ },
  "Book field": "বইয়ের ঘর",
  "Book files, document text, grabbed pages and audiobook audio never leave this device — there is no cloud copy of them.": "বইয়ের ফাইল, নথির লেখা, সংগৃহীত পেজ ও অডিওবুক অডিও কখনো এই ডিভাইস ছেড়ে যায় না — এগুলোর কোনো ক্লাউড কপি নেই।",
  "Book files": "বইয়ের ফাইল",
@@ -723,7 +727,6 @@
  "Choose file…": "ফাইল বাছুন…",
  "Choose folder…": "ফোল্ডার বাছুন…",
  "Choose keyboard…": "কীবোর্ড বাছুন…",
- "Choose the Tachyread folder…": "Tachyread ফোল্ডার বাছুন…",
  "Choose what the reading-stats block (dock & floating chip) shows. Defaults match the original layout; the rest are extras.": "পড়ার পরিসংখ্যান ব্লক (ডক ও ভাসমান চিপ) কী দেখাবে তা বাছুন। ডিফল্টগুলো মূল লেআউটের মতো; বাকিগুলো অতিরিক্ত।",
  "Choosing folders needs a Chromium browser (Chrome, Edge, Brave).": "ফোল্ডার বাছতে Chromium ব্রাউজার (Chrome, Edge, Brave) দরকার।",
  "Chrome hides plain keyboards from this chooser for security — only boards that also publish a vendor channel (QMK/VIA, Keychron, Logitech, Razer…) appear. A laptop’s built-in keyboard never will; name it by hand instead.": "নিরাপত্তার জন্য Chrome এই নির্বাচক থেকে সাধারণ কীবোর্ড লুকায় — শুধু যে বোর্ডগুলো বিক্রেতা চ্যানেলও প্রকাশ করে (QMK/VIA, Keychron, Logitech, Razer…) সেগুলো দেখা যায়। ল্যাপটপের বিল্ট-ইন কীবোর্ড কখনো দেখা যাবে না; বরং হাতে নাম দিন।",
@@ -1194,7 +1197,6 @@
  "ETA": "আনুমানিক সময়",
  "Each book syncs as ready-to-play tracks + a playlist into folder/shelf/book/, where the shelf is its Trackyread status (Reading, On deck, To read, Finished, Abandoned — or Untracked). Only changed tracks are rewritten; a status change moves the book on its next sync.": "প্রতিটি বই বাজানোর-জন্য-প্রস্তুত ট্র্যাক + একটি প্লেলিস্ট হিসেবে folder/shelf/book/-এ সিঙ্ক হয়, যেখানে shelf হলো তার Trackyread অবস্থা (পড়ছি, পরবর্তী, পড়তে হবে, শেষ, বাদ দেওয়া — বা ট্র্যাক করা নয়)। শুধু বদলানো ট্র্যাকগুলো আবার লেখা হয়; অবস্থা বদলালে পরের সিঙ্কে বইটি সরে যায়।",
  "Each passage you read straight through, from its start, is saved as that passage’s audiobook clip in your voice. A passage you skip into, jump out of by hand, or that the follow-along could not match is left alone. Nothing is deleted: a new take goes on top of older ones.": "যে অংশ আপনি শুরু থেকে একটানা পড়েন, সেটি আপনার কণ্ঠে ওই অংশের অডিওবুক ক্লিপ হিসেবে সংরক্ষিত হয়। যে অংশে আপনি মাঝখান থেকে ঢোকেন, হাতে সরে যান, বা যা অনুসরণ মেলাতে পারেনি, সেটি যেমন আছে তেমনই থাকে। কিছুই মোছা হয় না: নতুন রেকর্ডিং পুরোনোগুলোর ওপরে বসে।",
- "Each session writes a small JSON quality log to the Tachyread folder's speech/ subfolder; point SpeechImprover at it and narrations count as speech training": "প্রতিটি সেশন Tachyread ফোল্ডারের speech/ সাবফোল্ডারে একটি ছোট JSON মান লগ লেখে; SpeechImprover-কে সেটি দেখান, তাহলে বর্ণনাগুলো বক্তৃতা অনুশীলন হিসেবে গণ্য হবে",
  "Each sync reads the cloud copy first and merges it item by item, so a device that was offline never overwrites newer reading from another.": "প্রতিটি সিঙ্ক আগে ক্লাউডের কপি পড়ে এবং এক এক করে প্রতিটি আইটেম মিলিয়ে নেয়, তাই অফলাইনে থাকা কোনো ডিভাইস কখনো অন্য ডিভাইসের নতুন পড়া মুছে দেয় না।",
  "Earlier analysis": "আগের বিশ্লেষণ",
  "Ease back a little — you’re close to the screen.": "একটু পিছিয়ে বসুন — আপনি স্ক্রিনের খুব কাছে।",
@@ -1575,7 +1577,6 @@
  "Fold away ToC sections once you have finished reading them.": "সূচিপত্রের বিভাগ পড়া শেষ হলে গুটিয়ে রাখুন।",
  "Fold in & retire": "মিলিয়ে বাদ দিন",
  "Folder comes from your search folders (the browser doesn’t say where a file was opened from) — 📁 Find folders fills it in; File is the linked document’s name.": "ফোল্ডার আসে আপনার খোঁজার ফোল্ডার থেকে (ব্রাউজার বলে না ফাইল কোথা থেকে খোলা হয়েছে) — 📁 ফোল্ডার খুঁজুন এটি পূরণ করে; ফাইল হলো লিঙ্ক করা নথির নাম।",
- "Folder logging needs a Chromium browser.": "ফোল্ডারে লগ রাখতে Chromium ব্রাউজার দরকার।",
  "Folder": "ফোল্ডার",
  "Folders": "ফোল্ডার",
  "Follow My Voice (read aloud to the app)": "আমার কণ্ঠ অনুসরণ (অ্যাপকে জোরে পড়ে শোনান)",
@@ -1955,7 +1956,6 @@
  "Improving": "উন্নতি হচ্ছে",
  "In Focus mode, fill the blacked-out other monitors with reading widgets instead of plain black": "ফোকাস মোডে, কালো করা অন্য মনিটরগুলো সাধারণ কালোর বদলে পড়ার উইজেটে ভরুন",
  "In Safari, use Share → Add to Dock (macOS) or Add to Home Screen (iOS).": "Safari-তে Share → Add to Dock (macOS) বা Add to Home Screen (iOS) ব্যবহার করুন।",
- "In SpeechImprover, watch the same folder (Settings → Tachyread narration) to count this as speech training.": "SpeechImprover-এ একই ফোল্ডার দেখুন (সেটিংস → Tachyread বর্ণনা), তাহলে এটি বক্তৃতা অনুশীলন হিসেবে গণ্য হবে।",
  "In Vocabulary": "শব্দভান্ডারে আছে",
  "In progress": "চলমান",
  "In scroll mode, make the nav buttons and biometric nav commands scroll by uniform ticks (like the keyboard) instead of jumping by word/line/paragraph": "স্ক্রল মোডে, নেভিগেশন বোতাম ও বায়োমেট্রিক নেভিগেশন কমান্ড শব্দ/লাইন/অনুচ্ছেদে লাফানোর বদলে সমান টিকে (কিবোর্ডের মতো) স্ক্রল করান",
@@ -2086,7 +2086,6 @@
  "Last": "শেষ",
  "Last: {date}": "শেষ: {date}",
  "Last: {when}": "শেষ: {when}",
- "Later in the queues, beyond the next {n} hours: {titles}": "সারিতে আরও পরে, পরের {n} ঘণ্টার পর: {titles}",
  "Launch with no tab open, so a document isn’t shown until you pick its tab": "কোনো ট্যাব না খুলে চালু করুন, যাতে ট্যাব না বাছা পর্যন্ত কোনো নথি দেখা না যায়",
  "Layer colour": "স্তরের রং",
  "Layer size": "স্তরের আকার",
@@ -2106,7 +2105,6 @@
  "Left hand ~{left} wpm · right hand ~{right} wpm — your right hand is the slower one.": "বাঁ হাত ~{left} wpm · ডান হাত ~{right} wpm — আপনার ডান হাত ধীর।",
  "Left index": "বাঁ তর্জনী",
  "Left middle": "বাঁ মধ্যমা",
- "Left out:": "বাদ পড়েছে:",
  "Left pinky": "বাঁ কনিষ্ঠা",
  "Left ring": "বাঁ অনামিকা",
  "Left": "বাঁয়ে",
@@ -2237,9 +2235,7 @@
  "Log focus % and distractions per session into Reading History": "প্রতি সেশনের ফোকাস % ও মনোযোগ বিচ্যুতি পড়ার ইতিহাসে লগ করুন",
  "Log is empty — nothing has gone wrong lately.": "লগ খালি — সম্প্রতি কিছু ভুল হয়নি।",
  "Log re-read": "আবার পড়া লগ করুন",
- "Log write failed: {error}": "লগ লেখা ব্যর্থ: {error}",
  "Log": "লগ",
- "Logging quality to {folder} — SpeechImprover can watch this folder (change it under Data → Cloud sync).": "{folder}-এ মান লগ হচ্ছে — SpeechImprover এই ফোল্ডারটি দেখতে পারে (ডেটা → ক্লাউড সিঙ্ক-এ বদলান)।",
  "Logs focus % and distractions to Reading History": "ফোকাস % ও মনোযোগ বিচ্যুতি পড়ার ইতিহাসে লগ করে",
  "Long / tomes": "দীর্ঘ / বিশাল",
  "Long genre series, read run by run.": "দীর্ঘ ধারার সিরিজ, পর্বে পর্বে পড়া।",
@@ -4011,7 +4007,6 @@
  "Speech log": "স্পিচ লগ",
  "Speech recognition error: {code}": "স্পিচ রিকগনিশন ত্রুটি: {code}",
  "Speech recognition is unavailable.": "বাক শনাক্তকরণ উপলব্ধ নয়।",
- "Speech training log": "বক্তৃতা অনুশীলন লগ",
  "SpeechImprover-style voice scores (0–100), averaged over {n} take. Estimates from the audio, not clinical measurements.|SpeechImprover-style voice scores (0–100), averaged over {n} takes. Estimates from the audio, not clinical measurements.": {
   "one": "SpeechImprover-ধাঁচের কণ্ঠ স্কোর (0–100), {n}টি টেকের গড়। অডিও থেকে অনুমান, ক্লিনিক্যাল পরিমাপ নয়।",
   "other": "SpeechImprover-ধাঁচের কণ্ঠ স্কোর (0–100), {n}টি টেকের গড়। অডিও থেকে অনুমান, ক্লিনিক্যাল পরিমাপ নয়।"
@@ -5399,7 +5394,6 @@
  },
  "pulse (glow throb)": "স্পন্দন (আলোর ধুকপুক)",
  "q w e r t y u i o p drill.": "q w e r t y u i o p ড্রিল।",
- "quality log saved to {folder}": "মান লগ {folder}-এ সংরক্ষিত",
  "quality score": "মান স্কোর",
  "queue is not dynamic": "সারিটি ডায়নামিক নয়",
  "queue order {id}": "সারির ক্রম {id}",
@@ -5798,6 +5792,10 @@
  "{name}: {count} books, {read} finished ({pct}%) — click to zoom in": "{name}: {count}টি বই, {read}টি শেষ ({pct}%) — জুম ইন করতে ক্লিক করুন",
  "{name}: {count} books, {read} finished ({pct}%) — click to zoom out": "{name}: {count}টি বই, {read}টি শেষ ({pct}%) — জুম আউট করতে ক্লিক করুন",
  "{name}: {done} of {total} finished": "{name}: {total}টির মধ্যে {done}টি শেষ",
+ "{name}: {n} book|{name}: {n} books": {
+  "one": "{name}: {n}টি বই",
+  "other": "{name}: {n}টি বই"
+ },
  "{n} / {limit} words": "{n} / {limit} শব্দ",
  "{n} WPM": "{n} WPM",
  "{n} already tracked.|{n} already tracked.": {
@@ -5815,6 +5813,14 @@
  "{n} book field|{n} book fields": {
   "one": "{n}টি বইয়ের ঘর",
   "other": "{n}টি বইয়ের ঘর"
+ },
+ "{n} book later in the queues, beyond the next {h} hours|{n} books later in the queues, beyond the next {h} hours": {
+  "one": "{n}টি বই সারিতে আরও পরে, পরবর্তী {h} ঘণ্টার পরে",
+  "other": "{n}টি বই সারিতে আরও পরে, পরবর্তী {h} ঘণ্টার পরে"
+ },
+ "{n} book left out: {why}|{n} books left out: {why}": {
+  "one": "{n}টি বই বাদ পড়েছে: {why}",
+  "other": "{n}টি বই বাদ পড়েছে: {why}"
  },
  "{n} book queued|{n} books queued": {
   "one": "{n}টি বই সারিতে দেওয়া হয়েছে",

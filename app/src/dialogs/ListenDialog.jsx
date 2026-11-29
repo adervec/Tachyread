@@ -31,6 +31,8 @@ const dur = (ms) => (ms > 0 && ms < 60e3 ? t('under 1 min') : ms < 3600e3 ? t('{
 const mb = (bytes) => t('{mb} MB', { mb: fmtNum(bytes / 1e6, bytes < 10e6 ? 1 : 0) });
 const pct = (x) => `${fmtNum(x * 100, 0)}%`;
 const cell = (n, ms) => (n ? `${fmtNum(n, 0)} · ${dur(ms)}` : '—');
+const sumOf = (a, k) => a.reduce((x, e) => x + (e[k] || 0), 0);
+const FEW = 8; // more books than this and the book-by-book list starts folded
 
 function RunReport({ ls, ready }) {
   const r = ls.report;
@@ -39,6 +41,11 @@ function RunReport({ ls, ready }) {
   const ahead = books.filter((b) => b.inWindow), later = books.filter((b) => !b.inWindow);
   const queues = [...new Set(ahead.map((b) => b.queue))];
   const todo = tot('inWindow') - tot('rendered');
+  // Long lists stay folded: a queue's books show when there are few of them, or when asked for.
+  const [open, setOpen] = useState(null);
+  const shown = (q) => (open ? open.has(q) : ahead.length <= FEW);
+  const flip = (q) => setOpen(new Set(queues.filter((x) => (x === q) !== shown(x))));
+  const why = [...new Set((r?.skipped || []).map((b) => b.why))];
   return (
     <div className="listen-report" role="status">
       <h4>{t('What is prepared for your phone')}</h4>
@@ -55,10 +62,13 @@ function RunReport({ ls, ready }) {
           <div className="listen-scroll">
             <table className="listen-table">
               <thead><tr><th>{t('Book')}</th><th>{t('Covers')}</th><th>{t('Coming up')}</th><th>{t('Prepared here')}</th><th>{t('In the cloud')}</th></tr></thead>
-              {queues.map((q) => (
+              {queues.map((q) => [q, ahead.filter((b) => b.queue === q)]).map(([q, mine]) => (
                 <tbody key={q}>
-                  <tr className="listen-q"><th colSpan={5} scope="rowgroup">{t('Queue: {name}', { name: q || '?' })}</th></tr>
-                  {ahead.filter((b) => b.queue === q).map((b) => (
+                  <tr className="listen-q">
+                    <th scope="rowgroup"><button className="listen-fold" aria-expanded={shown(q)} onClick={() => flip(q)}>{shown(q) ? '▾' : '▸'} {t.n('{name}: {n} book', '{name}: {n} books', mine.length, { name: q || '?' })}</button></th>
+                    <td />{['inWindow:windowMs', 'rendered:renderedMs', 'inCloud:cloudMs'].map((k) => k.split(':')).map(([a, b]) => <td key={a}>{cell(sumOf(mine, a), sumOf(mine, b))}</td>)}
+                  </tr>
+                  {shown(q) && mine.map((b) => (
                     <tr key={b.title}>
                       <td>{b.title}</td>
                       <td>{t('{from} to {to}', { from: pct(b.from), to: pct(b.to ?? b.from) })}</td>
@@ -75,13 +85,18 @@ function RunReport({ ls, ready }) {
           <p className="settings-note">{t('Covers: the part of the book this audio spans. The other columns: passages · listening time; times for passages not prepared yet are estimates.')}</p>
         </>
       )}
-      {later.length > 0 && <p className="settings-note">{t('Later in the queues, beyond the next {n} hours: {titles}', { n: fmtNum(r.hours, 0), titles: later.map((b) => b.title).join(' · ') })}</p>}
-      {r?.skipped?.length > 0 && (
-        <>
-          <p className="settings-note">{t('Left out:')}</p>
-          <ul className="listen-skipped">{r.skipped.map((b) => <li key={b.title}>{b.title}{b.queue ? ` (${b.queue})` : ''} — {t(WHY[b.why] || b.why)}</li>)}</ul>
-        </>
+      {later.length > 0 && (
+        <details className="listen-more">
+          <summary>{t.n('{n} book later in the queues, beyond the next {h} hours', '{n} books later in the queues, beyond the next {h} hours', later.length, { h: fmtNum(r.hours, 0) })}</summary>
+          <ul className="listen-skipped">{later.map((b) => <li key={b.title}>{b.title}{b.queue ? ` (${b.queue})` : ''}</li>)}</ul>
+        </details>
       )}
+      {why.map((w) => [w, r.skipped.filter((b) => b.why === w)]).map(([w, bs]) => (
+        <details className="listen-more" key={w} open={bs.length <= 3 || undefined}>
+          <summary>{t.n('{n} book left out: {why}', '{n} books left out: {why}', bs.length, { why: t(WHY[w] || w) })}</summary>
+          <ul className="listen-skipped">{bs.map((b) => <li key={b.title}>{b.title}{b.queue ? ` (${b.queue})` : ''}</li>)}</ul>
+        </details>
+      ))}
       <p className="settings-note">
         {ls.busy ? '⏳ ' : r && !r.ok ? '⚠ ' : ''}{ls.busy ? ls.text : t('Last run: {text}', { text: ls.text })}{!ls.busy && ls.at ? ` · ${fmtDateTime(ls.at)}` : ''}{' '}
         {ls.busy ? <button onClick={stopListenRun}>■ {t('Stop')}</button>
@@ -343,6 +358,8 @@ export default function ListenDialog({ global, onPatchGlobal, onClose }) {
             <li><strong>{t('Ahead of you in the cloud: {d} in {n} passages', { d: dur(tot('ms')), n: fmtNum(tot('n'), 0) })}</strong></li>
             <li>{t('Downloaded to this device: {d} in {n} passages ({size}) — these play offline; the rest plays from the cloud while you are online.', { d: dur(tot('hereMs')), n: fmtNum(tot('hereN'), 0), size: mb(tot('hereBytes')) })}</li>
           </ul>
+          <details className="listen-more" open={rows.length <= FEW || undefined}>
+            <summary>{t.n('Book by book ({n} book)', 'Book by book ({n} books)', rows.length)}</summary>
           <div className="listen-scroll">
             <table className="listen-table">
               <thead><tr><th>{t('Book')}</th><th>{t('Your place')}</th><th>{t('In the cloud')}</th><th>{t('On this device')}</th></tr></thead>
@@ -351,6 +368,7 @@ export default function ListenDialog({ global, onPatchGlobal, onClose }) {
               ))}</tbody>
             </table>
           </div>
+          </details>
         </>
       )}
       {!onMachine && <label className="inline-check"><input type="checkbox" checked={!!global.listenPull} onChange={(e) => onPatchGlobal({ listenPull: e.target.checked })} /> {t('Pull audio here — download new passages in the background (Wi-Fi only)')}</label>}
