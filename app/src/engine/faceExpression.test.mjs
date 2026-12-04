@@ -1,7 +1,7 @@
 // Self-check: avatar expression tiers are calibrated to REAL sustained reading speeds.
 // Run: node src/engine/faceExpression.test.mjs
 import assert from 'node:assert/strict';
-import { faceTier, faceExpression, FACE_TIERS, FACE_TIER_LABELS, FACE_WPM_MAX } from './faceExpression.js';
+import { faceTier, faceExpression, lidPoints, mouthPath, FACE_TIERS, FACE_TIER_LABELS, FACE_WPM_MAX } from './faceExpression.js';
 
 // Bands: ascending, one label each, and the top is ATTAINABLE — a sustained pace a fast human
 // reader actually holds, not the old 1000-wpm ceiling nobody reaches.
@@ -35,5 +35,27 @@ assert.ok(fast.mouthCtrl < slow.mouthCtrl, 'mouth curves into a smile');
 assert.equal(faceExpression(700).tier, 7, 'past the top just holds the top expression');
 assert.deepEqual(faceExpression(-5).iris, faceExpression(0).iris, 'negative wpm clamps to zero');
 assert.equal(faceExpression(260).iris.length, 3);
+
+// The face never scolds: at no pace does it frown or more than relax its lids.
+for (let w = 0; w <= 700; w += 10) {
+  const e = faceExpression(w);
+  assert.ok(e.mouthCtrl <= 0, `no frown at ${w} wpm`);
+  assert.ok(e.lidDroop <= 0.3, `eyes open at ${w} wpm`);
+}
+assert.ok(avg.mouthCtrl < 0, 'an ordinary pace is content');
+
+// The drawn mouth: a smile's middle sits BELOW its corners (SVG y grows downwards).
+const midY = (ctrl) => Number(mouthPath(ctrl).split(' ')[5]);
+assert.ok(midY(-10) > 126, 'a smile curves down in the middle');
+assert.equal(midY(0), 126, 'level mouth');
+
+// The lid is a cap of the eye's circle: nothing when open, the whole eye when closed, never outside it.
+const pts = (d) => lidPoints(50, 50, 10, d).split(' ').map((p) => p.split(',').map(Number));
+for (const d of [0, 0.02, 0.2, 0.5, 0.72, 1]) {
+  for (const [x, y] of pts(d)) assert.ok(Math.hypot(x - 50, y - 50) <= 10.06, `lid stays inside the eye at droop ${d}`);
+  const ys = pts(d).map(([, y]) => y);
+  assert.ok(Math.abs(Math.max(...ys) - (40 + 20 * d)) < 0.11, `lid edge at droop ${d}`);
+}
+assert.ok(new Set(lidPoints(50, 50, 10, 0).split(' ')).size === 1, 'an open lid is a single point');
 
 console.log('faceExpression: all checks passed');

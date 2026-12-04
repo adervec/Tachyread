@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-04",
+    "items": [
+      "Avatars (the animated reader faces: Panels menu → Avatars, or the 6 key) are now drawn flat and sharp on every screen, with open eyes, and look the same as in the Avatar Library. Their mouth is the right way up: reading faster makes a bigger smile (it used to draw a frown). The face no longer droops or frowns at ordinary reading speeds, the boxes round wide-open eyes are gone, and Bear, Fox, Lion, Tiger, Chef and Bunny now show their mouth."
+    ]
+  },
+  {
     "date": "2026-11-29",
     "items": [
       "The Listen window no longer makes you scroll through long lists. Each queue is one line with its totals, and its books open when you press it (they start open only when there are eight books or fewer). The books later in the queues and the books left out are counted on one line each, grouped by reason, and open on request. On the phone the book-by-book table is folded the same way.",

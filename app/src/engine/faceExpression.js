@@ -30,11 +30,14 @@ export const FACE_WPM_MAX = FACE_TIERS[FACE_TIERS.length - 1];
 // lidDroop 0=open..1=closed; browOff/Arch negative=raised; mouthCtrl negative=smile.
 // The wpm anchors are the tier thresholds, so each tier lands on its own expression step.
 const KF = [
-  [FACE_TIERS[0], 0.78, +6, +2, +12, [110, 95, 60], 0],
-  [FACE_TIERS[1], 0.6, +4, +1, +7, [120, 105, 65], 0],
-  [FACE_TIERS[2], 0.4, +2, 0, +3, [110, 115, 75], 0],
-  [FACE_TIERS[3], 0.2, 0, 0, 0, [90, 115, 85], 0],
-  [FACE_TIERS[4], 0.07, -5, -3, -5, [190, 140, 30], 0],
+// The face never scolds: below the average pace it is calm (eyes open, mouth level), at an ordinary
+// pace it is content, and only speed adds to it. It used to half-close its eyes and frown at anything
+// under ~260 wpm, which is most reading, all listening and all reading aloud.
+  [FACE_TIERS[0], 0.26, +1, 0, 0, [110, 95, 60], 0],
+  [FACE_TIERS[1], 0.23, +1, 0, -1, [120, 105, 65], 0],
+  [FACE_TIERS[2], 0.19, 0, 0, -2, [110, 115, 75], 0],
+  [FACE_TIERS[3], 0.15, 0, 0, -3, [90, 115, 85], 0],
+  [FACE_TIERS[4], 0.07, -5, -3, -6, [190, 140, 30], 0],
   [FACE_TIERS[5], 0.02, -9, -5, -10, [70, 190, 90], 2],
   [FACE_TIERS[6], 0.0, -12, -6, -13, [66, 165, 245], 6],
   [FACE_TIERS[7], 0.0, -14, -7, -15, [66, 165, 245], 6],
@@ -76,22 +79,18 @@ export function faceExpression(wpm) {
   return { lidDroop: f[1], browOff: f[2], browArch: f[3], mouthCtrl: f[4], iris: f[5], glow: f[6], tier: 0 };
 }
 
-// SVG eyelid polygon points (mirrors SetEyelidDroop): a domed lid that lowers with droop.
+// SVG eyelid polygon points: the part of the eye's circle above the lid edge. droop 0 = open (an
+// empty cap), 1 = closed (the whole eye). The old shape always began at the eye's equator, so an open
+// lid folded over itself and painted a square round the eye.
 export function lidPoints(cx, cy, r, droop) {
-  const sclTop = cy - r;
-  const droopY = Math.min(cy + r, sclTop + droop * (2 * r));
-  const r7 = r * 0.7;
-  return [
-    [cx - r, cy],
-    [cx - r7, cy - r7],
-    [cx, sclTop],
-    [cx + r7, cy - r7],
-    [cx + r, cy],
-    [cx + r, droopY],
-    [cx - r, droopY],
-  ]
-    .map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`)
-    .join(' ');
+  const a0 = Math.asin(1 - 2 * Math.max(0, Math.min(1, droop))); // where the lid edge meets the circle
+  const N = 16;
+  const pts = [];
+  for (let i = 0; i <= N; i++) {
+    const a = a0 + ((Math.PI - 2 * a0) * i) / N;
+    pts.push(`${(cx + r * Math.cos(a)).toFixed(1)},${(cy - r * Math.sin(a)).toFixed(1)}`);
+  }
+  return pts.join(' ');
 }
 
 // Brow polyline points. side: 'L' uses 18/37/55, 'R' uses 75/93/112.
@@ -107,8 +106,10 @@ export function browPoints(side, browOff, browArch) {
 }
 
 // Mouth cubic bezier path (mirrors the WPF BezierSegment driven by MouthCtrl).
+// A negative mouthCtrl is a smile, and SVG's y grows downwards, so the curve's middle goes DOWN for
+// it (this added mouthCtrl, which drew every fast reader a frown).
 export function mouthPath(mouthCtrl) {
-  const y = 126 + mouthCtrl;
+  const y = 126 - mouthCtrl;
   return `M 42 126 C 55 ${y.toFixed(1)} 75 ${y.toFixed(1)} 88 126`;
 }
 

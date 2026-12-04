@@ -42,10 +42,11 @@ function decor(style) {
           R('boltR', { x: 118, y: 70, width: 8, height: 24, rx: 2, fill: '#8a9aa2' }),
         ],
         fg: [
-          R('mouthGrille', { x: 46, y: 122, width: 38, height: 14, rx: 2, fill: 'none', stroke: '#5a6a72', strokeWidth: 1.5 }),
-          L('g1', { points: '56,122 56,136', stroke: '#5a6a72', strokeWidth: 1, fill: 'none' }),
-          L('g2', { points: '65,122 65,136', stroke: '#5a6a72', strokeWidth: 1, fill: 'none' }),
-          L('g3', { points: '74,122 74,136', stroke: '#5a6a72', strokeWidth: 1, fill: 'none' }),
+          // the grille IS the mouth: face-mouth makes it move when the avatar talks
+          R('mouthGrille', { className: 'face-mouth', x: 46, y: 122, width: 38, height: 14, rx: 2, fill: 'none', stroke: '#5a6a72', strokeWidth: 1.5 }),
+          L('g1', { className: 'face-mouth', points: '56,122 56,136', stroke: '#5a6a72', strokeWidth: 1, fill: 'none' }),
+          L('g2', { className: 'face-mouth', points: '65,122 65,136', stroke: '#5a6a72', strokeWidth: 1, fill: 'none' }),
+          L('g3', { className: 'face-mouth', points: '74,122 74,136', stroke: '#5a6a72', strokeWidth: 1, fill: 'none' }),
         ],
         hideNose: true, hideMouth: true,
       };
@@ -54,7 +55,7 @@ function decor(style) {
         skin: '#9fe0a0', stroke: '#3f8a4a',
         brow: '#2f6a3a',
         bg: [PATH('head', { d: 'M65,2 C112,2 124,60 100,118 C88,150 42,150 30,118 C6,60 18,2 65,2 Z', fill: '#9fe0a0', stroke: '#3f8a4a', strokeWidth: 2.5 })],
-        fg: [L('mouthA', { points: '54,134 65,138 76,134', stroke: '#3f8a4a', strokeWidth: 1.5, fill: 'none' })],
+        fg: [],
         hideNose: true,
       };
     case 'Wizard':
@@ -106,7 +107,7 @@ function decor(style) {
           P('nasal', { points: '65,104 59,118 71,118', fill: '#1a1a1a' }),
         ],
         fg: [
-          R('teeth', { x: 44, y: 138, width: 42, height: 18, fill: '#ece8e0', stroke: '#9a948a', strokeWidth: 1 }),
+          R('teeth', { className: 'face-mouth', x: 44, y: 138, width: 42, height: 18, fill: '#ece8e0', stroke: '#9a948a', strokeWidth: 1 }),
           L('t1', { points: '54,138 54,156', stroke: '#9a948a', strokeWidth: 1, fill: 'none' }),
           L('t2', { points: '65,138 65,156', stroke: '#9a948a', strokeWidth: 1, fill: 'none' }),
           L('t3', { points: '76,138 76,156', stroke: '#9a948a', strokeWidth: 1, fill: 'none' }),
@@ -193,7 +194,7 @@ function decor(style) {
           R('teeth', { x: 60, y: 124, width: 10, height: 12, rx: 2, fill: '#fff', stroke: '#ddd', strokeWidth: 0.8 }),
           L('teethSplit', { points: '65,124 65,136', stroke: '#ddd', strokeWidth: 0.8, fill: 'none' }),
         ],
-        hideNose: true, hideMouth: true,
+        hideNose: true, mouth: { s: 0.6 },
       };
     case 'Dragon':
       return {
@@ -288,7 +289,7 @@ function decor(style) {
       };
     case 'Bear':
       return {
-        skin: '#a9744f', stroke: '#6a4428', brow: '#3a2414', hideNose: true,
+        skin: '#a9744f', stroke: '#6a4428', brow: '#3a2414', hideNose: true, mouth: { s: 0.5, dy: 3, top: true },
         bg: [
           E('earL', { cx: 24, cy: 40, rx: 18, ry: 18, fill: '#a9744f', stroke: '#6a4428', strokeWidth: 2 }),
           E('earR', { cx: 106, cy: 40, rx: 18, ry: 18, fill: '#a9744f', stroke: '#6a4428', strokeWidth: 2 }),
@@ -303,7 +304,7 @@ function decor(style) {
       };
     case 'Fox':
       return {
-        skin: '#e8772e', stroke: '#a8521a', brow: '#7a3a10', hideNose: true,
+        skin: '#e8772e', stroke: '#a8521a', brow: '#7a3a10', hideNose: true, mouth: { s: 0.5, dy: 3, top: true },
         bg: [
           P('earL', { points: '18,30 8,-8 50,22', fill: '#e8772e', stroke: '#a8521a', strokeWidth: 1.5 }),
           P('earR', { points: '112,30 122,-8 80,22', fill: '#e8772e', stroke: '#a8521a', strokeWidth: 1.5 }),
@@ -414,7 +415,7 @@ function decor(style) {
       };
     case 'Lion':
       return {
-        skin: '#e8a33c', stroke: '#9a6316', brow: '#6a4410', hideNose: true,
+        skin: '#e8a33c', stroke: '#9a6316', brow: '#6a4410', hideNose: true, mouth: { s: 0.5, dy: 3, top: true },
         bg: [
           E('mane', { cx: 65, cy: 86, rx: 64, ry: 76, fill: '#b06a1a', stroke: '#8a4e10', strokeWidth: 2 }),
           E('earL', { cx: 20, cy: 26, rx: 12, ry: 12, fill: '#e8a33c', stroke: '#9a6316', strokeWidth: 1.5 }),
@@ -440,7 +441,7 @@ function decor(style) {
       };
     case 'Tiger':
       return {
-        skin: '#f08a2e', stroke: '#a85a14', brow: '#1a1a1a', hideNose: true,
+        skin: '#f08a2e', stroke: '#a85a14', brow: '#1a1a1a', hideNose: true, mouth: { s: 0.5, dy: 3, top: true },
         bg: [
           P('earL', { points: '16,32 8,2 46,24', fill: '#f08a2e', stroke: '#a85a14', strokeWidth: 1.5 }),
           P('earR', { points: '114,32 122,2 84,24', fill: '#f08a2e', stroke: '#a85a14', strokeWidth: 1.5 }),
@@ -482,7 +483,7 @@ function decor(style) {
       };
     case 'Chef':
       return {
-        skin: '#ffd5aa', stroke: '#9b643c', brow: '#3a2a1a',
+        skin: '#ffd5aa', stroke: '#9b643c', brow: '#3a2a1a', mouth: { s: 0.6, dy: 11 },
         bg: [
           E('head', { cx: 65, cy: 94, rx: 54, ry: 58, fill: '#ffd5aa', stroke: '#9b643c', strokeWidth: 2.5 }),
           E('puffL', { cx: 30, cy: 18, rx: 20, ry: 18, fill: '#fafafa', stroke: '#d8d8d8', strokeWidth: 1 }),
@@ -615,6 +616,14 @@ export default function FaceSVG({
   const scleraFill = d.sclera || '#fafaff';
   const lidFill = d.skin;
   const w = Math.round((size * RIG.W) / RIG.H); // preserve the 130:165 aspect ratio
+  // The rig mouth. A style may shrink it, lower it, or ask for it ON TOP of its foreground parts
+  // (d.mouth = { s, dy, top }): muzzles and moustaches used to hide it, so those faces never smiled.
+  const mo = d.mouth || {};
+  const mouth = !d.hideMouth && (
+    <g transform={d.mouth ? `translate(0 ${mo.dy || 0}) translate(65 126) scale(${mo.s || 1}) translate(-65 -126)` : undefined}>
+      <path className="face-mouth" d={mouthPath(expr.mouthCtrl)} fill="none" stroke={d.stroke} strokeWidth={2.5 / (mo.s || 1)} strokeLinecap="round" />
+    </g>
+  );
   // Activity/stage/speaking become CSS classes — the animations live in App.css (av* keyframes).
   const cls = [`reader-face art-${artStyle.toLowerCase()}`,
     activity ? `avf-${activity}` : '', `avf-${stage}`, speaking ? 'avf-speaking' : ''].filter(Boolean).join(' ');
@@ -641,7 +650,7 @@ export default function FaceSVG({
         className="face-lid"
         points={lidPoints(LCx, ECy, ScR, expr.lidDroop)}
         fill={lidFill}
-        stroke="rgba(160,100,60,0.9)"
+        stroke={d.stroke}
         strokeWidth={1.2}
         strokeLinejoin="round"
       />
@@ -649,7 +658,7 @@ export default function FaceSVG({
         className="face-lid"
         points={lidPoints(RCx, ECy, ScR, expr.lidDroop)}
         fill={lidFill}
-        stroke="rgba(160,100,60,0.9)"
+        stroke={d.stroke}
         strokeWidth={1.2}
         strokeLinejoin="round"
       />
@@ -671,11 +680,9 @@ export default function FaceSVG({
           strokeLinejoin="round"
         />
       )}
-      {/* Mouth */}
-      {!d.hideMouth && (
-        <path className="face-mouth" d={mouthPath(expr.mouthCtrl)} fill="none" stroke={d.stroke} strokeWidth={2.5} strokeLinecap="round" />
-      )}
+      {!mo.top && mouth}
       {d.fg}
+      {mo.top && mouth}
     </svg>
   );
 }
