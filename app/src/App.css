@@ -1407,25 +1407,6 @@
 }
 .reader-face { display: block; overflow: visible; }
 
-/* 3D reader faces (WebGL). Each <View> tracks one of these boxes; the pixels are drawn by
-   the shared, click-through canvas overlay. The .reader-face (SVG) rules below still style
-   the FaceSVG fallback and the Face Library thumbnails. */
-.reader-face-3d { display: block; }
-.reader-face-3d.art-neon { background: #05050f; border-radius: 10px; }
-/* Standalone 3D preview (Face Library) gets its own matching stage backdrop. */
-.face-preview-3d {
-  border-radius: 14px;
-  background:
-    radial-gradient(120% 85% at 50% 16%, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0) 62%),
-    linear-gradient(180deg, rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0.2));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), inset 0 -12px 26px rgba(0, 0, 0, 0.14);
-}
-.face-preview-3d.art-neon { background: #05050f; }
-.face-canvas-overlay {
-  /* Below menus (150+) and dialogs (5000) so dashboard faces are naturally occluded by any
-     overlay above them — no per-face hiding needed. */
-  z-index: 50;
-}
 .reader-face .face-iris { transition: fill 700ms ease-out; }
 .reader-face .face-glow { transition: filter 600ms ease; }
 .reader-face .face-brow,
@@ -1438,20 +1419,6 @@
 .reader-face .face-glow-6 { animation: faceGlow6 1s ease-in-out infinite; }
 .reader-face .face-glow-7 { animation: faceGlow7 0.56s ease-in-out infinite; fill: #7b1fa2; }
 .reader-face .face-iris-7 { animation: faceIris7 0.64s ease-in-out infinite; }
-
-/* Art styles (re-skin the whole face) */
-.reader-face.art-flat *:not(.face-brow):not(.face-mouth) { stroke: none; }
-.reader-face.art-sketch * { stroke-dasharray: 5 2; stroke-linecap: round; }
-.reader-face.art-sketch { opacity: 0.92; }
-.reader-face.art-neon {
-  background: #05050f;
-  border-radius: 10px;
-  filter: drop-shadow(0 0 4px #00dcff);
-}
-.reader-face.art-neon *:not(.face-iris):not(.face-glow):not(.face-lid) { stroke: #00dcff; }
-.reader-face.art-watercolor { filter: blur(0.5px) saturate(1.1); }
-.reader-face.art-watercolor *:not(.face-iris):not(.face-glow) { stroke: none; fill-opacity: 0.62; }
-.reader-face.art-pastel { filter: brightness(1.12) saturate(0.72); }
 
 .empty-state {
   display: flex;
@@ -3345,61 +3312,27 @@ button.rh-hm-cell:disabled { cursor: default; }
 /* Typing-screen avatar: sits in the stats bar; its eye colour grades the live WPM. */
 .tr-avatar { display: flex; align-items: center; margin-inline-end: 4px; }
 
-/* ── Avatars: activity animations (SVG renderer), floating hands, and the sleep act ──────────
-   The avf-* classes come from FaceSVG (activity / stage / speaking); the WebGL head does the
-   same moves in its frame loop. All transform-only — cheap, and they compose with art styles. */
-.reader-face.avf-scroll { animation: avBob 1.4s ease-in-out infinite; }
-.reader-face.avf-line { animation: avNod 1.9s ease-in-out infinite; }
-.reader-face.avf-word .face-iris { animation: avSaccade 0.7s steps(2, jump-none) infinite; }
-.reader-face.avf-para, .reader-face.avf-page { animation: avSweep 4.6s ease-in-out infinite; }
-.reader-face.avf-jump .face-brow { animation: avBrowPop 1.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-.reader-face.avf-typing { animation: avType 0.8s ease-in-out infinite; }
-.reader-face.avf-peek { transform: rotate(7deg); }
+/* ── Avatars: the drowsy / asleep / talking moves of the face (the avf-* classes come from FaceSVG),
+   the emoji that pops beside it when a biometric control fires, and the zzz. All transform-only. */
 .reader-face.avf-drowsy { animation: avDrowse 3.2s ease-in-out infinite; }
 .reader-face.avf-asleep { animation: avBreathe 3.6s ease-in-out infinite; }
 .reader-face.avf-speaking .face-mouth { animation: avTalk 0.34s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-@keyframes avBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
-@keyframes avNod { 0%, 100% { transform: rotate(0deg); } 30% { transform: rotate(5deg); } 55% { transform: rotate(-1.5deg); } }
-@keyframes avSaccade { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(1.6px); } }
-@keyframes avSweep { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
-@keyframes avBrowPop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-3px); } }
-@keyframes avType { 0%, 100% { transform: translateY(0) rotate(1deg); } 50% { transform: translateY(1.6px) rotate(-1deg); } }
 @keyframes avDrowse { 0%, 100% { transform: rotate(0deg) translateY(0); } 60% { transform: rotate(7deg) translateY(2.5px); } }
 @keyframes avBreathe { 0%, 100% { transform: scale(1) rotate(4deg); } 50% { transform: scale(1.03) rotate(4deg); } }
 @keyframes avTalk { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1.5); } }
-/* Floating hands: disembodied cartoon gloves beside the face, tinted with the avatar's own
-   skin/stroke palette — they idle-float, and flash the matching pose badge the instant a
-   biometric control fires (via the avatar bus). */
 .avatar { display: inline-flex; }
-.av-hand { position: absolute; bottom: 6%; pointer-events: none; line-height: 1; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.35)); }
-.av-mitt { display: block; width: 100%; height: auto; }
-.av-hand-badge { position: absolute; top: -55%; left: 55%; line-height: 1; animation: avHandPose 0.5s ease-out; text-shadow: 0 1px 2px rgba(0,0,0,0.35); }
-.av-hand-l { left: -14%; animation: avHandFloatL 2.6s ease-in-out infinite; transform: scaleX(-1); }
-.av-hand-r { right: -14%; animation: avHandFloatR 2.9s ease-in-out infinite; }
-.av-hand-pose { animation: avHandPose 0.5s ease-out; font-size: 1.3em !important; }
-@keyframes avHandFloatL { 0%, 100% { transform: scaleX(-1) translateY(0); } 50% { transform: scaleX(-1) translateY(-4px); } }
-@keyframes avHandFloatR { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
-@keyframes avHandPose { 0% { transform: scale(0.4) rotate(-25deg); } 60% { transform: scale(1.25) rotate(8deg); } 100% { transform: scale(1); } }
-/* The sleep act: floating zzz + a sheep hopping by, with a running count. */
+.av-badge { position: absolute; top: -10%; inset-inline-end: -12%; line-height: 1; pointer-events: none; text-shadow: 0 1px 2px rgba(0,0,0,0.35); animation: avBadge 0.5s ease-out; }
+@keyframes avBadge { 0% { transform: scale(0.4) rotate(-25deg); } 60% { transform: scale(1.25) rotate(8deg); } 100% { transform: scale(1); } }
+/* The sleep act: floating zzz, sized from the avatar (its font-size is set inline). */
 .av-sleep { position: absolute; inset: 0; pointer-events: none; }
-.av-zzz { position: absolute; top: -6%; right: -8%; font-weight: 700; color: #8ea2ff; text-shadow: 0 1px 2px rgba(0,0,0,0.3); animation: avZzz 2.6s ease-in-out infinite; font-size: 0.9em; }
+.av-zzz { position: absolute; top: 0; inset-inline-end: -4%; font-weight: 700; color: #8ea2ff; text-shadow: 0 1px 2px rgba(0,0,0,0.3); animation: avZzz 2.6s ease-in-out infinite; }
 .av-zzz span { display: inline-block; animation: avZzz 2.6s ease-in-out infinite; }
 .av-zzz span:nth-child(1) { animation-delay: 0.5s; font-size: 1.2em; }
 .av-zzz span:nth-child(2) { animation-delay: 1s; font-size: 1.45em; }
-@keyframes avZzz { 0% { opacity: 0; transform: translate(0, 4px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translate(7px, -10px); } }
-.av-sheep { position: absolute; bottom: 4%; left: -12%; animation: avSheepHop 3.4s ease-in-out 1; opacity: 0; }
-.av-sheep-count { position: absolute; bottom: -4%; right: -6%; font-size: 10px; opacity: 0.75; font-variant-numeric: tabular-nums; }
-@keyframes avSheepHop {
-  0% { opacity: 0; transform: translate(0, 0); }
-  15% { opacity: 1; }
-  25% { transform: translate(28%, -14px); }
-  50% { transform: translate(60%, 0); }
-  75% { transform: translate(92%, -14px); }
-  95% { opacity: 1; }
-  100% { opacity: 0; transform: translate(124%, 0); }
-}
+@keyframes avZzz { 0% { opacity: 0; transform: translate(0, 4px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--zzz-dx, 7px), -10px); } }
+[dir='rtl'] .av-zzz { --zzz-dx: -7px; }
 @media (prefers-reduced-motion: reduce) {
-  .reader-face[class*='avf-'], .av-hand, .av-zzz, .av-zzz span, .av-sheep { animation: none; }
+  .reader-face[class*='avf-'], .av-badge, .av-zzz, .av-zzz span { animation: none; }
 }
 
 /* Desktop chip resizing: the ↘ corner grip. The sized stats chip becomes a fixed box whose

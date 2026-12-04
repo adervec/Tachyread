@@ -1,10 +1,9 @@
 import { faceExpression, lidPoints, browPoints, mouthPath, irisColor, RIG } from '../engine/faceExpression.js';
 import { t } from '../i18n.js';
 
-// Procedural animated reader face (2D SVG). This is the original flat renderer, kept as a
-// graceful fallback for the WebGL 3D face (see Face.jsx / FaceHead.jsx) and used for the
-// many-thumbnail grid in the Face Library dialog. The eye/brow/lid/mouth "rig" is shared
-// across every style and animates with WPM; each FaceStyle layers distinctive decorations.
+// Procedural animated reader face (SVG): the one renderer for every avatar. The eye/brow/lid/mouth
+// "rig" is shared across every style and follows the pace (engine/faceExpression.js); each style
+// layers its own decorations on top.
 
 const { LCx, RCx, ECy, ScR, IrisR, PupilR, GlowR } = RIG;
 
@@ -603,8 +602,8 @@ function Eye({ cx, expr, offset, irisOverride }) {
 }
 
 export default function FaceSVG({
-  wpm = 0, lineProgress = 0.5, faceStyle = 'Man', artStyle = 'Cartoon', size = 130,
-  activity = null, stage = 'awake', speaking = false, irisOverride = null,
+  wpm = 0, lineProgress = 0.5, faceStyle = 'Man', size = 130,
+  stage = 'awake', speaking = false, irisOverride = null,
 }) {
   const baseExpr = faceExpression(wpm);
   // Drowsy droops the lids well past the pace expression; asleep closes them entirely.
@@ -624,9 +623,8 @@ export default function FaceSVG({
       <path className="face-mouth" d={mouthPath(expr.mouthCtrl)} fill="none" stroke={d.stroke} strokeWidth={2.5 / (mo.s || 1)} strokeLinecap="round" />
     </g>
   );
-  // Activity/stage/speaking become CSS classes — the animations live in App.css (av* keyframes).
-  const cls = [`reader-face art-${artStyle.toLowerCase()}`,
-    activity ? `avf-${activity}` : '', `avf-${stage}`, speaking ? 'avf-speaking' : ''].filter(Boolean).join(' ');
+  // Stage and speaking become CSS classes — the animations live in App.css (av* keyframes).
+  const cls = `reader-face avf-${stage}${speaking ? ' avf-speaking' : ''}`;
 
   return (
     <svg

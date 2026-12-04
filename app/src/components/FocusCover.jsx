@@ -25,17 +25,8 @@ function renderWidget(id, { tab, wpm, lineProgress, readingMode, nowMs }) {
   const total = doc.words.length;
   const inner = (() => {
     switch (id) {
-      case 'faces': {
-        const count = Math.max(1, Math.min(3, settings.faceCount || 1));
-        const styles = settings.faceStyles || ['Man', 'Owl', 'Robot'];
-        return (
-          <div className="focus-faces">
-            {Array.from({ length: count }, (_, i) => (
-              <FaceSVG key={i} wpm={wpm} lineProgress={lineProgress} faceStyle={styles[i] || 'Man'} artStyle={settings.artStyle || 'Cartoon'} size={220} />
-            ))}
-          </div>
-        );
-      }
+      case 'faces':
+        return <div className="focus-faces"><FaceSVG wpm={wpm} lineProgress={lineProgress} faceStyle={(settings.faceStyles || [])[0] || 'Man'} size={220} /></div>;
       case 'nowWpm': {
         const recent = tracker ? tracker.recentWpm() : 0;
         return <div className="dash-stat dash-stat-hero"><span className="dash-num">{recent || '—'}</span><span className="dash-label">{t('Reading now (WPM)')}</span></div>;

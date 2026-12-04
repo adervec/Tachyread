@@ -47,7 +47,7 @@ sends audio to Google, and OCR downloads its data from a CDN on first use). See
 
 ## Tech stack
 
-React 19 · Vite · three.js / react-three-fiber · pdf.js · mammoth · epub.js ·
+React 19 · Vite · pdf.js · mammoth · epub.js ·
 tesseract.js · react-window · idb. Web Platform APIs: Web Speech, Web Audio,
 MediaRecorder, Screen Capture, IndexedDB, `crypto.subtle`.
 

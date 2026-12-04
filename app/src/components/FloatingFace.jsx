@@ -4,7 +4,7 @@ import { useLineSweep } from './useLineSweep.js';
 import { useApp } from '../state/AppContext.jsx';
 import { t } from '../i18n.js';
 
-// Mobile: the reader face(s) as a floating, draggable overlay with adjustable transparency —
+// Mobile: the reader face as a floating, draggable overlay with adjustable transparency —
 // so it can sit anywhere over the reading area instead of taking a slice of a small screen. The
 // stats stay in the dock; only the face floats. Position is passed in (persisted by App), opacity
 // is a per-tab face setting (Tab Settings → Animated faces).
@@ -12,8 +12,6 @@ export default function FloatingFace({ tab, pos, onMove, onDrop, scale = 1, onSc
   const { state } = useApp();
   const { settings, doc, tracker } = tab;
   const idx = settings.wordIndex;
-  const count = Math.max(1, Math.min(3, settings.faceCount || 1));
-  const styles = settings.faceStyles || ['Man', 'Owl', 'Robot'];
   const opacity = Math.max(0.15, Math.min(1, settings.faceOpacity ?? 0.9));
   const [liveScale, setLiveScale] = useState(null);
   const k = Math.max(0.6, Math.min(2.5, liveScale ?? scale ?? 1));
@@ -90,10 +88,8 @@ export default function FloatingFace({ tab, pos, onMove, onDrop, scale = 1, onSc
         <>
           <button className="chip-mini-btn" title={t('Minimize')} onClick={() => setMin(true)}>–</button>
           <div className="rsvp-faces">
-            {Array.from({ length: count }, (_, i) => (
-              <Avatar key={i} wpm={wpm} lineProgress={lineProgress} faceStyle={styles[i] || 'Man'} artStyle={settings.artStyle || 'Cartoon'} size={Math.round(62 * k)}
-                activity={avatar?.activity} stage={avatar?.stage || 'awake'} speaking={!!avatar?.speaking} hands={!!avatar?.hands} />
-            ))}
+            <Avatar wpm={wpm} lineProgress={lineProgress} faceStyle={(settings.faceStyles || [])[0] || 'Man'} size={Math.round(62 * k)}
+              stage={avatar?.stage || 'awake'} speaking={!!avatar?.speaking} />
           </div>
           {onScale && (
             <span className="chip-resize" title={t('Drag to resize (double-click to reset)')} onPointerDown={onResizeDown} onDoubleClick={() => { setLiveScale(null); onScale(1); }}>◢</span>

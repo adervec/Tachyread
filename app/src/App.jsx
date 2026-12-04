@@ -17,7 +17,6 @@ import TocPane from './components/TocPane.jsx';
 import ChapterHeading from './components/ChapterHeading.jsx';
 import PaneLayout from './components/PaneLayout.jsx';
 import ReaderRotator from './components/ReaderRotator.jsx';
-import FaceStage from './components/FaceStage.jsx';
 import FocusPanels from './components/FocusPanels.jsx';
 import PerfMonitor from './components/PerfMonitor.jsx';
 import { useIsCompact, deviceKind, isCompactScreen } from './state/device.js';
@@ -1549,7 +1548,7 @@ function AppInner() {
     const gmap = { ...DEFAULT_GESTURE_MAP, ...(state.global.gestureMap || {}) };
     const cmdId = (hand && gmap[`${kind}:${hand}`]) || gmap[kind];
     const info = GESTURE_INFO[kind];
-    publishHandPose({ emoji: info?.icon || '🖐', ts: Date.now() }); // the avatars' floating hands mirror it
+    publishHandPose({ emoji: info?.icon || '🖐', ts: Date.now() }); // its emoji pops up beside the avatar
     if (cmdId) {
       runCommand(cmdId, cmdCtx());
       setStatus(`${info?.icon || '🖐'} ${actionLabel(cmdId)}`);
@@ -1621,7 +1620,7 @@ function AppInner() {
         holdPauseRef.current?.(present ? gesture : null);
       },
       onScroll: (v) => {
-        // Joystick engaging (0 → moving) flashes a gliding palm on the avatars' floating hands.
+        // Joystick engaging (0 → moving) shows a palm beside the avatar.
         if (v && !handVelRef.current) publishHandPose({ emoji: v < 0 ? '🤚' : '🖐', ts: Date.now() });
         handVelRef.current = v;
       },
@@ -2283,7 +2282,7 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
         },
         onHeard: ({ transcript, isFinal, command }) => {
           if (!isFinal) return;
-          if (command) publishHandPose({ emoji: '🎤', ts: Date.now() }); // avatars cup a mic on a voice command
+          if (command) publishHandPose({ emoji: '🎤', ts: Date.now() }); // a mic beside the avatar on a voice command
           pushBioLog({ source: 'voice', text: transcript, action: command ? actionLabel(command) : null, tone: command ? 'valid' : 'noop' });
         },
         onCommand: (cmd) => { if (!typingOnRef.current) runCommand(cmd, cmdCtx()); },
@@ -2296,7 +2295,7 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
         // be a sequence step.
         const cmdId = clapCfgRef.current.off[claps] ? null : clapCfgRef.current.map[claps];
         if (cmdId && !typingOnRef.current) runCommand(cmdId, cmdCtx());
-        publishHandPose({ emoji: '👏', ts: Date.now() }); // the avatars applaud along
+        publishHandPose({ emoji: '👏', ts: Date.now() }); // and the clap beside the avatar
         pushBioLog({ source: 'voice', text: `👏 × ${claps}`, action: cmdId ? actionLabel(cmdId) : null, tone: cmdId ? 'valid' : 'noop' });
         seqFeedRef.current?.(`c:${claps}`);
       }).then((cd) => (clapRef.current = cd)).catch(() => {});
@@ -2846,14 +2845,12 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
   // and pauses playback — there's no room to do both, and you're not reading the text then.
   const auxOpen = isCompact && (state.showToc || (state.showSource && !!activeTab?.doc?.source) || state.showIndex);
   const panesFull = linesLocked || auxOpen;
-  // What the AVATARS are doing right now: the live activity (reading mode), the drowsiness stage
-  // (awake → drowsy as idle approaches → asleep, with zzz + sheep), whether the TTS is speaking
-  // (mouths move with it), and whether the floating hands are on. One object, every avatar surface.
+  // What the AVATAR is doing right now: the drowsiness stage (awake → drowsy as idle approaches →
+  // asleep, with zzz) and whether the TTS is speaking (the mouth moves with it). One object, every
+  // avatar surface.
   const avatarState = {
-    activity: readingMode,
     stage: idleStage(modeIdleFrac, readingMode === 'idle'),
     speaking: playing && !!activeTab?.settings.readAloud,
-    hands: !!activeTab?.settings.avatarHands,
   };
 
   // Per-tab reading cursor + trail (only over the reader panes). resolveCursorCss falls back to '' —
@@ -4036,9 +4033,6 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
       {/* The timer chip is gone — its finish-at-pace ETA and ⏳ auto-stop countdown live in the
           stats chip now (Tab Settings → Stats chip toggles them). */}
 
-      {/* Single shared WebGL context for every 3D reader face (drei <View> portals here).
-          Mounted only while faces are actually shown so there's no idle render loop. */}
-      {!!activeTab?.settings?.showEyes && <FaceStage />}
       {/* Focus panels: render the chosen reading widgets onto the blacked-out other-monitor covers. */}
       {state.global.focusMode && state.global.focusShowWidgets && focusCovers.length > 0 && activeTab && (
         <FocusPanels covers={focusCovers} tab={activeTab} readingMode={readingMode} />

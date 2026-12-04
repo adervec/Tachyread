@@ -7,7 +7,7 @@ import ProfilesBar from '../components/ProfilesBar.jsx';
 import { createMetronome } from '../features/metronome.js';
 import { DEFAULT_METRONOME } from '../engine/metronome.js';
 import { LINE_SOUNDS, playLineSound } from '../features/clickSound.js';
-import { FACE_STYLES } from '../components/faceDecor3d.js';
+import { FACE_STYLES } from '../engine/faceExpression.js';
 import { STATS_CHIP_ITEMS } from '../components/ReadingStats.jsx';
 import { HIGHLIGHT_ALGOS, HIGHLIGHT_STYLES, highlightAlgoById } from '../features/highlightAlgos.js';
 import { t } from '../i18n.js';
@@ -15,10 +15,6 @@ import { t } from '../i18n.js';
 // Shown text for a stored option value (the value itself stays English; only the label is translated).
 const lbl = (map, v) => map[v] ?? v;
 
-const ART_STYLES = ['Cartoon', 'Flat', 'Sketch', 'Neon', 'Watercolor', 'Pastel'];
-const ART_STYLE_LABELS = {
-  Cartoon: t('Cartoon'), Flat: t('Flat'), Sketch: t('Sketch'), Neon: t('Neon'), Watercolor: t('Watercolor'), Pastel: t('Pastel'),
-};
 // Reading-pointer options archived with its Settings section (see below). Restore alongside it.
 // const POINTER_STYLES = ['Arrow', 'Diamond', 'Star', 'Circle', 'Hand'];
 // const POINTER_PLACEMENTS = ['Above', 'Below', 'Left', 'Right'];
@@ -81,7 +77,7 @@ const GUIDE_COLOR_LABELS = { Red: t('Red'), Pink: t('Pink'), Orange: t('Orange')
 const ALIGNMENTS = ['Left', 'Center', 'Right', 'Justify'];
 const ALIGNMENT_LABELS = { Left: t('Left'), Center: t('Center'), Right: t('Right'), Justify: t('Justify') };
 
-// Avatar style names come from faceDecor3d.js (stored values); only their display is translated.
+// Avatar style names come from engine/faceExpression.js (stored values); only their display is translated.
 // i18n-keys: Man | Owl | Robot | Alien | Wizard | Cat | Baby | Skull | Panda | Frankenstein | Vampire | Viking | Clown | Bunny | Dragon | Ninja | Devil | Goblin | Pirate | Zombie | Pig | Bear | Fox | Mouse | Penguin | Astronaut | Unicorn | Santa | Knight | Witch | Frog | Lion | Koala | Tiger | Ghost | Elf | Chef | Cowboy | Professor | Grandma | Pumpkin | Snowman
 const faceLabel = (f) => t(f);
 
@@ -844,42 +840,11 @@ export default function SettingsDialog({ settings, onPatch, onClose, title = t('
       <Field label={t('Show avatars')}>
         <input type="checkbox" checked={!!s.showEyes} onChange={(e) => patch({ showEyes: e.target.checked })} />
       </Field>
-      <Field label={t('Floating hands')}>
-        <label className="inline-check" title={t('Floating hands beside each avatar that mirror your biometric controls (gestures, scroll joystick, claps, voice commands) and move with the current activity')}>
-          <input type="checkbox" checked={!!s.avatarHands} onChange={(e) => patch({ avatarHands: e.target.checked })} />
-          {t('Floating hands that mimic the biometric controls')}
-        </label>
-      </Field>
-      <Field label={t('Avatar count (1–3)')}>
-        <input
-          type="number"
-          min={1}
-          max={3}
-          value={s.faceCount || 1}
-          onChange={(e) => patch({ faceCount: Math.max(1, Math.min(3, Number(e.target.value))) })}
-        />
-      </Field>
-      {[0, 1, 2].slice(0, s.faceCount || 1).map((slot) => (
-        <Field key={slot} label={t('Avatar {n} style', { n: slot + 1 })}>
-          <select
-            value={(s.faceStyles && s.faceStyles[slot]) || FACE_STYLES[slot] || 'Man'}
-            onChange={(e) => {
-              const arr = [...(s.faceStyles || [])];
-              while (arr.length < 3) arr.push(FACE_STYLES[arr.length] || 'Man');
-              arr[slot] = e.target.value;
-              patch({ faceStyles: arr });
-            }}
-          >
-            {FACE_STYLES.map((f) => (
-              <option key={f} value={f}>{faceLabel(f)}</option>
-            ))}
-          </select>
-        </Field>
-      ))}
-      <Field label={t('Art style')}>
-        <select value={s.artStyle || 'Cartoon'} onChange={(e) => patch({ artStyle: e.target.value })}>
-          {ART_STYLES.map((a) => (
-            <option key={a} value={a}>{lbl(ART_STYLE_LABELS, a)}</option>
+      <Field label={t('Avatar style')}>
+        {/* only the first stored face is shown now; the other slots are left as they were */}
+        <select value={(s.faceStyles || [])[0] || 'Man'} onChange={(e) => patch({ faceStyles: [e.target.value, ...(s.faceStyles || []).slice(1)] })}>
+          {FACE_STYLES.map((f) => (
+            <option key={f} value={f}>{faceLabel(f)}</option>
           ))}
         </select>
       </Field>

@@ -3,6 +3,17 @@
 // reader's effective WPM: lids open, brows raise/arch, the mouth curves into a smile,
 // and the irises shift hue / gain glow as speed climbs through 8 tiers.
 
+// The faces a reader can pick, in display order. Each has a case in FaceSVG's decor() (a name with
+// no case would silently draw the Man: faceExpression.test.mjs checks the two stay in step).
+export const FACE_STYLES = [
+  'Man', 'Owl', 'Robot', 'Alien', 'Wizard', 'Cat', 'Baby', 'Skull', 'Panda', 'Frankenstein',
+  'Vampire', 'Viking', 'Clown', 'Bunny', 'Dragon', 'Ninja',
+  'Devil', 'Goblin', 'Pirate', 'Zombie', 'Pig', 'Bear', 'Fox', 'Mouse', 'Penguin', 'Astronaut',
+  'Unicorn', 'Santa', 'Knight', 'Witch',
+  'Frog', 'Lion', 'Koala', 'Tiger', 'Ghost', 'Elf', 'Chef', 'Cowboy', 'Professor', 'Grandma',
+  'Pumpkin', 'Snowman',
+];
+
 // Shared eye geometry (FaceRefs constants in the WPF source).
 export const RIG = Object.freeze({
   W: 130,

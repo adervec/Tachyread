@@ -1,7 +1,8 @@
 // Self-check: avatar expression tiers are calibrated to REAL sustained reading speeds.
 // Run: node src/engine/faceExpression.test.mjs
 import assert from 'node:assert/strict';
-import { faceTier, faceExpression, lidPoints, mouthPath, FACE_TIERS, FACE_TIER_LABELS, FACE_WPM_MAX } from './faceExpression.js';
+import fs from 'node:fs';
+import { faceTier, faceExpression, lidPoints, mouthPath, FACE_STYLES, FACE_TIERS, FACE_TIER_LABELS, FACE_WPM_MAX } from './faceExpression.js';
 
 // Bands: ascending, one label each, and the top is ATTAINABLE — a sustained pace a fast human
 // reader actually holds, not the old 1000-wpm ceiling nobody reaches.
@@ -57,5 +58,10 @@ for (const d of [0, 0.02, 0.2, 0.5, 0.72, 1]) {
   assert.ok(Math.abs(Math.max(...ys) - (40 + 20 * d)) < 0.11, `lid edge at droop ${d}`);
 }
 assert.ok(new Set(lidPoints(50, 50, 10, 0).split(' ')).size === 1, 'an open lid is a single point');
+
+// Every face on offer is drawn: FaceSVG's decor() has a case for each name (and for no other).
+const drawn = [...fs.readFileSync(new URL('../components/FaceSVG.jsx', import.meta.url), 'utf8').matchAll(/case '([A-Za-z]+)':/g)].map((m) => m[1]);
+assert.deepEqual([...drawn].sort(), [...FACE_STYLES].sort(), 'the style list and the drawn faces agree');
+assert.equal(new Set(FACE_STYLES).size, FACE_STYLES.length, 'no face listed twice');
 
 console.log('faceExpression: all checks passed');

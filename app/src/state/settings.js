@@ -170,10 +170,9 @@ export function defaultFileSettings() {
     headingDetails: [],
     // Animated avatars (né faces)
     showEyes: false,
-    faceCount: 1,
+    // The chosen face is the FIRST entry. ponytail: the list is a leftover of the days of up to three
+    // avatars; saved settings keep theirs (and their faceCount / artStyle / avatarHands), all ignored.
     faceStyles: ['Man', 'Owl', 'Robot'],
-    artStyle: 'Cartoon',
-    avatarHands: false, // floating glove hands (avatar-tinted) that mirror the biometric controls + activity
     // Reading pointer
     showPointer: false,
     pointerStyle: 'Arrow',
@@ -194,6 +193,9 @@ const NON_DEFAULT_FIELDS = new Set([
   'properNames', 'properNameSeed', 'indexEntries', 'goal',
   'updatedAt', 'posUpdatedAt', 'posDevice', // sync stamps — never part of a tab's reusable look
   'sourcePages', 'sourceKind', 'sourceCurSeg', 'sourceMaxSeg', // reading-history source-page summary
+  // Retired avatar settings (one flat avatar now): older saved tabs still hold them, and nothing reads
+  // them, so they are never a difference from the defaults and never copied into new-tab defaults.
+  'faceCount', 'artStyle', 'avatarHands',
 ]);
 
 export function tabDefaultsFrom(settings) {

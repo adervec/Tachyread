@@ -21,7 +21,7 @@ export function typingEyeColor(netWpm) {
 
 // Idle staging from the mode detector's idle fraction (0 = fully active, 1 = idle): the avatar is
 // awake, then visibly DROWSY as idle approaches (eyelids droop, head nods), then ASLEEP once idle
-// lands (zzz + counting sheep).
+// lands (zzz).
 export function idleStage(idleFrac, isIdle) {
   if (isIdle) return 'asleep';
   if (idleFrac == null) return 'awake'; // no decay showing = fully active
