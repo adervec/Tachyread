@@ -3,6 +3,9 @@ import ReadingStats from './ReadingStats.jsx';
 import { useLineSweep } from './useLineSweep.js';
 import { useApp } from '../state/AppContext.jsx';
 import { paceForFace } from '../features/avatarMood.js';
+import { FACE_TIER_LABELS, faceTier } from '../engine/faceExpression.js';
+import { MODES } from '../engine/readingMode.js';
+import { t, fmtNum } from '../i18n.js';
 
 // Desktop dock: the animated reader AVATAR and/or the live reading stats, each shown independently
 // (showFaces / showStats). On mobile these both float as separate draggable popups instead — see
@@ -22,16 +25,24 @@ export default function DashboardPane({ tab, dock = false, showFaces = true, sho
     getWpm: tab.tracker ? () => tab.tracker.recentWpm() : undefined,
   });
 
+  // What the face is showing, in words, for a hover: asleep and the two voice modes by name (their
+  // pace is not what the face shows), otherwise the pace and the tier it falls in.
+  const faceWpm = paceForFace(avatar?.activity, recent, settings.wpm);
+  const stage = avatar?.stage || 'awake';
+  const voice = avatar?.activity === 'listen' || avatar?.activity === 'speak';
+  const says = stage === 'asleep' ? MODES.idle.label : voice ? MODES[avatar.activity].label
+    : `${fmtNum(faceWpm, 0)} WPM · ${t(FACE_TIER_LABELS[faceTier(faceWpm)])}`;
+
   return (
     <div className={`dashboard-pane${dock ? ' dock' : ''}`}>
       {showFaces && settings.showEyes && (
-        <div className="rsvp-faces">
+        <div className="rsvp-faces" title={says}>
           <Avatar
-            wpm={paceForFace(avatar?.activity, recent, settings.wpm)}
+            wpm={faceWpm}
             lineProgress={lineProgress}
             faceStyle={(settings.faceStyles || [])[0] || 'Man'}
-            size={72}
-            stage={avatar?.stage || 'awake'}
+            size={120}
+            stage={stage}
             speaking={!!avatar?.speaking}
           />
         </div>

@@ -266,6 +266,12 @@ function AppInner() {
   const [facePos, setFacePos] = useState(() => state.global.mobileFacePos || null);
   const [statsPos, setStatsPos] = useState(() => state.global.mobileStatsPos || null);
   const [goalPos, setGoalPos] = useState(() => state.global.mobileGoalPos || null);
+  // The saved spots arrive after the first render (settings load asynchronously), so the seeds above
+  // are empty on a fresh page: take each spot when it arrives. Without this every chip was back at
+  // its default place after a reload.
+  useEffect(() => { if (state.global.mobileFacePos) setFacePos(state.global.mobileFacePos); }, [state.global.mobileFacePos]);
+  useEffect(() => { if (state.global.mobileStatsPos) setStatsPos(state.global.mobileStatsPos); }, [state.global.mobileStatsPos]);
+  useEffect(() => { if (state.global.mobileGoalPos) setGoalPos(state.global.mobileGoalPos); }, [state.global.mobileGoalPos]);
   // Epoch-ms the read-aloud auto-stop fires (0 = none), so the timer chip can count down.
   const [autoStopAt, setAutoStopAt] = useState(0);
   // Scroll-to-read: the SETTING persists across sessions; CREDITING is gated by `scrollArmed`,
@@ -3517,7 +3523,7 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
             float as draggable transparent chips instead so the dock stays out of the way. */}
         {!chips && activeTab && (activeTab.settings.showEyes || state.showStats) && (
           <div className="dock-dash">
-            <DashboardPane tab={activeTab} dock showFaces={!!activeTab.settings.showEyes} showStats={state.showStats} autoStopAt={autoStopAt} avatar={avatarState} />
+            <DashboardPane tab={activeTab} dock showFaces={!!activeTab.settings.showEyes && !activeTab.settings.typing?.enabled} showStats={state.showStats} autoStopAt={autoStopAt} avatar={avatarState} />
           </div>
         )}
         {activeTab && activeTab.settings.typing?.enabled ? (

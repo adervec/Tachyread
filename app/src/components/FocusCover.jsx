@@ -27,6 +27,7 @@ function renderWidget(id, { tab, lineProgress, readingMode, nowMs }) {
   const inner = (() => {
     switch (id) {
       case 'faces':
+        if (!settings.showEyes) return null; // the cover follows the same switch as the dock
         return <div className="focus-faces"><FaceSVG wpm={paceForFace(readingMode, tracker ? tracker.recentWpm() : 0, settings.wpm)} lineProgress={lineProgress} faceStyle={(settings.faceStyles || [])[0] || 'Man'} size={220} /></div>;
       case 'nowWpm': {
         const recent = tracker ? tracker.recentWpm() : 0;

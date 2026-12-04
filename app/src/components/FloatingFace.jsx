@@ -67,8 +67,11 @@ export default function FloatingFace({ tab, pos, onMove, onDrop, scale = 1, onSc
   }
 
   // Default corner: top-right, below the chrome, until the user drags it somewhere.
-  const left = pos?.x ?? (typeof window !== 'undefined' ? window.innerWidth - 96 : 280);
-  const top = pos?.y ?? 96;
+  // …and never off screen: a spot saved on a bigger window is pulled back by the chip's own size.
+  const vw = typeof window !== 'undefined' ? window.innerWidth : 376, vh = typeof window !== 'undefined' ? window.innerHeight : 700;
+  const chipW = Math.round((62 * k * 130) / 165) + 26, chipH = Math.round(62 * k) + 48;
+  const left = Math.max(4, Math.min(vw - chipW - 4, pos?.x ?? vw - 96));
+  const top = Math.max(52, Math.min(vh - chipH - 4, pos?.y ?? 96));
 
   return (
     <div
