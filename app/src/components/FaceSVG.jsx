@@ -618,11 +618,18 @@ export default function FaceSVG({
   // The rig mouth. A style may shrink it, lower it, or ask for it ON TOP of its foreground parts
   // (d.mouth = { s, dy, top }): muzzles and moustaches used to hide it, so those faces never smiled.
   const mo = d.mouth || {};
+  // While a voice speaks the mouth is an open oval that opens and closes (avTalk in App.css): the
+  // smile line is nearly flat at a listening pace, and stretching a flat line shows nothing.
   const mouth = !d.hideMouth && (
     <g transform={d.mouth ? `translate(0 ${mo.dy || 0}) translate(65 126) scale(${mo.s || 1}) translate(-65 -126)` : undefined}>
-      <path className="face-mouth" d={mouthPath(expr.mouthCtrl)} fill="none" stroke={d.stroke} strokeWidth={2.5 / (mo.s || 1)} strokeLinecap="round" />
+      {speaking
+        ? <ellipse className="face-mouth" cx={65} cy={127} rx={8} ry={5} fill="#4a2a2a" stroke={d.stroke} strokeWidth={1.5 / (mo.s || 1)} />
+        : <path className="face-mouth" d={mouthPath(expr.mouthCtrl)} fill="none" stroke={d.stroke} strokeWidth={2.5 / (mo.s || 1)} strokeLinecap="round" />}
     </g>
   );
+  // A blink every few seconds while awake (avBlink): the sign of life when nothing else is going on.
+  // The delay differs per face, so a screenful of faces does not blink as one.
+  const blinkDelay = `${-((faceStyle.length * 7) % 50) / 10}s`;
   // Stage and speaking become CSS classes — the animations live in App.css (av* keyframes).
   const cls = `reader-face avf-${stage}${speaking ? ' avf-speaking' : ''}`;
 
@@ -660,6 +667,9 @@ export default function FaceSVG({
         strokeWidth={1.2}
         strokeLinejoin="round"
       />
+      {stage === 'awake' && [LCx, RCx].map((cx) => (
+        <circle key={cx} className="face-blink" cx={cx} cy={ECy} r={ScR} fill={lidFill} stroke={d.stroke} strokeWidth={1.2} style={{ animationDelay: blinkDelay }} />
+      ))}
       {/* Brows */}
       {!d.hideBrows && (
         <>

@@ -5,6 +5,7 @@ import Trendline from './Trendline.jsx';
 import { WpmSparkline } from './ReadingStats.jsx';
 import { goalFraction, computeGoalStatus } from '../engine/goals.js';
 import { MODES } from '../engine/readingMode.js';
+import { paceForFace } from '../features/avatarMood.js';
 import { t, fmtNum } from '../i18n.js';
 
 function fmtDur(ms) {
@@ -19,14 +20,14 @@ function hhmm(d) { return `${String(d.getHours()).padStart(2, '0')}:${String(d.g
 // One reader widget for a focus cover. Reuses the dock's stat markup (dash-num/dash-label) and the
 // existing goal/trendline/spark/face components. Returns null when there's nothing to show (e.g. the
 // goal widget with no goal set) so the slot doesn't render blank. Values are read live off the tab.
-function renderWidget(id, { tab, wpm, lineProgress, readingMode, nowMs }) {
+function renderWidget(id, { tab, lineProgress, readingMode, nowMs }) {
   const { settings, doc, tracker } = tab;
   const idx = settings.wordIndex;
   const total = doc.words.length;
   const inner = (() => {
     switch (id) {
       case 'faces':
-        return <div className="focus-faces"><FaceSVG wpm={wpm} lineProgress={lineProgress} faceStyle={(settings.faceStyles || [])[0] || 'Man'} size={220} /></div>;
+        return <div className="focus-faces"><FaceSVG wpm={paceForFace(readingMode, tracker ? tracker.recentWpm() : 0, settings.wpm)} lineProgress={lineProgress} faceStyle={(settings.faceStyles || [])[0] || 'Man'} size={220} /></div>;
       case 'nowWpm': {
         const recent = tracker ? tracker.recentWpm() : 0;
         return <div className="dash-stat dash-stat-hero"><span className="dash-num">{recent || '—'}</span><span className="dash-label">{t('Reading now (WPM)')}</span></div>;

@@ -1,7 +1,7 @@
 // Self-check: avatar mood — typing eye colour by consensus WPM tiers + idle drowsiness staging.
 // Run: node src/features/avatarMood.test.mjs
 import assert from 'node:assert/strict';
-import { TYPING_EYE_TIERS, typingEyeColor, idleStage } from './avatarMood.js';
+import { TYPING_EYE_TIERS, typingEyeColor, idleStage, paceForFace } from './avatarMood.js';
 
 // The tier ladder mirrors the run tiers (Beginner … Exceptional), colours cold → hot.
 assert.equal(typingEyeColor(0).tier, 'Beginner');
@@ -25,5 +25,15 @@ assert.equal(idleStage(0.3, false), 'drowsy');
 assert.equal(idleStage(0.05, false), 'drowsy');
 assert.equal(idleStage(0.9, true), 'asleep', 'idle wins regardless of fraction');
 assert.equal(idleStage(null, false), 'awake', 'no fraction → awake');
+
+// The pace the face shows: a voice is never graded, a set speed never lags, own-steam reading is measured.
+assert.equal(paceForFace('listen', 140, 300), 260, 'listening: content, whatever the voice does');
+assert.equal(paceForFace('speak', 95, 300), 260, 'reading aloud: content');
+assert.equal(paceForFace('auto', 180, 450), 450, 'auto-play: the speed that is set, not the lagging average');
+assert.equal(paceForFace('line', 320, 250), 320, 'own steam: the measured pace');
+assert.equal(paceForFace('scroll', 0, 250), 250, 'no measurement yet: the set speed');
+assert.equal(paceForFace('jump', 120, 250), 250, 'paused or navigating: the set speed, no decaying average');
+assert.equal(paceForFace('idle', 0, 250), 250);
+assert.equal(paceForFace(undefined, 0, undefined), 0, 'nothing known');
 
 console.log('avatarMood: all checks passed');

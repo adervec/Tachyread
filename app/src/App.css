@@ -3320,6 +3320,10 @@ button.rh-hm-cell:disabled { cursor: default; }
 @keyframes avDrowse { 0%, 100% { transform: rotate(0deg) translateY(0); } 60% { transform: rotate(7deg) translateY(2.5px); } }
 @keyframes avBreathe { 0%, 100% { transform: scale(1) rotate(4deg); } 50% { transform: scale(1.03) rotate(4deg); } }
 @keyframes avTalk { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1.5); } }
+/* A blink every few seconds: closed lids that show for an instant. Under reduced motion the animation
+   is cut to its last frame, which is "open". */
+.reader-face .face-blink { opacity: 0; animation: avBlink 5.6s linear infinite; }
+@keyframes avBlink { 0%, 95.5%, 100% { opacity: 0; } 96.5%, 99% { opacity: 1; } }
 .avatar { display: inline-flex; }
 .av-badge { position: absolute; top: -10%; inset-inline-end: -12%; line-height: 1; pointer-events: none; text-shadow: 0 1px 2px rgba(0,0,0,0.35); animation: avBadge 0.5s ease-out; }
 @keyframes avBadge { 0% { transform: scale(0.4) rotate(-25deg); } 60% { transform: scale(1.25) rotate(8deg); } 100% { transform: scale(1); } }
@@ -3332,7 +3336,7 @@ button.rh-hm-cell:disabled { cursor: default; }
 @keyframes avZzz { 0% { opacity: 0; transform: translate(0, 4px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--zzz-dx, 7px), -10px); } }
 [dir='rtl'] .av-zzz { --zzz-dx: -7px; }
 @media (prefers-reduced-motion: reduce) {
-  .reader-face[class*='avf-'], .av-badge, .av-zzz, .av-zzz span { animation: none; }
+  .reader-face[class*='avf-'], .reader-face .face-blink, .av-badge, .av-zzz, .av-zzz span { animation: none; }
 }
 
 /* Desktop chip resizing: the ↘ corner grip. The sized stats chip becomes a fixed box whose

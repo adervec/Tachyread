@@ -3,6 +3,7 @@ import Avatar from './Avatar.jsx';
 import { useLineSweep } from './useLineSweep.js';
 import { useApp } from '../state/AppContext.jsx';
 import { t } from '../i18n.js';
+import { paceForFace } from '../features/avatarMood.js';
 
 // Mobile: the reader face as a floating, draggable overlay with adjustable transparency —
 // so it can sit anywhere over the reading area instead of taking a slice of a small screen. The
@@ -17,7 +18,8 @@ export default function FloatingFace({ tab, pos, onMove, onDrop, scale = 1, onSc
   const k = Math.max(0.6, Math.min(2.5, liveScale ?? scale ?? 1));
   const resize = useRef(null);
 
-  const wpm = (tracker && tracker.recentWpm()) || settings.wpm;
+  const recent = (tracker && tracker.recentWpm()) || 0;
+  const wpm = recent || settings.wpm; // the pace of the eye sweep
   // Sweeps the eyes along the line in line-at-a-time modes (line/page) instead of snapping; in
   // scroll-to-read the eyes read along continuously at the live pace instead of tracking the frontier.
   const lineProgress = useLineSweep(doc, idx, wpm, {
@@ -88,7 +90,7 @@ export default function FloatingFace({ tab, pos, onMove, onDrop, scale = 1, onSc
         <>
           <button className="chip-mini-btn" title={t('Minimize')} onClick={() => setMin(true)}>–</button>
           <div className="rsvp-faces">
-            <Avatar wpm={wpm} lineProgress={lineProgress} faceStyle={(settings.faceStyles || [])[0] || 'Man'} size={Math.round(62 * k)}
+            <Avatar wpm={paceForFace(avatar?.activity, recent, settings.wpm)} lineProgress={lineProgress} faceStyle={(settings.faceStyles || [])[0] || 'Man'} size={Math.round(62 * k)}
               stage={avatar?.stage || 'awake'} speaking={!!avatar?.speaking} />
           </div>
           {onScale && (

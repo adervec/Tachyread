@@ -393,6 +393,12 @@ function AppInner() {
     setTocFlash((s) => ({ index, token: s.token + 1 }));
   }, [dispatch, state.showToc]);
 
+  // A pause is not idleness: when playback stops (a key, a voice command, the look-away guard, a
+  // break, the end of the text) that counts as activity, so the idle countdown starts at the pause
+  // instead of having already run out (the avatar used to fall asleep the instant a hands-free pause
+  // landed). Declared before the poll below so its first reading already sees it.
+  const wasPlaying = useRef(false);
+  useEffect(() => { if (wasPlaying.current && !playing) modeDetRef.current?.touch?.(); wasPlaying.current = playing; }, [playing]);
   // Poll the mode detector (1 Hz + immediately on state flips) into a stable string for the chip,
   // plus the time-until-idle fraction that drives the chip's countdown underline (null when the
   // mode is idle / a live override like auto/TTS/peek, which don't drain to idle).
@@ -402,7 +408,7 @@ function AppInner() {
     const compute = () => {
       const m = modeDetRef.current.current({ playing, listening, peeking });
       setReadingMode(m);
-      const at = ['idle', 'auto', 'listen', 'peek', 'speak'].includes(m) ? null : modeDetRef.current.idleAt();
+      const at = ['idle', 'auto', 'listen', 'peek'].includes(m) ? null : modeDetRef.current.idleAt();
       setModeIdleFrac(at ? Math.max(0, Math.min(1, (at - Date.now()) / graceMsRef.current)) : null);
     };
     compute();
@@ -2845,12 +2851,14 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
   // and pauses playback — there's no room to do both, and you're not reading the text then.
   const auxOpen = isCompact && (state.showToc || (state.showSource && !!activeTab?.doc?.source) || state.showIndex);
   const panesFull = linesLocked || auxOpen;
-  // What the AVATAR is doing right now: the drowsiness stage (awake → drowsy as idle approaches →
-  // asleep, with zzz) and whether the TTS is speaking (the mouth moves with it). One object, every
-  // avatar surface.
+  // What the AVATAR is doing right now: the reading mode (it decides which pace the face shows:
+  // features/avatarMood.js paceForFace), the drowsiness stage (awake → drowsy as idle approaches →
+  // asleep, with zzz) and whether a voice is audible (the mouth moves with it; not while the offline
+  // voice is still preparing a sentence). One object, every avatar surface.
   const avatarState = {
+    activity: readingMode,
     stage: idleStage(modeIdleFrac, readingMode === 'idle'),
-    speaking: playing && !!activeTab?.settings.readAloud,
+    speaking: playing && !!activeTab?.settings.readAloud && ttsStatus !== 'synth',
   };
 
   // Per-tab reading cursor + trail (only over the reader panes). resolveCursorCss falls back to '' —
