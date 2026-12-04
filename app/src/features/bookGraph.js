@@ -137,6 +137,45 @@ export function neighbourhood(books, edges, id, { max = 36 } = {}) {
   return out;
 }
 
+// ── Peek ────────────────────────────────────────────────────────────────────────────────────────
+// Where to draw one book and its n nearest in a SMALL picture (a book's own details): the book in the
+// middle, the others on a sunflower spiral (golden angle) with the nearest on the inside, so a dozen
+// neighbours spread evenly instead of bunching on one side. → [[x, y], …]: the book, then its neighbours.
+export function peekLayout(n, { cx = 150, cy = 150, r0 = 34, r1 = 112 } = {}) {
+  const out = [[cx, cy]];
+  for (let i = 1; i <= n; i++) {
+    const a = -Math.PI / 2 + i * 2.39996;
+    const rr = r0 + (r1 - r0) * Math.sqrt((i - 1) / Math.max(1, n - 1));
+    out.push([cx + rr * Math.cos(a), cy + rr * Math.sin(a)]);
+  }
+  return out;
+}
+// The names for that picture. Each goes beside its dot (on the outward side if it fits there, else
+// the inward side), cut to the room up to the frame's edge, and is left out where it would run over
+// another name or another dot. Nearest first, so the strongest ties keep their names.
+// pos = peekLayout(); names = the neighbours' titles → [{ text, left, show }] per neighbour.
+export function peekLabels(pos, names, { x0 = -70, x1 = 370, glyph = 5.4, gap = 9, dot = 7, max = 28 } = {}) {
+  const hit = (a, b) => !(a[2] <= b[0] || a[0] >= b[2] || a[3] <= b[1] || a[1] >= b[3]);
+  const dots = pos.map(([x, y]) => [x - dot, y - dot, x + dot, y + dot]);
+  const kept = [];
+  return names.map((name, i) => {
+    const [x, y] = pos[i + 1];
+    const out = x < pos[0][0];
+    for (const left of [out, !out]) {
+      const room = Math.min(max, Math.floor((left ? x - gap - x0 : x1 - x - gap) / glyph));
+      if (room < 6) continue;
+      const s = String(name || '');
+      const text = s.length > room ? `${s.slice(0, room - 1)}…` : s;
+      const w = text.length * glyph;
+      const box = left ? [x - gap - w, y - 6, x - gap, y + 6] : [x + gap, y - 6, x + gap + w, y + 6];
+      if (kept.some((k) => hit(box, k)) || dots.some((d, j) => j !== i + 1 && hit(box, d))) continue;
+      kept.push(box);
+      return { text, left, show: true, box };
+    }
+    return { text: '', left: out, show: false, box: null };
+  });
+}
+
 // ── Tech tree ────────────────────────────────────────────────────────────────────────────────────
 // Directed "read before" links (prerequisite, influence, responds-to, series order) form chains and
 // trees. components(): each connected group, biggest first. treeLayout(): one group in left-to-right

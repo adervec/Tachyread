@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
-import TreeViews from './TreeViews.jsx';
+import TreeViews, { HoodPeek } from './TreeViews.jsx';
 import DataTable from '../components/DataTable.jsx';
 import { genreHue } from '../features/bookGraph.js';
 import { useSessionState } from '../state/useSessionState.js';
@@ -313,7 +313,7 @@ function WordsGoalCard({ books, goals, dayAgg, linkedIds, onSetGoal }) {
   );
 }
 
-export default function LiteraryJourneyDialog({ global, onPatch, initialTab, focusBookId, focusQueueId, linkChecksum, linkFileName, openChecksums = [], onClose }) {
+export default function LiteraryJourneyDialog({ global, onPatch, initialTab, focusBookId, focusQueueId, treeFocus, treeAt, linkChecksum, linkFileName, openChecksums = [], onClose }) {
   const { openRecent } = useApp();
   const [books, setBooks] = useState(null);
   const [refs, setRefs] = useState({ authors: null, genres: null, subgenres: null });
@@ -370,6 +370,11 @@ export default function LiteraryJourneyDialog({ global, onPatch, initialTab, foc
   const [linkName, setLinkName] = useState(linkFileName || '');
   useEffect(() => { if (focusBookId) { setTab('library'); setSelected(focusBookId); } }, [focusBookId]);
   useEffect(() => { if (focusQueueId) setTab('queue'); }, [focusQueueId]); // tab menu → "Go to queue"
+  // A book's neighbourhood in the Tech Tree, asked for from its editor here or from a tab's menu
+  // (treeFocus; treeAt changes with every ask, so asking again for the same book works).
+  const [treeGo, setTreeGo] = useState(null);
+  const goTree = (id) => { setTreeGo((g) => ({ id, n: (g?.n || 0) + 1 })); setTab('constellation'); };
+  useEffect(() => { if (treeFocus) goTree(treeFocus); }, [treeFocus, treeAt]);
 
   // Another device's changes (books, queues, AI analysis) arrive with a sync: show them.
   const reloadRef = useRef(null);
@@ -1094,7 +1099,7 @@ export default function LiteraryJourneyDialog({ global, onPatch, initialTab, foc
               </div>
 
               {adding && <BookEditor key={adding === true ? 'blank' : adding.isbn || 'new'} book={adding === true ? { id: '', title: '', author: '', genre: '', fnf: 'F', type: 'long' } : { id: '', ...adding }} isNew apiKey={global?.anthropicKey} onCancel={() => setAdding(false)} onSave={async (b) => { await saveBook({ ...b, id: deriveId(b) }); setAdding(false); }} />}
-              {selBook && <BookEditor book={selBook} books={books} docMeta={docMeta} bindMap={bindMap} fileStats={fileStats} groups={global?.bookGroups} crossNotes={crossNotes} apiKey={global?.anthropicKey} onSaveCross={async (n) => { await saveCrossNote(n); setCrossNotes(await getCrossNotes()); }} onDeleteCross={async (id) => { await deleteCrossNote(id); setCrossNotes(await getCrossNotes()); }} onBind={bind} onProgress={setProgressFor} onCancel={() => setSelected(null)} onSave={saveBook} onDelete={() => removeBook(selBook.id)} />}
+              {selBook && <BookEditor book={selBook} books={books} ai={ai} onPick={setSelected} onTree={goTree} docMeta={docMeta} bindMap={bindMap} fileStats={fileStats} groups={global?.bookGroups} crossNotes={crossNotes} apiKey={global?.anthropicKey} onSaveCross={async (n) => { await saveCrossNote(n); setCrossNotes(await getCrossNotes()); }} onDeleteCross={async (id) => { await deleteCrossNote(id); setCrossNotes(await getCrossNotes()); }} onBind={bind} onProgress={setProgressFor} onCancel={() => setSelected(null)} onSave={saveBook} onDelete={() => removeBook(selBook.id)} />}
 
               {ljView === 'tiles' ? (
                 <div className="lj-tilegrid">
@@ -1243,7 +1248,7 @@ export default function LiteraryJourneyDialog({ global, onPatch, initialTab, foc
           {tab === 'authors' && <RefList kind="author" items={refs.authors} books={books} onOpen={(name) => { setColF({ ...colF, author: name, genre: 'all' }); setLimit(100); setTab('library'); }} />}
           {tab === 'genres' && <RefList kind="genre" items={refs.genres} subitems={refs.subgenres} books={books} onOpen={(name) => { setColF({ ...colF, genre: name, author: '' }); setLimit(100); setTab('library'); }} />}
           {tab === 'archetype' && <ArchetypeView books={books} />}
-          {tab === 'constellation' && <TreeViews books={books} ai={ai} onOpenInLibrary={(id) => { setTab('library'); setSelected(id); }} />}
+          {tab === 'constellation' && <TreeViews books={books} ai={ai} goTo={treeGo} onOpenInLibrary={(id) => { setTab('library'); setSelected(id); }} />}
           {tab === 'ai' && <AiView books={books} ai={ai} global={global} onPatchGlobal={onPatch} bindMap={bindMap || {}} onReload={reload} onReloadAi={async () => setAi(await getJourneyAi())} />}
 
           {tab === 'data' && (
@@ -1722,7 +1727,7 @@ function CoverBatchButton({ books, legacyOf, apiKey, model, onSaveBook, onReload
 }
 
 // Inline add/edit card for one book.
-function BookEditor({ book, isNew = false, books = [], docMeta = [], bindMap = {}, fileStats = {}, groups = [], crossNotes = [], apiKey, aiModel, onSaveCross, onDeleteCross, onBind, onProgress, onSave, onCancel, onDelete }) {
+function BookEditor({ book, isNew = false, books = [], ai = null, onPick, onTree, docMeta = [], bindMap = {}, fileStats = {}, groups = [], crossNotes = [], apiKey, aiModel, onSaveCross, onDeleteCross, onBind, onProgress, onSave, onCancel, onDelete }) {
   const [b, setB] = useState(book);
   // Re-sync only when a DIFFERENT record is being edited. Depending on `book`'s identity blanked the
   // form mid-typing: "+ Add book" passes a fresh `{ id: '', title: '', ... }` literal, so every
@@ -1746,6 +1751,7 @@ function BookEditor({ book, isNew = false, books = [], docMeta = [], bindMap = {
   // fields into the form — nothing is saved until the user hits Save.
   const [olBusy, setOlBusy] = useState(false);
   const [olMsg, setOlMsg] = useState('');
+  const [hood, setHood] = useState(false); // its neighbourhood picture, shown on request
   const [txtBusy, setTxtBusy] = useState(false);
   const cover = bookCoverUrl(b);
   async function fetchOl() {
@@ -1896,6 +1902,8 @@ function BookEditor({ book, isNew = false, books = [], docMeta = [], bindMap = {
           <span className="settings-note">{t('Linking auto-marks this book finished when you complete that document.')}</span>
         </div>
       )}
+      {/* Its neighbourhood: built only when asked for (the links are worked out across the whole library). */}
+      {hood && !isNew && <HoodPeek book={book} books={books} ai={ai} onPick={onPick} onOpen={() => onTree(book.id)} />}
       <div className="lj-editor-buttons">
         <button
           className="primary"
@@ -1906,6 +1914,7 @@ function BookEditor({ book, isNew = false, books = [], docMeta = [], bindMap = {
           {isNew ? t('Add') : dirtyKeys.size ? t.n('Save {n} change', 'Save {n} changes', dirtyKeys.size) : t('Save')}
         </button>
         <button onClick={onCancel}>{t('Cancel')}</button>
+        {!isNew && onTree && books.length > 1 && <button className={hood ? 'toggle-on' : ''} aria-expanded={hood} onClick={() => setHood((v) => !v)} title={t('Show the books around this one')}>🧭 {t('Neighbourhood')}</button>}
         {!isNew && onDelete && <button className="lj-danger" onClick={onDelete}>{t('Delete')}</button>}
       </div>
     </div>

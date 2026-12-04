@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { mapLayout, allEdges, neighbourhood, treeComponents, treeLayout, libraryTree, genreHue, EDGE_KINDS, MAP_R } from '../features/bookGraph.js';
+import { mapLayout, allEdges, neighbourhood, treeComponents, treeLayout, libraryTree, peekLayout, peekLabels, genreHue, EDGE_KINDS, MAP_R } from '../features/bookGraph.js';
 import { readStatus, STATUS_LABEL, recommender, pubYear } from '../features/journeyLibrary.js';
 import { t, fmtNum } from '../i18n.js';
 
@@ -26,7 +26,9 @@ const groupName = (n) => (n === 'Uncategorized' ? t('Uncategorized') : n === 'Ot
 const short = (s, n = 28) => (String(s || '').length > n ? `${String(s).slice(0, n - 1)}…` : String(s || ''));
 const BOOK_LINKS = [['isbnUrl', t('Find')], ['goodreadsUrl', 'Goodreads'], ['wikipediaUrl', 'Wikipedia'], ['platformUrl', t('Read')]];
 
-export default function TreeViews({ books, ai, onOpenInLibrary }) {
+// goTo = { id, n }: a request from outside (a book's details, a tab's menu) to show that book's
+// neighbourhood; n changes with every request, so asking twice for the same book works.
+export default function TreeViews({ books, ai, onOpenInLibrary, goTo = null }) {
   const saved = useMemo(() => loadState(), []);
   const [view, setView] = useState(saved.view || 'overview');
   const [status, setStatus] = useState(saved.status || 'all');
@@ -59,6 +61,13 @@ export default function TreeViews({ books, ai, onOpenInLibrary }) {
     if (toView) setView(toView);
   };
   const openCard = (id) => setCards((cs) => (cs.includes(id) ? cs : [...cs.slice(-3), id]));
+  // An outside request waits for the book to be loaded, and is answered once.
+  const went = useRef(0);
+  useEffect(() => {
+    if (!goTo?.id || goTo.n === went.current || !byId.has(goTo.id)) return;
+    went.current = goTo.n;
+    goFocus(goTo.id, 'hood');
+  }, [goTo, byId]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div className="tt">
@@ -402,6 +411,53 @@ function Hood({ books, byId, edges, focus, canBack, onBack, onFocus, onCard, onT
       <div className="lj-edge-legend tt-hood-legend">
         {Object.entries(REL).map(([k, v]) => <span key={k} className="lj-legend-item"><i style={{ background: v.color }} />{k === 'link' ? t('{label} (AI link, coloured by kind)', { label: v.label }) : v.label}</span>)}
         <span className="settings-note" style={{ margin: 0 }}>{t.n('{n} book · click one to move there', '{n} books · click one to move there', around.length)}</span>
+      </div>
+    </div>
+  );
+}
+
+// ── Peek: one book's neighbourhood, small enough to sit in the book's own details ───────────────
+// The same neighbours as the Neighbourhood view (strongest ties first), cut to the nearest dozen and
+// drawn as a little map; every one is also a button underneath, because a picture label can be cut
+// short or left out where it would run over another.
+export function HoodPeek({ book, books, ai, onPick, onOpen, n = 12 }) {
+  const live = useMemo(() => (books || []).filter((b) => !b.deleted), [books]);
+  const edges = useMemo(() => allEdges(live, ai?.treeMeta), [live, ai]);
+  const around = useMemo(() => neighbourhood(live, edges, book.id, { max: n }), [live, edges, book.id, n]);
+  if (!around.length) return null;
+  const pos = peekLayout(around.length);
+  const color = (x) => (x.rel === 'link' ? (EDGE_KINDS[x.kind] || EDGE_KINDS.link).color : REL[x.rel].color);
+  const why = (p) => (p.rel === 'link' ? (p.dir === 'in' ? t('{kind} (leads here)', { kind: kindLabel(p.kind) }) : t('{kind} (leads on)', { kind: kindLabel(p.kind) })) : REL[p.rel].label);
+  const X0 = -70, X1 = 370;
+  const labels = peekLabels(pos, around.map((p) => p.book.title), { x0: X0, x1: X1 });
+  return (
+    <div className="tt-peek">
+      <svg viewBox={`${X0} 0 ${X1 - X0} 300`} className="tt-peek-svg" role="img" aria-label={t('Books around {title}', { title: book.title })}>
+        {around.map((p, i) => <line key={`l-${p.book.id}`} x1={pos[0][0]} y1={pos[0][1]} x2={pos[i + 1][0]} y2={pos[i + 1][1]} stroke={color(p)} strokeOpacity={p.rel === 'subgenre' ? 0.25 : 0.7} strokeWidth={p.rel === 'subgenre' ? 0.6 : 1.4} />)}
+        {around.map((p, i) => {
+          const [x, y] = pos[i + 1];
+          const st = readStatus(p.book);
+          return (
+            <g key={p.book.id} className="tt-hood-node" onClick={() => onPick(p.book.id)}>
+              <title>{`${p.book.title} — ${p.book.author || ''} · ${why(p)} · ${STATUS_LABEL[st]}`}</title>
+              <circle cx={x} cy={y} r="13" fill="transparent" />
+              <circle cx={x} cy={y} r={p.rel === 'subgenre' ? 4.5 : 6} fill={genreHue(p.book.genre || 'Uncategorized')} opacity={STATUS_ALPHA[st] < 0.5 ? 0.45 : 1} stroke={st === 'reading' ? '#fff' : 'none'} strokeWidth="1.5" />
+              {labels[i].show && <text x={x + (labels[i].left ? -9 : 9)} y={y + 3.5} textAnchor={labels[i].left ? 'end' : 'start'} className="tt-peek-label">{labels[i].text}</text>}
+            </g>
+          );
+        })}
+        <circle cx={pos[0][0]} cy={pos[0][1]} r="9" fill={genreHue(book.genre || 'Uncategorized')} stroke="#ffd166" strokeWidth="2" />
+      </svg>
+      <div className="tt-peek-chips">
+        {around.map((p) => (
+          <button key={p.book.id} type="button" onClick={() => onPick(p.book.id)} title={`${p.book.author || ''} · ${why(p)}`}>
+            <i style={{ background: color(p) }} />{short(p.book.title, 34)}
+          </button>
+        ))}
+      </div>
+      <div className="tt-peek-foot">
+        <span className="settings-note" style={{ margin: 0 }}>{t('The books closest to this one: linked by the AI, in the same series, by the same author, then from the same subgenre. Bright ones you have read or are reading. Pick one to open it.')}</span>
+        <button type="button" onClick={onOpen} title={t('Show the books around this one')}>↗ {t('Tech Tree')}</button>
       </div>
     </div>
   );

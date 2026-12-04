@@ -297,6 +297,10 @@ export default function TabBar() {
         { label: '↗ ' + t('Go to queue “{queue}” in Trackyread', { queue: menuQ.queue.name }), fn: () => openDialog?.({ kind: 'literary-journey', tab: 'queue', focusQueueId: menuQ.queue.id }) },
         { sep: true },
       ] : []),
+      ...(menuCs && bindings[menuCs] ? [
+        { label: '🧭 ' + t('Neighbourhood in the Tech Tree'), fn: () => openDialog?.({ kind: 'literary-journey', tab: 'constellation', treeFocus: bindings[menuCs], treeAt: Date.now() }) },
+        { sep: true },
+      ] : []),
       ...(untracked ? [
         { label: '＋ ' + t('Add to Trackyread'), fn: () => addTabToTrackyread(menuTab, false) },
         { label: '＋ ' + t('Add to Trackyread & open it'), fn: () => addTabToTrackyread(menuTab, true) },

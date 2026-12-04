@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mapLayout, allEdges, neighbourhood, treeComponents, treeLayout, libraryTree, MAP_R } from './bookGraph.js';
+import { mapLayout, allEdges, neighbourhood, treeComponents, treeLayout, libraryTree, peekLayout, peekLabels, MAP_R } from './bookGraph.js';
 
 // A library where nobody set a difficulty (the old radial map put them all on one arc).
 const books = [];
@@ -63,4 +63,32 @@ const O = libraryTree(lib);
 assert.equal(O.total, 6);
 assert.deepEqual(O.genres.map((g) => [g.name, g.count, g.read]), [['SF', 5, 1], ['History', 1, 0]]);
 assert.equal(O.genres[0].subs[0].name, 'Planetary');
+// The small neighbourhood picture: the book in the middle, neighbours spiralling outwards (nearest
+// inside), all inside the frame and none on top of another.
+{
+  const pos = peekLayout(12);
+  assert.equal(pos.length, 13);
+  assert.deepEqual(pos[0], [150, 150]);
+  const rad = pos.slice(1).map(([x, y]) => Math.hypot(x - 150, y - 150));
+  for (let i = 1; i < rad.length; i++) assert.ok(rad[i] >= rad[i - 1], 'farther ties sit farther out');
+  assert.ok(rad[0] >= 30 && rad[rad.length - 1] <= 112.001, 'inside the frame');
+  for (let i = 1; i < pos.length; i++) for (let j = i + 1; j < pos.length; j++) assert.ok(Math.hypot(pos[i][0] - pos[j][0], pos[i][1] - pos[j][1]) > 20, 'dots do not overlap');
+  assert.deepEqual(peekLayout(0), [[150, 150]], 'a book alone');
+  assert.equal(peekLayout(1).length, 2, 'one neighbour does not divide by zero');
+  // names: inside the frame, never over another name or another book's dot; the nearest keeps its name
+  const names = Array.from({ length: 12 }, (_, i) => `A fairly long made-up book title number ${i + 1}`);
+  const labs = peekLabels(pos, names);
+  assert.equal(labs.length, 12);
+  assert.ok(labs[0].show, 'the nearest book is named');
+  assert.ok(labs.filter((l) => l.show).length >= 7, 'most names fit');
+  const hit = (a, b) => !(a[2] <= b[0] || a[0] >= b[2] || a[3] <= b[1] || a[1] >= b[3]);
+  labs.forEach((l, i) => {
+    if (!l.show) return;
+    assert.ok(l.box[0] >= -70 && l.box[2] <= 370, 'inside the frame');
+    assert.ok(l.text.length <= 28 && (l.text === names[i] || l.text.endsWith('…')), 'cut with an ellipsis');
+    labs.forEach((m, j) => { if (j > i && m.show) assert.ok(!hit(l.box, m.box), 'names do not overlap'); });
+    pos.forEach(([x, y], j) => { if (j !== i + 1) assert.ok(!hit(l.box, [x - 7, y - 7, x + 7, y + 7]), 'a name does not cover another dot'); });
+  });
+  assert.deepEqual(peekLabels(peekLayout(1), ['Short']).map((l) => [l.text, l.show]), [['Short', true]]);
+}
 console.log('bookGraph: all cases pass');
