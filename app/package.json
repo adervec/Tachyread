@@ -65,6 +65,9 @@
   "overrides": {
     "epubjs": {
       "@xmldom/xmldom": "^0.8.15"
+    },
+    "onnxruntime-node": {
+      "tar": "^8.0.2"
     }
   }
 }
