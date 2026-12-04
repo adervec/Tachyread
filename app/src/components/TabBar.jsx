@@ -3,7 +3,8 @@ import { useApp, SETTINGS_SECTIONS } from '../state/AppContext.jsx';
 import { groupForChecksum, masterOf } from '../features/bookGroups.js';
 import { finishedNotRereading } from '../features/recentFilter.js';
 import { getBinding, getLibraryBook, getLibraryBooks, getLibraryRef, getPresencePeers, loadFile, saveLibraryBook, setBinding } from '../state/storage.js';
-import { queueOf, queueBooks, nextInQueue, liveQueues } from '../features/readingQueues.js';
+import { queueOf, queueBooks, nextInQueue, liveQueues, queueRows } from '../features/readingQueues.js';
+import { useIsCompact } from '../state/device.js';
 import { openBookFile } from '../features/openBook.js';
 import { getSearchDirs } from '../features/fileLocator.js';
 import { contentType, readStatus } from '../features/journeyLibrary.js';
@@ -41,6 +42,9 @@ export default function TabBar() {
   const groups = state.global.bookGroups || [];
   const multiRow = !!state.global.tabBarMultiRow;
   const tiles = !!state.global.tabTiles; // desktop: tabs as a scrollable cover-tile row
+  // Desktop: one row of tabs per reading queue (a phone keeps its single strip, as with multi-row).
+  const compact = useIsCompact();
+  const byQueue = !!state.global.tabRowsByQueue && !compact;
   const noDocs = tabs.length === 0;
   const dragId = useRef(null);                 // document tab being dragged
   const [dropId, setDropId] = useState(null);  // tab the drop indicator is on
@@ -96,6 +100,27 @@ export default function TabBar() {
     return () => { live = false; window.removeEventListener('tachyread-bindings-changed', load); };
   }, []);
   const hasBindings = Object.keys(bindings).length > 0;
+
+  // The live queues, for "one row per queue". Reloaded when the library changes; the state is only
+  // replaced when the queues really differ, because an import fires a change event per book.
+  const [queues, setQueues] = useState(null);
+  const queuesKey = useRef('');
+  useEffect(() => {
+    if (!byQueue) return undefined;
+    let live = true;
+    const load = () => getLibraryRef('queues').then((q) => {
+      const lq = liveQueues(q || []);
+      const key = JSON.stringify(lq.map((x) => [x.id, x.name, x.ids]));
+      if (live && (key !== queuesKey.current || !queuesKey.current)) { queuesKey.current = key; setQueues(lq); }
+    }).catch(() => {});
+    load();
+    window.addEventListener('tachyread-library-changed', load);
+    window.addEventListener('tachyread-library-pulled', load);
+    return () => { live = false; window.removeEventListener('tachyread-library-changed', load); window.removeEventListener('tachyread-library-pulled', load); };
+  }, [byQueue]);
+  const rows = byQueue && queues
+    ? queueRows(tabs, (tb) => bindings[tb.lazy ? tb.settings?.contentChecksum : tb.doc?.contentChecksum], queues)
+    : null;
 
   // …and which of the OPEN tabs' books are finished, so their dot becomes a ★. Only those few books
   // are read, and the state is replaced only when the set really changes — a library import fires a
@@ -291,6 +316,7 @@ export default function TabBar() {
       { sep: true },
       { label: multiRow ? '✓ ' + t('Multi-row tabs') : t('Multi-row tabs'), fn: () => updateGlobal({ tabBarMultiRow: !multiRow }) },
       { label: tiles ? '✓ ' + t('Tab tiles (covers)') : t('Tab tiles (covers)'), fn: () => updateGlobal({ tabTiles: !tiles }) },
+      ...(compact ? [] : [{ label: byQueue ? '✓ ' + t('One tab row per queue') : t('One tab row per queue'), fn: () => updateGlobal({ tabRowsByQueue: !byQueue }) }]),
     ];
     return (
       <>
@@ -312,14 +338,19 @@ export default function TabBar() {
     );
   };
 
-  return (
-    <div className={`tab-bar${multiRow ? ' multi-row' : ''}${tiles ? ' tiles' : ''}`}>
-      {/* Unscoped dialog tabs first (leftmost); doc-scoped ones render inside their file's group below. */}
+  // Unscoped dialog tabs lead the strip (leftmost); doc-scoped ones render inside their file's group.
+  const lead = (
+    <>
       {panels.filter((p) => p.docTabId == null).map((p) => renderPanel(p, null))}
       {noDocs && panels.length === 0 && (
         <span className="empty">{t('No documents open — File → Open or drop a file')}</span>
       )}
-      {tabs.map((tab) => {
+    </>
+  );
+  return (
+    <div className={`tab-bar${multiRow ? ' multi-row' : ''}${tiles ? ' tiles' : ''}${rows ? ' by-queue' : ''}`}>
+      {(rows || [{ queue: null, tabs }]).map((row) => {
+        const cells = row.tabs.map((tab) => {
         // Lazy (restored, not-yet-opened) tabs have no parsed doc — read name/progress from the
         // lightweight placeholder fields instead.
         const fileName = tab.lazy ? tab.fileName : tab.doc.fileName;
@@ -397,6 +428,24 @@ export default function TabBar() {
           {/* This file's dialog tabs (settings / audiobook / notes / …) grouped right after it. */}
           {scopedPanels.map((p) => renderPanel(p, docLabelOf(tab)))}
           </Fragment>
+        );
+        });
+        if (!rows) return <Fragment key="all">{lead}{cells}</Fragment>;
+        // One row per queue: the queue's name leads its row and opens it in Trackyread. The first row
+        // holds everything else (dialog tabs, books in no queue) and is left out when it is empty.
+        if (!row.queue && !cells.length && !noDocs && !panels.some((pn) => pn.docTabId == null)) return null;
+        return (
+          <div className="tab-row" key={row.queue?.id || 'none'} role="group" aria-label={row.queue?.name}>
+            {row.queue && (
+              <button
+                type="button" className="tab-row-label"
+                title={t('Go to queue “{queue}” in Trackyread', { queue: row.queue.name })}
+                onClick={() => openDialog?.({ kind: 'literary-journey', tab: 'queue', focusQueueId: row.queue.id })}
+              >{row.queue.name}</button>
+            )}
+            {!row.queue && lead}
+            {cells}
+          </div>
         );
       })}
       {menu && renderMenu()}

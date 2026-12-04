@@ -112,7 +112,7 @@ export function coverSpecToSvg(spec, { title = '', author = '' } = {}) {
 <rect width="300" height="450" fill="url(#g)"/>
 <rect x="10" y="10" width="280" height="430" fill="none" stroke="${accent}" stroke-width="2" opacity="0.5"/>
 ${motifSvg(motif, accent)}
-<g font-family="${font}" text-anchor="middle">
+<g font-family="${esc(font)}" text-anchor="middle">
 ${titleLines.map((l, i) => `<text x="150" y="${tStartY + i * 34}" font-size="26" font-weight="700" fill="${titleColor}">${esc(l)}</text>`).join('')}
 ${author ? `<text x="150" y="${tStartY + titleLines.length * 34 + 16}" font-size="15" fill="${authorColor}" opacity="0.92">${esc(author)}</text>` : ''}
 </g></svg>`;

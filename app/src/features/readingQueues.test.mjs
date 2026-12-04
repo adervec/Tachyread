@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { newQueue, addToQueue, removeFromQueue, moveInQueue, moveToInQueue, queueBooks, queueStats, nextInQueue, sortQueueIds, deckMigration, addToDeck, deleteQueue, liveQueues, dedupeQueues, queueOf, moveQueue, splitFinished, moveInTodo, queuesOverview, mergeQueues, splitQueue, swapQueueId, recentPace, candidateRows, filterCandidates } from './readingQueues.js';
+import { newQueue, addToQueue, removeFromQueue, moveInQueue, moveToInQueue, queueBooks, queueStats, nextInQueue, sortQueueIds, deckMigration, addToDeck, deleteQueue, liveQueues, dedupeQueues, queueOf, moveQueue, splitFinished, moveInTodo, queuesOverview, mergeQueues, splitQueue, swapQueueId, recentPace, candidateRows, filterCandidates, queueRows } from './readingQueues.js';
 
 const now = Date.parse('2026-10-11T12:00:00Z');
 const day = (n) => new Date(now - n * 86400000).toISOString().slice(0, 10);
@@ -161,4 +161,17 @@ const sw2 = swapQueueId([{ id: 'q1', name: 'One', ids: ['quick'] }, { id: 'q2', 
 assert.deepEqual(sw2.queues.map((q) => q.ids), [['keep'], ['x']]);
 assert.match(sw2.note, /both were queued — one entry left, at the earlier place: “One” #1/);
 assert.match(swapQueueId([{ id: 'q1', name: 'One', ids: ['keep'] }], 'quick', 'keep').note, /stays in “One” #1/);
+
+// One tab row per queue: loose tabs first, then a row per live queue that has an open tab, in queue
+// order; tabs keep their own order; a deleted queue and an unbound tab both fall to the first row.
+{
+  const qs = [{ id: 'q1', name: 'Morning', ids: ['b1', 'b2'] }, { id: 'qx', name: 'Gone', ids: ['b9'], deleted: true }, { id: 'q2', name: 'Novels', ids: ['b3'] }, { id: 'q3', name: 'Empty', ids: ['b7'] }];
+  const tabs = [{ id: 't3', book: 'b3' }, { id: 't0' }, { id: 't2', book: 'b2' }, { id: 't9', book: 'b9' }, { id: 't1', book: 'b1' }];
+  const rows = queueRows(tabs, (tb) => tb.book, qs);
+  assert.deepEqual(rows.map((r) => [r.queue?.name || null, r.tabs.map((tb) => tb.id)]), [[null, ['t0', 't9']], ['Morning', ['t2', 't1']], ['Novels', ['t3']]]);
+  assert.deepEqual(queueRows([], (tb) => tb.book, qs), [{ queue: null, tabs: [] }], 'the first row is always there');
+  assert.deepEqual(queueRows(tabs, (tb) => tb.book, null).map((r) => r.tabs.length), [5], 'no queues: one row');
+  // a book in two queues sits in the earlier one
+  assert.equal(queueRows([{ id: 't', book: 'b' }], (tb) => tb.book, [{ id: 'a', ids: ['b'] }, { id: 'c', ids: ['b'] }])[1].queue.id, 'a');
+}
 console.log('readingQueues: all cases pass');

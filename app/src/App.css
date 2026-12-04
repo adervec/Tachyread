@@ -228,6 +228,20 @@
   overflow-y: auto;
   max-height: 120px;
 }
+/* One row per reading queue (desktop option): each queue's open tabs on a strip of their own, led by
+   the queue's name. A row scrolls sideways by itself; past ~40% of the window the bar scrolls down. */
+.tab-bar.by-queue { flex-direction: column; flex-wrap: nowrap; overflow-x: hidden; overflow-y: auto; max-height: 40vh; }
+.tab-bar.by-queue .tab-row { display: flex; flex: 0 0 auto; align-items: stretch; min-height: 30px; overflow-x: auto; }
+.tab-bar.by-queue .tab-row + .tab-row { border-top: 1px solid var(--divider); }
+.tab-bar.by-queue.multi-row .tab-row { flex-wrap: wrap; overflow-x: visible; }
+.tab-row-label {
+  flex: 0 0 auto; position: sticky; inset-inline-start: 0; z-index: 1; max-width: 180px; padding: 0 10px;
+  border: 0; border-inline-end: 1px solid var(--divider); border-radius: 0; background: var(--menu-bg); color: var(--status-fg);
+  font: inherit; font-size: 11px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer;
+}
+.tab-row-label:hover { color: var(--menu-fg); }
+.tab-bar.by-queue.tiles { padding: 0; gap: 0; max-height: 60vh; }
+.tab-bar.by-queue.tiles .tab-row { align-items: flex-start; gap: 6px; padding: 6px 6px 0; }
 .tab-bar .tab {
   display: flex;
   align-items: center;

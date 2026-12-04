@@ -225,6 +225,12 @@ export default function AppSettingsDialog({ global, onPatch, onClose }) {
           {t('Wrap open tabs onto multiple rows instead of squeezing them into one (also in a tab’s right-click menu)')}
         </label>
       </Field>
+      <Field label={t('One tab row per queue')}>
+        <label className="inline-check">
+          <input type="checkbox" checked={!!g.tabRowsByQueue} onChange={(e) => patch({ tabRowsByQueue: e.target.checked })} />
+          {t('On a desktop, give each reading queue its own row of open tabs, led by the queue’s name; tabs whose book is in no queue share the first row (also in a tab’s right-click menu)')}
+        </label>
+      </Field>
 
       <div className="field-section">{t('Focus mode panels')}</div>
       <Field label={t('Show widgets on other monitors')}>

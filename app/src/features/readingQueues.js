@@ -75,6 +75,19 @@ export function moveInQueue(queues, qid, bookId, delta) {
 // deleted queue). liveQueues() is what the UI shows.
 export const deleteQueue = (queues, qid) => (queues || []).map((q) => (q.id === qid ? { ...q, deleted: true, ids: [] } : q));
 export const liveQueues = (queues) => (queues || []).filter((q) => !q.deleted);
+// Items (open tabs) grouped for "one row per queue": first the ones whose book is in no live queue,
+// then one group per live queue that has any, in queue order. bookIdOf(item) → its book id or nothing.
+// ponytail: inside a row the items keep their OWN order (tab order), so dragging a tab still means
+// something; sort a row by queue position here if that is ever wanted.
+export function queueRows(items, bookIdOf, queues) {
+  const live = liveQueues(queues);
+  const rows = [{ queue: null, tabs: [] }, ...live.map((q) => ({ queue: q, tabs: [] }))];
+  for (const it of items) {
+    const id = bookIdOf(it);
+    rows[(id ? live.findIndex((q) => (q.ids || []).includes(id)) : -1) + 1].tabs.push(it);
+  }
+  return rows.filter((r, i) => i === 0 || r.tabs.length);
+}
 
 // Put a book at position `to` (0 = top; past the end = bottom).
 export const moveToInQueue = (queues, qid, bookId, to) => edit(queues, qid, (ids) => {

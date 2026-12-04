@@ -54,6 +54,8 @@ assert.equal(proceduralCover({ title: 'Same', author: 'A' }), proceduralCover({ 
 // Regression (fuzz find): null/undefined title must not crash — this runs in tile-grid RENDER.
 assert.ok(proceduralCover({ title: null, author: undefined, genre: 0 }).startsWith('data:image/svg+xml,'), 'null-ish fields render a cover, not a crash');
 assert.ok(proceduralCover({}).startsWith('data:image/svg+xml,'), 'empty book renders a cover');
+// The font list has double quotes of its own: unescaped they end the attribute early and the image never loads.
+for (const title of ['a', 'b', 'c', 'd']) assert.ok(!/font-family="[^"]*"[^ >]/.test(decodeURIComponent(proceduralCover({ title }))), 'font-family attribute is well formed');
 assert.notEqual(proceduralSpec({ title: 'Alpha' }).bg[0], proceduralSpec({ title: 'Zeta zzzz' }).bg[0], 'different titles → different palettes (usually)');
 assert.equal(proceduralSpec({ title: 'T', genre: 'Fantasy' }).motif, 'tower', 'genre steers the motif');
 

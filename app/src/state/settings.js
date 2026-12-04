@@ -343,6 +343,9 @@ export function defaultGlobalSettings() {
     // Let the tab strip wrap onto multiple rows instead of scrolling horizontally (desktop, many
     // tabs open). Toggled from the tab right-click menu. Default off = single scrolling row.
     tabBarMultiRow: false,
+    // Desktop: one row of open tabs per reading queue, led by the queue's name (tabs in no queue share
+    // the first row). Toggled from the tab right-click menu or Settings.
+    tabRowsByQueue: false,
     // Small bottom-bar readout of how hard the app is working (frame pacing). Useful on phones.
     showPerfMeter: true,
     // Bedtime blue-light reduction: a warm overlay multiplied over the whole app. nightShiftStrength
