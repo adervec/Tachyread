@@ -9,8 +9,9 @@ import { t, fmtNum } from '../i18n.js';
 
 // Desktop dock: the animated reader AVATAR and/or the live reading stats, each shown independently
 // (showFaces / showStats). On mobile these both float as separate draggable popups instead — see
-// FloatingFace / FloatingStats. `avatar` carries the live state (reading mode, drowsiness stage,
-// reading aloud).
+// FloatingFace / FloatingStats. `avatar` carries the face and its live state (reading mode,
+// drowsiness stage, reading aloud); whether it is on at all is the caller's showFaces.
+// i18n-keys: warming up | slow | building | average | brisk | fast | very fast | exceptional
 export default function DashboardPane({ tab, dock = false, showFaces = true, showStats = true, autoStopAt = 0, avatar = null }) {
   const { state } = useApp();
   const { settings, doc } = tab;
@@ -35,12 +36,12 @@ export default function DashboardPane({ tab, dock = false, showFaces = true, sho
 
   return (
     <div className={`dashboard-pane${dock ? ' dock' : ''}`}>
-      {showFaces && settings.showEyes && (
+      {showFaces && (
         <div className="rsvp-faces" title={says}>
           <Avatar
             wpm={faceWpm}
             lineProgress={lineProgress}
-            faceStyle={(settings.faceStyles || [])[0] || 'Man'}
+            faceStyle={avatar?.face || 'Man'}
             size={120}
             stage={stage}
             speaking={!!avatar?.speaking}

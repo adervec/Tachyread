@@ -89,7 +89,7 @@ const init = {
   showRsvp: false,
   showLines: true,
   showToc: !compactStart,
-  showStats: !compactStart, // reading-stats panel (faces are gated per-tab by settings.showEyes)
+  showStats: !compactStart, // reading-stats panel (the avatar has its own app-wide switch: global.showAvatar)
   showSource: false,
   showIndex: false,
   hideMode: 'None',

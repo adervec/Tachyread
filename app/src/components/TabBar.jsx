@@ -21,7 +21,7 @@ const PANEL_LABELS = {
   ...Object.fromEntries(SETTINGS_SECTIONS.map(([k]) => [k, `⚙ ${t('Settings')}`])), 'listen-player': t('Listen'),
   'help': t('Help'), 'biometric-settings': t('Biometric Controls'),
   'stats': t('Statistics'), 'history': t('History'), 'literary-journey': t('Trackyread'), 'proper-names': t('Proper Names'),
-  'audiobook': t('Audiobook Centre'), 'notes': t('Notes'), 'tts-popup': t('Text-to-Speech'), 'face-library': t('Avatars'),
+  'audiobook': t('Audiobook Centre'), 'notes': t('Notes'), 'tts-popup': t('Text-to-Speech'),
   'typing-progress': t('Typing Progress'), 'span-drill': t('Span Drill'), 'eye-warmup': t('Eye Warmup'),
   'flow-writer': t('Flow Writer'), 'dictation': t('Dictation'), 'ambient': t('Ambient'), 'vocab': t('Vocabulary'),
   'regressions': t('Regressions'), 'progress-detail': t('Progress'), 'attention': t('Attention'), 'typing-plan': t('Typing Plans'),

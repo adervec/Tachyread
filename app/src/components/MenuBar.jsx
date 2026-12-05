@@ -7,6 +7,7 @@ import { countOffDefaultSettings, defaultFileSettings } from '../state/settings.
 import { useIsCompact } from '../state/device.js';
 import { allFiles } from '../state/storage.js';
 import { finishedNotRereading } from '../features/recentFilter.js';
+import { avatarOn } from '../features/avatarMood.js';
 import { t } from '../i18n.js';
 
 // Theme <select> options grouped by category (shared by the desktop and compact theme pickers).
@@ -123,7 +124,6 @@ const MENUS = {
     { label: t('Teleprompter (mirrored, for prompter glass)'), action: 'teleprompter-mirror', icon: '🪞'},
     { label: t('Reading Cursor & Trail...'), action: 'cursor-manager', icon: '🖱️'},
     { label: t('Crosshairs (Lines overlays)...'), action: 'crosshairs', icon: '🎯'},
-    { label: t('Avatar Library...'), action: 'face-library', icon: '🙂'},
   ],
   // Help, install, about.
   help: [
@@ -472,7 +472,7 @@ export default function MenuBar({ onFileOpen, onAction }) {
     { label: t('ToC'), key: '3', on: state.showToc, fn: () => dispatch({ type: 'TOGGLE_TOC' }), title: t('Toggle Table of Contents panel') },
     { label: t('Stats'), key: '4', on: state.showStats, fn: () => dispatch({ type: 'TOGGLE_STATS' }), title: t('Toggle the reading-stats panel') },
     { label: t('Index'), key: '5', on: state.showIndex, fn: () => dispatch({ type: 'TOGGLE_INDEX' }), title: t('Toggle Index panel') },
-    { label: t('Avatars'), key: '6', on: activeTab?.settings?.showEyes, fn: () => activeTab && patchSettings(activeTab.id, { showEyes: !activeTab.settings.showEyes }), title: t('Toggle the animated reader avatars') },
+    { label: t('Avatars'), key: '6', on: avatarOn(state.global, activeTab?.settings), fn: () => updateGlobal({ showAvatar: !avatarOn(state.global, activeTab?.settings) }), title: t('Toggle the animated reader avatars') },
     { label: t('Source'), on: state.showSource, show: !!activeTab?.doc?.source, fn: () => dispatch({ type: 'TOGGLE_SOURCE' }), title: t('Show the original PDF page / EPUB section side-by-side') },
     { label: t('Chips'), on: state.global.chipMode, fn: () => updateGlobal({ chipMode: !state.global.chipMode }), title: t('Chip mode: float the avatar, stats and goal as transparent draggable chips instead of docking them') },
     { label: t('Incognito'), key: 'I', on: state.incognito, fn: () => dispatch({ type: 'TOGGLE_INCOGNITO' }), title: t('Incognito reading — pause all tracking and persistence') },

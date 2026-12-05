@@ -10,6 +10,7 @@ assert.deepEqual(offDefaultKeys({ ...d, wpm: d.wpm + 50 }, {}), ['wpm'], 'a real
 // reads them and no control shows them, so they must not raise the badge or show as chips…
 assert.deepEqual(offDefaultKeys({ ...d, faceCount: 3, artStyle: 'Neon', avatarHands: true }, {}), [], 'retired settings are not differences');
 assert.deepEqual(offDefaultKeys(d, { faceCount: 2, artStyle: 'Flat', avatarHands: true }), [], '…nor when old new-tab defaults hold them');
+assert.deepEqual(offDefaultKeys({ ...d, showEyes: true, faceStyles: ['Owl'] }, {}), [], 'the per-tab avatar switch and face moved app-wide: not differences either');
 // …and "make this tab the default" must not carry them (or per-document progress) forward.
 const carried = tabDefaultsFrom({ ...d, faceCount: 3, wordIndex: 99 });
 assert.ok(!('faceCount' in carried) && !('wordIndex' in carried) && 'wpm' in carried);

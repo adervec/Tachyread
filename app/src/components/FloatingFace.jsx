@@ -8,7 +8,7 @@ import { paceForFace } from '../features/avatarMood.js';
 // Mobile: the reader face as a floating, draggable overlay with adjustable transparency —
 // so it can sit anywhere over the reading area instead of taking a slice of a small screen. The
 // stats stay in the dock; only the face floats. Position is passed in (persisted by App), opacity
-// is a per-tab face setting (Tab Settings → Animated faces).
+// is a per-tab setting (Settings → This tab → Chips).
 export default function FloatingFace({ tab, pos, onMove, onDrop, scale = 1, onScale, avatar = null }) {
   const { state } = useApp();
   const { settings, doc, tracker } = tab;
@@ -82,7 +82,7 @@ export default function FloatingFace({ tab, pos, onMove, onDrop, scale = 1, onSc
       onPointerMove={onPointerMove}
       onPointerUp={onUp}
       onPointerCancel={onUp}
-      title={t('Drag to move · transparency in Tab Settings → Avatars')}
+      title={t('Drag to move · transparency in Settings → This tab → Chips')}
     >
       {min ? (
         <>
@@ -93,7 +93,7 @@ export default function FloatingFace({ tab, pos, onMove, onDrop, scale = 1, onSc
         <>
           <button className="chip-mini-btn" title={t('Minimize')} onClick={() => setMin(true)}>–</button>
           <div className="rsvp-faces">
-            <Avatar wpm={paceForFace(avatar?.activity, recent, settings.wpm)} lineProgress={lineProgress} faceStyle={(settings.faceStyles || [])[0] || 'Man'} size={Math.round(62 * k)}
+            <Avatar wpm={paceForFace(avatar?.activity, recent, settings.wpm)} lineProgress={lineProgress} faceStyle={avatar?.face || 'Man'} size={Math.round(62 * k)}
               stage={avatar?.stage || 'awake'} speaking={!!avatar?.speaking} />
           </div>
           {onScale && (

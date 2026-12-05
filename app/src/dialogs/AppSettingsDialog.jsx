@@ -1,4 +1,8 @@
 import { useRef, useState } from 'react';
+import FaceSVG from '../components/FaceSVG.jsx';
+import { FACE_STYLES } from '../engine/faceExpression.js';
+import { avatarOn, avatarFace } from '../features/avatarMood.js';
+import { useApp } from '../state/AppContext.jsx';
 import { SECTION_BAR_MODES } from '../features/sectionBars.js';
 import { DOCK_MINI_ITEMS, dockMiniShow } from '../features/dockMini.js';
 import Dialog from './Dialog.jsx';
@@ -53,8 +57,15 @@ function FocusPanelPicker({ list, onChange }) {
   );
 }
 
+// Avatar face names are stored values; only their display is translated.
+// i18n-keys: Man | Owl | Robot | Alien | Wizard | Cat | Baby | Skull | Panda | Frankenstein | Vampire | Viking | Clown | Bunny | Dragon | Ninja | Devil | Goblin | Pirate | Zombie | Pig | Bear | Fox | Mouse | Penguin | Astronaut | Unicorn | Santa | Knight | Witch | Frog | Lion | Koala | Tiger | Ghost | Elf | Chef | Cowboy | Professor | Grandma | Pumpkin | Snowman
+
 export default function AppSettingsDialog({ global, onPatch, onClose }) {
   const [g, setG] = useState(global);
+  // The avatar: one choice for every book. Until it is first made here (or with the Panels switch), the
+  // open book's own old setting is what shows, so that is what this section starts from.
+  const { activeTab } = useApp();
+  const avOn = avatarOn(g, activeTab?.settings), avFace = avatarFace(g, activeTab?.settings);
   function patch(p) {
     setG({ ...g, ...p });
     onPatch(p);
@@ -231,6 +242,27 @@ export default function AppSettingsDialog({ global, onPatch, onClose }) {
           {t('On a desktop, give each reading queue its own row of open tabs, led by the queue’s name; tabs whose book is in no queue share the first row (also in a tab’s right-click menu)')}
         </label>
       </Field>
+
+      <div className="field-section">🙂 {t('Avatars')}</div>
+      <Field label={t('Show avatars')}>
+        <input type="checkbox" checked={avOn} onChange={(e) => patch({ showAvatar: e.target.checked })} />
+      </Field>
+      {/* A row of its own width (av-row): the 42 faces need the whole column. Folded, and the open grid
+          scrolls inside its own box, so it never becomes a long list. Picking a face turns the avatar on. */}
+      <div className="field-row av-row">
+        <label>{t('Avatar style')}</label>
+        <details className="av-pick">
+          <summary><FaceSVG faceStyle={avFace} wpm={260} size={44} /> {t(avFace)}</summary>
+          <div className="av-grid">
+            {FACE_STYLES.map((f) => (
+              <button key={f} type="button" aria-pressed={f === avFace} className={f === avFace ? 'toggle-on' : ''} onClick={() => patch({ avatarFace: f, showAvatar: true })}>
+                <FaceSVG faceStyle={f} wpm={260} size={44} />
+                <span>{t(f)}</span>
+              </button>
+            ))}
+          </div>
+        </details>
+      </div>
 
       <div className="field-section">{t('Focus mode panels')}</div>
       <Field label={t('Show widgets on other monitors')}>

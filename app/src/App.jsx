@@ -35,7 +35,6 @@ import AudiobookDialog from './dialogs/AudiobookDialog.jsx';
 import NotesDialog from './dialogs/NotesDialog.jsx';
 import FootnoteOverlay from './dialogs/FootnoteOverlay.jsx';
 import TtsPopupDialog from './dialogs/TtsPopupDialog.jsx';
-import FaceLibraryDialog from './dialogs/FaceLibraryDialog.jsx';
 import CursorManagerDialog from './dialogs/CursorManagerDialog.jsx';
 import CrosshairDialog from './dialogs/CrosshairDialog.jsx';
 import BulkAddWizard from './dialogs/BulkAddWizard.jsx';
@@ -139,7 +138,7 @@ import { createAttentionMonitor } from './features/webcamAttention.js';
 import { createEyeGestureDetector, eyeMappingsUsable, ALL_KINDS } from './features/eyeGestures.js';
 import { createHoldPause } from './features/holdPause.js';
 import { createHoldScroll, holdScrollOwns } from './features/holdScroll.js';
-import { idleStage } from './features/avatarMood.js';
+import { idleStage, avatarOn, avatarFace } from './features/avatarMood.js';
 import { publishHandPose } from './features/avatarBus.js';
 import { createEyeCue } from './features/eyeCue.js';
 import { createGestureMonitor, DEFAULT_HAND_CALIB, DEFAULT_GESTURES, GESTURE_INFO } from './features/handGestures.js';
@@ -1513,7 +1512,7 @@ function AppInner() {
     toggleReadAloud: () => toggleReadAloud(),
     toggleScroll: () => toggleScrollRead(),
     toggleFocus: () => toggleFocusMode(),
-    toggleFaces: () => { const tab = activeTabRef.current; if (tab) patchSettings(tab.id, { showEyes: !tab.settings.showEyes }); },
+    toggleFaces: () => toggleAvatar(),
     toggleStats: () => dispatch({ type: 'TOGGLE_STATS' }),
     switchTab: (d) => cycleTabs(d),
     sourcePage: (d) => jumpSourcePage(d),
@@ -2781,7 +2780,6 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
       return;
     }
     if (action === 'tts-popup' && activeTab) return openDialog({ kind: 'tts-popup' });
-    if (action === 'face-library') return openDialog({ kind: 'face-library' });
     if (action === 'cursor-manager') return openDialog({ kind: 'cursor-manager' });
     if (action === 'crosshairs') return openDialog({ kind: 'crosshairs' });
     if (action === 'bulk-add') return openDialog({ kind: 'bulk-add' });
@@ -2861,7 +2859,11 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
   // features/avatarMood.js paceForFace), the drowsiness stage (awake → drowsy as idle approaches →
   // asleep, with zzz) and whether a voice is audible (the mouth moves with it; not while the offline
   // voice is still preparing a sentence). One object, every avatar surface.
+  // On or off, and which face, is one choice for every book (features/avatarMood.js).
+  const avOn = avatarOn(state.global, activeTab?.settings);
+  const toggleAvatar = () => updateGlobal({ showAvatar: !avOn });
   const avatarState = {
+    face: avatarFace(state.global, activeTab?.settings),
     activity: readingMode,
     stage: idleStage(modeIdleFrac, readingMode === 'idle'),
     speaking: playing && !!activeTab?.settings.readAloud && ttsStatus !== 'synth',
@@ -2978,7 +2980,7 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
     else if (n === 3) dispatch({ type: 'TOGGLE_TOC' });
     else if (n === 4) dispatch({ type: 'TOGGLE_STATS' });
     else if (n === 5) dispatch({ type: 'TOGGLE_INDEX' });
-    else if (n === 6 && activeTab) patchSettings(activeTab.id, { showEyes: !activeTab.settings.showEyes });
+    else if (n === 6) toggleAvatar();
   }
 
   // Refresh the key handler's live context every render (handler is bound once, reads from this ref).
@@ -3271,10 +3273,10 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
                   {/* Reader-area content toggles (faces / stats / incognito) live HERE on the top
                       bar with the rotate/lock buttons — not buried in the menu drawer. */}
                   <button
-                    className={`rv-rotate${activeTab?.settings?.showEyes ? ' on' : ''}`}
+                    className={`rv-rotate${avOn ? ' on' : ''}`}
                     title={t('Toggle the animated reader avatars')}
-                    aria-pressed={!!activeTab?.settings?.showEyes}
-                    onClick={() => activeTab && patchSettings(activeTab.id, { showEyes: !activeTab.settings.showEyes })}
+                    aria-pressed={avOn}
+                    onClick={toggleAvatar}
                   >
                     🙂
                   </button>
@@ -3334,6 +3336,7 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
               <TypingRun
                 key={planState ? `plan-${planState.step}-${planState.set}` : 'single'}
                 tab={activeTab}
+                avatarFace={avOn ? avatarState.face : null}
                 onPatch={(p) => patchSettings(activeTab.id, p)}
                 onExitDiscard={planState ? exitPlan : (wi) => {
                   // Even a discarding exit (Esc / Discard) keeps the typed words COUNTED as read —
@@ -3521,9 +3524,9 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
         <div className="dock-row">
         {/* Dock faces/stats — unless chip mode is on (mobile always; desktop opt-in), where they
             float as draggable transparent chips instead so the dock stays out of the way. */}
-        {!chips && activeTab && (activeTab.settings.showEyes || state.showStats) && (
+        {!chips && activeTab && (avOn || state.showStats) && (
           <div className="dock-dash">
-            <DashboardPane tab={activeTab} dock showFaces={!!activeTab.settings.showEyes && !activeTab.settings.typing?.enabled} showStats={state.showStats} autoStopAt={autoStopAt} avatar={avatarState} />
+            <DashboardPane tab={activeTab} dock showFaces={avOn && !activeTab.settings.typing?.enabled} showStats={state.showStats} autoStopAt={autoStopAt} avatar={avatarState} />
           </div>
         )}
         {activeTab && activeTab.settings.typing?.enabled ? (
@@ -3758,7 +3761,6 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
       {dialog?.kind === 'tts-popup' && dlgTab && (
         <TtsPopupDialog tab={dlgTab} onClose={closeDialog} />
       )}
-      {dialog?.kind === 'face-library' && <FaceLibraryDialog onClose={closeDialog} />}
       {dialog?.kind === 'cursor-manager' && <CursorManagerDialog tab={activeTab} onClose={closeDialog} />}
       {dialog?.kind === 'crosshairs' && (
         <CrosshairDialog
@@ -4010,9 +4012,9 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
       )}
 
       {/* Chip mode: the face, stats, goal and timer each float as separate draggable, transparency-
-          adjustable chips (mobile always; desktop when chipMode is on). Faces are per-tab (showEyes);
+          adjustable chips (mobile always; desktop when chipMode is on). The avatar has its app-wide switch;
           stats follow the app-level Stats toggle; goal/timer show when they have something to say. */}
-      {chips && activeTab && !!activeTab.settings.showEyes && (
+      {chips && activeTab && avOn && (
         <FloatingFace
           tab={activeTab}
           pos={facePos}
@@ -4049,7 +4051,7 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
 
       {/* Focus panels: render the chosen reading widgets onto the blacked-out other-monitor covers. */}
       {state.global.focusMode && state.global.focusShowWidgets && focusCovers.length > 0 && activeTab && (
-        <FocusPanels covers={focusCovers} tab={activeTab} readingMode={readingMode} />
+        <FocusPanels covers={focusCovers} tab={activeTab} readingMode={readingMode} face={avOn ? avatarState.face : null} />
       )}
     </div>
   );

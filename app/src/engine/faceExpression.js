@@ -34,7 +34,7 @@ export const RIG = Object.freeze({
 // genuinely exceptional — but attainable — 600 sustained, rather than a speed nobody holds.
 export const FACE_TIERS = [0, 120, 200, 260, 330, 400, 500, 600];
 export const FACE_TIER_LABELS = ['warming up', 'slow', 'building', 'average', 'brisk', 'fast', 'very fast', 'exceptional'];
-// The WPM at which the face is fully lit — the Avatar Library preview slider ranges a bit past it.
+// The WPM at which the face is fully lit.
 export const FACE_WPM_MAX = FACE_TIERS[FACE_TIERS.length - 1];
 
 // Keyframes: [wpm, lidDroop, browOff, browArch, mouthCtrl, [r,g,b], glowRadius]

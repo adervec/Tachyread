@@ -75,6 +75,12 @@ try {
   await page.keyboard.press(' ');
   await page.waitForTimeout(1200);
   await page.keyboard.press(' ');
+  // The avatar: on with its key, drawn in the dock, off again.
+  await page.keyboard.press('6');
+  await page.waitForSelector('.dashboard-pane svg.reader-face, .floating-face svg.reader-face', { timeout: 8000 }).catch(() => fail('the avatar did not appear after pressing 6'));
+  await page.keyboard.press('6');
+  await page.waitForTimeout(300);
+  if (await page.locator('svg.reader-face').count()) fail('the avatar did not go away after pressing 6 again');
   await page.keyboard.press('F1');
   await page.waitForSelector('.help-nav', { timeout: 8000 });
   await page.keyboard.press('Escape');

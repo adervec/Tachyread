@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-05",
+    "items": [
+      "The avatar is now one choice for every book. Turn it on once (Panels → Avatars, or the 6 key) and it is there in every book you open on this device; it used to be switched on book by book, so each new book started without it. The face is chosen in Settings → General → Avatars, from a grid of all 42 (searching the settings for avatar finds it), which replaces the separate Avatar Library under Extras. Phones and desktops keep their own choice, so it can be on at the desk and off on the phone."
+    ]
+  },
+  {
     "date": "2026-12-04",
     "items": [
       "The avatar has a proper place on a desktop: it is now 120 px tall in the dock (it was 72, too small to read), its card takes the colours of your theme, and hovering it says what it is showing, for example 250 WPM · building. It no longer hides a second copy of itself behind the typing practice screen, and the Focus mode covers on other monitors show it only when avatars are on. Floating chips (the avatar, the stats and the goal, on a phone or with Chips on) now come back where you left them after a reload, and the avatar chip can no longer open off screen.",

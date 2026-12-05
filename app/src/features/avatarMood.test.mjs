@@ -1,7 +1,7 @@
 // Self-check: avatar mood — typing eye colour by consensus WPM tiers + idle drowsiness staging.
 // Run: node src/features/avatarMood.test.mjs
 import assert from 'node:assert/strict';
-import { TYPING_EYE_TIERS, typingEyeColor, idleStage, paceForFace } from './avatarMood.js';
+import { TYPING_EYE_TIERS, typingEyeColor, idleStage, paceForFace, avatarOn, avatarFace } from './avatarMood.js';
 
 // The tier ladder mirrors the run tiers (Beginner … Exceptional), colours cold → hot.
 assert.equal(typingEyeColor(0).tier, 'Beginner');
@@ -35,5 +35,15 @@ assert.equal(paceForFace('scroll', 0, 250), 250, 'no measurement yet: the set sp
 assert.equal(paceForFace('jump', 120, 250), 250, 'paused or navigating: the set speed, no decaying average');
 assert.equal(paceForFace('idle', 0, 250), 250);
 assert.equal(paceForFace(undefined, 0, undefined), 0, 'nothing known');
+
+// One switch for every book: the app-wide choice wins once made; before that the book's own old setting counts.
+assert.equal(avatarOn({ showAvatar: null }, { showEyes: true }), true, 'not chosen yet: the book’s old switch');
+assert.equal(avatarOn({}, { showEyes: false }), false);
+assert.equal(avatarOn({ showAvatar: false }, { showEyes: true }), false, 'chosen off: off in every book');
+assert.equal(avatarOn({ showAvatar: true }, { showEyes: false }), true, 'chosen on: on in every book');
+assert.equal(avatarOn(undefined, undefined), false);
+assert.equal(avatarFace({ avatarFace: 'Owl' }, { faceStyles: ['Fox'] }), 'Owl');
+assert.equal(avatarFace({ avatarFace: null }, { faceStyles: ['Fox', 'Cat'] }), 'Fox', 'not chosen yet: the book’s first face');
+assert.equal(avatarFace({}, {}), 'Man');
 
 console.log('avatarMood: all checks passed');

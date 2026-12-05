@@ -10,7 +10,8 @@ import { syncTheme } from '../features/focusMode.js';
 // monitors). Lives in the MAIN React tree so `useApp()` + the live tab flow through the portals; the
 // per-cover portal + widget switch is in FocusCover. Ticks once a second so readouts + the sparkline
 // stay current (mirrors ReadingStats' own tick, so the spark trend isn't empty during focus).
-export default function FocusPanels({ covers, tab, readingMode }) {
+// face = the avatar's face name, or null while avatars are off (the cover follows the same switch).
+export default function FocusPanels({ covers, tab, readingMode, face = null }) {
   const { state } = useApp();
   const g = state.global;
   const [nowMs, setNow] = useState(() => 0);
@@ -35,7 +36,7 @@ export default function FocusPanels({ covers, tab, readingMode }) {
   return (
     <>
       {(covers || []).map((cover, i) => (
-        <FocusCover key={i} cover={cover} ids={ids} tab={tab} wpm={wpm} lineProgress={lineProgress} readingMode={readingMode} nowMs={nowMs} />
+        <FocusCover key={i} cover={cover} ids={ids} tab={tab} wpm={wpm} lineProgress={lineProgress} readingMode={readingMode} face={face} nowMs={nowMs} />
       ))}
     </>
   );

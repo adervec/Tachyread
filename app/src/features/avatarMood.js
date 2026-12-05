@@ -21,6 +21,12 @@ export function typingEyeColor(netWpm) {
   return { color, tier };
 }
 
+// Is the avatar on, and which face is it? One choice for every book on this device (the app-wide
+// preferences showAvatar / avatarFace). Until the reader first makes that choice, the book's own old
+// per-tab setting still counts, so nobody's avatar disappears with the update.
+export const avatarOn = (global, tabSettings) => global?.showAvatar ?? !!tabSettings?.showEyes;
+export const avatarFace = (global, tabSettings) => global?.avatarFace || (tabSettings?.faceStyles || [])[0] || 'Man';
+
 // The pace the face should show for what the reader is doing (a reading-mode id). It never grades a
 // voice and never lags behind a speed the reader has just set:
 //   listening to read-aloud, or reading aloud to the app → the "average" pace: content, not judged;

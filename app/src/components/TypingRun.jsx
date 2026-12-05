@@ -125,7 +125,7 @@ const PendingWord = memo(function PendingWord({ w, orig, vc, bypassSym, noSpecia
 
 const HOT_GUARD_MS = 2000; // how recently you must have typed for shortcuts to be held back
 
-export default function TypingRun({ tab, onPatch, onExitDiscard, onExitContinue, onSaveRun, sessionRuns, endFanfare = true, plan = null, onPlanNext, onPlanExit, globalCfg = null, onPatchCfg = null, challenge = null }) {
+export default function TypingRun({ tab, avatarFace = null, onPatch, onExitDiscard, onExitContinue, onSaveRun, sessionRuns, endFanfare = true, plan = null, onPlanNext, onPlanExit, globalCfg = null, onPatchCfg = null, challenge = null }) {
   const { doc, settings } = tab;
   // Typing OPTIONS are APP-LEVEL (global.typingCfg): they persist across tabs and launches. Only
   // `enabled` lives per-tab. Old per-tab options act as fallback defaults beneath the global
@@ -1074,7 +1074,7 @@ export default function TypingRun({ tab, onPatch, onExitDiscard, onExitContinue,
 
       <div className="tr-bar">
         <div className="tr-stats">
-          {settings.showEyes && (() => {
+          {avatarFace && (() => {
             // The avatar joins the typing screen. Its EYES grade the live net WPM against consensus typing standards:
             // gray beginner → green → cyan → blue → purple → gold → fire at 110+.
             const eye = typingEyeColor(live.net);
@@ -1084,7 +1084,7 @@ export default function TypingRun({ tab, onPatch, onExitDiscard, onExitContinue,
                   size={52}
                   wpm={Math.max(200, live.net * 4)}
                   lineProgress={0.5}
-                  faceStyle={(settings.faceStyles || [])[0] || 'Man'}
+                  faceStyle={avatarFace}
                   stage={phase === 'idle' ? 'drowsy' : 'awake'}
                   irisOverride={eye.color}
                 />

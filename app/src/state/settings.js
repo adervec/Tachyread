@@ -196,6 +196,9 @@ const NON_DEFAULT_FIELDS = new Set([
   // Retired avatar settings (one flat avatar now): older saved tabs still hold them, and nothing reads
   // them, so they are never a difference from the defaults and never copied into new-tab defaults.
   'faceCount', 'artStyle', 'avatarHands',
+  // The avatar switch and face are app-wide now (showAvatar / avatarFace); the per-tab copies are only
+  // read as a fallback until the reader chooses, and have no control of their own any more.
+  'showEyes', 'faceStyles',
 ]);
 
 export function tabDefaultsFrom(settings) {
@@ -344,6 +347,10 @@ export function defaultGlobalSettings() {
     lazyTabsMobile: true,
     // Let the tab strip wrap onto multiple rows instead of scrolling horizontally (desktop, many
     // tabs open). Toggled from the tab right-click menu. Default off = single scrolling row.
+    // The avatar: on or off, and which face, for every book on this device. null = not chosen yet,
+    // and until then a book's own old showEyes / faceStyles[0] still counts (features/avatarMood.js).
+    showAvatar: null,
+    avatarFace: null,
     tabBarMultiRow: false,
     // Desktop: one row of open tabs per reading queue, led by the queue's name (tabs in no queue share
     // the first row). Toggled from the tab right-click menu or Settings.

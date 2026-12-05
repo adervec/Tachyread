@@ -14,7 +14,7 @@ export const HELP_SECTIONS = [
     say: 'Welcome to Tachyread. Open a book from the File menu, or drop a file onto the window. The Fast Reader flashes one word at a time; the Lines pane shows the text in context. Everything you read is tracked and restored next time.',
     body: [
       t('Open a book with File → Open Document (.pdf, .epub, .docx, .txt, .md), paste text from the clipboard (Ctrl+B), or capture it from anything on screen with Grab Text (OCR). You can also drop files onto the window.'),
-      t('The Fast Reader pane flashes one word at a time at your WPM (Space plays/pauses); the Lines pane shows the text in context. Toggle panes from the bar at the top (ToC, Avatars/Stats, Index, Fast Reader, Lines) — on desktop, whatever pane/chips/stats layout you leave is restored on the next launch.'),
+      t('The Fast Reader pane flashes one word at a time at your WPM (Space plays/pauses); the Lines pane shows the text in context. Toggle panes from the Panels menu (Fast Reader, Lines, ToC, Stats, Index, Avatars) — on desktop, whatever pane/chips/stats layout you leave is restored on the next launch.'),
       t('Everything you read is tracked per book: position, coverage, pace. Close the app and your session restores.'),
       t('File → Browse Online Catalogs (OPDS): browse and search Project Gutenberg (built in) or add your own Calibre-web / Komga catalogue. 📖 Open reads a book straight into a tab where the server allows it; otherwise ⬇ Download it and drop the file in.'),
       t('Share to Tachyread: with the app installed on your phone, use any app’s Share menu → Tachyread. Shared text opens as a document; a shared link opens Grab from Web URL with it filled in. If Tachyread is already open, the share goes to that window.'),

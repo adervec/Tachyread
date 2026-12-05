@@ -7,7 +7,6 @@ import ProfilesBar from '../components/ProfilesBar.jsx';
 import { createMetronome } from '../features/metronome.js';
 import { DEFAULT_METRONOME } from '../engine/metronome.js';
 import { LINE_SOUNDS, playLineSound } from '../features/clickSound.js';
-import { FACE_STYLES } from '../engine/faceExpression.js';
 import { STATS_CHIP_ITEMS } from '../components/ReadingStats.jsx';
 import { HIGHLIGHT_ALGOS, HIGHLIGHT_STYLES, highlightAlgoById } from '../features/highlightAlgos.js';
 import { t } from '../i18n.js';
@@ -76,10 +75,6 @@ const GUIDE_COLORS = ['Red', 'Pink', 'Orange', 'Green', 'Blue', 'Purple'];
 const GUIDE_COLOR_LABELS = { Red: t('Red'), Pink: t('Pink'), Orange: t('Orange'), Green: t('Green'), Blue: t('Blue'), Purple: t('Purple') };
 const ALIGNMENTS = ['Left', 'Center', 'Right', 'Justify'];
 const ALIGNMENT_LABELS = { Left: t('Left'), Center: t('Center'), Right: t('Right'), Justify: t('Justify') };
-
-// Avatar style names come from engine/faceExpression.js (stored values); only their display is translated.
-// i18n-keys: Man | Owl | Robot | Alien | Wizard | Cat | Baby | Skull | Panda | Frankenstein | Vampire | Viking | Clown | Bunny | Dragon | Ninja | Devil | Goblin | Pirate | Zombie | Pig | Bear | Fox | Mouse | Penguin | Astronaut | Unicorn | Santa | Knight | Witch | Frog | Lion | Koala | Tiger | Ghost | Elf | Chef | Cowboy | Professor | Grandma | Pumpkin | Snowman
-const faceLabel = (f) => t(f);
 
 // One-line explanations shown when you click a setting's label (keyed by label, so the Fields don't
 // each need editing). Only the non-obvious settings need an entry; the rest show no ⓘ.
@@ -836,18 +831,8 @@ export default function SettingsDialog({ settings, onPatch, onClose, title = t('
         {' '}{t('Leave blank to auto-detect a roman or arabic number.')}
       </p>
 
-      <Section>{t('Avatars')}</Section>
-      <Field label={t('Show avatars')}>
-        <input type="checkbox" checked={!!s.showEyes} onChange={(e) => patch({ showEyes: e.target.checked })} />
-      </Field>
-      <Field label={t('Avatar style')}>
-        {/* only the first stored face is shown now; the other slots are left as they were */}
-        <select value={(s.faceStyles || [])[0] || 'Man'} onChange={(e) => patch({ faceStyles: [e.target.value, ...(s.faceStyles || []).slice(1)] })}>
-          {FACE_STYLES.map((f) => (
-            <option key={f} value={f}>{faceLabel(f)}</option>
-          ))}
-        </select>
-      </Field>
+      {/* The avatar itself (on/off, which face) is one app-wide choice: Settings → General. */}
+      <Section>{t('Chips')}</Section>
       <Field label={t('Mobile avatar transparency')}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <input
@@ -876,7 +861,7 @@ export default function SettingsDialog({ settings, onPatch, onClose, title = t('
       </Field>
       <p className="settings-note" style={{ margin: '2px 0 0' }}>
         {t('On phones the avatar and the reading stats each float as separate draggable popups — drag them anywhere over the page; these set how see-through each is.')}
-        {' '}{t('Toggle them from the menu’s Avatars / Stats panel chips.')}
+        {' '}{t('Turn them on and off in the Panels menu (Avatars, Stats).')}
       </p>
 
       <Section>{t('Stats chip')}</Section>
