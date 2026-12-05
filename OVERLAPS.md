@@ -11,7 +11,7 @@ One line per overlap:
 
 `state` is `idea` (noticed), `planned` (the maker said yes), `done`, or `dropped` (with the reason).
 
-Reviewed: 2026-11-28
+Reviewed: 2026-12-05
 
 ## Already connected
 
@@ -29,4 +29,5 @@ Reviewed: 2026-11-28
 - [idea] Tachyread + Mise + classical-journey + learning-pit + LanguageLab: each reads text aloud with its own voice and speed setting -> one shared voice setting in font.js, like the font and language
 - [idea] HandwritingHelper + MarksmanApp + BodybuildingProgressCoach + MicroMiniger + Tachyread: each takes a photo and straightens, crops or reads it its own way (Tachyread: Grab Text's document camera and OCR) -> one shared capture helper
 - [idea] Tachyread + SpeechImprover: both score a reading-aloud sitting (match quality, voice and presenting scores) and both now have an AI session review -> one scorer and one review rubric, shared as a font.js piece
+- [idea] Tachyread + GymTracker: both draw the neighbourhood of one item as a small sunflower map of its nearest neighbours with names that dodge each other (Trackyread's book peek, features/bookGraph.js peekLayout and peekLabels; GymTracker's exercise Map tab) -> one shared layout-and-labels piece in font.js, each app keeping its own data and colours
 - [idea] Tachyread + hub: Trackyread's finished-books list and reading streak overlap the hub's habits and character sheet -> the hub reads a `shared-reading.json` Tachyread owns (books finished, pages, streak) instead of inferring from ledger rows
