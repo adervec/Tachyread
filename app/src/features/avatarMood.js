@@ -30,12 +30,18 @@ export const avatarFace = (global, tabSettings) => global?.avatarFace || (tabSet
 // The pace the face should show for what the reader is doing (a reading-mode id). It never grades a
 // voice and never lags behind a speed the reader has just set:
 //   listening to read-aloud, or reading aloud to the app → the "average" pace: content, not judged;
-//   reading under your own steam (word, line, paragraph, page, scroll) → the measured pace;
+//   reading under your own steam (word, line, paragraph, page, scroll) → the measured pace, judged
+//     against YOUR usual pace in this book when one is known: your usual reads as "average"
+//     (content), faster than usual brightens it. A slow, dense book then looks as normal as a quick one;
 //   everything else (auto-play, paused, navigating, idle) → the speed that is set.
+// ponytail: "usual" is the tracker's lifetime pace for the book, which also holds auto-play minutes;
+// keep a self-paced-only figure in the tracker if that blend ever misleads.
 const SELF_PACED = new Set(['word', 'line', 'para', 'page', 'scroll']);
-export function paceForFace(mode, recentWpm, setWpm) {
+export function paceForFace(mode, recentWpm, setWpm, usualWpm = 0) {
   if (mode === 'listen' || mode === 'speak') return FACE_TIERS[3];
-  return (SELF_PACED.has(mode) && recentWpm) || setWpm || 0;
+  if (!SELF_PACED.has(mode) || !recentWpm) return setWpm || 0;
+  if (!(usualWpm > 0)) return recentWpm;
+  return Math.round(FACE_TIERS[3] * Math.max(0.4, Math.min(2.4, recentWpm / usualWpm)));
 }
 
 // Idle staging from the mode detector's idle fraction (0 = fully active, 1 = idle): the avatar is

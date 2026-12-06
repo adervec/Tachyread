@@ -46,4 +46,12 @@ assert.equal(avatarFace({ avatarFace: 'Owl' }, { faceStyles: ['Fox'] }), 'Owl');
 assert.equal(avatarFace({ avatarFace: null }, { faceStyles: ['Fox', 'Cat'] }), 'Fox', 'not chosen yet: the book’s first face');
 assert.equal(avatarFace({}, {}), 'Man');
 
+// Own steam, with a usual pace known: the usual reads as average, faster brightens, and it is capped.
+assert.equal(paceForFace('line', 180, 250, 180), 260, 'your usual pace is content, however slow the book');
+assert.ok(paceForFace('line', 240, 250, 180) > 330, 'a third faster than usual is brisk');
+assert.equal(paceForFace('line', 90, 250, 180), 130, 'half your usual');
+assert.equal(paceForFace('line', 5000, 250, 180), 624, 'capped');
+assert.equal(paceForFace('auto', 300, 450, 180), 450, 'the usual pace does not touch auto-play');
+assert.equal(paceForFace('listen', 140, 300, 180), 260);
+
 console.log('avatarMood: all checks passed');

@@ -340,6 +340,7 @@ function AppInner() {
   const [goalKills, setGoalKills] = useState([]); // session-only killfeed of completed goals
   const onGoalComplete = useCallback((label) => {
     setGoalKills((k) => [...k, { label, time: fmtTime(Date.now(), true) }]);
+    publishHandPose({ emoji: '🎉', ts: Date.now(), cheer: true }); // the avatar cheers
   }, []);
   // Typing challenge from a #challenge= link: the drill to type and the sender's speed to beat.
   const [challenge, setChallenge] = useState(null);
@@ -798,6 +799,7 @@ function AppInner() {
     if (finish) {
       patchSettings(tab.id, { completions: [...(tab.settings.completions || []), completionEntry(tab.tracker)] });
       await finishBoundBook(cs).catch(() => {});
+      publishHandPose({ emoji: '📗', ts: Date.now(), cheer: true }); // a book finished: the avatar cheers
     }
     const n = await nextListenBook(stateGlobalRef.current.listenQueue, cs, [], { dir }).catch(() => null);
     if (!n) { setStatus(`🎧 ${finish ? t('Queue finished — nothing more to listen to on this device.') : t('No other book of this queue is on this device.')}`); return false; }
@@ -1200,6 +1202,14 @@ function AppInner() {
   const pauseTextHiddenRef = useRef(state.global.pauseWhenTextHidden);
   pauseTextHiddenRef.current = state.global.pauseWhenTextHidden;
   const [webcamState, setWebcamState] = useState('off');
+  // Back at the screen after looking away (only while a guard that judges "away" is on): the avatar
+  // greets you. The moment you return is the one moment of the look-away you can actually see.
+  const wasAway = useRef(false);
+  useEffect(() => {
+    const away = webcamState === 'away' && (state.global.webcamAttention || state.global.webcamAwayAlarm);
+    if (wasAway.current && webcamState === 'watching') publishHandPose({ emoji: '👋', ts: Date.now(), cheer: true });
+    wasAway.current = !!away;
+  }, [webcamState, state.global.webcamAttention, state.global.webcamAwayAlarm]);
   // "Looked away" / "drowsy" are judgements the ATTENTION guards make. With only eye gestures on
   // the camera is simply watching — reporting "looked away — paused" would claim a pause that isn't
   // happening. Raw state still drives the guards; this is only what we show.

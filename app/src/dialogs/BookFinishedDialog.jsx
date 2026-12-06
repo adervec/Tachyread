@@ -9,6 +9,7 @@ import { getSearchDirs } from '../features/fileLocator.js';
 import { fileWhere, openBookFile } from '../features/openBook.js';
 import { localDay } from '../features/localDay.js';
 import { t, fmtNum } from '../i18n.js';
+import { publishHandPose } from '../features/avatarBus.js';
 
 function fmtTime(secs) {
   if (!secs) return t('{s}s', { s: 0 });
@@ -153,6 +154,7 @@ export default function BookFinishedDialog({ tab, onPatch, onClose }) {
       completions: [...completions, { date: new Date().toISOString(), coveragePct: Math.round(coverage), activeSecs, wpm: effWpm, rating }],
     });
     await applyTrackyread();
+    publishHandPose({ emoji: '📗', ts: Date.now(), cheer: true }); // a book finished: the avatar cheers
   }
   async function save() {
     await record();

@@ -28,11 +28,11 @@ export default function DashboardPane({ tab, dock = false, showFaces = true, sho
 
   // What the face is showing, in words, for a hover: asleep and the two voice modes by name (their
   // pace is not what the face shows), otherwise the pace and the tier it falls in.
-  const faceWpm = paceForFace(avatar?.activity, recent, settings.wpm);
+  const faceWpm = paceForFace(avatar?.activity, recent, settings.wpm, tab.tracker ? tab.tracker.lifetimeWpm() : 0);
   const stage = avatar?.stage || 'awake';
   const voice = avatar?.activity === 'listen' || avatar?.activity === 'speak';
   const says = stage === 'asleep' ? MODES.idle.label : voice ? MODES[avatar.activity].label
-    : `${fmtNum(faceWpm, 0)} WPM · ${t(FACE_TIER_LABELS[faceTier(faceWpm)])}`;
+    : `${fmtNum(recent || settings.wpm, 0)} WPM · ${t(FACE_TIER_LABELS[faceTier(faceWpm)])}`;
 
   return (
     <div className={`dashboard-pane${dock ? ' dock' : ''}`}>

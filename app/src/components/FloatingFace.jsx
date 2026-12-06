@@ -93,7 +93,7 @@ export default function FloatingFace({ tab, pos, onMove, onDrop, scale = 1, onSc
         <>
           <button className="chip-mini-btn" title={t('Minimize')} onClick={() => setMin(true)}>–</button>
           <div className="rsvp-faces">
-            <Avatar wpm={paceForFace(avatar?.activity, recent, settings.wpm)} lineProgress={lineProgress} faceStyle={avatar?.face || 'Man'} size={Math.round(62 * k)}
+            <Avatar wpm={paceForFace(avatar?.activity, recent, settings.wpm, tracker ? tracker.lifetimeWpm() : 0)} lineProgress={lineProgress} faceStyle={avatar?.face || 'Man'} size={Math.round(62 * k)}
               stage={avatar?.stage || 'awake'} speaking={!!avatar?.speaking} />
           </div>
           {onScale && (

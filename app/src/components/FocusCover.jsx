@@ -28,7 +28,7 @@ function renderWidget(id, { tab, lineProgress, readingMode, face, nowMs }) {
     switch (id) {
       case 'faces':
         if (!face) return null; // the cover follows the same switch as the dock
-        return <div className="focus-faces"><FaceSVG wpm={paceForFace(readingMode, tracker ? tracker.recentWpm() : 0, settings.wpm)} lineProgress={lineProgress} faceStyle={face} size={220} /></div>;
+        return <div className="focus-faces"><FaceSVG wpm={paceForFace(readingMode, tracker ? tracker.recentWpm() : 0, settings.wpm, tracker ? tracker.lifetimeWpm() : 0)} lineProgress={lineProgress} faceStyle={face} size={220} /></div>;
       case 'nowWpm': {
         const recent = tracker ? tracker.recentWpm() : 0;
         return <div className="dash-stat dash-stat-hero"><span className="dash-num">{recent || '—'}</span><span className="dash-label">{t('Reading now (WPM)')}</span></div>;
