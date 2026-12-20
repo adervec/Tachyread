@@ -8,9 +8,10 @@
 import {
   exportProgressData, importProgressData, exportLibraryData, importLibraryData,
   getSyncCache, setSyncCache, stampSync, setLibrarySyncState, getLibraryChangedAt,
+  allTypingRuns, importTypingRuns, typingClearedAt,
 } from '../../state/storage.js';
-import { getSyncProvider, PROGRESS_FILE_NAME, LIBRARY_FILE_NAME } from './syncProviders.js';
-import { mergeProgressDocs, mergeLibraryDocs } from './mergeDocs.js';
+import { getSyncProvider, PROGRESS_FILE_NAME, LIBRARY_FILE_NAME, TYPING_FILE_NAME } from './syncProviders.js';
+import { mergeProgressDocs, mergeLibraryDocs, mergeTypingDocs } from './mergeDocs.js';
 import { t } from '../../i18n.js';
 import { flushSharedSpeech } from '../sharedSpeech.js';
 
@@ -34,10 +35,26 @@ async function syncOne(kind, name, exportFn, importFn, merge, opts) {
 const size = (doc) => (doc ? JSON.stringify(doc).length : 0);
 const progress = (opts) => syncOne('progress', PROGRESS_FILE_NAME, exportProgressData, importProgressData, mergeProgressDocs, opts);
 
+// Typing history: every device's runs in one file, so Typing Progress is the same everywhere.
+// ponytail: the whole history rides in one file (about 1 KB a run); split by year if it grows past a few MB.
+export async function syncTypingWithProvider(opts = {}) {
+  const p = getSyncProvider();
+  if (!p) return null;
+  const c = await p.connect(null, opts);
+  const r = await c.syncDoc(TYPING_FILE_NAME, {
+    load: async () => mergeTypingDocs({ clearedBefore: typingClearedAt(), runs: await allTypingRuns() }, null),
+    merge: mergeTypingDocs,
+    save: importTypingRuns,
+  });
+  if (r.pulled && typeof window !== 'undefined') { try { window.dispatchEvent(new Event('tachyread-typing-pulled')); } catch { /* non-DOM */ } }
+  return r;
+}
+
 // Every way in is the same safe two-way sync now: "back up" and "restore" never overwrite blindly.
 export async function syncWithProvider(providerId, cfg, opts = {}) {
   const r = await progress(opts);
   flushSharedSpeech().catch(() => { /* queued logs wait for the next sync */ }); // speaking, for SpeechImprover (standard 27)
+  await syncTypingWithProvider(opts).catch(() => { /* the next sync tries again */ });
   if (r.pulled && typeof window !== 'undefined') { try { window.dispatchEvent(new Event('tachyread-progress-pulled')); } catch { /* non-DOM */ } }
   return { ...r, bytes: size(r.doc), merged: r.pulled ? 1 : 0 };
 }

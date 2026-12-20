@@ -451,9 +451,27 @@ export async function allTypingRuns() {
   return await db.getAll('typingRuns');
 }
 
+// Clearing is remembered (and synced, see mergeTypingDocs) so another device's copy of the old
+// runs doesn't put them back.
+const TYPING_CLEARED = 'tachyread-typing-cleared';
+export function typingClearedAt() { try { return Number(localStorage.getItem(TYPING_CLEARED)) || 0; } catch { return 0; } }
 export async function clearTypingRuns() {
   const db = await getDB();
   await db.clear('typingRuns');
+  try { localStorage.setItem(TYPING_CLEARED, String(Date.now())); } catch { /* private mode */ }
+}
+// The merged cloud copy, brought into this device: runs it lacks are added, cleared ones removed.
+export async function importTypingRuns(doc) {
+  const db = await getDB();
+  const cleared = Math.max(typingClearedAt(), Number(doc?.clearedBefore) || 0);
+  const tx = db.transaction('typingRuns', 'readwrite');
+  const have = new Set();
+  for (let cur = await tx.store.openCursor(); cur; cur = await cur.continue()) {
+    if (cur.value.ts <= cleared) await cur.delete(); else have.add(cur.value.ts);
+  }
+  for (const r of doc?.runs || []) if (r.ts > cleared && !have.has(r.ts)) await tx.store.add({ ...r });
+  await tx.done;
+  try { if (cleared) localStorage.setItem(TYPING_CLEARED, String(cleared)); } catch { /* private mode */ }
 }
 
 // Webcam look-away analytics (one record per camera-on reading session).
@@ -1197,6 +1215,7 @@ export async function storeCounts() {
 // Clear one object store (e.g. typing runs, focus sessions, the OCR/grab cache).
 export async function clearStore(name) {
   const db = await getDB();
+  if (name === 'typingRuns') return clearTypingRuns();
   if (db.objectStoreNames.contains(name)) await db.clear(name);
 }
 

@@ -159,7 +159,7 @@ const HAND_LABEL = {
   unsupported: t('hand tracking not supported here'), denied: t('camera blocked'), error: t('camera error'), off: '',
 };
 import { getSyncProvider, getDriveProfile } from './features/sync/syncProviders.js';
-import { backupToProvider, syncWithProvider, syncLibraryWithProvider } from './features/sync/syncManager.js';
+import { backupToProvider, syncWithProvider, syncLibraryWithProvider, syncTypingWithProvider } from './features/sync/syncManager.js';
 import { applyTheme, tabThemeName, systemPrefersDark, houseThemeId } from './state/themes.js';
 import { ensureFamilyLoaded } from './state/fonts.js';
 import './App.css';
@@ -347,11 +347,17 @@ function AppInner() {
   const [challenge, setChallenge] = useState(null);
   const [pendingChallenge, setPendingChallenge] = useState(() => challengeFromHash(window.location.hash));
   const [typingRuns, setTypingRuns] = useState([]); // session killfeed of completed typing runs
+  const typingSyncTimer = useRef(null);
   const onSaveTypingRun = useCallback((run0) => {
     const run = incognitoRef.current ? { ...run0, span: undefined } : run0; // incognito keeps no trace of what was read
     setTypingRuns((r) => [...r, run]);
     parkRun(run);
-    saveTypingRun(run).then(() => { unparkRun(run.ts); sessionEnded(); }).catch((e) => setStatus(t('Couldn’t save that typing run: {error}', { error: e?.message || e })));
+    saveTypingRun(run).then(() => {
+      unparkRun(run.ts); sessionEnded();
+      // To the cloud a little after the last run of a burst, so the other devices have it.
+      clearTimeout(typingSyncTimer.current);
+      typingSyncTimer.current = setTimeout(() => { if (stateGlobalRef.current.sync?.auto) syncTypingWithProvider({ silent: true }).catch(() => {}); }, 20000);
+    }).catch((e) => setStatus(t('Couldn’t save that typing run: {error}', { error: e?.message || e })));
     ledgerRun(run);
   }, []);
   // Typed-through book text counts as read (tagged as typing: no pace or efficiency credit), fills
@@ -3742,7 +3748,7 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
         <StatisticsDialog tabs={state.tabs} activeTabId={state.activeTabId} onClose={closeDialog} />
       )}
       {dialog?.kind === 'literary-journey' && (
-        <LiteraryJourneyDialog global={state.global} onPatch={(p) => updateGlobal(p)} initialTab={dialog.tab} focusBookId={dialog.focusBookId} focusQueueId={dialog.focusQueueId} treeFocus={dialog.treeFocus} treeAt={dialog.treeAt} linkChecksum={dialog.linkChecksum} linkFileName={dialog.linkFileName} openChecksums={state.tabs.filter((tab) => !tab.lazy && tab.settings?.contentChecksum).map((tab) => tab.settings.contentChecksum)} onClose={closeDialog} />
+        <LiteraryJourneyDialog global={state.global} onPatch={(p) => updateGlobal(p)} initialTab={dialog.tab} focusBookId={dialog.focusBookId} focusQueueId={dialog.focusQueueId} treeFocus={dialog.treeFocus} focusAuthor={dialog.focusAuthor} treeAt={dialog.treeAt} linkChecksum={dialog.linkChecksum} linkFileName={dialog.linkFileName} openChecksums={state.tabs.filter((tab) => !tab.lazy && tab.settings?.contentChecksum).map((tab) => tab.settings.contentChecksum)} onClose={closeDialog} />
       )}
       {dialog?.kind === 'proper-names' && dlgTab && (
         <ProperNamesDialog

@@ -53,17 +53,19 @@ export default function TabBar() {
   // The menu tab's queue (if its book is queued): { queue, next: { book, cs } | null } — looked up
   // when the menu opens, for "Open next in queue" / "Go to queue".
   const [menuQ, setMenuQ] = useState(null);
+  const [menuAuthor, setMenuAuthor] = useState(null); // the menu tab's book's author, for "Author page"
   const pressRef = useRef(null); // phone: a long press opens the same menu (kept on screen)
   const openTabMenu = (x, y, tab) => { setMenu({ x: Math.max(4, Math.min(x, window.innerWidth - 270)), y: Math.min(y, window.innerHeight * 0.35), tabId: tab.id }); lookupQueue(tab); };
   const [queuedIds, setQueuedIds] = useState(null); // book ids in any live queue, for "Close others in / not in a queue"
   async function lookupQueue(tab) {
-    setMenuQ(null);
+    setMenuQ(null); setMenuAuthor(null);
     const queues = await getLibraryRef('queues').catch(() => null);
     setQueuedIds(new Set(liveQueues(queues || []).flatMap((q) => q.ids || [])));
     const cs = tab.lazy ? tab.settings?.contentChecksum : tab.doc?.contentChecksum;
     const bookId = cs && bindings[cs];
     if (!bookId) return;
     const books = await getLibraryBooks().catch(() => []);
+    setMenuAuthor(books.find((b) => b.id === bookId)?.author || null);
     const q = queueOf(queues || [], bookId);
     if (!q) return;
     const csOf = {};
@@ -298,6 +300,7 @@ export default function TabBar() {
         { sep: true },
       ] : []),
       ...(menuCs && bindings[menuCs] ? [
+        ...(menuAuthor ? [{ label: '✍ ' + t('Author page: {author}', { author: menuAuthor }), fn: () => openDialog?.({ kind: 'literary-journey', tab: 'authors', focusAuthor: menuAuthor, treeAt: Date.now() }) }] : []),
         { label: '🧭 ' + t('Neighbourhood in the Tech Tree'), fn: () => openDialog?.({ kind: 'literary-journey', tab: 'constellation', treeFocus: bindings[menuCs], treeAt: Date.now() }) },
         { sep: true },
       ] : []),

@@ -1,7 +1,7 @@
 // node src/features/sync/mergeDocs.test.mjs — the sync merges are joins, and two devices against one
 // pretend cloud keep both devices' edits and every deletion (house standard 30).
 import assert from 'node:assert/strict';
-import { mergeProgressDocs as P, mergeLibraryDocs as L, stableJSON } from './mergeDocs.js';
+import { mergeProgressDocs as P, mergeLibraryDocs as L, mergeTypingDocs as T, stableJSON } from './mergeDocs.js';
 
 const same = (x, y, m) => assert.equal(stableJSON(x), stableJSON(y), m);
 const prog = (o) => ({ app: 'tachyread-progress', version: 2, exportedAt: Date.now(), device: 'x', ...o });
@@ -87,4 +87,18 @@ for (const [n, d] of [['A', A], ['B', B]]) {
 }
 const v = cloud.version; A.sync(); B.sync(); A.sync();
 assert.equal(cloud.version, v, 'once in step, nobody writes again');
+
+// Typing runs: a union by start stamp; a cleared history stays cleared; junk and chart samples dropped.
+const run = (ts, extra = {}) => ({ ts, netWpm: 50, words: 10, durationMs: 60000, ...extra });
+const phone = { runs: [run(100, { id: 7, trend: [1, 2] }), run(300)] };
+const desk = { runs: [run(200), run(300), { ts: 'x' }, run(400, { words: 0 }), null] };
+const both = T(phone, desk);
+assert.deepEqual(both.runs.map((r) => r.ts), [100, 200, 300], 'every device’s runs, once each, oldest first');
+assert.ok(!('trend' in both.runs[0]) && !('id' in both.runs[0]), 'chart samples and the local row id stay home');
+assert.equal(stableJSON(T(desk, phone)), stableJSON(both), 'the order of the two copies does not matter');
+assert.equal(stableJSON(T(both, both)), stableJSON(both), 'merging again changes nothing');
+const cleared = T({ clearedBefore: 250, runs: [] }, both);
+assert.deepEqual(cleared.runs.map((r) => r.ts), [300], 'runs before a clear stay gone');
+assert.deepEqual(T(phone, cleared).runs.map((r) => r.ts), [300], 'a stale device cannot bring them back');
+assert.equal(T({ runs: [run(1, { netWpm: '<b>', docName: 5 })] }, null).runs[0].netWpm, undefined, 'a field of the wrong type is dropped');
 console.log('mergeDocs: all cases pass');

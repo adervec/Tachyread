@@ -140,3 +140,35 @@ function clean(doc, kind) {
   const empty = kind === 'progress' ? { app: 'tachyread-progress', version: doc.version || 2 } : { protocol: 'tachyread-journey', protocolVersion: 1, kind: 'library', books: [] };
   return kind === 'progress' ? mergeProgressDocs(doc, empty) : mergeLibraryDocs(doc, empty);
 }
+
+// ── Typing runs (tachyread-typing.json) ──────────────────────────────────────────────────────
+// A run never changes once saved, so two copies merge as a union by start stamp. Clearing the
+// history is a line in the file too (`clearedBefore`): runs up to it stay gone on every device.
+const RUN_FIELDS = {
+  number: ['ts', 'netWpm', 'grossWpm', 'accuracy', 'chars', 'errors', 'words', 'perfect', 'corrected', 'durationMs', 'consistency'],
+  string: ['docName', 'tier', 'grade', 'device', 'keyboard', 'keyboardLabel', 'mode'],
+  boolean: ['raced', 'caught'],
+  object: ['errorKeys', 'keys', 'problemWords', 'pb', 'course', 'span'],
+};
+// Only the known fields, each of its own type (the cloud copy is outside data); no chart samples.
+export function cleanRun(r) {
+  if (!r || !Number.isFinite(r.ts) || !(r.words > 0)) return null;
+  const out = {};
+  for (const [type, keys] of Object.entries(RUN_FIELDS)) {
+    for (const k of keys) {
+      const v = r[k];
+      if (v == null || typeof v !== type || (type === 'number' && !Number.isFinite(v))) continue;
+      out[k] = type === 'string' ? v.slice(0, 200) : v;
+    }
+  }
+  return out;
+}
+export function mergeTypingDocs(a, b) {
+  const clearedBefore = Math.max(Number(a?.clearedBefore) || 0, Number(b?.clearedBefore) || 0);
+  const byTs = new Map();
+  for (const raw of [...(Array.isArray(b?.runs) ? b.runs : []), ...(Array.isArray(a?.runs) ? a.runs : [])]) {
+    const r = cleanRun(raw);
+    if (r && r.ts > clearedBefore) byTs.set(r.ts, r);
+  }
+  return { schema: 1, clearedBefore, runs: [...byTs.values()].sort((x, y) => x.ts - y.ts) };
+}

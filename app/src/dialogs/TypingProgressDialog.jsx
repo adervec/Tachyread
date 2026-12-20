@@ -2,6 +2,7 @@ import { Fragment, useEffect, useMemo, useState } from 'react';
 import { useSessionState } from '../state/useSessionState.js';
 import Dialog from './Dialog.jsx';
 import { allTypingRuns, clearTypingRuns, getJourneyAi } from '../state/storage.js';
+import { syncTypingWithProvider } from '../features/sync/syncManager.js';
 import { sessionIdOf, reviewText } from '../features/sessionReview.js';
 import { TYPING_MODE_BY_ID } from '../engine/typingModes.js';
 import { fmtDateTime } from '../features/dateFmt.js';
@@ -112,7 +113,14 @@ export default function TypingProgressDialog({ keyboards = [], onClose }) {
   const setR = (k) => (v) => setRunF((f) => ({ ...f, [k]: v }));
 
   useEffect(() => {
-    allTypingRuns().then((r) => setRawRuns(r.sort((a, b) => a.ts - b.ts))).catch(() => setRawRuns([]));
+    const load = () => allTypingRuns().then((r) => setRawRuns(r.sort((a, b) => a.ts - b.ts))).catch(() => setRawRuns([]));
+    load();
+    // Runs typed on your other devices: fetched now (only with a sign-in this device already has).
+    window.addEventListener('tachyread-typing-pulled', load);
+    syncTypingWithProvider({ silent: true }).catch(() => {});
+    return () => window.removeEventListener('tachyread-typing-pulled', load);
+  }, []);
+  useEffect(() => {
     getJourneyAi().then((ai) => setAiReviews(ai?.sessionReviews || {})).catch(() => {});
   }, []);
   const [aiReviews, setAiReviews] = useState({}); // AI session reviews (cowork), beside the app's own tier
@@ -140,6 +148,7 @@ export default function TypingProgressDialog({ keyboards = [], onClose }) {
   async function clearAll() {
     await clearTypingRuns().catch(() => {});
     setRawRuns([]);
+    syncTypingWithProvider({ silent: true }).catch(() => {}); // cleared on every device
   }
 
   return (

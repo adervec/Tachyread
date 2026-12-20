@@ -13,6 +13,8 @@ export const BACKUP_FILE_NAME = 'tachyread-backup.json';
 export const PROGRESS_FILE_NAME = 'tachyread-progress.json';
 // The Literary Journey tracker rides its own file: large and mostly static, synced less often.
 export const LIBRARY_FILE_NAME = 'tachyread-library.json';
+// Typing runs from every device (mergeTypingDocs).
+export const TYPING_FILE_NAME = 'tachyread-typing.json';
 
 const door = () => (typeof window !== 'undefined' ? window.appFont?.cloud || null : null);
 

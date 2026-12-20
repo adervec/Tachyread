@@ -317,7 +317,7 @@ function WordsGoalCard({ books, goals, dayAgg, linkedIds, onSetGoal }) {
 // unless it was asked for something new in the meantime (another book, queue or view).
 let lastView = null; // { sig, tab, selected }
 
-export default function LiteraryJourneyDialog({ global, onPatch, initialTab, focusBookId, focusQueueId, treeFocus, treeAt, linkChecksum, linkFileName, openChecksums = [], onClose }) {
+export default function LiteraryJourneyDialog({ global, onPatch, initialTab, focusBookId, focusQueueId, treeFocus, focusAuthor, treeAt, linkChecksum, linkFileName, openChecksums = [], onClose }) {
   const { openRecent, openFiles, dispatch } = useApp();
   // ▶ Read, from anywhere in Trackyread: the book opens in its own tab and this Trackyread tab stays
   // in the strip to come back to (it used to close). Found the way the queue finds it: an open tab,
@@ -340,7 +340,7 @@ export default function LiteraryJourneyDialog({ global, onPatch, initialTab, foc
   const [docMeta, setDocMeta] = useState([]);
   const [fileStats, setFileStats] = useState({}); // checksum → { firstRead, activeSecs, words, coverage } for auto-fill
   const [dayAgg, setDayAgg] = useState([]); // [{date, wordsRead, activeSecs}] across all files — weekly summaries
-  const sig = JSON.stringify([initialTab, focusBookId, focusQueueId, treeAt, linkChecksum]);
+  const sig = JSON.stringify([initialTab, focusBookId, focusQueueId, focusAuthor, treeAt, linkChecksum]);
   const back = useRef(lastView?.sig === sig ? lastView : null).current;
   const restoring = useRef(!!back); // true only while the mount effects below run
   const [tab, setTab] = useState(back?.tab || initialTab || 'dashboard');
@@ -392,6 +392,7 @@ export default function LiteraryJourneyDialog({ global, onPatch, initialTab, foc
   // (treeFocus; treeAt changes with every ask, so asking again for the same book works).
   const [treeGo, setTreeGo] = useState(null);
   const goTree = (id) => { setTreeGo((g) => ({ id, n: (g?.n || 0) + 1 })); setTab('constellation'); };
+  useEffect(() => { if (focusAuthor && !restoring.current) setTab('authors'); }, [focusAuthor, treeAt]); // a tab's menu → "Author page"
   useEffect(() => { if (treeFocus && !restoring.current) goTree(treeFocus); restoring.current = false; }, [treeFocus, treeAt]);
 
   // Another device's changes (books, queues, AI analysis) arrive with a sync: show them.
@@ -1265,7 +1266,7 @@ export default function LiteraryJourneyDialog({ global, onPatch, initialTab, foc
             />
           )}
           {tab === 'analytics' && <AnalyticsView books={books} dayAgg={dayAgg} ai={ai} splitTypes={!!global?.ljSplitTypes} onSplitTypes={(v) => onPatch?.({ ljSplitTypes: v })} />}
-          {tab === 'authors' && <RefList kind="author" items={refs.authors} books={books} csOf={csForBook} onRead={launch} onOpenBook={(id) => { setTab('library'); setSelected(id); }} onOpen={(name) => { setColF({ ...colF, author: name, genre: 'all' }); setLimit(100); setTab('library'); }} />}
+          {tab === 'authors' && <RefList kind="author" items={refs.authors} books={books} focus={focusAuthor} focusAt={treeAt} csOf={csForBook} onRead={launch} onOpenBook={(id) => { setTab('library'); setSelected(id); }} onOpen={(name) => { setColF({ ...colF, author: name, genre: 'all' }); setLimit(100); setTab('library'); }} />}
           {tab === 'genres' && <RefList kind="genre" items={refs.genres} subitems={refs.subgenres} books={books} onOpen={(name) => { setColF({ ...colF, genre: name, author: '' }); setLimit(100); setTab('library'); }} />}
           {tab === 'archetype' && <ArchetypeView books={books} />}
           {tab === 'constellation' && <TreeViews books={books} ai={ai} goTo={treeGo} onOpenInLibrary={(id) => { setTab('library'); setSelected(id); }} />}
@@ -1945,10 +1946,18 @@ function BookEditor({ book, isNew = false, books = [], ai = null, onPick, onTree
 // Authors / Genres reference tab — a sortable table with per-row completion bars and best-effort
 // Goodreads / Wikipedia search links. Falls back to book-derived counts when no reference data was
 // imported; a row expands to show its imported reference fields.
-function RefList({ kind, items, subitems, books, csOf = {}, onRead, onOpenBook, onOpen }) {
+function RefList({ kind, items, subitems, books, focus = null, focusAt = 0, csOf = {}, onRead, onOpenBook, onOpen }) {
   const [q, setQ] = useSessionState(`tr-ref-${kind}-q`, '');
   const [rf, setRf] = useSessionState(`tr-ref-${kind}-rf`, { books: ['', ''], finished: ['', ''], pct: ['', ''] }); // column ranges
   const [open, setOpen] = useSessionState(`tr-ref-${kind}-open`, null); // the expanded row's name
+  // Asked for one author (a tab's menu): filter to that name and open its row. Once per ask, so
+  // coming back to this page later doesn't undo a filter changed since.
+  const [seenAsk, setSeenAsk] = useSessionState(`tr-ref-${kind}-ask`, 0);
+  useEffect(() => {
+    if (!focus || focusAt === seenAsk) return;
+    setSeenAsk(focusAt); setOpen(focus); setQ(focus.replace(/[*+?^${}()|[\]\\]/g, '\\$&'));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [focus, focusAt]);
   const [rsort, setRsort] = useState({ key: 'books', dir: 1 });
   const nameKey = kind === 'author' ? 'author' : 'genre';
   const derived = useMemo(() => {
