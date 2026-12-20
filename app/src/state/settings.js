@@ -191,6 +191,7 @@ const NON_DEFAULT_FIELDS = new Set([
   'dailyHistory', 'sessionLog', 'completions', 'rating', 'notes',
   'tocEntries', 'tocReadStats', 'skipRanges', 'sourceChecks',
   'properNames', 'properNameSeed', 'indexEntries', 'goal',
+  'typingAt', // where a cut-short typing sitting got to in THIS document
   'updatedAt', 'posUpdatedAt', 'posDevice', // sync stamps — never part of a tab's reusable look
   'sourcePages', 'sourceKind', 'sourceCurSeg', 'sourceMaxSeg', // reading-history source-page summary
   // Retired avatar settings (one flat avatar now): older saved tabs still hold them, and nothing reads

@@ -15,7 +15,7 @@ import { applyTheme, THEME_NAMES } from '../state/themes.js';
 import { passesMarks } from '../engine/typingPlans.js';
 import { encodeChallenge } from '../features/typingChallenge.js';
 import { weakSpots, updateMissDeck, dueMissWords, windowWpm, windowSeries, consistencyPct, pbFlags, bestNet, typingStreak, problemWords, buildCum, paceChars, paceWordIndex, runProgress, penaltyRewind } from '../features/typingUpgrades.js';
-import { currentSession, sessionStats, bookForecast } from '../features/typingSession.js';
+import { currentSession, sessionStats, bookForecast, typingStart } from '../features/typingSession.js';
 import { splitRun, splitsFor } from '../features/typingSplits.js';
 import { typingEyeColor } from '../features/avatarMood.js';
 import Avatar from './Avatar.jsx';
@@ -125,7 +125,7 @@ const PendingWord = memo(function PendingWord({ w, orig, vc, bypassSym, noSpecia
 
 const HOT_GUARD_MS = 2000; // how recently you must have typed for shortcuts to be held back
 
-export default function TypingRun({ tab, avatarFace = null, onPatch, onExitDiscard, onExitContinue, onSaveRun, sessionRuns, endFanfare = true, plan = null, onPlanNext, onPlanExit, globalCfg = null, onPatchCfg = null, challenge = null }) {
+export default function TypingRun({ tab, avatarFace = null, onPatch, onCredit, onExitDiscard, onExitContinue, onSaveRun, sessionRuns, endFanfare = true, plan = null, onPlanNext, onPlanExit, globalCfg = null, onPatchCfg = null, challenge = null }) {
   const { doc, settings } = tab;
   // Typing OPTIONS are APP-LEVEL (global.typingCfg): they persist across tabs and launches. Only
   // `enabled` lives per-tab. Old per-tab options act as fallback defaults beneath the global
@@ -206,8 +206,13 @@ export default function TypingRun({ tab, avatarFace = null, onPatch, onExitDisca
     </div>
   );
 
-  // Reading position captured once, when typing opened. Discard returns here.
-  const startIndex = useRef(settings.wordIndex);
+  // Where typing starts, captured once when it opened: the reading position (Discard returns
+  // there), or where a cut-short sitting got to (settings.typingAt).
+  const startIndex = useRef(typingStart(settings.wordIndex, settings.typingAt, doc.words.length));
+  const resumed = useRef(startIndex.current !== settings.wordIndex).current;
+  // Latest callbacks for endRun, which must keep one identity (the run's timers depend on it).
+  const cb = useRef(null);
+  cb.current = { onCredit, onPatch, readAt: settings.wordIndex };
   // Source-doc index of the last committed word — for exact forward continuation / "count as read"
   // when bypassed symbol tokens make the passage shorter than the doc span it covers.
   const lastGiRef = useRef(null);
@@ -433,11 +438,18 @@ export default function TypingRun({ tab, avatarFace = null, onPatch, onExitDisca
     return { secs, gross, net, acc };
   }, []);
 
-  const endRun = useCallback(() => {
+  // The doc-word frontier typed so far (exact even with bypassed symbol tokens).
+  const frontier = () => (lastGiRef.current != null ? lastGiRef.current + 1 : startIndex.current + stats.current.words);
+
+  // `quiet`: the run is being ended for you (typing closed, the page hidden) — no fanfare.
+  const endRun = useCallback(({ quiet = false } = {}) => {
     if (tickTimer.current) { clearInterval(tickTimer.current); tickTimer.current = null; }
     if (idleTimer.current) { clearTimeout(idleTimer.current); idleTimer.current = null; }
     if (racerRef.current) { racerRef.current.stop(); racerRef.current = null; }
     const s = stats.current;
+    // No word finished (a countdown left to idle out): not a run. Saving it would put a 0 WPM
+    // entry into every average and chart — back to the start line instead.
+    if (!s.words) { setBuf(''); setPhase('idle'); return; }
     if (!s.endAt) s.endAt = Date.now(); // freeze the run clock — the results screen must not keep counting
     const m = metrics();
     const net = Math.round(m.net);
@@ -467,6 +479,8 @@ export default function TypingRun({ tab, avatarFace = null, onPatch, onExitDisca
       raced: racedRef.current,    // was this a voice race
       caught: caughtRef.current,  // did the voice catch you
       trend: trendRef.current,    // per-half-second samples for the results chart (not persisted)
+      // Book typing: which words of which document this run covered (and where the reader stood).
+      ...(isDocMode ? { span: { cs: doc.contentChecksum, from: startIndex.current, to: frontier(), readAt: cb.current.readAt } } : {}),
     };
     // Problem words (missed or unusually slow) → the 🎯 review drill; PBs judged against history.
     run.problemWords = problemWords(passage, resultsRef.current);
@@ -481,7 +495,13 @@ export default function TypingRun({ tab, avatarFace = null, onPatch, onExitDisca
     setSummary(run);
     setPhase('done');
     onSaveRun?.(run);
-    if (endFanfare) playGradeSound(run.grade);
+    // Typed book text counts as read the moment the run ends — not only on leaving typing — and the
+    // spot is remembered, so a reload, a closed tab or a crash can't lose the sitting.
+    if (isDocMode) {
+      cb.current.onCredit?.(startIndex.current, frontier());
+      cb.current.onPatch?.({ typingAt: { from: cb.current.readAt, to: frontier() } });
+    }
+    if (endFanfare && !quiet) playGradeSound(run.grade);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [metrics, doc, onSaveRun, gameMode, endFanfare, passage, courseLevel, courseTarget]);
 
@@ -671,6 +691,20 @@ export default function TypingRun({ tab, avatarFace = null, onPatch, onExitDisca
 
   useEffect(() => () => { clearCount(); racerRef.current?.stop(); }, []); // clear timers / silence voice on unmount
 
+  // A run still in flight when typing closes some other way (another tab, the menu toggle), or when
+  // the page is hidden or going away, is ended and saved on the spot so it still counts. (Left idle
+  // it would end 5 s later anyway — unless the page is gone by then.)
+  const endRunRef = useRef(null);
+  useEffect(() => { endRunRef.current = phase === 'running' ? endRun : null; }, [phase, endRun]);
+  useEffect(() => {
+    const end = () => { const f = endRunRef.current; endRunRef.current = null; f?.({ quiet: true }); };
+    const hid = () => { if (document.hidden) end(); };
+    document.addEventListener('visibilitychange', hid);
+    window.addEventListener('pagehide', end);
+    return () => { document.removeEventListener('visibilitychange', hid); window.removeEventListener('pagehide', end); end(); };
+  }, []);
+  function discardExit() { onExitDiscard?.(discardCreditWi()); }
+
   // Fresh drill text (no-op for the document passage mode), staged not started — used on mode change.
   function reattempt() {
     setSeed((s) => s + 1);
@@ -682,8 +716,7 @@ export default function TypingRun({ tab, avatarFace = null, onPatch, onExitDisca
   function nextRun() {
     // Resume at the doc word after the last one committed (exact even with bypassed symbol tokens).
     if (isDocMode) {
-      const next = lastGiRef.current != null ? lastGiRef.current + 1 : startIndex.current + stats.current.words;
-      startIndex.current = Math.min(doc.words.length, next);
+      startIndex.current = Math.min(doc.words.length, frontier());
     }
     setSeed((s) => s + 1); // force passage rebuild (doc: from the new startIndex; drill: fresh text)
     stageRun();
@@ -880,7 +913,7 @@ export default function TypingRun({ tab, avatarFace = null, onPatch, onExitDisca
   }
 
   function continueExit() {
-    onExitContinue?.(lastGiRef.current != null ? lastGiRef.current + 1 : startIndex.current + stats.current.words);
+    onExitContinue?.(frontier());
   }
 
   function onChange(e) {
@@ -979,7 +1012,7 @@ export default function TypingRun({ tab, avatarFace = null, onPatch, onExitDisca
         return;
       }
       // Esc out of typing = Continue (count as read) when typing your book; drills just exit.
-      if (isDocMode) continueExit(); else onExitDiscard?.(discardCreditWi());
+      if (isDocMode) continueExit(); else discardExit();
       return;
     }
     // Confidence mode: backspace is off entirely — within the word AND back into the previous one.
@@ -1008,9 +1041,7 @@ export default function TypingRun({ tab, avatarFace = null, onPatch, onExitDisca
   // The doc-word frontier actually typed this session. A discarding exit (Esc, the Discard
   // button) passes it up so App can still CREDIT the typed words as read — only the reading
   // position stays put. Quitting never throws typed progress away.
-  const discardCreditWi = () => (isDocMode && stats.current.words > 0
-    ? (lastGiRef.current != null ? lastGiRef.current + 1 : startIndex.current + stats.current.words)
-    : undefined);
+  const discardCreditWi = () => (isDocMode && stats.current.words > 0 ? frontier() : undefined);
 
   // On the done screen: is there more book ahead to walk into with "Onward"?
   const moreAhead = !!summary && isDocMode && startIndex.current + (summary.words || 0) < doc.words.length;
@@ -1132,7 +1163,7 @@ export default function TypingRun({ tab, avatarFace = null, onPatch, onExitDisca
           )}
           {phase === 'running'
             ? <button className="toggle-on" onClick={endRun}>■ {t('End run')}</button>
-            : <button onClick={() => onExitDiscard?.(discardCreditWi())} title={t('Close typing — anything you typed still counts as read; only the reading position stays put')}>{plan ? t('Exit plan') : t('Discard')}</button>}
+            : <button onClick={discardExit} title={t('Close typing — anything you typed still counts as read; only the reading position stays put')}>{plan ? t('Exit plan') : t('Discard')}</button>}
         </div>
       </div>
 
@@ -1381,6 +1412,7 @@ export default function TypingRun({ tab, avatarFace = null, onPatch, onExitDisca
         </div>
       )}
 
+      {phase === 'idle' && resumed && isDocMode && <div className="tr-hint" role="status">{t('Picking up where your typing stopped last time. Discard goes back to the reading position.')}</div>}
       {phase === 'idle' && <div className="tr-hint">{t('Just start typing — the run begins on your first letter (or press ▶ Start for a Ready·Set·Go). It ends at your limit, on “End run”, or after 5s idle. Esc discards.')}</div>}
 
       {/* Error log: every imperfect commit as target → typed, wrong/missed chars marked. Live while
@@ -1494,7 +1526,7 @@ export default function TypingRun({ tab, avatarFace = null, onPatch, onExitDisca
                 {isDocMode && (
                   <button onClick={continueExit} title={t('Close typing and move the reading position past what you typed (Esc)')}>{t('Continue (count as read)')}</button>
                 )}
-                <button onClick={() => onExitDiscard?.(discardCreditWi())} title={isDocMode ? t('Close typing — the typed words still count as read; only the reading position stays put') : undefined}>{isDocMode ? t('Discard') : t('Exit')}</button>
+                <button onClick={discardExit} title={isDocMode ? t('Close typing — the typed words still count as read; only the reading position stays put') : undefined}>{isDocMode ? t('Discard') : t('Exit')}</button>
               </>
             )}
           </div>

@@ -1,6 +1,6 @@
 // Self-check for session clustering (day-scoped, split on multi-hour gaps) and the aggregates.
 import assert from 'node:assert/strict';
-import { currentSession, sessionStats, bookForecast, SESSION_GAP_MS } from './typingSession.js';
+import { currentSession, sessionStats, bookForecast, typingStart, missingRuns, SESSION_GAP_MS } from './typingSession.js';
 
 const H = 3600000, M = 60000;
 const noon = new Date(2026, 7, 10, 12, 0, 0).getTime(); // local noon
@@ -58,6 +58,17 @@ assert.equal(f.etaMin, 600);
 assert.equal(bookForecast({ totalWords: 100, throughWord: 100, avgNet: 50 }).etaMin, null, 'finished book has no ETA');
 assert.equal(bookForecast({ totalWords: 0 }), null);
 assert.equal(bookForecast({ totalWords: 100, throughWord: 250, avgNet: 50 }).pct, 100, 'through is clamped');
+
+// Where typing picks up.
+assert.equal(typingStart(100, null, 5000), 100, 'no bookmark: the reading position');
+assert.equal(typingStart(100, { from: 100, to: 900 }, 5000), 900, 'cut-short sitting resumes');
+assert.equal(typingStart(250, { from: 100, to: 900 }, 5000), 250, 'the reader moved since: bookmark ignored');
+assert.equal(typingStart(100, { from: 100, to: 5000 }, 5000), 100, 'typed to the end: nothing to resume');
+assert.equal(typingStart(100, { from: 100, to: 60 }, 5000), 100, 'never backwards');
+
+// Parked runs: only the ones the database lacks, each once, junk ignored.
+assert.deepEqual(missingRuns([{ ts: 1, words: 5 }, { ts: 2, words: 9 }, { ts: 2, words: 9 }, null, { ts: 3, words: 0 }, { words: 4 }], [{ ts: 1 }]).map((r) => r.ts), [2]);
+assert.deepEqual(missingRuns([], [{ ts: 1 }]), []);
 
 assert.ok(SESSION_GAP_MS >= 2 * H, 'gap threshold is multi-hour');
 console.log('typingSession: all cases pass');

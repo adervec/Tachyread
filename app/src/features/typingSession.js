@@ -27,6 +27,18 @@ export function currentSession(runs, now = Date.now(), { gapMs = SESSION_GAP_MS 
   return out;
 }
 
+// Where book typing starts: the reading position — or, when a sitting was cut short (a reload, a
+// closed tab) and the reading position hasn't moved since, where that sitting got to.
+export function typingStart(wordIndex = 0, at = null, totalWords = Infinity) {
+  return at && at.from === wordIndex && at.to > wordIndex && at.to < totalWords ? at.to : wordIndex;
+}
+
+// Which parked runs (typingRescue.js) the database is still missing, matched by their time stamp.
+export function missingRuns(parked, saved) {
+  const have = new Set((saved || []).map((r) => r.ts));
+  return (parked || []).filter((r) => r && Number.isFinite(r.ts) && r.words > 0 && !have.has(r.ts) && have.add(r.ts));
+}
+
 // Aggregates for one sitting. `liveRun` folds the in-progress run in ({ netWpm, accuracy, words,
 // durationMs }) so the panel counts what you're typing right now, not just what's already saved.
 export function sessionStats(runs, liveRun = null) {

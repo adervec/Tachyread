@@ -4994,6 +4994,12 @@ button.rh-link-chip:hover { opacity: 1; background: color-mix(in srgb, var(--acc
 .lj-refhead { display: flex; gap: 10px; align-items: baseline; width: 100%; text-align: start; background: transparent; border: none; color: inherit; font: inherit; padding: 6px 2px; cursor: pointer; }
 .lj-refhead em { color: var(--status-fg); font-size: 11px; }
 .lj-refbody { padding: 4px 2px 10px; font-size: 12px; line-height: 1.5; color: var(--status-fg); }
+/* An author's works, each with ▶ when its document is linked. */
+.lj-ref-works { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 4px; font-size: 13px; }
+.lj-ref-works li { display: flex; align-items: center; gap: 8px; }
+.lj-ref-works .lj-queue-read, .lj-ref-nofile { flex: 0 0 34px; min-height: 30px; text-align: center; }
+.lj-ref-works .lj-queue-read { color: var(--toggle-active-bg); font-weight: 600; }
+.lj-ref-works .link-btn { text-align: start; }
 .lj-subgenres { margin-top: 4px; font-style: italic; }
 
 /* Long-pressing UI chrome on mobile pops the text-selection callout (and Chrome's "search"

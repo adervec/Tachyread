@@ -313,8 +313,22 @@ function WordsGoalCard({ books, goals, dayAgg, linkedIds, onSetGoal }) {
   );
 }
 
+// The Trackyread tab is unmounted while a book is showing. Coming back lands where you left it —
+// unless it was asked for something new in the meantime (another book, queue or view).
+let lastView = null; // { sig, tab, selected }
+
 export default function LiteraryJourneyDialog({ global, onPatch, initialTab, focusBookId, focusQueueId, treeFocus, treeAt, linkChecksum, linkFileName, openChecksums = [], onClose }) {
-  const { openRecent } = useApp();
+  const { openRecent, openFiles, dispatch } = useApp();
+  // ▶ Read, from anywhere in Trackyread: the book opens in its own tab and this Trackyread tab stays
+  // in the strip to come back to (it used to close). Found the way the queue finds it: an open tab,
+  // this device's saved copy, then your document folders.
+  const [launchMsg, setLaunchMsg] = useState('');
+  async function launch(cs, name) {
+    setLaunchMsg(t('Looking for “{name}”…', { name }));
+    const r = await openBookFile({ cs, name, openChecksums, dirs: await getSearchDirs().catch(() => []), openRecent, openFiles }).catch((e) => ({ ok: false, msg: e?.message || String(e) }));
+    setLaunchMsg(r.ok ? '' : r.msg);
+    if (r.ok) dispatch({ type: 'SET_ACTIVE_PANEL', id: null });
+  }
   const [books, setBooks] = useState(null);
   const [refs, setRefs] = useState({ authors: null, genres: null, subgenres: null });
   const [ai, setAi] = useState(null);
@@ -326,7 +340,10 @@ export default function LiteraryJourneyDialog({ global, onPatch, initialTab, foc
   const [docMeta, setDocMeta] = useState([]);
   const [fileStats, setFileStats] = useState({}); // checksum → { firstRead, activeSecs, words, coverage } for auto-fill
   const [dayAgg, setDayAgg] = useState([]); // [{date, wordsRead, activeSecs}] across all files — weekly summaries
-  const [tab, setTab] = useState(initialTab || 'dashboard');
+  const sig = JSON.stringify([initialTab, focusBookId, focusQueueId, treeAt, linkChecksum]);
+  const back = useRef(lastView?.sig === sig ? lastView : null).current;
+  const restoring = useRef(!!back); // true only while the mount effects below run
+  const [tab, setTab] = useState(back?.tab || initialTab || 'dashboard');
   const [progressFor, setProgressFor] = useState(null); // checksum whose stored progress detail is open
   const fileRef = useRef(null);
   const [importMode, setImportMode] = useState('merge');
@@ -347,7 +364,8 @@ export default function LiteraryJourneyDialog({ global, onPatch, initialTab, foc
   const [colF, setColF] = useSessionState('tr-lj-colf', NO_COLF);
   const [sort, setSort] = useSessionState('tr-lj-sort', { key: 'rec', dir: 1 }); // table-header sorting; dir 1 = the key's natural order
   const [limit, setLimit] = useState(100);
-  const [selected, setSelected] = useState(null);
+  const [selected, setSelected] = useState(back?.selected ?? null);
+  useEffect(() => { lastView = { sig, tab, selected }; }, [sig, tab, selected]);
   const [adding, setAdding] = useState(false);
   const [cleanup, setCleanup] = useState(null); // scan preview: { dups, datable, undatable, contradictory }
   // Miscategorised-content scan: suggestions plus the ids the user has ticked to apply.
@@ -368,13 +386,13 @@ export default function LiteraryJourneyDialog({ global, onPatch, initialTab, foc
   // linkName mirrors the prop but can also be set by the embedded Files table's "link…" action.
   const [linkCs, setLinkCs] = useState(linkChecksum || null);
   const [linkName, setLinkName] = useState(linkFileName || '');
-  useEffect(() => { if (focusBookId) { setTab('library'); setSelected(focusBookId); } }, [focusBookId]);
-  useEffect(() => { if (focusQueueId) setTab('queue'); }, [focusQueueId]); // tab menu → "Go to queue"
+  useEffect(() => { if (focusBookId && !restoring.current) { setTab('library'); setSelected(focusBookId); } }, [focusBookId]);
+  useEffect(() => { if (focusQueueId && !restoring.current) setTab('queue'); }, [focusQueueId]); // tab menu → "Go to queue"
   // A book's neighbourhood in the Tech Tree, asked for from its editor here or from a tab's menu
   // (treeFocus; treeAt changes with every ask, so asking again for the same book works).
   const [treeGo, setTreeGo] = useState(null);
   const goTree = (id) => { setTreeGo((g) => ({ id, n: (g?.n || 0) + 1 })); setTab('constellation'); };
-  useEffect(() => { if (treeFocus) goTree(treeFocus); }, [treeFocus, treeAt]);
+  useEffect(() => { if (treeFocus && !restoring.current) goTree(treeFocus); restoring.current = false; }, [treeFocus, treeAt]);
 
   // Another device's changes (books, queues, AI analysis) arrive with a sync: show them.
   const reloadRef = useRef(null);
@@ -534,6 +552,7 @@ export default function LiteraryJourneyDialog({ global, onPatch, initialTab, foc
         onPatch?.({ sync: { ...sync, lastLibrarySync: Date.now() } });
       }
     } catch { /* best effort */ }
+    lastView = null; // closed on purpose: the next open starts fresh
     onClose?.();
   }
 
@@ -886,11 +905,12 @@ export default function LiteraryJourneyDialog({ global, onPatch, initialTab, foc
               ))}
             </div>
           )}
+          {launchMsg && <p className="settings-note" role="status">{launchMsg}</p>}
 
           {tab === 'dashboard' && stats && (
             <div className="lj-dash">
               <TodayCard books={books} goals={goals} dayAgg={dayAgg} fileStats={fileStats} bindMap={bindMap || {}} linkedIds={linkedIds} openChecksums={openChecksums}
-                onOpenBook={(id) => { setTab('library'); setSelected(id); }} onOpenFile={async (cs) => { if (await openRecent(cs)) handleClose(); }} onQueues={() => setTab('queue')} />
+                onOpenBook={(id) => { setTab('library'); setSelected(id); }} onOpenFile={(cs) => launch(cs, fileStats[cs]?.fileName || cs.slice(0, 8))} onQueues={() => setTab('queue')} />
               {views.some((v) => v.pinned) && (
                 <div className="lj-pinned-views">
                   {views.filter((v) => v.pinned).map((v) => (
@@ -1099,7 +1119,7 @@ export default function LiteraryJourneyDialog({ global, onPatch, initialTab, foc
               </div>
 
               {adding && <BookEditor key={adding === true ? 'blank' : adding.isbn || 'new'} book={adding === true ? { id: '', title: '', author: '', genre: '', fnf: 'F', type: 'long' } : { id: '', ...adding }} isNew apiKey={global?.anthropicKey} onCancel={() => setAdding(false)} onSave={async (b) => { await saveBook({ ...b, id: deriveId(b) }); setAdding(false); }} />}
-              {selBook && <BookEditor book={selBook} books={books} ai={ai} onPick={setSelected} onTree={goTree} docMeta={docMeta} bindMap={bindMap} fileStats={fileStats} groups={global?.bookGroups} crossNotes={crossNotes} apiKey={global?.anthropicKey} onSaveCross={async (n) => { await saveCrossNote(n); setCrossNotes(await getCrossNotes()); }} onDeleteCross={async (id) => { await deleteCrossNote(id); setCrossNotes(await getCrossNotes()); }} onBind={bind} onProgress={setProgressFor} onCancel={() => setSelected(null)} onSave={saveBook} onDelete={() => removeBook(selBook.id)} />}
+              {selBook && <BookEditor book={selBook} books={books} ai={ai} onPick={setSelected} onTree={goTree} docMeta={docMeta} bindMap={bindMap} fileStats={fileStats} groups={global?.bookGroups} crossNotes={crossNotes} apiKey={global?.anthropicKey} onSaveCross={async (n) => { await saveCrossNote(n); setCrossNotes(await getCrossNotes()); }} onDeleteCross={async (id) => { await deleteCrossNote(id); setCrossNotes(await getCrossNotes()); }} onBind={bind} onProgress={setProgressFor} onRead={launch} onCancel={() => setSelected(null)} onSave={saveBook} onDelete={() => removeBook(selBook.id)} />}
 
               {ljView === 'tiles' ? (
                 <div className="lj-tilegrid">
@@ -1186,8 +1206,8 @@ export default function LiteraryJourneyDialog({ global, onPatch, initialTab, foc
                               <button
                                 className="lj-file-open"
                                 title={t('Linked file: {file} — open it in the reader', { file: ff?.fileName || cs.slice(0, 8) })}
-                                onClick={async () => { if (await openRecent(cs)) handleClose(); }}
-                              >📄</button>
+                                onClick={() => launch(cs, ff?.fileName || b.title)}
+                              >▶</button>
                             )}
                           </td>
                           <td>{ff?.firstRead || ''}</td>
@@ -1245,7 +1265,7 @@ export default function LiteraryJourneyDialog({ global, onPatch, initialTab, foc
             />
           )}
           {tab === 'analytics' && <AnalyticsView books={books} dayAgg={dayAgg} ai={ai} splitTypes={!!global?.ljSplitTypes} onSplitTypes={(v) => onPatch?.({ ljSplitTypes: v })} />}
-          {tab === 'authors' && <RefList kind="author" items={refs.authors} books={books} onOpen={(name) => { setColF({ ...colF, author: name, genre: 'all' }); setLimit(100); setTab('library'); }} />}
+          {tab === 'authors' && <RefList kind="author" items={refs.authors} books={books} csOf={csForBook} onRead={launch} onOpenBook={(id) => { setTab('library'); setSelected(id); }} onOpen={(name) => { setColF({ ...colF, author: name, genre: 'all' }); setLimit(100); setTab('library'); }} />}
           {tab === 'genres' && <RefList kind="genre" items={refs.genres} subitems={refs.subgenres} books={books} onOpen={(name) => { setColF({ ...colF, genre: name, author: '' }); setLimit(100); setTab('library'); }} />}
           {tab === 'archetype' && <ArchetypeView books={books} />}
           {tab === 'constellation' && <TreeViews books={books} ai={ai} goTo={treeGo} onOpenInLibrary={(id) => { setTab('library'); setSelected(id); }} />}
@@ -1727,7 +1747,7 @@ function CoverBatchButton({ books, legacyOf, apiKey, model, onSaveBook, onReload
 }
 
 // Inline add/edit card for one book.
-function BookEditor({ book, isNew = false, books = [], ai = null, onPick, onTree, docMeta = [], bindMap = {}, fileStats = {}, groups = [], crossNotes = [], apiKey, aiModel, onSaveCross, onDeleteCross, onBind, onProgress, onSave, onCancel, onDelete }) {
+function BookEditor({ book, isNew = false, books = [], ai = null, onPick, onTree, docMeta = [], bindMap = {}, fileStats = {}, groups = [], crossNotes = [], apiKey, aiModel, onSaveCross, onDeleteCross, onBind, onProgress, onRead, onSave, onCancel, onDelete }) {
   const [b, setB] = useState(book);
   // Re-sync only when a DIFFERENT record is being edited. Depending on `book`'s identity blanked the
   // form mid-typing: "+ Add book" passes a fresh `{ id: '', title: '', ... }` literal, so every
@@ -1801,6 +1821,7 @@ function BookEditor({ book, isNew = false, books = [], ai = null, onPick, onTree
   const totalSecs = estimateTotalSecs({ readSecs: b.readSecs, words: bookWordCount(b), audiobookFinish: b.audiobookFinish, eyeFrac });
   return (
     <div className="lj-editor">
+      {currentLink && onRead && <div className="lj-inline"><button className="toggle-on" onClick={() => onRead(currentLink, fileStats[currentLink]?.fileName || b.title)} title={t('Open it in the reader, in its own tab')}>▶ {t('Read it')}</button></div>}
       {/* Covers: a gallery (upload / URL / Open Library / procedural / AI-designed) with a master pick,
           plus the Open Library fetch that fills blank details alongside a cover. */}
       <div className="lj-cover-ed">
@@ -1924,10 +1945,10 @@ function BookEditor({ book, isNew = false, books = [], ai = null, onPick, onTree
 // Authors / Genres reference tab — a sortable table with per-row completion bars and best-effort
 // Goodreads / Wikipedia search links. Falls back to book-derived counts when no reference data was
 // imported; a row expands to show its imported reference fields.
-function RefList({ kind, items, subitems, books, onOpen }) {
+function RefList({ kind, items, subitems, books, csOf = {}, onRead, onOpenBook, onOpen }) {
   const [q, setQ] = useSessionState(`tr-ref-${kind}-q`, '');
   const [rf, setRf] = useSessionState(`tr-ref-${kind}-rf`, { books: ['', ''], finished: ['', ''], pct: ['', ''] }); // column ranges
-  const [open, setOpen] = useState(null);
+  const [open, setOpen] = useSessionState(`tr-ref-${kind}-open`, null); // the expanded row's name
   const [rsort, setRsort] = useState({ key: 'books', dir: 1 });
   const nameKey = kind === 'author' ? 'author' : 'genre';
   const derived = useMemo(() => {
@@ -1963,7 +1984,7 @@ function RefList({ kind, items, subitems, books, onOpen }) {
   const wikiUrl = (name) => `https://en.wikipedia.org/wiki/Special:Search?search=${encodeURIComponent(name)}`;
   return (
     <div className="lj-ref">
-      <p className="settings-note">{kind === 'author' ? t.n('{n} author', '{n} authors', rows.length) : t.n('{n} genre', '{n} genres', rows.length)}{!items && ` ${t('(derived from your books)')}`}{rows.length > 300 ? ` · ${t('showing the first 300 — filter to narrow')}` : ''} · {t('click a name for its reference details')}
+      <p className="settings-note">{kind === 'author' ? t.n('{n} author', '{n} authors', rows.length) : t.n('{n} genre', '{n} genres', rows.length)}{!items && ` ${t('(derived from your books)')}`}{rows.length > 300 ? ` · ${t('showing the first 300 — filter to narrow')}` : ''} · {kind === 'author' ? t('click a name for its works and reference details') : t('click a name for its reference details')}
         {(q || anySet(rf)) && <> · <button className="link-btn" onClick={() => { setQ(''); setRf({ books: ['', ''], finished: ['', ''], pct: ['', ''] }); }}>{t('clear filters')}</button></>}</p>
       <div className="lj-tablewrap">
         <table className="lj-table lj-ref-table">
@@ -1986,7 +2007,7 @@ function RefList({ kind, items, subitems, books, onOpen }) {
           <tbody>
             {rows.slice(0, 300).map(({ it, name, fin, total, pct }, i) => (
               <Fragment key={name + i}>
-                <tr onClick={() => setOpen(open === i ? null : i)}>
+                <tr onClick={() => setOpen(open === name ? null : name)}>
                   <td className="lj-td-title"><b>{name}</b>{it.lifespan ? <em> {it.lifespan}</em> : it.emerged ? <em> {it.emerged}</em> : null}</td>
                   <td>{total}</td>
                   <td>{fin}</td>
@@ -2005,10 +2026,23 @@ function RefList({ kind, items, subitems, books, onOpen }) {
                     <button className="link-btn" title={t('Show {name} in the Library', { name })} onClick={() => onOpen?.(name)}>↗</button>
                   </td>
                 </tr>
-                {open === i && (
+                {open === name && (
                   <tr className="lj-ref-detail">
                     <td colSpan={6}>
                       <div className="lj-refbody">
+                        {kind === 'author' && (
+                          <ul className="lj-ref-works">
+                            {books.filter((b) => (b.author || '') === name).map((b) => (
+                              <li key={b.id}>
+                                {csOf[b.id]
+                                  ? <button className="lj-queue-read" onClick={() => onRead?.(csOf[b.id], b.title)} title={t('Read it')}>▶</button>
+                                  : <span className="lj-ref-nofile" title={t('No document linked yet')}>—</span>}
+                                <span className={`lj-status lj-${readStatus(b)}`} title={STATUS_LABEL[readStatus(b)]}>{STATUS_LABEL[readStatus(b)].split(' ')[0]}</span>
+                                <button className="link-btn" onClick={() => onOpenBook?.(b.id)} title={t('Open in Library')}>{b.title}</button>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
                         {Object.entries(it).filter(([k, v]) => v && k !== nameKey && typeof v !== 'object').map(([k, v]) => (
                           <div key={k}><b>{k}:</b> {String(v)}</div>
                         ))}
@@ -2135,7 +2169,7 @@ const Bar = ({ pct, cls = '', label }) => (
   <span className={`lj-pbar ${cls}`} role="img" aria-label={label || t('{pct} read', { pct: pctTxt(pct) })}><i style={{ width: pctTxt(Math.min(1, pct)) }} /></span>
 );
 function QueueView({ initialSel = null, books, onOpen, fileStats = {}, bindMap = {}, openChecksums = [], dayAgg = [] }) {
-  const { openRecent, openFiles, closeDialog } = useApp();
+  const { openRecent, openFiles, dispatch } = useApp();
   const pace = useMemo(() => recentPace(dayAgg), [dayAgg]);
   const [wpmIn, setWpm] = useState(null);
   const wpm = wpmIn || pace.wpm || 250;
@@ -2162,7 +2196,7 @@ function QueueView({ initialSel = null, books, onOpen, fileStats = {}, bindMap =
     setFinding(b.id); setFindMsg(dirs.length ? t('Looking for “{name}”…', { name }) : '');
     try {
       const r = await openBookFile({ cs, name, openChecksums, dirs, openRecent, openFiles });
-      if (r.ok) closeDialog?.(); else setFindMsg(r.msg);
+      if (r.ok) dispatch({ type: 'SET_ACTIVE_PANEL', id: null }); else setFindMsg(r.msg); // the Trackyread tab stays open
     } catch (e) {
       setFindMsg(t('Could not open “{name}”: {error}', { name, error: e?.message || e }));
     } finally { setFinding(null); }

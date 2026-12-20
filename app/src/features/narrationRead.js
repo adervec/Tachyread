@@ -34,15 +34,8 @@ export async function bookTracker(doc, tabs = []) {
   return { tracker: createReadingTracker({ wordCount: doc.words.length, ...(st || {}) }), live: false };
 }
 
-// Credit one saved narration take as reading. Open tab: its tracker is marked and the app's save
-// loop persists it. Closed book: the reading state and the file's counters are written here.
-export async function creditNarration({ doc, chunk, wpm, tabs = [], incognito = false }) {
-  if (incognito || !doc) return 0;
-  const [from, to] = chunkRange(doc, chunk);
-  const { tracker, live } = await bookTracker(doc, tabs);
-  const { added } = tracker.markRangeReadAtPace(from, to, wpm || 150, 'speak');
-  if (live || !added) return added;
-  const cs = doc.contentChecksum;
+// Write a rebuilt tracker back for a book that is not open: its reading state and the file's counters.
+export async function saveTracker(cs, tracker, patch = {}) {
   await saveReadState(cs, {
     maskB64: tracker.serializeMask(), wpmB64: tracker.serializeWpm(), srcB64: tracker.serializeSrc(),
     lifetimeActiveMs: tracker.lifetimeActiveMs, daily: tracker.dailyArray(), sessions: tracker.sessionsArray(), paraTsB64: tracker.serializeParaTs(),
@@ -55,7 +48,19 @@ export async function creditNarration({ doc, chunk, wpm, tabs = [], incognito = 
       persistentPacedWords: tracker.pacedCount,
       persistentActiveTimeSecs: Math.round(tracker.lifetimeActiveMs / 1000),
       dailyHistory: tracker.dailyHistory(),
+      ...patch,
     });
   }
+}
+
+// Credit one saved narration take as reading. Open tab: its tracker is marked and the app's save
+// loop persists it. Closed book: the reading state and the file's counters are written here.
+export async function creditNarration({ doc, chunk, wpm, tabs = [], incognito = false }) {
+  if (incognito || !doc) return 0;
+  const [from, to] = chunkRange(doc, chunk);
+  const { tracker, live } = await bookTracker(doc, tabs);
+  const { added } = tracker.markRangeReadAtPace(from, to, wpm || 150, 'speak');
+  if (live || !added) return added;
+  await saveTracker(doc.contentChecksum, tracker);
   return added;
 }

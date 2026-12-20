@@ -101,6 +101,7 @@ import { createReadAloud } from './features/readAloud.js';
 import { createOfflineReadAloud } from './features/offlineReadAloud.js';
 import { completionEntry, finishBoundBook, nextListenBook } from './features/listenQueue.js';
 import { openBookFile } from './features/openBook.js';
+import { parkRun, unparkRun, ledgerRun } from './features/typingRescue.js';
 import { playButtonView } from './features/playButtonMode.js';
 import { defaultVoiceForLang, voiceLabel } from './features/piperTts.js';
 import { enterFocus, exitFocus, repaintCovers } from './features/focusMode.js';
@@ -346,11 +347,25 @@ function AppInner() {
   const [challenge, setChallenge] = useState(null);
   const [pendingChallenge, setPendingChallenge] = useState(() => challengeFromHash(window.location.hash));
   const [typingRuns, setTypingRuns] = useState([]); // session killfeed of completed typing runs
-  const onSaveTypingRun = useCallback((run) => {
+  const onSaveTypingRun = useCallback((run0) => {
+    const run = incognitoRef.current ? { ...run0, span: undefined } : run0; // incognito keeps no trace of what was read
     setTypingRuns((r) => [...r, run]);
-    saveTypingRun(run).then(sessionEnded).catch(() => {});
-    window.appFont?.logSession?.({ kind: 'practice', minutes: (run.durationMs || 0) / 60000, id: `typing:${run.ts}`, at: run.ts }); // hub ledger
+    parkRun(run);
+    saveTypingRun(run).then(() => { unparkRun(run.ts); sessionEnded(); }).catch((e) => setStatus(t('Couldn’t save that typing run: {error}', { error: e?.message || e })));
+    ledgerRun(run);
   }, []);
+  // Typed-through book text counts as read (tagged as typing: no pace or efficiency credit), fills
+  // the Lines area the way a deliberate forward read does, and is written out at once.
+  const creditTyped = (tab, from, to) => {
+    if (!tab?.tracker || !(to > from) || incognitoRef.current) return;
+    tab.tracker.markRangeRead(from, to, 'typing');
+    const l1 = getLineIndex(tab.doc, Math.min(to, tab.doc.words.length - 1));
+    for (let li = getLineIndex(tab.doc, from); li < l1; li++) { tab.sessionLinesRead.add(li); tab.readLinesAllTime.add(li); }
+    // Fresh Set identities: the row memo compares these by reference.
+    tab.sessionLinesRead = new Set(tab.sessionLinesRead);
+    tab.readLinesAllTime = new Set(tab.readLinesAllTime);
+    flushReadState(tab);
+  };
   const [planState, setPlanState] = useState(null); // running typing plan: { plan, step, set } | null
   const planStateRef = useRef(null);
   const setPlan = useCallback((ps) => { planStateRef.current = ps; setPlanState(ps); }, []);
@@ -3344,45 +3359,19 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
             )}
             {activeTab.settings.typing?.enabled && (
               <TypingRun
-                key={planState ? `plan-${planState.step}-${planState.set}` : 'single'}
+                key={`${activeTab.id}-${planState ? `plan-${planState.step}-${planState.set}` : 'single'}`} // per tab: a run never carries over into another document
                 tab={activeTab}
                 avatarFace={avOn ? avatarState.face : null}
                 onPatch={(p) => patchSettings(activeTab.id, p)}
+                onCredit={(from, to) => creditTyped(activeTab, from, to)}
                 onExitDiscard={planState ? exitPlan : (wi) => {
-                  // Even a discarding exit (Esc / Discard) keeps the typed words COUNTED as read —
-                  // tracker range + Lines fills — it just doesn't move the reading position the
-                  // way "Continue" does. Quitting typing never damages progress.
-                  const cur = activeTab.settings.wordIndex;
-                  if (Number.isFinite(wi) && wi > cur && !incognitoRef.current) {
-                    activeTab.tracker?.markRangeRead(cur, wi, 'typing');
-                    const l0 = getLineIndex(activeTab.doc, cur);
-                    const l1 = getLineIndex(activeTab.doc, Math.min(wi, activeTab.doc.words.length - 1));
-                    for (let li = l0; li < l1; li++) {
-                      activeTab.sessionLinesRead.add(li);
-                      activeTab.readLinesAllTime.add(li);
-                    }
-                    // Fresh Set identities: the row memo compares these by reference, and unlike
-                    // "Continue" nothing moves the cursor here to invalidate the filled rows.
-                    activeTab.sessionLinesRead = new Set(activeTab.sessionLinesRead);
-                    activeTab.readLinesAllTime = new Set(activeTab.readLinesAllTime);
-                  }
-                  patchSettings(activeTab.id, { typing: { ...activeTab.settings.typing, enabled: false } });
+                  // Even a discarding exit (Esc / Discard) keeps the typed words COUNTED as read; it
+                  // just doesn't move the reading position the way "Continue" does.
+                  if (Number.isFinite(wi)) creditTyped(activeTab, activeTab.settings.wordIndex, wi);
+                  patchSettings(activeTab.id, { typingAt: null, typing: { ...activeTab.settings.typing, enabled: false } });
                 }}
                 onExitContinue={planState ? undefined : (wi) => {
-                  // Typed-through text counts as read, tagged as typing (no pace/efficiency credit).
-                  const cur = activeTab.settings.wordIndex;
-                  if (wi > cur && !incognitoRef.current) {
-                    activeTab.tracker?.markRangeRead(cur, wi, 'typing');
-                    // Reflect the typed-as-read range in the LINES AREA too: the same session-read
-                    // line sets a deliberate forward read fills — without this the lines looked
-                    // unread even though coverage counted them.
-                    const l0 = getLineIndex(activeTab.doc, cur);
-                    const l1 = getLineIndex(activeTab.doc, Math.min(wi, activeTab.doc.words.length - 1));
-                    for (let li = l0; li < l1; li++) {
-                      activeTab.sessionLinesRead.add(li);
-                      activeTab.readLinesAllTime.add(li);
-                    }
-                  }
+                  creditTyped(activeTab, activeTab.settings.wordIndex, wi);
                   jumpWord(wi);
                   patchSettings(activeTab.id, { typing: { ...activeTab.settings.typing, enabled: false } });
                 }}

@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useReducer, useRef, useCallback } from 'react';
 import { defaultFileSettings, defaultGlobalSettings, isSyncedGlobalKey, tabDefaultsFrom } from './settings.js';
 import { loadGlobal, saveGlobal, loadFile, saveFile, loadReadState, saveReadState, saveDocPayload, loadDocPayload, loadSession, saveSession } from './storage.js';
+import { rescueTypingRuns } from '../features/typingRescue.js';
 import { parseFile, parseClipboardText } from '../document/parsers.js';
 import { readerDocFromText, attachChecksum } from '../document/readerDocument.js';
 import { createReadingTracker } from '../engine/readingTracker.js';
@@ -586,6 +587,7 @@ export function AppProvider({ children }) {
     if (didRestore.current) return;
     didRestore.current = true;
     (async () => {
+      await rescueTypingRuns().catch(() => {}); // typing runs cut off by the page going away last time
       try {
         // Read the persisted globals directly so the restore decision doesn't race the separate
         // global-load effect. startOnLanding: leave no tab active (don't reveal text on launch).
