@@ -377,6 +377,25 @@ export default function AppSettingsDialog({ global, onPatch, onClose }) {
           </span>
         </div>
       </Field>
+      <Field label={t('Pointer movement counts as reading')}>
+        <label className="inline-check" title={t('Reading a full screen before you scroll, or tracing the text with the pointer, is credited past the usual pause limits while the pointer keeps moving over the text.')}>
+          <input type="checkbox" checked={g.attnCredit !== false} onChange={(e) => patch({ attnCredit: e.target.checked })} />
+          {t('Count time while the pointer moves over the text')}
+        </label>
+      </Field>
+      {g.attnCredit !== false && [
+        ['attnMinPx', t('A movement is at least (pixels)'), 5, 500, 5, 40, t('Smaller movements, such as a bumped mouse, are ignored.')],
+        ['attnHoldSecs', t('One movement counts for (seconds)'), 5, 300, 5, 30, t('You are taken to be reading for this long around each movement.')],
+        ['attnMaxMins', t('Most credited to one still screen (minutes)'), 1, 60, 1, 10, t('However much the pointer moves, one pause is never credited more than this.')],
+      ].map(([k, label, min, max, step, def, note]) => (
+        <Field key={k} label={label}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <input type="number" inputMode="numeric" min={min} max={max} step={step} style={{ width: 80 }} value={g[k] ?? def}
+              onChange={(e) => patch({ [k]: Math.max(min, Math.min(max, Number(e.target.value) || def)) })} />
+            <span className="settings-note" style={{ margin: 0 }}>{note}</span>
+          </div>
+        </Field>
+      ))}
       <Field label={t('Blur everything when idle')}>
         <label className="inline-check" title={t('Once the grace period above elapses, blur the whole app behind a “paused” veil. Any key, click, scroll or tap brings it back.')}>
           <input

@@ -490,6 +490,11 @@ export function defaultGlobalSettings() {
     // AFK guard: the longest pause (seconds) still credited as active reading. Gaps beyond this stop
     // counting toward active time/WPM, and the reading-mode chip drains to idle after it.
     idleGraceSecs: 60,
+    // Pointer movement over the text counts as reading (engine/readingTracker.js noteAttention).
+    attnCredit: true,
+    attnMinPx: 40,     // how far the pointer must travel to count as one movement
+    attnHoldSecs: 30,  // how long one movement vouches for
+    attnMaxMins: 10,   // most reading time credited to one still screen
     // Which page of the mobile dock's Steps / Modes / Goal pager is selected. Device-local (it's a
     // phone-layout choice) and persisted so it survives closing the dock, switching tabs, or a
     // relaunch — reopening the dock on a different page than you left it is pure friction.

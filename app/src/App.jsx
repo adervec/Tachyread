@@ -343,6 +343,25 @@ function AppInner() {
   // Incognito: a live ref so the move-recording paths read the current value without re-subscribing.
   const incognitoRef = useRef(state.incognito);
   incognitoRef.current = state.incognito;
+  // The pointer moving over the text is evidence of reading: tell the tracker once it has
+  // travelled far enough (Settings → Reading guard). The tracker decides what that is worth.
+  const attnTracker = state.global.attnCredit === false ? null : activeTab?.tracker;
+  const attnMinPx = Math.max(5, Math.min(500, Number(state.global.attnMinPx) || 40));
+  useEffect(() => {
+    if (!attnTracker) return undefined;
+    let far = 0, last = null;
+    const on = (e) => {
+      if (!e.target.closest?.('.main-area')) { last = null; return; }
+      // One movement = continuous travel (events under 0.4 s apart); slow drift and jitter never add up.
+      if (last && e.timeStamp - last[2] < 400) far += Math.abs(e.clientX - last[0]) + Math.abs(e.clientY - last[1]); else far = 0;
+      last = [e.clientX, e.clientY, e.timeStamp];
+      if (far < attnMinPx) return;
+      far = 0;
+      if (!incognitoRef.current) attnTracker.noteAttention(Date.now());
+    };
+    document.addEventListener('pointermove', on, { passive: true });
+    return () => document.removeEventListener('pointermove', on);
+  }, [attnTracker, attnMinPx]);
   const prevIncog = useRef(state.incognito);
   useEffect(() => {
     if (prevIncog.current === state.incognito) return;

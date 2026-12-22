@@ -418,6 +418,7 @@ export function AppProvider({ children }) {
       wordCount: doc.words.length,
       // Live AFK-guard cap: how much of a pause still counts as active reading (Application Settings).
       getIdleCapMs: () => Math.max(5, Math.min(600, Number(stateRef.current.global.idleGraceSecs) || 60)) * 1000,
+      getAttention: () => { const g = stateRef.current.global; return g.attnCredit === false ? null : { holdMs: Math.max(5, Math.min(300, Number(g.attnHoldSecs) || 30)) * 1000, maxMs: Math.max(1, Math.min(60, Number(g.attnMaxMins) || 10)) * 60000 }; },
       maskB64: rs?.maskB64 || '',
       wpmB64: rs?.wpmB64 || '',
       srcB64: rs?.srcB64 || '',

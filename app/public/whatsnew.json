@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-22",
+    "items": [
+      "Reading time is no longer under-counted when you read a full screen before scrolling, or trace the text with the pointer: while the pointer keeps moving over the text, the pause is credited past the usual limits. Three thresholds are yours to set under Settings → App settings → Reading guard: how far the pointer must move, how long one movement counts for, and the most credited to one still screen. It can be switched off there too."
+    ]
+  },
+  {
     "date": "2026-12-21",
     "items": [
       "The reading cursor grew up: Extras → Reading cursor & effects. Trails as dots, a line, a ribbon, sparks, bubbles, symbols or a seismograph, in any direction or locked to only sideways or only up and down, with length, thickness, two colours, glow, scatter and rise or fall. Plus an aura (glow, ring, spotlight), pulses (on a timer, once per line, on a click or as you move), a reading guide that crosses the text in one line's reading time, and a lens that bends, frosts, brightens or recolours the text under the pointer. Sixteen ready-made looks to start from. Your old trail setting carries over.",

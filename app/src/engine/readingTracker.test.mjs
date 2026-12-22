@@ -204,6 +204,25 @@ assert.deepEqual([ss[0].words, ss[0].by], [30, { other: 20, speak: 10 }]);
 t17.recordMove(30, 25, T + 20000);
 assert.equal(t17.dailyHistory()[0].regressions, 1);
 assert.equal(createReadingTracker({ wordCount: 10, sessions: ss }).sessionsArray().length, 1);
+// Attention: pointer movement over still text lifts the pause cap, within its own limits.
+{
+  const mk = (a) => createReadingTracker({ wordCount: 5000, getAttention: () => a });
+  const A = { holdMs: 30000, maxMs: 600000 };
+  const day = (x) => x.sessionActiveMs;
+  const run = (x, ping, end = 400000) => { x.noteScrollAdvance(0, 1, T); for (let s = ping; s && s < end; s += ping) x.noteAttention(T + s); x.noteScrollAdvance(1, 81, T + end); x.sessionWpm(T + end + 5000); return day(x); };
+  assert.equal(run(mk(A), 0), 180000, 'no movement: the old 3-minute dwell cap');
+  assert.equal(run(mk(null), 20000), 180000, 'switched off: pings change nothing');
+  assert.equal(run(mk(A), 20000), 400000, 'steady movement vouches for the whole dwell');
+  assert.equal(run(mk({ holdMs: 30000, maxMs: 240000 }), 20000), 240000, 'never more than the most per screen');
+  const once = mk(A); once.noteScrollAdvance(0, 1, T); once.noteAttention(T + 390000); once.noteScrollAdvance(1, 81, T + 400000); once.sessionWpm(T + 500000);
+  assert.equal(day(once), 180000, 'one nudge vouches for 40 s, less than the cap already given');
+  const mv = mk(A); mv.recordMove(0, 1, T); for (let s = 20000; s < 200000; s += 20000) mv.noteAttention(T + s); mv.recordMove(1, 2, T + 200000);
+  assert.equal(day(mv), 200000, 'the idle grace is lifted the same way for other moves');
+  const hid = mk(A); hid.recordMove(0, 1, T); hid.noteAttention(T + 20000); hid.noteAttention(T + 40000); hid.setHidden(true, T + 50000);
+  assert.equal(day(hid), 50000, 'hiding the tab keeps the vouched time');
+  const none = mk(A); none.recordMove(0, 1, T); none.setHidden(true, T + 50000);
+  assert.equal(day(none), 0, 'and nothing without movement');
+}
 const wpmBefore = t17.lifetimeWpm();
 t17.markRangeRead(100, 400, 'typing');
 assert.equal(t17.lifetimeWpm(), wpmBefore, 'typed-through text does not inflate WPM');

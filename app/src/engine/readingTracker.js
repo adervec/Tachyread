@@ -193,7 +193,7 @@ function decodeRuns(b64, count) {
   return arr;
 }
 
-export function createReadingTracker({ wordCount, maskB64 = '', wpmB64 = '', srcB64 = '', lifetimeActiveMs = 0, daily = [], sessions: savedSessions = [], paragraphStarts = [], paraTsB64 = '', getIdleCapMs = () => DEFAULT_IDLE_CAP_MS } = {}) {
+export function createReadingTracker({ wordCount, maskB64 = '', wpmB64 = '', srcB64 = '', lifetimeActiveMs = 0, daily = [], sessions: savedSessions = [], paragraphStarts = [], paraTsB64 = '', getIdleCapMs = () => DEFAULT_IDLE_CAP_MS, getAttention = () => null } = {}) {
   const mask = decodeMask(maskB64, wordCount); // 1 = read (cumulative, all sessions)
   const wpm = decodeWpm(wpmB64, wordCount); // per-word recorded reading pace
   const srcTrace = decodeRuns(srcB64, wordCount); // per-word READ_SRC code — how it was FIRST read
@@ -299,13 +299,51 @@ export function createReadingTracker({ wordCount, maskB64 = '', wpmB64 = '', src
     while (events.length && events[0].ts < cutoff) events.shift();
   }
 
+  // ── attention: the pointer moving over still text is evidence of reading ──
+  // Without it a pause is credited only up to a cap (idle grace, or the scroll dwell cap), so a long
+  // read of one screen is under-counted. Each noteAttention ping (the caller filters by distance
+  // moved) vouches for up to holdMs of the time before it; the vouched time, at most maxMs per
+  // pause, may lift the cap. getAttention() returns { holdMs, maxMs }, or null when switched off.
+  let attnMs = 0, attnTs = null; // vouched time since lastTs, and the last ping
+  function attended(now) {
+    const a = getAttention();
+    return a && attnTs != null ? Math.min(a.maxMs, attnMs + Math.min(Math.max(0, now - attnTs), a.holdMs)) : 0;
+  }
+  // The credited part of the pause since lastTs; clears the pings (the caller moves lastTs).
+  function takeGap(now, cap) {
+    const raw = Math.max(0, now - lastTs);
+    const g = Math.min(raw, Math.max(Math.min(raw, cap), attended(now)));
+    attnMs = 0; attnTs = null;
+    return g;
+  }
+  function noteAttention(now = Date.now()) {
+    const a = getAttention();
+    if (!a || hidden || lastTs == null) return;
+    attnMs += Math.min(Math.max(0, now - (attnTs ?? lastTs)), a.holdMs);
+    attnTs = now;
+  }
+  // A pause that ends with no move at all (the tab is hidden, the document closed): credit what
+  // the pings vouched for as reading time with no words. Never the unvouched cap.
+  function settleAttention(now = Date.now()) {
+    if (attnTs == null || hidden || lastTs == null) return;
+    const ms = Math.min(Math.max(0, now - lastTs), attended(now));
+    attnMs = 0; attnTs = null; lastTs = now;
+    if (ms <= 0) return;
+    sessionActiveMs += ms;
+    lifetimeMs += ms;
+    bumpDay(0, ms, false, lastScroll ? 'scroll' : '');
+    events.push({ ts: now, processed: 0, activeMs: ms });
+    dirty = true;
+  }
+
   function recordMove(prev, next, now = Date.now(), srcKind = '') {
     if (next === prev || prev == null || next == null) {
+      attnMs = 0; attnTs = null;
       lastTs = now;
       return;
     }
     let activeMs = 0;
-    if (lastTs != null && !hidden) activeMs = Math.min(Math.max(0, now - lastTs), getIdleCapMs());
+    if (lastTs != null && !hidden) activeMs = takeGap(now, getIdleCapMs());
     lastTs = now;
     if (hidden) return;
 
@@ -391,7 +429,7 @@ export function createReadingTracker({ wordCount, maskB64 = '', wpmB64 = '', src
   // extend or no-op rather than splitting the gesture (a split would re-count the overlap).
   function noteScrollAdvance(prev, next, now = Date.now()) {
     const prevTs = lastTs;
-    const gap = prevTs != null && !hidden ? Math.min(Math.max(0, now - prevTs), SCROLL_DWELL_CAP_MS) : 0;
+    const gap = prevTs != null && !hidden ? takeGap(now, SCROLL_DWELL_CAP_MS) : 0;
     lastTs = now;
     if (hidden || prev == null || next == null || next <= prev) return;
     // Continuation = quick succession AND prev inside the gesture's covered span. A prev beyond
@@ -488,7 +526,7 @@ export function createReadingTracker({ wordCount, maskB64 = '', wpmB64 = '', src
 
   function setHidden(h, now = Date.now()) {
     if (h === hidden) return;
-    if (h) commitScroll(lastTs ?? now); // don't let a pending gesture absorb hidden time
+    if (h) { commitScroll(lastTs ?? now); settleAttention(now); } // don't let a pending gesture absorb hidden time
     hidden = h;
     if (!h) lastTs = now;
   }
@@ -663,6 +701,8 @@ export function createReadingTracker({ wordCount, maskB64 = '', wpmB64 = '', src
   return {
     recordMove,
     noteScrollAdvance,
+    noteAttention,
+    settleAttention,
     setHidden,
     nextUnreadBoundary,
     markPrefixRead,
