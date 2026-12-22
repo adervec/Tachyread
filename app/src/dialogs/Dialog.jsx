@@ -25,7 +25,7 @@ function filterRows(body, q) {
   body.dataset.nomatch = words.length && !hits ? '1' : '';
 }
 
-export default function Dialog({ title, onClose, children, buttons, width = 520, dismissable = true }) {
+export default function Dialog({ title, onClose, children, buttons, width = 520, dismissable = true, className = '' }) {
   const nav = useContext(SettingsNav);
   const bodyRef = useRef(null);
   useEffect(() => { if (nav) filterRows(bodyRef.current, nav.query || ''); });
@@ -46,7 +46,7 @@ export default function Dialog({ title, onClose, children, buttons, width = 520,
   return (
     <div className="dialog-backdrop">
       <div
-        className="dialog"
+        className={`dialog ${className}`}
         style={{ width: typeof width === 'number' ? `min(${nav ? Math.max(width, 720) : width}px, 96vw)` : width }}
       >
         <div className="dialog-title">

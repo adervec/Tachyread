@@ -6,7 +6,7 @@ import { t } from '../i18n.js';
 export function TextF({ value, onChange, label }) {
   const bad = textMatcher(value).bad;
   return (
-    <input className={`colf-text${bad ? ' bad' : ''}`} value={value || ''} onChange={(e) => onChange(e.target.value)} placeholder={t('regex')}
+    <input className={`colf-text${bad ? ' bad' : ''}`} value={value || ''} onChange={(e) => onChange(e.target.value)} placeholder={t('filter…')}
       aria-label={t('Filter {label} (regular expression)', { label })}
       title={bad ? t('Not a valid regular expression — matching it as plain text') : t('Filter {label} — a regular expression, case-insensitive (e.g. ^the|war$)', { label })} />
   );
@@ -21,13 +21,14 @@ export function RangeF({ value = ['', ''], onChange, label, unit = '' }) {
     </span>
   );
 }
-// Date range: from / to (native date pickers).
+// Date range: from / to, typed as ISO days (2026, 2026-03 or 2026-03-14); the browser's own
+// picker would show the device's regional format.
 export function DateF({ value = ['', ''], onChange, label }) {
   const [from, to] = value;
   return (
     <span className="colf-range colf-dates">
-      <input type="date" value={from} onChange={(e) => onChange([e.target.value, to])} aria-label={t('{label} from', { label })} title={t('{label} from', { label })} />
-      <input type="date" value={to} onChange={(e) => onChange([from, e.target.value])} aria-label={t('{label} to', { label })} title={t('{label} to', { label })} />
+      <input value={from} onChange={(e) => onChange([e.target.value.trim(), to])} placeholder={t('from') + ' YYYY-MM-DD'} inputMode="numeric" maxLength={10} aria-label={t('{label} from', { label })} title={t('{label} from', { label })} />
+      <input value={to} onChange={(e) => onChange([from, e.target.value.trim()])} placeholder={t('to') + ' YYYY-MM-DD'} inputMode="numeric" maxLength={10} aria-label={t('{label} to', { label })} title={t('{label} to', { label })} />
     </span>
   );
 }

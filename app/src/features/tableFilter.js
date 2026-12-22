@@ -20,12 +20,13 @@ export function inRange(v, min, max, scale = 1) {
   if (v == null || v === '' || Number.isNaN(Number(v))) return false;
   return (lo == null || Number(v) >= lo * scale) && (hi == null || Number(v) <= hi * scale);
 }
-// ISO date (or any 'YYYY-MM-DD…' string) within [from, to] — compares the date part.
+// ISO date (or any 'YYYY-MM-DD…' string) within [from, to] — compares the date part. A bound may be
+// a whole year or month ('2026', '2026-03'): "to 2026" includes all of 2026.
 export function inDates(d, from, to) {
   if (!from && !to) return true;
   const x = String(d || '').slice(0, 10);
   if (!x) return false;
-  return (!from || x >= from) && (!to || x <= to);
+  return (!from || x >= from) && (!to || x.slice(0, to.length) <= to);
 }
 // True when any filter in the object is set (for "Clear filters" buttons).
 export const anySet = (obj) => Object.values(obj || {}).some((v) => (Array.isArray(v) ? v.some((x) => x !== '' && x != null) : v !== '' && v != null && v !== 'all'));

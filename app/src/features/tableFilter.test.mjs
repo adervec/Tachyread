@@ -16,6 +16,7 @@ assert.ok(inDates('2026-10-05T12:00', '2026-10-01', '2026-10-31'));
 assert.ok(!inDates('2026-09-30', '2026-10-01', ''));
 assert.ok(!inDates('', '2026-10-01', ''));
 assert.ok(inDates('', '', ''));
+assert.ok(inDates('2026-05-09', '2026', '2026') && !inDates('2027-01-01', '', '2026') && inDates('2026-03-31', '2026-03', '2026-03'), 'a year or month bound covers all of it');
 assert.equal(anySet({ a: '', b: 'all', c: ['', ''] }), false);
 assert.equal(anySet({ a: '', c: ['', '5'] }), true);
 const rows = [{ n: 'beta', v: 5, at: '2026-10-02', k: 'x' }, { n: 'alpha', v: 9, at: '2026-10-05', k: 'y' }, { n: 'gamma', v: 1, at: '2026-09-30', k: 'x' }];

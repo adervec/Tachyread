@@ -28,7 +28,7 @@ import {
 } from '../features/journeyAi.js';
 import {
   normalizeSeed, filterBooks, libraryStats, exportJourneyMarkdown,
-  readStatus, setReadStatus, recommender, STATUS_LABEL,
+  readStatus, setReadStatus, recommender, STATUS_LABEL, READ_STATUSES,
   distinctValues, pubYear, finishMs, deriveId, bookRating,
   bookTags, allTags, finishCount, logReread, CONTENT_TYPES, contentType, withRereads,
 } from '../features/journeyLibrary.js';
@@ -123,8 +123,9 @@ function TypeSplit({ books }) {
   );
 }
 
-function Stat({ v, l, sub }) {
-  return <div className="rh-stat"><b className="rh-stat-v">{v}</b><span className="rh-stat-l">{l}</span>{sub && <em className="rh-stat-sub">{sub}</em>}</div>;
+function Stat({ v, l, sub, onClick }) {
+  const T = onClick ? 'button' : 'div'; // a tile that leads somewhere is a button
+  return <T className="rh-stat" onClick={onClick}><b className="rh-stat-v">{v}</b><span className="rh-stat-l">{l}</span>{sub && <em className="rh-stat-sub">{sub}</em>}</T>;
 }
 
 // Yearly reading-goal card: progress bar with a "today" pace marker, on-track/behind badge, and an
@@ -247,12 +248,12 @@ function TodayCard({ books, goals, dayAgg, fileStats, bindMap, linkedIds, openCh
       {ts.finished.length > 0 && <p className="settings-note lj-today-fin">🎉 {t('Finished today: {titles}', { titles: ts.finished.map((b) => b.title).join(', ') })}</p>}
       {nexts.length > 0 && (
         <div className="lj-today-next">
-          <span className="settings-note" style={{ margin: 0 }}>{t('Up next:')}</span>
           {nexts.map(({ q, book }) => (
-            <span key={q.id} className="lj-today-chip">
-              <button className="link-btn" onClick={onQueues} title={t('Queue “{name}”', { name: q.name })}>{q.name}</button> → <button className="link-btn" onClick={() => onOpenBook(book.id)}>{book.title}</button>
-              {csOf[book.id] && <button onClick={() => onOpenFile(csOf[book.id])} title={t('Open it')}>▶</button>}
-            </span>
+            <div key={q.id} className="lj-next-tile">
+              <button className="link-btn lj-next-q" onClick={onQueues} title={t('Queue “{name}”', { name: q.name })}>{t('Up next in {queue}', { queue: q.name })}</button>
+              <button className="link-btn lj-next-title" onClick={() => onOpenBook(book.id)}>{book.title}</button>
+              {csOf[book.id] && <button className="toggle-on" onClick={() => onOpenFile(csOf[book.id])}>▶ {t('Read it')}</button>}
+            </div>
           ))}
         </div>
       )}
@@ -364,6 +365,14 @@ export default function LiteraryJourneyDialog({ global, onPatch, initialTab, foc
   const [colF, setColF] = useSessionState('tr-lj-colf', NO_COLF);
   const [sort, setSort] = useSessionState('tr-lj-sort', { key: 'rec', dir: 1 }); // table-header sorting; dir 1 = the key's natural order
   const [limit, setLimit] = useState(100);
+  const [showF, setShowF] = useSessionState('tr-lj-showf', false); // the filter rows are folded away until asked for
+  const [stMenu, setStMenu] = useState(null); // book id whose status menu is open
+  useEffect(() => {
+    if (!stMenu) return undefined;
+    const away = (e) => { if (!e.target.closest?.('.lj-st-cell')) setStMenu(null); };
+    document.addEventListener('pointerdown', away);
+    return () => document.removeEventListener('pointerdown', away);
+  }, [stMenu]);
   const [selected, setSelected] = useState(back?.selected ?? null);
   useEffect(() => { lastView = { sig, tab, selected }; }, [sig, tab, selected]);
   const [adding, setAdding] = useState(false);
@@ -619,6 +628,10 @@ export default function LiteraryJourneyDialog({ global, onPatch, initialTab, foc
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [books, flt, colF, sort, csForBook, fileStats]);
   const shown = filtered.slice(0, limit);
+  const filtersOn = anySet(colF) || flt.fnf !== 'all' || flt.recBy !== 'all' || !!flt.recMin || flt.tag !== 'all' || flt.difficulty.length > 0;
+  const clearFilters = () => { setColF(NO_COLF); setFlt({ ...flt, fnf: 'all', recBy: 'all', recMin: 0, tag: 'all', difficulty: [] }); setLimit(100); };
+  // A dashboard tile → the library, showing just that slice.
+  const showLib = (p = {}) => { setColF(NO_COLF); setFlt({ ...flt, fnf: 'all', recBy: 'all', recMin: 0, tag: 'all', difficulty: [], search: '', readState: 'all', ...p }); setLimit(100); setSelected(null); setTab('library'); };
   // Saved views ("smart shelves"): a named snapshot of the toolbar + column filters + sort, kept
   // with the app settings. Pinned ones sit on the dashboard with a live count.
   const views = global?.ljViews || [];
@@ -862,7 +875,7 @@ export default function LiteraryJourneyDialog({ global, onPatch, initialTab, foc
   const empty = books && books.length === 0;
   const TABS = [
     { id: 'dashboard', label: t('Dashboard') },
-    { id: 'library', label: books ? t('Library ({n})', { n: books.length }) : t('Library') },
+    { id: 'library', label: books ? t('All books ({n})', { n: books.length }) : t('All books') },
     { id: 'queue', label: t('Queues') },
     { id: 'series', label: t('Series') },
     { id: 'groups', label: t('Groups') },
@@ -889,7 +902,7 @@ export default function LiteraryJourneyDialog({ global, onPatch, initialTab, foc
   const grp = GROUPS.find((g) => g.tabs.includes(tab)) || GROUPS[0];
 
   return (
-    <Dialog title="Trackyread" onClose={handleClose} width={tab === 'queue' ? 1500 : 880} buttons={<button onClick={handleClose}>{t('Close')}</button>}>
+    <Dialog className="lj-dialog" title="Trackyread" onClose={handleClose} width={tab === 'queue' ? 1500 : 880} buttons={<button onClick={handleClose}>{t('Close')}</button>}>
       {!books && <p>{t('Loading…')}</p>}
       {books && (
         <>
@@ -921,13 +934,15 @@ export default function LiteraryJourneyDialog({ global, onPatch, initialTab, foc
                   ))}
                 </div>
               )}
-              <GoalCard books={books} goals={goals} onSetGoal={setGoalTarget} />
-              <WordsGoalCard books={books} goals={goals} dayAgg={dayAgg} linkedIds={linkedIds} onSetGoal={setGoalTarget} />
+              <div className="lj-goals">
+                <GoalCard books={books} goals={goals} onSetGoal={setGoalTarget} />
+                <WordsGoalCard books={books} goals={goals} dayAgg={dayAgg} linkedIds={linkedIds} onSetGoal={setGoalTarget} />
+              </div>
               <div className="rh-stat-grid">
-                <Stat v={stats.total} l={t('books')} />
-                <Stat v={stats.finished} l={t('finished')} sub={stats.abandoned ? t('{reading} reading · {abandoned} abandoned', { reading: stats.reading, abandoned: stats.abandoned }) : t('{reading} reading', { reading: stats.reading })} />
-                <Stat v={stats.queue} l={t('on deck')} sub={t('{n} to read', { n: fmtNum(stats.toread) })} />
-                <Stat v={stats.fiction} l={t('fiction')} sub={t('{n} non-fiction', { n: stats.nonfiction })} />
+                <Stat v={stats.total} l={t('books')} onClick={() => showLib()} />
+                <Stat v={stats.finished} l={t('finished')} onClick={() => showLib({ readState: 'finished' })} sub={stats.abandoned ? t('{reading} reading · {abandoned} abandoned', { reading: stats.reading, abandoned: stats.abandoned }) : t('{reading} reading', { reading: stats.reading })} />
+                <Stat v={stats.queue} l={t('on deck')} onClick={() => showLib({ readState: 'queue' })} sub={t('{n} to read', { n: fmtNum(stats.toread) })} />
+                <Stat v={stats.fiction} l={t('fiction')} onClick={() => showLib({ fnf: 'F' })} sub={t('{n} non-fiction', { n: stats.nonfiction })} />
                 <Stat v={stats.words ? fmtNum(stats.words / 1e6, 1, 1) + 'M' : '0'} l={t('words read')} />
                 <Stat v={stats.pages ? fmtNum(stats.pages) : '0'} l={t('pages read')} />
               </div>
@@ -1054,7 +1069,7 @@ export default function LiteraryJourneyDialog({ global, onPatch, initialTab, foc
           )}
 
           {tab === 'library' && (
-            <div className="lj-lib">
+            <div className={`lj-lib${adding || selBook ? ' has-drawer' : ''}`}>
               {linkCs && (
                 <div className="lj-linkbar">
                   <span>🔗 {t('Link {file} to a tracker book:', { file: linkName })}</span>
@@ -1064,34 +1079,19 @@ export default function LiteraryJourneyDialog({ global, onPatch, initialTab, foc
                   <button onClick={() => setLinkCs(null)}>{t('Dismiss')}</button>
                 </div>
               )}
-              <div className="lj-toolbar">
-                <select value={flt.fnf} onChange={(e) => setFlt({ ...flt, fnf: e.target.value })}>
-                  <option value="all">{t('Fiction + NF')}</option><option value="F">{t('Fiction')}</option><option value="NF">{t('Non-fiction')}</option>
-                </select>
-                <select value={flt.recBy} onChange={(e) => setFlt({ ...flt, recBy: e.target.value })} title={t('Recommended by')}>
-                  <option value="all">{t('Any recommender')}</option>{recOptions.map((r) => <option key={r} value={r}>{r}</option>)}
-                </select>
-                <select value={flt.recMin} onChange={(e) => setFlt({ ...flt, recMin: Number(e.target.value) })}>
-                  <option value={0}>{t('Any rec')}</option><option value={9}>{t('Rec 9+')}</option><option value={8}>{t('Rec 8+')}</option>
-                </select>
-                {tagOptions.length > 0 && (
-                  <select value={flt.tag} onChange={(e) => setFlt({ ...flt, tag: e.target.value })} title={t('Filter by tag')}>
-                    <option value="all">{t('All tags')}</option>{tagOptions.map((tg) => <option key={tg} value={tg}>🏷 {tg}</option>)}
-                  </select>
-                )}
-                <span className="lj-diffpick">{t('Diff:')}{[1, 2, 3, 4, 5].map((d) => (
-                  <label key={d}><input type="checkbox" checked={flt.difficulty.includes(d)} onChange={(e) => { const s = new Set(flt.difficulty); e.target.checked ? s.add(d) : s.delete(d); setFlt({ ...flt, difficulty: [...s] }); }} />{d}</label>
-                ))}</span>
-              </div>
-              <div className="lj-toolbar2">
+              <div className="lj-searchbar">
+                <input type="search" className="lj-search" value={flt.search || ''} onChange={(e) => { setFlt({ ...flt, search: e.target.value }); setLimit(100); }} placeholder={t('Search title, author or series…')} aria-label={t('Search the library')} />
+                <button className={showF || filtersOn ? 'toggle-on' : ''} aria-expanded={showF} onClick={() => setShowF(!showF)} title={t('Filters for every column, and by recommender, tag and difficulty')}>{t('Filters')}</button>
+                {filtersOn && <button onClick={clearFilters}>{t('Clear filters')}</button>}
                 <span className="settings-note">{t.n('{n} match', '{n} matches', filtered.length)}</span>
-                {views.map((v) => (
-                  <span key={v.id} className="lj-view-chip">
-                    <button className="link-btn" onClick={() => applyView(v)} title={t('Apply this saved view')}>{v.pinned ? '📌 ' : '☆ '}{v.name}</button>
-                    <button className="link-btn" title={v.pinned ? t('Unpin from the dashboard') : t('Pin to the dashboard')} onClick={() => saveViews(views.map((x) => (x.id === v.id ? { ...x, pinned: !x.pinned } : x)))}>{v.pinned ? '⊖' : '📌'}</button>
-                    <button className="link-btn" title={t('Delete this saved view')} aria-label={t('Delete view {name}', { name: v.name })} onClick={() => saveViews(views.filter((x) => x.id !== v.id))}>✕</button>
-                  </span>
-                ))}
+                <span className="lj-viewtoggle" role="tablist" aria-label={t('List view')}>
+                  <button className={ljView !== 'tiles' ? 'on' : ''} onClick={() => onPatch?.({ ljView: 'table' })} title={t('Table view')}>▤ {t('Table')}</button>
+                  <button className={ljView === 'tiles' ? 'on' : ''} onClick={() => onPatch?.({ ljView: 'tiles' })} title={t('Cover tile grid')}>▦ {t('Tiles')}</button>
+                </span>
+                <button onClick={() => setAdding(true)}>+ {t('Add book')}</button>
+                <details className="lj-moremenu">
+                  <summary>⋯ {t('More')}</summary>
+                  <div className="lj-moremenu-body">
                 {naming == null
                   ? <button onClick={() => setNaming('')} title={t('Save the current filters and sort as a named view you can re-apply (or pin to the dashboard)')}>☆ {t('Save view')}</button>
                   : (
@@ -1101,26 +1101,65 @@ export default function LiteraryJourneyDialog({ global, onPatch, initialTab, foc
                       <button type="button" onClick={() => setNaming(null)}>{t('Cancel')}</button>
                     </form>
                   )}
-                {anySet(colF) && <button onClick={() => { setColF(NO_COLF); setLimit(100); }} title={t("Clear the filters under the table's column headers")}>{t('Clear column filters')}</button>}
-                <span className="lj-viewtoggle" role="tablist" aria-label={t('List view')}>
-                  <button className={ljView !== 'tiles' ? 'on' : ''} onClick={() => onPatch?.({ ljView: 'table' })} title={t('Table view')}>▤ {t('Table')}</button>
-                  <button className={ljView === 'tiles' ? 'on' : ''} onClick={() => onPatch?.({ ljView: 'tiles' })} title={t('Cover tile grid')}>▦ {t('Tiles')}</button>
-                </span>
                 {ljView !== 'tiles' && (
                   <label className="inline-check" title={t('Show cover thumbnails in the list — loads them from covers.openlibrary.org for visible books with an ISBN or fetched cover')}>
                     <input type="checkbox" checked={showCovers} onChange={(e) => onPatch?.({ ljCovers: e.target.checked })} /> {t('Covers')}
                   </label>
                 )}
                 <CoverBatchButton books={filtered} legacyOf={(b) => bookCoverUrl(b)} apiKey={global?.anthropicKey} onSaveBook={saveBook} onReload={reload} />
-                <span className="lj-spacer" />
-                <button onClick={() => setAdding(true)}>+ {t('Add book')}</button>
                 <IsbnAdd books={books || []} onFound={(b) => { setSelected(null); setAdding(b); }} onOpenExisting={(id) => setSelected(id)} />
                 <button onClick={() => exportView('json')}>{t('Export view (JSON)')}</button>
                 <button onClick={() => exportView('md')}>{t('Export view (Markdown)')}</button>
+                  </div>
+                </details>
+              </div>
+              <div className="lj-statuspills" role="group" aria-label={t('Filter by status')}>
+                {['all', ...READ_STATUSES].map((st) => (
+                  <button key={st} className={(flt.readState || 'all') === st ? 'on' : ''} aria-pressed={(flt.readState || 'all') === st} onClick={() => { setFlt({ ...flt, readState: st }); setLimit(100); }}>{st === 'all' ? t('All') : STATUS_LABEL[st]}</button>
+                ))}
+              </div>
+              {showF && (
+              <div className="lj-toolbar">
+                  <select value={flt.fnf} onChange={(e) => setFlt({ ...flt, fnf: e.target.value })}>
+                    <option value="all">{t('Fiction + NF')}</option><option value="F">{t('Fiction')}</option><option value="NF">{t('Non-fiction')}</option>
+                  </select>
+                  <select value={flt.recBy} onChange={(e) => setFlt({ ...flt, recBy: e.target.value })} title={t('Recommended by')}>
+                    <option value="all">{t('Any recommender')}</option>{recOptions.map((r) => <option key={r} value={r}>{r}</option>)}
+                  </select>
+                  <select value={flt.recMin} onChange={(e) => setFlt({ ...flt, recMin: Number(e.target.value) })}>
+                    <option value={0}>{t('Any rec')}</option><option value={9}>{t('Rec 9+')}</option><option value={8}>{t('Rec 8+')}</option>
+                  </select>
+                  {tagOptions.length > 0 && (
+                    <select value={flt.tag} onChange={(e) => setFlt({ ...flt, tag: e.target.value })} title={t('Filter by tag')}>
+                      <option value="all">{t('All tags')}</option>{tagOptions.map((tg) => <option key={tg} value={tg}>🏷 {tg}</option>)}
+                    </select>
+                  )}
+                  <span className="lj-diffpick">{t('Diff:')}{[1, 2, 3, 4, 5].map((d) => (
+                    <label key={d}><input type="checkbox" checked={flt.difficulty.includes(d)} onChange={(e) => { const s = new Set(flt.difficulty); e.target.checked ? s.add(d) : s.delete(d); setFlt({ ...flt, difficulty: [...s] }); }} />{d}</label>
+                  ))}</span>
+                </div>
+              )}
+              <div className="lj-toolbar2">
+                {views.map((v) => (
+                  <span key={v.id} className="lj-view-chip">
+                    <button className="link-btn" onClick={() => applyView(v)} title={t('Apply this saved view')}>{v.pinned ? '📌 ' : '☆ '}{v.name}</button>
+                    <button className="link-btn" title={v.pinned ? t('Unpin from the dashboard') : t('Pin to the dashboard')} onClick={() => saveViews(views.map((x) => (x.id === v.id ? { ...x, pinned: !x.pinned } : x)))}>{v.pinned ? '⊖' : '📌'}</button>
+                    <button className="link-btn" title={t('Delete this saved view')} aria-label={t('Delete view {name}', { name: v.name })} onClick={() => saveViews(views.filter((x) => x.id !== v.id))}>✕</button>
+                  </span>
+                ))}
+                <span className="lj-spacer" />
               </div>
 
+              {(adding || selBook) && (
+                <aside className="lj-drawer" aria-label={t('Book details')}>
+                  <div className="lj-drawer-head">
+                    <b>{selBook ? selBook.title : t('Add book')}</b>
+                    <button className="close-x" onClick={() => { setSelected(null); setAdding(false); }} aria-label={t('Close')}>×</button>
+                  </div>
               {adding && <BookEditor key={adding === true ? 'blank' : adding.isbn || 'new'} book={adding === true ? { id: '', title: '', author: '', genre: '', fnf: 'F', type: 'long' } : { id: '', ...adding }} isNew apiKey={global?.anthropicKey} onCancel={() => setAdding(false)} onSave={async (b) => { await saveBook({ ...b, id: deriveId(b) }); setAdding(false); }} />}
               {selBook && <BookEditor book={selBook} books={books} ai={ai} onPick={setSelected} onTree={goTree} docMeta={docMeta} bindMap={bindMap} fileStats={fileStats} groups={global?.bookGroups} crossNotes={crossNotes} apiKey={global?.anthropicKey} onSaveCross={async (n) => { await saveCrossNote(n); setCrossNotes(await getCrossNotes()); }} onDeleteCross={async (id) => { await deleteCrossNote(id); setCrossNotes(await getCrossNotes()); }} onBind={bind} onProgress={setProgressFor} onRead={launch} onCancel={() => setSelected(null)} onSave={saveBook} onDelete={() => removeBook(selBook.id)} />}
+                </aside>
+              )}
 
               {ljView === 'tiles' ? (
                 <div className="lj-tilegrid">
@@ -1139,16 +1178,15 @@ export default function LiteraryJourneyDialog({ global, onPatch, initialTab, foc
                 </div>
               ) : (
               <div className="lj-tablewrap">
-                <table className="lj-table">
+                <table className="lj-table lj-lib-table">
                   <thead>
                     <tr>
                       {[['status', t('St')], ['title', t('Title')], ['author', t('Author')], ['genre', t('Genre')], ['type', t('Type')], ['file', '📄'], ['started', t('Started')], ['pct', '%'], ['diff', t('D')], ['rec', '★'], ['pages', t('Pages')], ['pub', t('Pub')], ['finished', t('Finished')]].map(([k, l]) => (
                         <th key={k} className={sort.key === k ? 'on' : ''} onClick={() => sortBy(k)} title={t('Click to sort (click again to flip)')}>{l}{sortMark(k)}</th>
                       ))}
-                      <th aria-label={t('Shelf actions')} />
                     </tr>
-                    {/* Column filters live right under their headers. */}
-                    <tr className="lj-filter-row">
+                    {/* Column filters live right under their headers, when Filters is open. */}
+                    {showF && <tr className="lj-filter-row">
                       <th>
                         <select value={colF.status} onChange={(e) => { setColF({ ...colF, status: e.target.value }); setLimit(100); }} title={t('Filter by status')}>
                           <option value="all">{t('all')}</option><option value="finished">✅</option><option value="reading">📖</option><option value="queue">📋</option><option value="toread">🔖</option><option value="abandoned">✕</option>
@@ -1176,8 +1214,7 @@ export default function LiteraryJourneyDialog({ global, onPatch, initialTab, foc
                           ? <DateF value={colF[k]} onChange={(v) => { setColF({ ...colF, [k]: v }); setLimit(100); }} label={label} />
                           : <RangeF value={colF[k]} onChange={(v) => { setColF({ ...colF, [k]: v }); setLimit(100); }} label={label} />}</th>
                       ))}
-                      <th />
-                    </tr>
+                    </tr>}
                   </thead>
                   <tbody>
                     {shown.map((b) => {
@@ -1189,7 +1226,14 @@ export default function LiteraryJourneyDialog({ global, onPatch, initialTab, foc
                       const ff = fileFacts(b);
                       return (
                         <tr key={b.id} className={selected === b.id ? 'on' : ''} onClick={() => { setSelected(selected === b.id ? null : b.id); setAdding(false); }}>
-                          <td><span className={`lj-status lj-${st}`} title={STATUS_LABEL[st]}>{STATUS_LABEL[st].split(' ')[0]}</span></td>
+                          <td className="lj-st-cell" onClick={(e) => e.stopPropagation()}>
+                            <button className={`lj-status lj-${st}`} title={t('{status} (click to change)', { status: STATUS_LABEL[st] })} aria-haspopup="menu" aria-expanded={stMenu === b.id} onClick={() => setStMenu(stMenu === b.id ? null : b.id)}>{STATUS_LABEL[st].split(' ')[0]}</button>
+                            {stMenu === b.id && (
+                              <div className="lj-st-menu" role="menu">
+                                {READ_STATUSES.map((x) => <button key={x} role="menuitem" className={x === st ? 'on' : ''} onClick={() => { setStMenu(null); if (x !== st) shelve(b, x); }}>{STATUS_LABEL[x]}</button>)}
+                              </div>
+                            )}
+                          </td>
                           <td className="lj-td-title">
                             {showCovers && (cov
                               ? <img className="lj-row-cover" src={cov} alt="" loading="lazy" onError={(e) => { e.target.style.visibility = 'hidden'; }} />
@@ -1218,12 +1262,6 @@ export default function LiteraryJourneyDialog({ global, onPatch, initialTab, foc
                           <td>{b.pages || ''}</td>
                           <td>{pubYear(b) || ''}</td>
                           <td>{finishMs(b) ? localDay(finishMs(b)) : ''}</td>
-                          <td className="lj-row-acts" onClick={(e) => e.stopPropagation()}>
-                            <button title={t('On deck (queue)')} className={st === 'queue' ? 'on' : ''} onClick={() => shelve(b, st === 'queue' ? 'toread' : 'queue')}>📋</button>
-                            <button title={t('Reading')} className={st === 'reading' ? 'on' : ''} onClick={() => shelve(b, 'reading')}>📖</button>
-                            <button title={t('Finished')} className={st === 'finished' ? 'on' : ''} onClick={() => shelve(b, 'finished')}>✅</button>
-                            <button title={t('Abandon')} className={st === 'abandoned' ? 'on' : ''} onClick={() => shelve(b, st === 'abandoned' ? 'toread' : 'abandoned')}>✕</button>
-                          </td>
                         </tr>
                       );
                     })}
@@ -2610,19 +2648,27 @@ function NamedQueue({ queue, others = [], paths = {}, stacked = true, onLayout, 
                     <td className="lj-qacts">
                       {csOf[b.id] && <button className="lj-queue-read" disabled={finding === b.id} onClick={() => openTheFile(b)} title={t('Read it')}>{finding === b.id ? '⟳' : '▶'}</button>}
                       {!isFin && <>
-                        <button disabled={i === 0} onClick={() => move(b, 0)} aria-label={t('Move “{title}” to the top', { title: b.title })} title={t("To the top (of what's left)")}>⤒</button>
                         <button disabled={i === 0} onClick={() => move(b, i - 1)} aria-label={t('Move “{title}” up', { title: b.title })} title={t('Up one place in the full queue')}>↑</button>
                         <button disabled={last} onClick={() => move(b, i + 1)} aria-label={t('Move “{title}” down', { title: b.title })} title={t('Down one place in the full queue')}>↓</button>
-                        <button disabled={last} onClick={() => move(b, todo.length)} aria-label={t('Move “{title}” to the bottom', { title: b.title })} title={t('To the bottom')}>⤓</button>
+                      </>}
+                      {/* the rarer moves sit behind ⋯ so a row is ▶ ↑ ↓ and one menu */}
+                      <details className="lj-moremenu lj-rowmore" name="lj-rowmore">
+                        <summary aria-label={t('More for “{title}”', { title: b.title })} title={t('More')}>⋯</summary>
+                        <div className="lj-moremenu-body">
+                      {!isFin && <>
+                        <button disabled={i === 0} onClick={() => move(b, 0)}>⤒ {t("To the top (of what's left)")}</button>
+                        <button disabled={last} onClick={() => move(b, todo.length)}>⤓ {t('To the bottom')}</button>
                       </>}
                       {others.length > 0 && (
                         <select className="lj-q-move" value="" aria-label={t('Move “{title}” to another queue', { title: b.title })} title={t('Move to another queue')}
                           onChange={(e) => { if (e.target.value) onEdit((qs) => addToQueue(qs, e.target.value, b.id)); }}>
-                          <option value="">⇄</option>
+                          <option value="">⇄ {t('Move to another queue')}</option>
                           {others.map((x) => <option key={x.id} value={x.id}>→ {x.name}</option>)}
                         </select>
                       )}
-                      <button title={t('Remove from this queue')} aria-label={t('Remove “{title}” from this queue', { title: b.title })} onClick={() => onEdit((qs) => removeFromQueue(qs, queue.id, b.id))}>✕</button>
+                      <button onClick={() => onEdit((qs) => removeFromQueue(qs, queue.id, b.id))}>✕ {t('Remove from this queue')}</button>
+                        </div>
+                      </details>
                     </td>
                   </tr>
                 );
@@ -3403,6 +3449,7 @@ function AiView({ books, ai, global, onPatchGlobal, bindMap = {}, onReload, onRe
     if (ops.includes('cw-session-review')) ds.sessions = sessionsForReview(await allTypingRuns().catch(() => []), await getSpeechLog().catch(() => []), ai?.sessionReviews);
     return ds;
   };
+  const [allOps, setAllOps] = useSessionState('tr-ai-allops', false);
   // Request builder: a checkbox TREE of the runner's operations,
   // each row carrying its last-run info and its own schedule. Selection is session-local.
   const [sel, setSel] = useState(() => new Set(['cw-light']));
@@ -3615,6 +3662,7 @@ function AiView({ books, ai, global, onPatchGlobal, bindMap = {}, onReload, onRe
             <option value="all">{t('All kinds')}</option>{OP_GROUPS.map((g) => <option key={g.id} value={g.id}>{g.label}</option>)}
           </select>
           {(opQ || opGroup !== 'all') && <button onClick={() => { setOpQ(''); setOpGroup('all'); }}>{t('Show all')}</button>}
+          <button aria-pressed={allOps} className={allOps ? 'toggle-on' : ''} onClick={() => setAllOps(!allOps)} title={t('Off: only the operations you have ticked, scheduled or run. On: every operation the runner offers.')}>{t('All operations ({n})', { n: SYNC_ACTION_GROUPS.reduce((n, g) => n + g.actions.length, 0) })}</button>
         </div>
       )}
       {SYNC_ACTION_GROUPS.map((g) => {
@@ -3622,7 +3670,9 @@ function AiView({ books, ai, global, onPatchGlobal, bindMap = {}, onReload, onRe
         const shown = g.actions.filter((a) => {
           if (focusOp) return a.id === focus;
           const op = COWORK_OPS[a.id];
-          return !((opT && !opT(`${a.label} ${a.desc || ''}`)) || (opGroup !== 'all' && op?.group !== opGroup));
+          // The short list: what is ticked, scheduled or has run. Searching looks through everything.
+          const inUse = allOps || opQ || opGroup !== 'all' || sel.has(a.id) || (schedules[a.id] && schedules[a.id] !== 'off') || actionRuns[a.id];
+          return inUse && !((opT && !opT(`${a.label} ${a.desc || ''}`)) || (opGroup !== 'all' && op?.group !== opGroup));
         });
         if (!shown.length) return null;
         const onCount = g.actions.filter((a) => sel.has(a.id)).length;

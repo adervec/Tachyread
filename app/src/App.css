@@ -5486,3 +5486,55 @@ input, textarea { -webkit-user-select: text; user-select: text; }
 }
 .dialog-body[data-nomatch="1"]::before { content: attr(data-nomatch-text); display: block; padding: 8px 0; color: var(--status-fg); }
 .listen-table th:first-child, .listen-table td:first-child { min-width: 9em; }
+
+/* ── Trackyread library: one search box, filters on request, details in a drawer ── */
+.lj-searchbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 6px; }
+.lj-searchbar .lj-search { flex: 1 1 240px; min-height: 34px; font-size: 14px; padding: 4px 10px; }
+.lj-statuspills { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+.lj-statuspills button { border-radius: 999px; padding: 3px 12px; font-size: 12.5px; }
+.lj-statuspills button.on { background: var(--toggle-active-bg); color: var(--toggle-active-fg, #fff); border-color: transparent; }
+.lj-moremenu { position: relative; }
+.lj-moremenu > summary { list-style: none; cursor: pointer; padding: 5px 10px; border: 1px solid var(--divider); border-radius: 6px; user-select: none; }
+.lj-moremenu > summary::-webkit-details-marker { display: none; }
+.lj-moremenu-body { position: absolute; inset-inline-end: 0; top: calc(100% + 4px); z-index: 30; min-width: 230px; display: flex; flex-direction: column; align-items: stretch; gap: 6px; padding: 10px; background: var(--menu-bg, var(--bg)); color: var(--menu-fg, inherit); border: 1px solid var(--divider); border-radius: 8px; box-shadow: 0 6px 24px rgba(0,0,0,.25); }
+.lj-moremenu-body > * { text-align: start; }
+/* status: the glyph is the button; its menu drops below */
+.lj-st-cell { position: relative; }
+.lj-st-cell > button.lj-status { border: 1px solid transparent; background: transparent; cursor: pointer; min-width: 30px; min-height: 28px; border-radius: 6px; font: inherit; }
+.lj-st-cell > button.lj-status:hover, .lj-st-cell > button[aria-expanded="true"] { border-color: var(--divider); background: var(--panel-bg, rgba(127,127,127,.1)); }
+.lj-st-menu { position: absolute; inset-inline-start: 0; top: 100%; z-index: 30; display: grid; min-width: 160px; padding: 4px; background: var(--menu-bg, var(--bg)); color: var(--menu-fg, inherit); border: 1px solid var(--divider); border-radius: 8px; box-shadow: 0 6px 24px rgba(0,0,0,.25); }
+.lj-st-menu button { text-align: start; border: 0; background: transparent; color: inherit; padding: 8px 10px; border-radius: 6px; cursor: pointer; font: inherit; }
+.lj-st-menu button:hover { background: color-mix(in srgb, var(--accent, #3a86ff) 14%, transparent); }
+.lj-st-menu button.on { font-weight: 700; }
+/* the drawer: book details beside the list (desktop) or as a sheet over it (phone) */
+.lj-drawer { position: fixed; top: 0; bottom: 0; inset-inline-end: 0; width: min(560px, 46vw); z-index: 4950; overflow: auto; background: var(--bg, #fff); color: inherit; border-inline-start: 1px solid var(--divider); box-shadow: -8px 0 28px rgba(0,0,0,.18); }
+.lj-drawer-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: var(--bg, #fff); border-bottom: 1px solid var(--divider); }
+.lj-drawer-head b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; }
+.lj-drawer-head .close-x { min-width: 36px; min-height: 36px; font-size: 20px; background: transparent; border: 0; color: inherit; cursor: pointer; }
+.lj-drawer .lj-editor { border: 0; border-radius: 0; margin: 0; background: transparent; }
+@media (min-width: 701px) { .lj-lib.has-drawer { padding-inline-end: min(560px, 46vw); } }
+/* dashboard */
+.lj-goals { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; }
+button.rh-stat { font: inherit; color: inherit; cursor: pointer; }
+button.rh-stat:hover { border-color: var(--toggle-active-bg); }
+.lj-today-next { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin-top: 8px; }
+.lj-next-tile { display: grid; gap: 4px; justify-items: start; padding: 10px 12px; border: 1px solid var(--divider); border-radius: 8px; background: var(--bg, transparent); }
+.lj-next-tile .lj-next-q { font-size: 11.5px; color: var(--status-fg); text-decoration: none; }
+.lj-next-tile .lj-next-title { font-size: 15px; font-weight: 700; text-align: start; }
+.lj-next-tile .toggle-on { min-height: 34px; padding: 4px 14px; }
+@media (max-width: 700px) {
+  /* Trackyread on a phone: the bottom bar already leaves it, so its title bar and Close row go */
+  .dialog.lj-dialog > .dialog-title, .dialog.lj-dialog > .dialog-buttons { display: none; }
+  .lj-dialog .rh-groups, .lj-dialog .rh-subtabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .lj-dialog .rh-groups .rh-tab, .lj-dialog .rh-subtabs .rh-tab { white-space: nowrap; flex: 0 0 auto; }
+  .lj-drawer { top: 8vh; width: 100%; border-inline-start: 0; border-top: 1px solid var(--divider); border-radius: 14px 14px 0 0; box-shadow: 0 -8px 28px rgba(0,0,0,.25); }
+  /* the library list keeps status, title, author, open and % read; the rest is in the details */
+  .lj-lib-table th:nth-child(n+4), .lj-lib-table td:nth-child(n+4) { display: none; }
+  .lj-lib-table th:nth-child(6), .lj-lib-table td:nth-child(6), .lj-lib-table th:nth-child(8), .lj-lib-table td:nth-child(8) { display: table-cell; }
+  .lj-lib-table td { padding-block: 10px; }
+  .lj-ref-table th:nth-child(3), .lj-ref-table td:nth-child(3), .lj-ref-table th:nth-child(5), .lj-ref-table > tbody > tr:not(.lj-ref-detail) > td:nth-child(5) { display: none; }
+  .lj-statuspills button, .lj-searchbar button, .lj-moremenu > summary { min-height: 40px; }
+}
+.lj-rowmore { display: inline-block; vertical-align: middle; }
+.lj-rowmore > summary { padding: 1px 8px; border: 0; }
+.lj-rowmore .lj-moremenu-body button, .lj-rowmore .lj-moremenu-body select { width: 100%; min-height: 32px; font-size: 13px; }
