@@ -5,6 +5,21 @@ import { initAppHealth } from './features/appHealth.js';
 
 // Capture the install prompt BEFORE React mounts — Chrome fires beforeinstallprompt once, early,
 // and a missed event means no in-app install offer for the whole page load.
+// On a touch screen every dropdown opens as a sheet of large tiles (font.js, house standard 33)
+// instead of the phone's own picker. A mouse keeps the compact native control.
+// ponytail: decided once at start; a tablet that gains a mouse mid-session keeps the tiles.
+if (window.matchMedia?.('(pointer: coarse)').matches) {
+  document.documentElement.setAttribute('data-tiles', '');
+  // React changes a dropdown by marking an option selected, which font.js's button does not hear,
+  // so its label would go stale (after "Clear filters", say). font.js redraws a button when its
+  // select's attributes change: nudge the ones that are out of step, after anything the reader does.
+  // ponytail: a change that arrives with no tap or key (a sync pull) waits for the next one.
+  const nudge = () => document.querySelectorAll('select').forEach((s) => {
+    const b = s._afTiles, o = s.options[s.selectedIndex];
+    if (b && o && (b.textContent !== o.textContent || b.disabled !== s.disabled)) s.toggleAttribute('data-af-nudge');
+  });
+  for (const ev of ['click', 'change', 'keyup']) document.addEventListener(ev, () => { requestAnimationFrame(nudge); setTimeout(nudge, 400); }, true);
+}
 initPwaInstall();
 initAppHealth(); // new-version notice (font.js in index.html does the other house standards)
 

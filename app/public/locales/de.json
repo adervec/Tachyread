@@ -2861,6 +2861,7 @@
   "one": "{n} Datei aus dem Ordner von {file} wird geöffnet…",
   "other": "{n} Dateien aus dem Ordner von {file} werden geöffnet…"
  },
+ "Opening": "Wird geöffnet",
  "Operation group": "Operationsgruppe",
  "Optional third step": "Optionaler dritter Schritt",
  "Optional, higher-quality voices for generating an audiobook (Listen → Audiobook Manager).": "Optionale, hochwertigere Stimmen zum Erzeugen eines Hörbuchs (Anhören → Hörbuch-Manager).",

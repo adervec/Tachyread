@@ -2861,6 +2861,7 @@
   "one": "{file} کے فولڈر سے {n} فائل کھل رہی ہے…",
   "other": "{file} کے فولڈر سے {n} فائلیں کھل رہی ہیں…"
  },
+ "Opening": "کھولا جا رہا ہے",
  "Operation group": "اعمال کا گروپ",
  "Optional third step": "اختیاری تیسرا قدم",
  "Optional, higher-quality voices for generating an audiobook (Listen → Audiobook Manager).": "آڈیو بک تیار کرنے کے لیے اختیاری، بہتر معیار کی آوازیں (سنیں → آڈیو بک مینیجر)۔",

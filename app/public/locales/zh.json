@@ -2792,6 +2792,7 @@
  "Opening {n} file from {file}’s folder…|Opening {n} files from {file}’s folder…": {
   "other": "正在从 {file} 所在文件夹打开 {n} 个文件…"
  },
+ "Opening": "正在打开",
  "Operation group": "操作组",
  "Optional third step": "可选的第三步",
  "Optional, higher-quality voices for generating an audiobook (Listen → Audiobook Manager).": "用于生成有声书的可选高质量语音（收听 → 有声书管理器）。",

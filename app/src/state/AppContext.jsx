@@ -710,7 +710,7 @@ export function AppProvider({ children }) {
   // Open one or many files. A single file keeps the full import wizard (structure summary + suggested
   // processing). Multiple files open as their own tabs behind one combined progress bar — no per-file
   // summary card to click through — then activate the first opened tab.
-  const openFiles = useCallback(async (fileList, { skipIf = null } = {}) => {
+  const openFilesNow = useCallback(async (fileList, { skipIf = null } = {}) => {
     const files = (fileList instanceof File ? [fileList] : [...(fileList || [])]).filter(Boolean);
     if (files.length === 0) return;
     if (files.length === 1) { await openFile(files[0], { skipIf }); return; }
@@ -739,6 +739,11 @@ export function AppProvider({ children }) {
         + (skipped ? ' ' + skippedManyStatus(skipped, why) : ''),
     });
   }, [openFile, openDoc]);
+  const openFiles = useCallback((fileList, opts) => {
+    const work = openFilesNow(fileList, opts);
+    if (window.appFont?.busy) window.appFont.busy(work, t('Opening')); // the moving bar at the top: working, not stuck (standard 34)
+    return work;
+  }, [openFilesNow]);
 
   const openClipboard = useCallback(async () => {
     try {

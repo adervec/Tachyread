@@ -1,5 +1,7 @@
 # Tachyread
 
+**Live: <https://adervec.github.io/Tachyread/>**
+
 A browser-based **speed-reading** app. Text is shown one word at a time, centered
 on an Optimal Recognition Point (ORP) — the **RSVP** technique — so you can read
 at high words-per-minute with minimal eye movement. Around that core it carries a
@@ -33,6 +35,8 @@ npm install
 npm run dev      # start the dev server
 npm run build    # production build to dist/
 npm run lint     # eslint
+npm test         # self-checks (node, no browser)
+npm run smoke    # boots the built app in headless Chrome
 ```
 
 Requires Node.js 20.19+ or 22.12+.
@@ -58,5 +62,8 @@ architecture.
 
 [MIT](./LICENSE) © 2026 Adam Erik Eryavec. Third-party dependencies and their
 licenses are listed in [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).
+
+Built with Claude Code. You may reuse it under its licence. It follows the maker's
+[house standards](https://github.com/adervec/CoworkSyncHub/blob/main/HOUSE-STANDARDS.md).
 
 Open-sourcing checklist and open decisions: [GOING_PUBLIC.md](./GOING_PUBLIC.md).

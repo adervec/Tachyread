@@ -131,6 +131,7 @@ import { createMetronome } from './features/metronome.js';
 import { saveTextToFile, saveBlobToFile } from './features/fileSystem.js';
 import { challengeFromHash } from './features/typingChallenge.js';
 import { sharedPayload, shareFileName } from './features/shareTarget.js';
+import { overlayStep, addressOf } from './features/backNav.js';
 import { buildEpub, docChapters } from './features/bionicEpub.js';
 const SHARE_INBOX = 'tachyread-share-inbox';
 import { buildTabPdf } from './features/exportPdf.js';
@@ -571,6 +572,13 @@ function AppInner() {
     }));
   }, [state.global.keepAwake, playing, activeTab?.settings?.readAloud, state.global.narrationRecording]);
   useEffect(() => () => setKeepAwake(false), []);
+  // While the reader is running, background sync waits (house standard 34): nothing pulled from
+  // another device lands mid-read. The screen is kept awake above, by this app's own setting.
+  useEffect(() => {
+    if (!playing) return undefined;
+    const cloud = window.appFont?.cloud;
+    return cloud?.hold ? cloud.hold('reading', { awake: false }) : undefined;
+  }, [playing]);
 
   const [paneWidths, setPaneWidths] = useState({ toc: 320, dash: 260, rsvp: 420, source: 380 });
   const resizePane = (id, w) => setPaneWidths((prev) => ({ ...prev, [id]: w }));
@@ -1857,6 +1865,40 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
   const openSharedRef = useRef(openShared);
   openSharedRef.current = openShared;
   const [shared] = useState(() => sharedPayload(window.location.search));
+  // Back closes what is open instead of leaving the app, and a panel has an address (standard 39).
+  const overlay = state.modal ? (state.modal.kind === 'disclaimer' ? null : state.modal.kind) : (state.panels.find((p) => p.id === state.activePanelId)?.kind || null);
+  const overlayRef = useRef(overlay);
+  overlayRef.current = overlay;
+  const modalOpenRef = useRef(false);
+  modalOpenRef.current = !!state.modal;
+  const [landed] = useState(() => addressOf(window.location.hash));
+  const navReady = useRef(false);
+  useEffect(() => {
+    if (!state.globalHydrated) return undefined;
+    const bare = window.location.pathname + window.location.search;
+    if (!navReady.current) {
+      navReady.current = true;
+      // A reload keeps the old entry's state: start clean, then reopen the panel the address names.
+      if (window.history.state?.trOverlay) window.history.replaceState(null, '', bare);
+      if (landed && !overlay) { openDialog(landed); return undefined; }
+    }
+    const step = overlayStep(window.history.state?.trOverlay, overlay);
+    if (step === 'push') window.history.pushState({ trOverlay: overlay }, '', `${bare}#/${overlay}`);
+    else if (step === 'replace') window.history.replaceState({ trOverlay: overlay }, '', `${bare}#/${overlay}`);
+    else if (step === 'back') window.history.back();
+    return undefined;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [overlay, state.globalHydrated]);
+  useEffect(() => {
+    const pop = () => {
+      if (window.history.state?.trOverlay || !overlayRef.current) return;
+      // A modal closes; a panel is put away (its tab stays), so Back never loses work.
+      if (modalOpenRef.current) closeDialog(); else setActivePanel(null);
+    };
+    window.addEventListener('popstate', pop);
+    return () => window.removeEventListener('popstate', pop);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   useEffect(() => {
     if (!state.globalHydrated) return; // after settings load, or the restore would sweep it away
     if (shared) { window.history.replaceState(null, '', window.location.pathname + window.location.hash); openShared(shared); }
@@ -1981,7 +2023,7 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
       if (inField) return; // never hijack keys while typing into a field
 
       // ── Global (work with or without a dialog open) ────────────────────────────
-      if (e.key === 'F1') { e.preventDefault(); k.openDialog({ kind: 'help' }); return; }
+      if (e.key === 'F1' || (e.key === '?' && !ctrl)) { e.preventDefault(); k.openDialog({ kind: 'help' }); return; } // ? lists the keys
       if (ctrl && (e.key === 'PageUp' || e.key === 'PageDown')) { e.preventDefault(); k.cycleTabs(e.key === 'PageUp' ? -1 : 1); return; }
       if (ctrl && !shift) {
         if (key === 'o') { e.preventDefault(); k.triggerOpen('.txt,.md,.csv,.log'); return; }

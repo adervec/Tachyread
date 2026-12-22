@@ -2580,6 +2580,7 @@
  "Opened": "Opened",
  "Opened grabbed text ({words} words, {images} image(s))": "Opened grabbed text ({words} words, {images} image(s))",
  "Opened “{name}” from the web.": "Opened “{name}” from the web.",
+ "Opening": "Opening",
  "Opening Google sign-in…": "Opening Google sign-in…",
  "Opening a file’s folder needs a Chromium browser (Chrome, Edge, Brave).": "Opening a file’s folder needs a Chromium browser (Chrome, Edge, Brave).",
  "Opening tab": "Opening tab",

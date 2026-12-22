@@ -289,6 +289,12 @@ export default function TypingRun({ tab, avatarFace = null, onPatch, onCredit, o
   const seg = useRef({ line: true, sent: true, para: true }); // stays true while the current segment is error-free
 
   const [phase, setPhase] = useState('idle'); // idle | countdown | running | done
+  // A run in progress holds background sync and keeps the screen on (house standards 34 and 37).
+  useEffect(() => {
+    if (phase !== 'running' && phase !== 'countdown') return undefined;
+    const cloud = window.appFont?.cloud;
+    return cloud?.hold ? cloud.hold('typing run') : undefined;
+  }, [phase]);
   const [count, setCount] = useState(null);   // 'Ready' | 'Set' | 'Go!' during the countdown
   const countTimers = useRef([]);
   const [pos, setPos] = useState(0);          // index into passage of the active word

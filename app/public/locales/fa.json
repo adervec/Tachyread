@@ -2861,6 +2861,7 @@
   "one": "در حال باز کردن {n} فایل از پوشهٔ {file}…",
   "other": "در حال باز کردن {n} فایل از پوشهٔ {file}…"
  },
+ "Opening": "در حال باز کردن",
  "Operation group": "گروه عملیات",
  "Optional third step": "گام سوم اختیاری",
  "Optional, higher-quality voices for generating an audiobook (Listen → Audiobook Manager).": "صداهای اختیاری با کیفیت بالاتر برای ساخت کتاب صوتی (گوش دادن ← مدیر کتاب صوتی).",

@@ -2930,6 +2930,7 @@
   "few": "Otvaranje {n} datoteke iz mape datoteke {file}…",
   "other": "Otvaranje {n} datoteka iz mape datoteke {file}…"
  },
+ "Opening": "Otvaranje",
  "Operation group": "Grupa operacija",
  "Optional third step": "Neobavezni treći korak",
  "Optional, higher-quality voices for generating an audiobook (Listen → Audiobook Manager).": "Neobavezni glasovi više kvalitete za stvaranje audioknjige (Slušaj → Upravitelj audioknjiga).",

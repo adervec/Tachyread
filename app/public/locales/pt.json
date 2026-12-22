@@ -2930,6 +2930,7 @@
   "many": "A abrir {n} ficheiros da pasta de {file}…",
   "other": "A abrir {n} ficheiros da pasta de {file}…"
  },
+ "Opening": "A abrir",
  "Operation group": "Grupo de operações",
  "Optional third step": "Terceiro passo opcional",
  "Optional, higher-quality voices for generating an audiobook (Listen → Audiobook Manager).": "Vozes opcionais de maior qualidade para gerar um audiolivro (Ouvir → Gestor de audiolivros).",

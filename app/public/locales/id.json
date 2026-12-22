@@ -2792,6 +2792,7 @@
  "Opening {n} file from {file}’s folder…|Opening {n} files from {file}’s folder…": {
   "other": "Membuka {n} berkas dari folder {file}…"
  },
+ "Opening": "Membuka",
  "Operation group": "Grup operasi",
  "Optional third step": "Langkah ketiga opsional",
  "Optional, higher-quality voices for generating an audiobook (Listen → Audiobook Manager).": "Suara opsional berkualitas lebih tinggi untuk membuat buku audio (Dengarkan → Pengelola Buku Audio).",

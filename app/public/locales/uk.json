@@ -2999,6 +2999,7 @@
   "many": "Відкриття {n} файлів з папки {file}…",
   "other": "Відкриття {n} файлу з папки {file}…"
  },
+ "Opening": "Відкриття",
  "Operation group": "Група операцій",
  "Optional third step": "Необов’язковий третій крок",
  "Optional, higher-quality voices for generating an audiobook (Listen → Audiobook Manager).": "Необов’язкові голоси вищої якості для генерування аудіокниги (Слухати → Менеджер аудіокниг).",

@@ -3137,6 +3137,7 @@
   "many": "جارٍ فتح {n} ملفاً من مجلد {file}…",
   "other": "جارٍ فتح {n} ملف من مجلد {file}…"
  },
+ "Opening": "جارٍ الفتح",
  "Operation group": "مجموعة العمليات",
  "Optional third step": "خطوة ثالثة اختيارية",
  "Optional, higher-quality voices for generating an audiobook (Listen → Audiobook Manager).": "أصوات اختيارية بجودة أعلى لتوليد كتاب صوتي (استماع ← مدير الكتب الصوتية).",

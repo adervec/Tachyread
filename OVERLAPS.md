@@ -11,7 +11,7 @@ One line per overlap:
 
 `state` is `idea` (noticed), `planned` (the maker said yes), `done`, or `dropped` (with the reason).
 
-Reviewed: 2026-12-05
+Reviewed: 2026-12-21
 
 ## Already connected
 
