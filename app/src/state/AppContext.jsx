@@ -93,6 +93,8 @@ const init = {
   showStats: !compactStart, // reading-stats panel (the avatar has its own app-wide switch: global.showAvatar)
   showSource: false,
   showIndex: false,
+  showNotes: false, // notes beside the text
+  showMaps: false,  // maps beside the text
   hideMode: 'None',
   // Incognito reading: when true, ALL tracking + persistence is paused — the app reads like a plain
   // text viewer and, from the reading history's point of view, was never even opened. Session-only.
@@ -134,7 +136,7 @@ function reducer(state, action) {
     case 'SET_PANES': {
       // Restore the persisted pane layout (whitelisted view toggles only) — see global.paneLayout.
       const patch = {};
-      for (const k of ['showRsvp', 'showLines', 'showToc', 'showStats', 'showSource', 'showIndex']) {
+      for (const k of ['showRsvp', 'showLines', 'showToc', 'showStats', 'showSource', 'showIndex', 'showNotes', 'showMaps']) {
         if (typeof action.panes?.[k] === 'boolean') patch[k] = action.panes[k];
       }
       return { ...state, ...patch };
@@ -268,6 +270,12 @@ function reducer(state, action) {
       return { ...state, showSource: !state.showSource };
     case 'TOGGLE_INDEX':
       return { ...state, showIndex: !state.showIndex };
+    case 'SESSION_READY':
+      return { ...state, sessionReady: true };
+    case 'TOGGLE_NOTES':
+      return { ...state, showNotes: !state.showNotes };
+    case 'TOGGLE_MAPS':
+      return { ...state, showMaps: !state.showMaps };
     case 'SET_HIDE_MODE':
       return { ...state, hideMode: action.mode };
     case 'TOGGLE_INCOGNITO': {
@@ -647,6 +655,7 @@ export function AppProvider({ children }) {
         }
       } finally {
         sessionReady.current = true;
+        dispatch({ type: 'SESSION_READY' }); // last session's tabs are back: an address may open its panel now
       }
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps

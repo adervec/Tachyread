@@ -49,6 +49,8 @@ import ApiUsageDialog from './dialogs/ApiUsageDialog.jsx';
 import TocWizard from './dialogs/TocWizard.jsx';
 import ResourceWizard from './dialogs/ResourceWizard.jsx';
 import IndexPane from './components/IndexPane.jsx';
+import NotesPane from './components/NotesPane.jsx';
+import MapsPane from './components/MapsPane.jsx';
 import { buildProperNamesFromList } from './document/resourceWizard.js';
 import { createEngine, wordDurationMs, chunkLen, rampFactor } from './engine/rsvpEngine.js';
 import { createModeDetector } from './engine/readingMode.js';
@@ -1874,7 +1876,7 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
   const [landed] = useState(() => addressOf(window.location.hash));
   const navReady = useRef(false);
   useEffect(() => {
-    if (!state.globalHydrated) return undefined;
+    if (!state.globalHydrated || !state.sessionReady) return undefined; // restoring tabs would put the panel away again
     const bare = window.location.pathname + window.location.search;
     if (!navReady.current) {
       navReady.current = true;
@@ -1888,7 +1890,7 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
     else if (step === 'back') window.history.back();
     return undefined;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [overlay, state.globalHydrated]);
+  }, [overlay, state.globalHydrated, state.sessionReady]);
   useEffect(() => {
     const pop = () => {
       if (window.history.state?.trOverlay || !overlayRef.current) return;
@@ -2067,7 +2069,7 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
       if (e.key === 'Home') { k.nav('restart'); return; }
       if (e.key === '-' || e.key === '_') { k.adjustWpm(-25); return; }
       if (e.key === '=' || e.key === '+') { k.adjustWpm(25); return; }
-      if (e.key >= '1' && e.key <= '6') { k.togglePane(Number(e.key)); return; }
+      if (e.key >= '1' && e.key <= '8') { k.togglePane(Number(e.key)); return; }
       if (key === 'j') { k.jumpToCurrent(); return; }
       if (key === 'u') { k.jumpToFrontier(); return; }
       if (key === 'g') { k.jumpToGap(); return; }
@@ -2448,11 +2450,12 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
     const pl = {
       showRsvp: !!state.showRsvp, showLines: state.showLines !== false, showToc: !!state.showToc,
       showStats: !!state.showStats, showSource: !!state.showSource, showIndex: !!state.showIndex,
+      showNotes: !!state.showNotes, showMaps: !!state.showMaps,
     };
     if (JSON.stringify(pl) === JSON.stringify(state.global.paneLayout)) return;
     updateGlobal({ paneLayout: pl });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [state.showRsvp, state.showLines, state.showToc, state.showStats, state.showSource, state.showIndex]);
+  }, [state.showRsvp, state.showLines, state.showToc, state.showStats, state.showSource, state.showIndex, state.showNotes, state.showMaps]);
 
   // "Add to Trackyread" nudge: when an UNTRACKED document is opened, offer to add it to the tracker
   // right then. Fires on interactive opens only (openDoc emits the event for non-silent, non-incognito
@@ -2923,10 +2926,10 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
   // On a phone showing only the Lines view, lock it to the viewport (no page scroll) so the lines
   // pane fills the whole screen (current line kept centred) instead of stacking at a fraction height.
   const linesLocked = isCompact && (mobileView === 'lines' || hideWord)
-    && !state.showToc && !state.showSource && !state.showIndex;
+    && !state.showToc && !state.showSource && !state.showIndex && !state.showNotes && !state.showMaps;
   // On a phone, an open TOC / Source / Index takes over the reader's space (rather than stacking)
   // and pauses playback — there's no room to do both, and you're not reading the text then.
-  const auxOpen = isCompact && (state.showToc || (state.showSource && !!activeTab?.doc?.source) || state.showIndex);
+  const auxOpen = isCompact && (state.showToc || (state.showSource && !!activeTab?.doc?.source) || state.showIndex || state.showNotes || state.showMaps);
   const panesFull = linesLocked || auxOpen;
   // What the AVATAR is doing right now: the reading mode (it decides which pace the face shows:
   // features/avatarMood.js paceForFace), the drowsiness stage (awake → drowsy as idle approaches →
@@ -2956,6 +2959,8 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
     if (which === 'toc' && !state.showToc) dispatch({ type: 'TOGGLE_TOC' });
     if (which === 'index' && !state.showIndex) dispatch({ type: 'TOGGLE_INDEX' });
     if (which === 'source' && !state.showSource) dispatch({ type: 'TOGGLE_SOURCE' });
+    if ((which === 'notes') !== !!state.showNotes) dispatch({ type: 'TOGGLE_NOTES' });
+    if ((which === 'maps') !== !!state.showMaps) dispatch({ type: 'TOGGLE_MAPS' });
   };
   // "Jump to current word": close any aux pane so a reader shows, then snap it to the current line.
   // Also drops any active peek — the trendline's peek marker must not linger once you've snapped back.
@@ -3046,7 +3051,7 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
     const next = all[(i + dir + all.length) % all.length];
     if (next.kind === 'panel') setActivePanel(next.id); else setActiveTab(next.id);
   }
-  // Toggle a reading pane by its number-key (1 Fast Reader · 2 Lines · 3 ToC · 4 Stats · 5 Index · 6 Faces).
+  // Toggle a reading pane by its number-key (1 Fast Reader · 2 Lines · 3 ToC · 4 Stats · 5 Index · 6 Faces · 7 Notes · 8 Maps).
   function togglePane(n) {
     if (n === 1) dispatch({ type: 'TOGGLE_SHOW_RSVP' });
     else if (n === 2) dispatch({ type: 'TOGGLE_LINES' });
@@ -3054,6 +3059,8 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
     else if (n === 4) dispatch({ type: 'TOGGLE_STATS' });
     else if (n === 5) dispatch({ type: 'TOGGLE_INDEX' });
     else if (n === 6) toggleAvatar();
+    else if (n === 7) dispatch({ type: 'TOGGLE_NOTES' });
+    else if (n === 8) dispatch({ type: 'TOGGLE_MAPS' });
   }
 
   // Refresh the key handler's live context every render (handler is bound once, reads from this ref).
@@ -3150,6 +3157,10 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
       arr.push({ id: 'source', label: t('Source'), node: <SourcePane tab={activeTab} onPatch={(p) => patchSettings(activeTab.id, p)} onSourcePage={jumpSourcePage} /> });
     if (state.showIndex)
       arr.push({ id: 'index', label: t('Index'), node: <IndexPane tab={activeTab} onJumpWord={jumpWord} onWizard={() => openDialog({ kind: 'resource-wizard', resourceKind: 'index' })} /> });
+    if (state.showNotes)
+      arr.push({ id: 'notes', label: t('Notes'), node: <NotesPane tab={activeTab} onJumpWord={jumpWord} onOpenNotes={() => openDialog({ kind: 'notes' })} /> });
+    if (state.showMaps)
+      arr.push({ id: 'maps', label: t('Maps'), node: <MapsPane tab={activeTab} onStatus={setStatus} onLinkBook={() => handleMenuAction('trackyread-book')} /> });
     if (activeTab.settings.companion && !isCompact) arr.push({ id: 'companion', label: t('Side by side'), node: <CompanionPane tab={activeTab} tabs={state.tabs} onSet={(c) => patchSettings(activeTab.id, { companion: c })} hydrate={hydrateTab} /> });
     if (showLinesPane) arr.push({
       id: 'lines',
@@ -3173,7 +3184,7 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
     });
     return arr;
     // eslint-disable-next-line
-  }, [activeTab, state.showToc, state.showStats, state.showSource, state.showIndex, state.showLines, hideWord, peek, tocFlash, isCompact, mobileView, auxOpen, onRsvpVisible, onLinesVisible, state.global.scrollAdvances, scrollActive, scrollCmd, recenterKey, ghostOn, ghostIdx, activeTab?.settings.companion && state.tabs]);
+  }, [activeTab, state.showToc, state.showStats, state.showSource, state.showIndex, state.showNotes, state.showMaps, state.showLines, hideWord, peek, tocFlash, isCompact, mobileView, auxOpen, onRsvpVisible, onLinesVisible, state.global.scrollAdvances, scrollActive, scrollCmd, recenterKey, ghostOn, ghostIdx, activeTab?.settings.companion && state.tabs]);
 
   // One derived `dialog` drives the whole render block below: a blocking modal wins, otherwise the
   // focused dialog tab. When it's a panel (no modal), `dialogDocked` restyles it from a centered
@@ -3318,6 +3329,12 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
                 onClick={() => showAuxOnly(state.showIndex ? null : 'index')}
               >
                 <span className="rvs-ico">🔎</span><span className="rvs-lbl">{t('Index')}</span>
+              </button>
+              <button role="tab" aria-selected={!!state.showNotes} aria-label={t('Notes')} title={t('Notes on this section and the whole work')} className={state.showNotes ? 'on' : ''} onClick={() => showAuxOnly(state.showNotes ? null : 'notes')}>
+                <span className="rvs-ico">📝</span><span className="rvs-lbl">{t('Notes')}</span>
+              </button>
+              <button role="tab" aria-selected={!!state.showMaps} aria-label={t('Maps')} title={t('Maps for this section and the whole work')} className={state.showMaps ? 'on' : ''} onClick={() => showAuxOnly(state.showMaps ? null : 'maps')}>
+                <span className="rvs-ico">🗺</span><span className="rvs-lbl">{t('Maps')}</span>
               </button>
               {activeTab?.doc?.source && (
                 <button

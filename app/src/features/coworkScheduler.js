@@ -16,6 +16,7 @@ import { writeSnapshot, snapshotForOps } from './coworkApply.js';
 import { weeklySummaries } from './journeyAnalytics.js';
 import { dueActions, syncRole, recordRun, combineCoworkInstruction } from './coworkActions.js';
 import { sessionsForReview } from './sessionReview.js';
+import { mapBooksForDataset } from './bookMaps.js';
 import { t } from '../i18n.js';
 // The run notes below are shown in the sync history, so they are translated.
 
@@ -30,6 +31,7 @@ async function datasetWithProgress(light, books, ops = []) {
   ds.vocabWords = ((await loadGlobal().catch(() => null))?.vocabDeck || []).map((c) => c.word);
   const ai = await getJourneyAi().catch(() => null);
   ds.requeueSkip = (ai?.requeueSkip || []).map(({ bookId, toQueueId }) => ({ bookId, toQueueId }));
+  if (ops.includes('cw-maps')) ds.mapBooks = mapBooksForDataset(books);
   if (ops.includes('cw-session-review')) ds.sessions = sessionsForReview(await allTypingRuns().catch(() => []), await getSpeechLog().catch(() => []), ai?.sessionReviews);
   return ds;
 }

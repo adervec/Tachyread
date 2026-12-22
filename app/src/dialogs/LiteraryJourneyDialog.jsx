@@ -3,6 +3,7 @@ import TreeViews, { HoodPeek } from './TreeViews.jsx';
 import DataTable from '../components/DataTable.jsx';
 import { genreHue } from '../features/bookGraph.js';
 import { useSessionState } from '../state/useSessionState.js';
+import { mapBooksForDataset } from '../features/bookMaps.js';
 import { todaySummary, localDate } from '../features/todaySummary.js';
 import Dialog from './Dialog.jsx';
 import { useApp } from '../state/AppContext.jsx';
@@ -3446,6 +3447,7 @@ function AiView({ books, ai, global, onPatchGlobal, bindMap = {}, onReload, onRe
     ds.queues = queuesForDataset(await getLibraryRef('queues').catch(() => []), books); // for queue advice
     ds.vocabWords = (global?.vocabDeck || []).map((c) => c.word); // so vocabulary suggestions skip known words
     ds.requeueSkip = (ai?.requeueSkip || []).map(({ bookId, toQueueId }) => ({ bookId, toQueueId })); // re-queue pairs already declined
+    if (ops.includes('cw-maps')) ds.mapBooks = mapBooksForDataset(books);
     if (ops.includes('cw-session-review')) ds.sessions = sessionsForReview(await allTypingRuns().catch(() => []), await getSpeechLog().catch(() => []), ai?.sessionReviews);
     return ds;
   };

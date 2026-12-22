@@ -187,6 +187,30 @@ assert.equal(combinedAllow(['cw-queue-prep', 'cw-notes']).aiNotes, true);
 assert.equal(sanitizeOutput({ aiNotes: [{ bookId: 'c', type: 'summary', text: 's' }] }, ['cw-queue-prep', 'cw-notes'], { ...qctx, booksById: noted }).output.aiNotes.length, 1);
 const qds = queuesForDataset(qs, Object.values(noted));
 assert.deepEqual([qds[0].dynamic, qds[0].prep, qds[0].books[0].notes, qds[1].dynamic], ['American literature', ['reception'], ['guide'], null]);
+// Maps: only a usable place or an https picture, on a known unlocked book, once; applied as additions.
+{
+  const mbooks = { a: { id: 'a', title: 'A', maps: [{ kind: 'place', title: 'Old', lat: 1, lon: 2, zoom: 5 }] }, l: { id: 'l', title: 'L', locked: true } };
+  const raw = { maps: [
+    { bookId: 'a', kind: 'place', title: 'Ithaca', lat: 38.4, lon: 20.7, zoom: 9, sectionTitle: 'Book XIII', note: 'home' },
+    { bookId: 'a', kind: 'place', title: 'Old again', lat: 1, lon: 2 },
+    { bookId: 'a', kind: 'image', title: 'World', url: 'javascript:alert(1)' },
+    { bookId: 'a', kind: 'image', title: 'World', url: 'https://example.org/world.png' },
+    { bookId: 'l', kind: 'place', title: 'Locked', lat: 3, lon: 4 },
+    { bookId: 'zz', kind: 'place', title: 'Nobody', lat: 3, lon: 4 },
+  ] };
+  assert.equal(sanitizeOutput(raw, ['cw-brief'], { booksById: mbooks }).output.maps, undefined, 'maps not asked for are dropped');
+  const m = sanitizeOutput(raw, ['cw-maps'], { booksById: mbooks });
+  assert.deepEqual(m.output.maps.map((x) => x.title), ['Ithaca', 'World']);
+  assert.equal(m.dropped.length, 4);
+  const mrows = planRows(m.output, { booksById: mbooks });
+  assert.deepEqual(mrows.map((r) => r.kind), ['map', 'map']);
+  assert.equal(opForRow(mrows[0], ['cw-brief', 'cw-maps']), 'cw-maps');
+  const ap = buildApply(mrows, { booksById: mbooks, now: 7 });
+  assert.deepEqual(ap.bookUpdates[0].maps.map((x) => [x.title, x.by || '']), [['Old', ''], ['Ithaca', 'ai'], ['World', 'ai']]);
+  assert.equal(ap.bookUpdates[0].maps[1].bookId, undefined);
+  assert.deepEqual(ap.undo.books[0].maps.length, 1, 'undo holds the book as it was');
+  assert.ok(schemaFor(['cw-maps']).includes('"maps"'));
+}
 console.log('coworkOps: all cases pass');
 
 // ── review first (house standard): on by default, off only per REPORT operation ──

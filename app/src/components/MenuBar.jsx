@@ -472,6 +472,8 @@ export default function MenuBar({ onFileOpen, onAction }) {
     { label: t('ToC'), key: '3', on: state.showToc, fn: () => dispatch({ type: 'TOGGLE_TOC' }), title: t('Toggle Table of Contents panel') },
     { label: t('Stats'), key: '4', on: state.showStats, fn: () => dispatch({ type: 'TOGGLE_STATS' }), title: t('Toggle the reading-stats panel') },
     { label: t('Index'), key: '5', on: state.showIndex, fn: () => dispatch({ type: 'TOGGLE_INDEX' }), title: t('Toggle Index panel') },
+    { label: t('Notes'), key: '7', on: state.showNotes, fn: () => dispatch({ type: 'TOGGLE_NOTES' }), title: t('Notes beside the text: this section’s notes, then the whole work’s') },
+    { label: t('Maps'), key: '8', on: state.showMaps, fn: () => dispatch({ type: 'TOGGLE_MAPS' }), title: t('Maps beside the text: places and map pictures for this section and the whole work') },
     { label: t('Avatars'), key: '6', on: avatarOn(state.global, activeTab?.settings), fn: () => updateGlobal({ showAvatar: !avatarOn(state.global, activeTab?.settings) }), title: t('Toggle the animated reader avatars') },
     { label: t('Source'), on: state.showSource, show: !!activeTab?.doc?.source, fn: () => dispatch({ type: 'TOGGLE_SOURCE' }), title: t('Show the original PDF page / EPUB section side-by-side') },
     { label: t('Chips'), on: state.global.chipMode, fn: () => updateGlobal({ chipMode: !state.global.chipMode }), title: t('Chip mode: float the avatar, stats and goal as transparent draggable chips instead of docking them') },
