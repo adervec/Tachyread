@@ -4016,8 +4016,8 @@ button.rh-hm-cell:disabled { cursor: default; }
 /* Desktop full-screen Lines: collapse the multi-pane split to just the pane holding the Lines
    list, full-bleed. (:has() picks that pane; supported in every current desktop browser.) */
 .app.lines-full .main-split { display: block; height: 100vh; overflow: hidden; }
-.app.lines-full .main-split > .pane { display: none !important; }
-.app.lines-full .main-split > .pane:has(.line-pane) {
+.app.lines-full .main-split .pane { display: none !important; }
+.app.lines-full .main-split .pane:has(.line-pane) {
   display: block !important;
   width: 100% !important;
   height: 100vh !important;
@@ -4038,8 +4038,8 @@ button.rh-hm-cell:disabled { cursor: default; }
 .app.prompter.prompter-mirror .line-pane-list { transform: scaleX(-1); }
 /* Desktop full-screen Source: same collapse, targeting the Source pane instead. */
 .app.source-full .main-split { display: block; height: 100vh; overflow: hidden; }
-.app.source-full .main-split > .pane { display: none !important; }
-.app.source-full .main-split > .pane:has(.source-pane) {
+.app.source-full .main-split .pane { display: none !important; }
+.app.source-full .main-split .pane:has(.source-pane) {
   display: block !important;
   width: 100% !important;
   height: 100vh !important;
@@ -5601,3 +5601,27 @@ summary.np-h { cursor: pointer; }
 .fx-ctl select { max-width: 100%; }
 .fx-more > summary { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .fx-anim { display: none; } }
+
+/* Free pane grid (components/PaneGrid.jsx): columns of stacked panes, empty columns for space */
+.pg { position: relative; }
+.pg-col { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.app.lines-full .pg-col, .app.source-full .pg-col { display: contents; }
+.pg .pane { position: relative; }
+.splitter-h { flex: 0 0 6px; width: auto; height: 6px; cursor: row-resize; }
+.pg-arranging .pg-blank { outline: 2px dashed var(--divider); outline-offset: -6px; }
+.pg-tile { position: absolute; inset: 0; z-index: 45; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 12px; text-align: center; overflow: auto;
+  background: color-mix(in srgb, var(--pane-bg) 86%, transparent); border: 2px solid var(--toggle-active-bg); cursor: grab; touch-action: none; user-select: none; }
+.pane > .pg-tile { flex: none; width: auto; }
+.pg-tile-blank { position: static; flex: 1 1 auto; border-style: dashed; cursor: default; }
+.pg-tile.pg-lifted { opacity: 0.45; cursor: grabbing; }
+.pg-tile strong { font-size: 1.1em; }
+.pg-hint { font-size: 12px; opacity: 0.75; }
+.pg-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.pg-btns button { min-width: 44px; min-height: 44px; }
+.pg-size { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; }
+.pg-size input[type="number"] { width: 84px; margin-inline-start: 6px; }
+.pg-bar { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); z-index: 46; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; max-width: calc(100% - 16px);
+  padding: 8px 12px; border: 1px solid var(--divider); border-radius: 8px; background: var(--pane-bg); box-shadow: 0 4px 18px rgba(0, 0, 0, 0.3); }
+.pg-bar button { min-height: 36px; }
+.pg-drop { position: fixed; z-index: 60; pointer-events: none; background: color-mix(in srgb, var(--toggle-active-bg) 45%, transparent); border: 2px solid var(--toggle-active-bg); }
+.pg-ghost { position: fixed; z-index: 61; pointer-events: none; padding: 4px 10px; border-radius: 6px; background: var(--toggle-active-bg); color: var(--toggle-active-fg, #fff); font-weight: 600; }

@@ -5,6 +5,7 @@ import MenuBar from './components/MenuBar.jsx';
 import TabBar from './components/TabBar.jsx';
 import RsvpPane from './components/RsvpPane.jsx';
 import FxCanvas from './components/FxCanvas.jsx';
+import PaneGrid from './components/PaneGrid.jsx';
 import { cleanFx, legacyFx, fxOff } from './features/cursorFx.js';
 import { useWorkTheme } from './features/useWorkTheme.js';
 import { cursorCss, PREMADE_BY_ID } from './features/cursors.js';
@@ -615,6 +616,7 @@ function AppInner() {
 
   const [paneWidths, setPaneWidths] = useState({ toc: 320, dash: 260, rsvp: 420, source: 380 });
   const resizePane = (id, w) => setPaneWidths((prev) => ({ ...prev, [id]: w }));
+  const [arranging, setArranging] = useState(false); // desktop: the panes wear tiles to drag into a new layout (PaneGrid)
   // Filled by the Lines pane: page(dir) → the top/bottom currently-visible line index (excluding
   // blurred / unrevealed lines). Drives the PgUp/PgDn buttons + keys.
   const linesVisibleRef = useRef(null);
@@ -2972,6 +2974,7 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
     }
     if (action === 'tts-popup' && activeTab) return openDialog({ kind: 'tts-popup' });
     if (action === 'cursor-manager') return openDialog({ kind: 'cursor-manager' });
+    if (action === 'arrange-panes') return setArranging(true);
     if (action === 'crosshairs') return openDialog({ kind: 'crosshairs' });
     if (action === 'bulk-add') return openDialog({ kind: 'bulk-add' });
     if (action === 'bulk-track') return openDialog({ kind: 'bulk-add', track: true });
@@ -3543,8 +3546,10 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
               <ReaderRotator rotation={readerRotation}>
                 <PaneLayout panes={panes} widths={paneWidths} onResize={resizePane} />
               </ReaderRotator>
-            ) : (
+            ) : isCompact ? (
               <PaneLayout panes={panes} widths={paneWidths} onResize={resizePane} />
+            ) : (
+              <PaneGrid panes={panes} widths={paneWidths} arranging={arranging} onArrange={setArranging} />
             )}
             {activeTab.settings.typing?.enabled && (
               <TypingRun

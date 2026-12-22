@@ -509,6 +509,10 @@ export default function MenuBar({ onFileOpen, onAction }) {
                 {p.key && <span className="shortcut">{p.key}</span>}
               </div>
             ))}
+            <div className="item" role="menuitem" onClick={() => { setOpenMenu(null); onAction('arrange-panes'); }} title={t('Put the panels in any order, stack them, and leave empty space beside them')}>
+              <span className="item-icon" aria-hidden="true">▦</span>
+              <span className="item-label">{t('Arrange panels…')}</span>
+            </div>
           </div>
         )}
       </div>

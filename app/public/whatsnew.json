@@ -2,6 +2,7 @@
   {
     "date": "2026-12-22",
     "items": [
+      "Arrange the panels freely on a desktop: Panels → Arrange panels…. Drag a panel onto an edge of another to put it beside it or stack it above or below, or use the arrows on its tile. The text no longer has to be the rightmost column. Add empty space on either side, set a column to a fixed width or let it fill, and drag the edges between columns and between stacked panels. \"Centre the text\" puts the text in a 720-pixel column in the middle of the screen, which suits a wide or curved monitor; type a width or drag its edges to make it thinner. Undo steps back, and \"Back to plain columns\" restores the old look. The layout is kept on this device.",
       "Reading time is no longer under-counted when you read a full screen before scrolling, or trace the text with the pointer: while the pointer keeps moving over the text, the pause is credited past the usual limits. Three thresholds are yours to set under Settings → App settings → Reading guard: how far the pointer must move, how long one movement counts for, and the most credited to one still screen. It can be switched off there too."
     ]
   },
