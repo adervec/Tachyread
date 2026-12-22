@@ -210,6 +210,28 @@ assert.deepEqual([qds[0].dynamic, qds[0].prep, qds[0].books[0].notes, qds[1].dyn
   assert.equal(ap.bookUpdates[0].maps[1].bookId, undefined);
   assert.deepEqual(ap.undo.books[0].maps.length, 1, 'undo holds the book as it was');
   assert.ok(schemaFor(['cw-maps']).includes('"maps"'));
+  // Cursor themes: cleaned, one a work, never over a theme the reader made unless asked.
+  const kb = { a: { id: 'a', title: 'A' }, m: { id: 'm', title: 'M', cursor: { by: 'me' } }, w: { id: 'w', title: 'W', cursor: { by: 'me' }, cursorWanted: 1 }, l: { id: 'l', title: 'L', locked: true } };
+  const look = { name: 'Embers', why: 'A war novel', fx: { color: '#ff7a1a', trail: { style: 'sparks', evil: '<x>' } }, crosshair: { layers: [{ kind: 'image', src: 'https://example.com/x.png' }, { kind: 'shape', shape: 'ring', color: '#ff7a1a' }] } };
+  const kraw = { cursors: [{ bookId: 'a', ...look }, { bookId: 'a', ...look }, { bookId: 'm', ...look }, { bookId: 'w', ...look }, { bookId: 'l', ...look }, { bookId: 'a', name: 'Nothing', fx: {} }, { bookId: 'zz', ...look }] };
+  assert.equal(sanitizeOutput(kraw, ['cw-maps'], { booksById: kb }).output.cursors, undefined);
+  const k = sanitizeOutput(kraw, ['cw-cursors'], { booksById: kb });
+  assert.deepEqual(k.output.cursors.map((x) => x.bookId), ['a', 'w']);
+  assert.equal(k.output.cursors[0].fx.trail.evil, undefined);
+  assert.deepEqual(k.output.cursors[0].crosshair.layers.map((l) => l.kind), ['shape'], 'no picture layers from a reply');
+  const krows = planRows(k.output, { booksById: kb });
+  assert.equal(opForRow(krows[0], ['cw-cursors']), 'cw-cursors');
+  const kap = buildApply(krows, { booksById: kb, now: 7 });
+  assert.deepEqual(kap.bookUpdates.map((b) => [b.id, b.cursor.name, b.cursor.by, b.cursorWanted, b.cursor.bookId]), [['a', 'Embers', 'ai', undefined, undefined], ['w', 'Embers', 'ai', undefined, undefined]]);
+  // People and terms follow the same path.
+  const craw = { cast: [{ bookId: 'a', name: 'Nestor', kind: 'person', note: 'King of Pylos' }, { bookId: 'a', name: 'nestor' }, { bookId: 'l', name: 'X' }, { bookId: 'a' }] };
+  assert.equal(sanitizeOutput(craw, ['cw-maps'], { booksById: mbooks }).output.cast, undefined);
+  const c = sanitizeOutput(craw, ['cw-cast'], { booksById: mbooks });
+  assert.deepEqual(c.output.cast.map((x) => x.name), ['Nestor']);
+  const crows = planRows(c.output, { booksById: mbooks });
+  assert.equal(opForRow(crows[0], ['cw-cast']), 'cw-cast');
+  const cap = buildApply(crows, { booksById: mbooks, now: 7 });
+  assert.deepEqual(cap.bookUpdates[0].cast.map((x) => [x.name, x.by]), [['Nestor', 'ai']]);
 }
 console.log('coworkOps: all cases pass');
 

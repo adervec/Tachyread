@@ -4,6 +4,9 @@ import DataTable from '../components/DataTable.jsx';
 import { genreHue } from '../features/bookGraph.js';
 import { useSessionState } from '../state/useSessionState.js';
 import { mapBooksForDataset } from '../features/bookMaps.js';
+import { castBooksForDataset } from '../features/bookCast.js';
+import { cursorBooksForDataset } from '../features/cursorFx.js';
+import { lastUse } from '../features/readingAids.js';
 import { todaySummary, localDate } from '../features/todaySummary.js';
 import Dialog from './Dialog.jsx';
 import { useApp } from '../state/AppContext.jsx';
@@ -184,6 +187,16 @@ const fmtVal = (v) => (v === undefined || v === null || v === '' ? '—' : typeo
 // words goal needs, the streak, what you read today (with each book's progress), anything finished
 // today, and what's next in your queues. Everything comes from data the dialog already has.
 const fmtMin = (secs) => (secs >= 3600 ? `${Math.floor(secs / 3600)}h ${Math.round((secs % 3600) / 60)}m` : secs >= 60 ? `${Math.round(secs / 60)}m` : `${Math.round(secs)}s`);
+// Continue (App Settings → Reading helpers): the Up-next button names the way the book was last
+// used on this device and reopens it that way (App.jsx reads `tr-continue` once the tab is up).
+function ContinueBtn({ cs, onOpenFile }) {
+  const { state } = useApp();
+  const mode = state.global.continueLastMode ? lastUse()[cs]?.mode : null;
+  const label = { read: t('Continue reading'), listen: t('Continue listening'), type: t('Continue typing'), speak: t('Continue reading aloud') }[mode];
+  const go = () => { if (label) { try { sessionStorage.setItem('tr-continue', JSON.stringify({ cs, mode })); } catch { /* opens as usual */ } } onOpenFile(cs); };
+  return <button className="toggle-on" onClick={go}>▶ {label || t('Read it')}</button>;
+}
+
 function TodayCard({ books, goals, dayAgg, fileStats, bindMap, linkedIds, openChecksums = [], onOpenBook, onOpenFile, onQueues }) {
   const now = useMemo(() => Date.now(), []); // eslint-disable-line react-hooks/purity
   const byId = useMemo(() => new Map(books.map((b) => [b.id, b])), [books]);
@@ -253,7 +266,7 @@ function TodayCard({ books, goals, dayAgg, fileStats, bindMap, linkedIds, openCh
             <div key={q.id} className="lj-next-tile">
               <button className="link-btn lj-next-q" onClick={onQueues} title={t('Queue “{name}”', { name: q.name })}>{t('Up next in {queue}', { queue: q.name })}</button>
               <button className="link-btn lj-next-title" onClick={() => onOpenBook(book.id)}>{book.title}</button>
-              {csOf[book.id] && <button className="toggle-on" onClick={() => onOpenFile(csOf[book.id])}>▶ {t('Read it')}</button>}
+              {csOf[book.id] && <ContinueBtn cs={csOf[book.id]} onOpenFile={onOpenFile} />}
             </div>
           ))}
         </div>
@@ -3448,6 +3461,8 @@ function AiView({ books, ai, global, onPatchGlobal, bindMap = {}, onReload, onRe
     ds.vocabWords = (global?.vocabDeck || []).map((c) => c.word); // so vocabulary suggestions skip known words
     ds.requeueSkip = (ai?.requeueSkip || []).map(({ bookId, toQueueId }) => ({ bookId, toQueueId })); // re-queue pairs already declined
     if (ops.includes('cw-maps')) ds.mapBooks = mapBooksForDataset(books);
+    if (ops.includes('cw-cast')) ds.castBooks = castBooksForDataset(books);
+    if (ops.includes('cw-cursors')) ds.cursorBooks = cursorBooksForDataset(books);
     if (ops.includes('cw-session-review')) ds.sessions = sessionsForReview(await allTypingRuns().catch(() => []), await getSpeechLog().catch(() => []), ai?.sessionReviews);
     return ds;
   };

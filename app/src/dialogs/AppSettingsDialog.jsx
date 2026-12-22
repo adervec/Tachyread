@@ -136,6 +136,24 @@ export default function AppSettingsDialog({ global, onPatch, onClose }) {
         {t('The first Grab in a new language downloads its recognition data once.')}
       </p>
 
+      <div className="field-section">{t('Reading helpers')}</div>
+      <p className="settings-note">{t('Each is off until you switch it on. Two more are not switches: the People & terms pane is under View (key 9), and “Highlights” and “Hard words” are typing modes.')}</p>
+      {[
+        ['recapOnReturn', t('Recap when I come back'), t('After three or more days away from a book, pressing play first shows where you stopped and your notes on that section')],
+        ['resumeStepBack', t('Step back when I resume'), t('After a break, start a sentence or more earlier: one after a few minutes, two after half an hour, four after a day')],
+        ['previewPass', t('Preview a section first'), t('At the start of a section, show how each paragraph opens for 30 seconds, then start')],
+        ['speakCheck', t('Speak, then check'), t('When you stop reading aloud, show the sentences that matched your voice least, to hear and try again')],
+        ['continueLastMode', t('Continue the way I left it'), t('Trackyread’s Up-next button reopens a book reading, listening, typing or reading aloud, whichever you did last on this device')],
+        ['renderAhead', t('Audio ready ahead'), t('While a book is open, make read-aloud audio to the end of the next section with the pocket-listening voice (Audio Settings). Heavy on a phone')],
+      ].map(([k, label, note]) => (
+        <Field key={k} label={label}>
+          <label className="inline-check">
+            <input type="checkbox" checked={!!g[k]} onChange={(e) => patch({ [k]: e.target.checked })} />
+            {note}
+          </label>
+        </Field>
+      ))}
+
       <div className="field-section">{t('Startup & mobile')}</div>
       <Field label={t('Start on the landing page')}>
         <label className="inline-check">

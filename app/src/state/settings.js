@@ -68,6 +68,9 @@ export function defaultFileSettings() {
     cursorTrail: 'off',       // off | fade | seismograph
     cursorTrailColor: '',     // '' = a sensible default
     cursorTrailMs: 900,       // trail fade duration (ms)
+    // The tab's whole look: trail, aura, pulse, reading guide, lens (features/cursorFx.js). null =
+    // the three older trail settings above, read through legacyFx.
+    cursorFx: null,
     wordSwaps: {}, // per-document display substitutions: { "word in text": "shown as" } (display only)
     wallText: false, // "wall of text": merge source lines into flowing blocks (newlines → spaces/tabs)
     wallBreakEvery: 0, // in wall mode, also start a new block every N source lines (0 = only sections/%)
@@ -301,6 +304,7 @@ export function defaultGlobalSettings() {
     // Named settings profiles (device-local): tab = reusable tab-settings snapshots
     // (tabDefaultsFrom), app = application-preference snapshots (syncableGlobalSettings).
     settingsProfiles: { tab: [], app: [] }, // each: { name, data, savedAt }
+    workCursor: true, // a work's own cursor and crosshair (book.cursor) are used when it has them
     customCursors: [], // user-made reading cursors: [{ id, name, base (premade id), color, size }]
     // The crosshair STABLE: saved overlay-marker designs for the Lines area (features/crosshairs.js).
     // User-created content — preserved on settings reset. Placement is per tab (linesCrosshairs).
@@ -465,6 +469,13 @@ export function defaultGlobalSettings() {
     shakeFullscreen: false,
     // Offer to add an untracked document to Trackyread when it's opened (a dismissible banner).
     trackyreadNudge: true,
+    // Reading helpers (App Settings → Reading helpers; features/readingAids.js), each its own switch.
+    recapOnReturn: false,    // after 3+ days away, a "where you were" card before playback starts
+    resumeStepBack: false,   // restart a sentence or more earlier, by how long the break was
+    previewPass: false,      // at the start of a section, 30 s of how its paragraphs open
+    speakCheck: false,       // after reading aloud, the sentences that matched least
+    continueLastMode: false, // Trackyread's Up-next tile reopens a book in the way it was last used
+    renderAhead: false,      // make read-aloud audio to the end of the next section (Kokoro voice)
     // Recently used reading fonts for the top-bar quick picker: [{ stack, label }]
     recentFonts: [],
     // Custom trigger sequences (Biometric Controls): [{ steps: ['g:fist','v:play'], commandId, on }]

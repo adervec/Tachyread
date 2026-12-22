@@ -72,13 +72,14 @@ export function mapsFor(maps, sectionTitle) {
 
 // For the AI request: the books that want maps. Asked-for ones first, then what is being read and
 // what is on deck; never a locked book. Titles only, no text of the book.
-export function mapBooksForDataset(books, max = 15) {
-  const want = (b) => (b.mapsWanted ? 0 : readStatus(b) === 'reading' ? 1 : readStatus(b) === 'queue' && !(b.maps || []).length ? 2 : 9);
+// `list`, `wanted`, `name`: the same request for another per-book list (bookCast.js).
+export function mapBooksForDataset(books, max = 15, { list = 'maps', wanted = 'mapsWanted', name = 'title' } = {}) {
+  const want = (b) => (b[wanted] ? 0 : readStatus(b) === 'reading' ? 1 : readStatus(b) === 'queue' && !(b[list] || []).length ? 2 : 9);
   return (books || []).filter((b) => !b.deleted && !b.locked && want(b) < 9)
     .sort((a, b) => want(a) - want(b)).slice(0, max)
     .map((b) => ({
       id: b.id, title: b.title, author: b.author || null, genre: b.genre || null, fiction: b.fnf === 'F' ? true : b.fnf === 'NF' ? false : null,
       ...(Array.isArray(b.mapSections) && b.mapSections.length ? { sections: b.mapSections.slice(0, 80).map((s) => str(s, 120)) } : {}),
-      have: (b.maps || []).map((m) => str(m.title, 120)),
+      have: (b[list] || []).map((m) => str(m[name], 120)),
     }));
 }

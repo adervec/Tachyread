@@ -6,6 +6,9 @@ import {
   newEmojiLayer, newCrosshairId, starterStable, placeCrosshair, removeCrosshair, resizeCrosshair,
 } from '../features/crosshairs.js';
 import { t } from '../i18n.js';
+import FxEditor from '../components/FxEditor.jsx';
+import { useWorkTheme } from '../features/useWorkTheme.js';
+import { saveLibraryBook } from '../state/storage.js';
 
 // XH_SHAPES are design values (kept English); only their display is translated.
 // i18n-keys: cross | x | circle | ring | dot | square | triangle | brackets | chevron | hline | vline
@@ -26,7 +29,8 @@ function Field({ label, children }) {
 
 const PREVIEW_TEXT = `${t('The quick brown fox jumps over the lazy dog while the reader holds a steady line of focus across the page, word after word after word.')} `.repeat(3);
 
-export default function CrosshairDialog({ global, onPatchGlobal, settings, onPatch, onClose }) {
+export default function CrosshairDialog({ global, onPatchGlobal, settings, onPatch, onClose, checksum = null }) {
+  const { book, theme } = useWorkTheme(checksum);
   const stable = global.crosshairStable || [];
   const placements = settings?.linesCrosshairs || [];
   const [selId, setSelId] = useState(stable[0]?.id || '');
@@ -210,6 +214,11 @@ export default function CrosshairDialog({ global, onPatchGlobal, settings, onPat
             </>
           )}
 
+          <details className="fx-more">
+            <summary className="field-section" style={{ fontSize: 12, opacity: 0.85 }}>{t('Around it: reading guide, pulse, trail, aura, lens')}</summary>
+            <FxEditor fx={sel.look} onChange={(look) => patchSel({ look })} at={{ x: 0.5, y: 0.5 }} sample={PREVIEW_TEXT.slice(0, 260)} />
+          </details>
+
           {settings && onPatch && (
             <>
               <div className="field-section" style={{ fontSize: 12, opacity: 0.85 }}>{t('On this tab')}</div>
@@ -217,16 +226,29 @@ export default function CrosshairDialog({ global, onPatchGlobal, settings, onPat
                 <button className="toggle-on" onClick={() => onPatch({ linesCrosshairs: placeCrosshair(placements, sel.id) })}>
                   ➕ {t('Place “{name}” on this tab', { name: sel.name })}
                 </button>
+                {book && (
+                  <button title={t('Keep this design with the book in Trackyread, as the crosshair of this work’s own theme. Picture layers are left out.')}
+                    onClick={() => saveLibraryBook({ ...book, cursor: { name: book.title, fx: {}, ...(book.cursor || {}), crosshair: { ...sel, layers: sel.layers.filter((l) => l.kind !== 'image') }, by: 'me' } })}>
+                    {t('Make it this work’s crosshair')}
+                  </button>
+                )}
               </div>
             </>
           )}
         </>
       )}
 
+      {settings && onPatch && theme?.crosshair && (
+        <div className="xh-bar">
+          <span className="xh-layer-tag">{t('This work’s crosshair: {name}', { name: theme.name })}</span>
+          <button className="toggle-on" onClick={() => onPatch({ linesCrosshairs: placeCrosshair(placements, 'work') })}>➕ {t('Place it on this tab')}</button>
+        </div>
+      )}
+
       {settings && onPatch && placements.length > 0 && (
         <div className="xh-placed">
           {placements.map((p, i) => {
-            const d = stable.find((c) => c.id === p.id);
+            const d = p.id === 'work' ? (theme?.crosshair ? { name: t('This work’s crosshair') } : null) : stable.find((c) => c.id === p.id);
             return (
               <div key={i} className="xh-layer-row">
                 <span className="xh-layer-tag">{d ? d.name : t('(deleted design)')}</span>

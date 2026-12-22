@@ -10,7 +10,7 @@ import { letterGrade, playGradeSound, GRADE_STATEMENTS } from '../features/grade
 import { createReadAloud } from '../features/readAloud.js';
 import { rateFromIndex } from '../features/tts.js';
 import { fmtTime } from '../features/dateFmt.js';
-import { allTypingRuns } from '../state/storage.js';
+import { allTypingRuns, getNotes } from '../state/storage.js';
 import { applyTheme, THEME_NAMES } from '../state/themes.js';
 import { passesMarks } from '../engine/typingPlans.js';
 import { encodeChallenge } from '../features/typingChallenge.js';
@@ -250,8 +250,12 @@ export default function TypingRun({ tab, avatarFace = null, onPatch, onCredit, o
   const [limit, setLimit] = useState(cfg.runLimit || 60);
   const passageMax = passageWordsFor(mode, limit);
 
+  // The Highlights mode types this document's highlighted passages (features/readingAids.js).
+  const [hlNotes, setHlNotes] = useState(null);
+  useEffect(() => { if (gameMode === 'highlights') getNotes(doc.contentChecksum).then(setHlNotes).catch(() => setHlNotes([])); }, [gameMode, doc.contentChecksum]);
+
   const { prepared, passage } = useMemo(() => {
-    const raw = buildPassage(gameMode, { docWords: doc.words, startIndex: startIndex.current, max: passageMax, seed, reviewWords: reviewRef.current, courseLevel, weak: gameMode === 'weakspot' ? withDue(weakSpots(pastRunsRef.current || [])) : null });
+    const raw = buildPassage(gameMode, { docWords: doc.words, startIndex: startIndex.current, max: passageMax, seed, reviewWords: reviewRef.current, courseLevel, notes: hlNotes, missed: gameMode === 'trouble' ? (missDeckRef.current || []).map((c) => c.word) : null, weak: gameMode === 'weakspot' ? withDue(weakSpots(pastRunsRef.current || [])) : null });
     const base = isDocMode ? startIndex.current : 0;
     const prep = [];
     let pre = null; // fully-skipped decorative tokens ahead of the next kept word (ghost display)
@@ -263,7 +267,7 @@ export default function TypingRun({ tab, avatarFace = null, onPatch, onCredit, o
       pre = null;
     }
     return { prepared: prep, passage: prep.map((p) => p.text) };
-  }, [doc, gameMode, seed, bypassSym, lowercase, noSpecial, isDocMode, passageMax, gameMode === 'weakspot' && pastLoaded, gameMode === 'course' && courseLevel]);
+  }, [doc, gameMode, seed, bypassSym, lowercase, noSpecial, isDocMode, passageMax, gameMode === 'weakspot' && pastLoaded, gameMode === 'course' && courseLevel, gameMode === 'highlights' && hlNotes]);
   // A typed char matches its target when it's equal (case rule) or the target is exotic (auto-accepted).
   const charOk = (typedCh, targetCh) => (bypassSym && isExotic(targetCh)) || sameChar(typedCh, targetCh, caseSensitive);
   // Exact-match test for fix-errors mode: same length, every char passing the run's own char rule.

@@ -5572,8 +5572,32 @@ summary.np-h { cursor: pointer; }
 .mp-img { display: block; max-width: 100%; max-height: 70vh; border: 1px solid var(--divider); border-radius: 8px; }
 .mp-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 8px; font-size: 12px; }
 .mp-acts button { margin-inline-start: auto; }
-.notes-pane .toc-empty button, .maps-pane .toc-empty button { display: block; margin-top: 8px; }
+.notes-pane .toc-empty button, .maps-pane .toc-empty button, .cast-pane .toc-empty button { display: block; margin-top: 8px; }
 @media (max-width: 700px) {
   .np-add input, .mp-add input, .np-add button, .mp-add button, .mp-chips button, .mp-acts button { min-height: 40px; }
   .np-text { font-size: 14px; }
 }
+
+/* Reading helpers: the shared card (components/AidCard.jsx) */
+.aid-card { position: fixed; inset-inline: 0; bottom: 64px; z-index: 60; width: min(560px, calc(100vw - 24px)); max-height: 70vh; margin-inline: auto; display: flex; flex-direction: column; border: 1px solid var(--divider); border-radius: 10px; background: var(--menu-bg, var(--bg)); color: var(--fg); box-shadow: 0 8px 28px rgba(0, 0, 0, .35); }
+.aid-head { display: flex; align-items: baseline; gap: 8px; padding: 10px 12px 6px; }
+.aid-sub { flex: 1; min-width: 0; font-size: 12px; color: var(--status-fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.aid-x { margin-inline-start: auto; min-width: 32px; min-height: 32px; }
+.aid-body { overflow-y: auto; padding: 0 12px; }
+.aid-line { padding: 6px 0; border-top: 1px solid var(--divider); }
+.aid-line p { margin: 2px 0; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+.aid-lbl { font-size: 10.5px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: var(--status-fg); }
+.aid-acts { display: flex; gap: 12px; font-size: 12px; }
+.aid-foot { display: flex; justify-content: flex-end; padding: 8px 12px 10px; }
+.aid-foot button { min-height: 40px; padding-inline: 16px; }
+.cast-pane .toc-empty button, .cast-pane .np-meta .link-btn { min-height: 28px; }
+@media (max-width: 700px) { .aid-card { bottom: 84px; } .aid-x, .aid-acts .link-btn { min-height: 40px; } }
+
+/* Cursor and crosshair looks (components/FxCanvas.jsx, FxEditor.jsx) */
+.fx-lens { position: absolute; left: 0; top: 0; display: none; border-radius: 50%; pointer-events: none; z-index: 39; -webkit-mask-image: radial-gradient(circle, #000 55%, transparent 72%); mask-image: radial-gradient(circle, #000 55%, transparent 72%); }
+.fx-preview { position: relative; overflow: hidden; min-height: 96px; margin: 6px 0; padding: 12px 14px; border: 1px solid var(--divider); border-radius: 6px; line-height: 1.6; }
+.fx-preview p { margin: 0; }
+.fx-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.fx-ctl select { max-width: 100%; }
+.fx-more > summary { cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .fx-anim { display: none; } }

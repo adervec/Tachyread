@@ -1,7 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { normalizeCrosshair, backdropFilterOf, moveCrosshair, animPeriodSecs } from '../features/crosshairs.js';
 import { wordDurationMs } from '../engine/rsvpEngine.js';
 import { t } from '../i18n.js';
+import { cleanFx, fxOff } from '../features/cursorFx.js';
+import FxCanvas from './FxCanvas.jsx';
 
 // The placed crosshairs floating over the Lines area. Each is draggable in place (grab it, drop it
 // where your eye should anchor); position persists per tab as pane fractions, so it stays put
@@ -154,15 +156,45 @@ function measureDisplayLineSecs(pane, settings) {
   return ms > 0 ? ms / 1000 : null;
 }
 
+// The AVERAGE on-screen line's reading time at the current pace: the words now rendered, grouped
+// into visual rows, each word at the engine's own duration. This is what the reading guide and
+// "once per line" pulses run to, so the eyes can follow them across at reading speed.
+function measureAvgLineSecs(pane, settings) {
+  const rows = new Map();
+  for (const w of pane?.querySelectorAll('.word') || []) {
+    const r = w.getBoundingClientRect();
+    if (!r.height) continue;
+    const k = Math.round(r.top / 4);
+    rows.set(k, (rows.get(k) || 0) + wordDurationMs(w.textContent || '', settings));
+  }
+  if (!rows.size) return null;
+  let ms = 0;
+  for (const v of rows.values()) ms += v;
+  return ms / rows.size / 1000;
+}
+// A design's look (trail, guide, pulse, aura, lens: features/cursorFx.js), or null when it has none.
+const lookOf = (d) => { const f = d?.look ? cleanFx(d.look) : null; return f && !fxOff(f) ? f : null; };
+
 // The per-tab overlay: reads placements from tab settings + designs from the global stable,
 // drags update the placement fractions. Missing designs (deleted from the stable, or synced from
 // another device) are skipped silently.
-export default function CrosshairOverlay({ placements, stable, onChange, settings }) {
+export default function CrosshairOverlay({ placements, stable, onChange, settings, work = null }) {
   const boxRef = useRef(null);
+  // id 'work' is the crosshair of this work's own theme (book.cursor.crosshair), not a stable design.
+  const designOf = (p) => (p.id === 'work' ? work : (stable || []).find((c) => c.id === p.id)) || null;
+  const needAvg = (placements || []).some((p) => { const f = lookOf(designOf(p)); return f && (f.guide.style !== 'none' || (f.pulse.style !== 'none' && f.pulse.on === 'line')); });
+  const [avgSecs, setAvgSecs] = useState(null);
+  useEffect(() => {
+    if (!needAvg || !settings) return undefined;
+    const tick = () => { const s = measureAvgLineSecs(boxRef.current?.closest('.line-pane'), settings); if (s != null) setAvgSecs((prev) => (prev == null || Math.abs(s - prev) > 0.15 ? s : prev)); };
+    tick();
+    const id = setInterval(tick, 1500);
+    return () => clearInterval(id);
+  }, [needAvg, settings]);
   // Dynamic-period animations need the current display line's read time; only measure (1 Hz)
   // while a placed design actually asks for it. Small changes are ignored so periods don't jitter.
   const needLine = (placements || []).some((p) => {
-    const d = (stable || []).find((c) => c.id === p.id);
+    const d = designOf(p);
     if (!d) return false;
     const a = normalizeCrosshair(d).anim;
     return a.style !== 'none' && a.periodMode === 'line';
@@ -178,7 +210,7 @@ export default function CrosshairOverlay({ placements, stable, onChange, setting
     const id = setInterval(tick, 1000);
     return () => clearInterval(id);
   }, [needLine, settings]);
-  if (!placements?.length || !stable?.length) return null;
+  if (!placements?.length || (!stable?.length && !work)) return null;
   const dragTo = (index, cx, cy) => {
     const r = boxRef.current?.getBoundingClientRect();
     if (!r || !r.width) return;
@@ -187,11 +219,13 @@ export default function CrosshairOverlay({ placements, stable, onChange, setting
   return (
     <div className="xh-overlay" ref={boxRef}>
       {placements.map((p, i) => {
-        const d = stable.find((c) => c.id === p.id);
+        const d = designOf(p);
         if (!d) return null;
+        const look = lookOf(d);
         return (
+          <Fragment key={`${p.id}-${i}`}>
+          {look && <FxCanvas fx={look} at={{ x: p.x ?? 0.5, y: p.y ?? 0.5 }} lineSecs={avgSecs} />}
           <Crosshair
-            key={`${p.id}-${i}`}
             design={d}
             size={p.size || 90}
             interactive
@@ -199,6 +233,7 @@ export default function CrosshairOverlay({ placements, stable, onChange, setting
             onDrag={(cx, cy) => dragTo(i, cx, cy)}
             style={{ left: `${(p.x ?? 0.5) * 100}%`, top: `${(p.y ?? 0.5) * 100}%`, position: 'absolute', transform: 'translate(-50%, -50%)' }}
           />
+          </Fragment>
         );
       })}
     </div>

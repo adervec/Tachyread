@@ -4,7 +4,10 @@ import { AppProvider, useApp } from './state/AppContext.jsx';
 import MenuBar from './components/MenuBar.jsx';
 import TabBar from './components/TabBar.jsx';
 import RsvpPane from './components/RsvpPane.jsx';
-import ReaderTrail from './components/ReaderTrail.jsx';
+import FxCanvas from './components/FxCanvas.jsx';
+import { cleanFx, legacyFx, fxOff } from './features/cursorFx.js';
+import { useWorkTheme } from './features/useWorkTheme.js';
+import { cursorCss, PREMADE_BY_ID } from './features/cursors.js';
 import { resolveCursorCss } from './features/cursors.js';
 import DashboardPane from './components/DashboardPane.jsx';
 import FloatingFace from './components/FloatingFace.jsx';
@@ -51,6 +54,11 @@ import ResourceWizard from './dialogs/ResourceWizard.jsx';
 import IndexPane from './components/IndexPane.jsx';
 import NotesPane from './components/NotesPane.jsx';
 import MapsPane from './components/MapsPane.jsx';
+import CastPane from './components/CastPane.jsx';
+import AidCard from './components/AidCard.jsx';
+import { stepBackIndex, previewLines, weakestSentences, sentenceEnd, paragraphStartsOf, modeOf, modePatch, lastUse, noteUse, RECAP_AFTER_MS } from './features/readingAids.js';
+import { renderAhead } from './features/renderAhead.js';
+import { gatherNotes, splitNotes } from './features/notesNear.js';
 import { buildProperNamesFromList } from './document/resourceWizard.js';
 import { createEngine, wordDurationMs, chunkLen, rampFactor } from './engine/rsvpEngine.js';
 import { createModeDetector } from './engine/readingMode.js';
@@ -167,7 +175,7 @@ import { applyTheme, tabThemeName, systemPrefersDark, houseThemeId } from './sta
 import { ensureFamilyLoaded } from './state/fonts.js';
 import './App.css';
 import { markDue } from './features/coworkActions.js';
-import { getJourneyAi, saveJourneyAi } from './state/storage.js';
+import { getJourneyAi, saveJourneyAi, getNotes, getCrossNotes, getLibraryBook } from './state/storage.js';
 
 // A word at index i starts a new sentence if it's the first word or the previous word ends with
 // sentence-terminating punctuation (allowing trailing quotes / brackets). Used by the "first word"
@@ -244,6 +252,10 @@ function AppInner() {
   if (!engineRef.current) engineRef.current = createEngine();
   const playStartIdxRef = useRef(null); // word Play started on (start ramp / resume hold)
   const [playing, setPlaying] = useState(false);
+  const [aid, setAid] = useState(null);   // the reading-helper card on screen (components/AidCard.jsx)
+  const aidRef = useRef(null);
+  aidRef.current = aid;
+  const aidSeen = useRef(new Set());      // cards already shown this session (one recap a book, one preview a section)
 
   // Document language (Application Settings) → speech recognition + TTS voice matching.
   const docLang = getLanguage(state.global.language);
@@ -1481,7 +1493,7 @@ function AppInner() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [eyeGesturesOn]);
 
-  function playPause() {
+  function playPause(opts) {
     if (!activeTab) return;
     // Scroll-to-read owns the pace — auto-play would fight the scroll. Block starting playback
     // (the play button is disabled too); pausing an already-running player still works. Read from a
@@ -1497,9 +1509,55 @@ function AppInner() {
       cancelSpeech();
       flushReadState(activeTab);
     } else {
-      engineRef.current.start();
-      setPlaying(true);
+      // Reading helpers: a card may come first (recap, section preview). A second press, or the
+      // card's own button, starts.
+      const go = opts?.go === true || !!aidRef.current;
+      if (aidRef.current) { aidRef.current = null; setAid(null); }
+      if (!go && readingAid()) return;
+      const s = activeTab.settings;
+      const to = state.global.resumeStepBack && !incognitoRef.current && !s.typing?.enabled && !s.speaking?.enabled
+        ? stepBackIndex(activeTab.doc.words, s.wordIndex, gapFor(activeTab)) : s.wordIndex;
+      const start = () => { engineRef.current.start(); setPlaying(true); };
+      if (to < s.wordIndex) { jumpWord(to); setStatus(`↩ ${t('Stepped back a little to pick up the thread.')}`); setTimeout(start, 50); } // after the jump has landed
+      else start();
     }
+  }
+  const gapFor = (tab) => { const at = lastUse()[tab.doc.contentChecksum]?.at; return at ? Date.now() - at : 0; };
+  // What to show before playback starts, if a helper is on and has something to say.
+  function readingAid() {
+    const g = state.global, tab = activeTab, s = tab.settings, cs = tab.doc.contentChecksum;
+    if (incognitoRef.current || s.typing?.enabled || s.speaking?.enabled) return false;
+    const words = tab.doc.words, wi = s.wordIndex;
+    const entries = getTocEntries(tab);
+    const cur = entries.length ? currentChapter(entries, wi, words.length) : null;
+    const gap = gapFor(tab);
+    if (g.recapOnReturn && gap >= RECAP_AFTER_MS && wi > 0 && !aidSeen.current.has(`recap:${cs}`)) {
+      aidSeen.current.add(`recap:${cs}`);
+      const from = stepBackIndex(words, wi, gap);
+      const base = {
+        go: true, title: t('Welcome back'), goLabel: t('Carry on'),
+        sub: `${t.n('{n} day away', '{n} days away', Math.floor(gap / 86400000))}${cur && cur.index >= 0 ? ` · ${cur.title}` : ''}`,
+        lines: [{ label: t('Where you stopped'), text: words.slice(from, sentenceEnd(words, wi) + 1).join(' '), wordIndex: from }],
+      };
+      setAid(base);
+      // this section's notes (yours and the AI's) go above it once they are read from storage
+      Promise.all([getNotes(cs), getBinding().catch(() => ({})), getCrossNotes().catch(() => [])]).then(async ([docNotes, map, crossNotes]) => {
+        const book = map[cs] ? await getLibraryBook(map[cs]).catch(() => null) : null;
+        const parts = splitNotes(gatherNotes({ docNotes, book: book && !book.deleted ? book : null, crossNotes }), cur);
+        const more = (parts.here.length ? parts.here : parts.general).filter((n) => n.text).slice(-3).map((n) => ({ label: n.sectionTitle || t('Note'), text: n.text }));
+        if (more.length) setAid((a) => (a === base ? { ...base, lines: [...more, ...base.lines] } : a));
+      }).catch(() => {});
+      return true;
+    }
+    if (g.previewPass && cur && cur.index >= 0 && wi - cur.start <= 2 && !aidSeen.current.has(`pre:${cs}:${cur.start}`)) {
+      const lines = previewLines(words, cur.start, cur.end, paragraphStartsOf(tab.doc.lines));
+      if (lines.length >= 3) {
+        aidSeen.current.add(`pre:${cs}:${cur.start}`);
+        setAid({ go: true, title: cur.title, sub: t('Preview: how each paragraph opens'), goLabel: t('Start reading'), seconds: 30, lines });
+        return true;
+      }
+    }
+    return false;
   }
   // Turning on scroll-to-read while playing stops the player — the two paces can't coexist.
   useEffect(() => {
@@ -2069,7 +2127,7 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
       if (e.key === 'Home') { k.nav('restart'); return; }
       if (e.key === '-' || e.key === '_') { k.adjustWpm(-25); return; }
       if (e.key === '=' || e.key === '+') { k.adjustWpm(25); return; }
-      if (e.key >= '1' && e.key <= '8') { k.togglePane(Number(e.key)); return; }
+      if (e.key >= '1' && e.key <= '9') { k.togglePane(Number(e.key)); return; }
       if (key === 'j') { k.jumpToCurrent(); return; }
       if (key === 'u') { k.jumpToFrontier(); return; }
       if (key === 'g') { k.jumpToGap(); return; }
@@ -2204,6 +2262,7 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
       strict: strictnessOf(speakParams(activeTab.settings.speaking || {})), from: activeTab.settings.wordIndex,
     });
     speechSessRef.current = sess;
+    const heardQ = new Map(), spokenWords = activeTab.doc.words; // word → how well it matched, for "Speak, then check"
     // Face camera → presenting scores for this session (Biometric → Presenting score). The camera
     // itself is brought up by the attention-monitor effect, which hands every frame to this scorer.
     // Always there: frames only arrive while the presenting score is on, so turning it on
@@ -2236,6 +2295,7 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
           const qs = moveQuality(hit.pairs, wi, hit.to);
           playWordFx(qs, cfg.wordFx || 'glow');
           sess.move(qs, hit.to);
+          for (const [w, v] of qs) heardQ.set(w, v);
           move = hit.resync
             ? t.n('+{n} word (found your place)', '+{n} words (found your place)', hit.to - wi)
             : t.n('+{n} word', '+{n} words', hit.to - wi);
@@ -2285,6 +2345,10 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
       speechSessRef.current = null;
       presentingRef.current = null;
       const rec = sess.finish();
+      if (stateGlobalRef.current.speakCheck) {
+        const weak = weakestSentences(spokenWords, heardQ);
+        if (weak.length) setAid({ title: t('Worth another go'), sub: t('The sentences that matched your voice least'), hear: true, lines: weak.map((w) => ({ ...w, label: t('{n}% matched', { n: w.q }) })) });
+      }
       const fs = face?.summary();
       if (fs) {
         rec.face = fs;
@@ -2450,17 +2514,49 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
     const pl = {
       showRsvp: !!state.showRsvp, showLines: state.showLines !== false, showToc: !!state.showToc,
       showStats: !!state.showStats, showSource: !!state.showSource, showIndex: !!state.showIndex,
-      showNotes: !!state.showNotes, showMaps: !!state.showMaps,
+      showNotes: !!state.showNotes, showMaps: !!state.showMaps, showCast: !!state.showCast,
     };
     if (JSON.stringify(pl) === JSON.stringify(state.global.paneLayout)) return;
     updateGlobal({ paneLayout: pl });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [state.showRsvp, state.showLines, state.showToc, state.showStats, state.showSource, state.showIndex, state.showNotes, state.showMaps]);
+  }, [state.showRsvp, state.showLines, state.showToc, state.showStats, state.showSource, state.showIndex, state.showNotes, state.showMaps, state.showCast]);
 
   // "Add to Trackyread" nudge: when an UNTRACKED document is opened, offer to add it to the tracker
   // right then. Fires on interactive opens only (openDoc emits the event for non-silent, non-incognito
   // opens); skipped when already bound, when the user turned it off, or once per checksum this session.
   const [trackNudge, setTrackNudge] = useState(null); // { checksum, fileName, words } | null
+  // Reading helpers (App Settings → Reading helpers), all off until switched on.
+  const useCs = activeTab?.doc?.contentChecksum, useMode = modeOf(activeTab?.settings);
+  const inUse = playing || useMode === 'type' || useMode === 'speak';
+  const workTheme = useWorkTheme(useCs).theme; // the work's own cursor, when its Trackyread book has one
+  // When and how each book was last used: Recap and Step back measure the break from it, Continue
+  // reopens in that mode. This device only.
+  useEffect(() => {
+    if (!useCs || !inUse || state.incognito) return undefined;
+    noteUse(useCs, { mode: useMode });
+    return () => noteUse(useCs, { at: Date.now() });
+  }, [useCs, inUse, useMode, state.incognito]);
+  // Continue (Trackyread's Up-next tile): reopen the book in the way it was last used.
+  useEffect(() => {
+    let want = null;
+    try { want = JSON.parse(sessionStorage.getItem('tr-continue') || 'null'); } catch { /* not ours */ }
+    if (!useCs || want?.cs !== useCs || state.activePanelId) return;
+    sessionStorage.removeItem('tr-continue');
+    if (['listen', 'type', 'speak'].includes(want.mode) && useMode !== want.mode) patchSettings(activeTab.id, modePatch(want.mode, activeTab.settings));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [useCs, state.activePanelId]);
+  // Audio ready ahead: a little after you settle in a place, make the audio to the end of the next section.
+  const aheadSpot = Math.floor((activeTab?.settings.wordIndex || 0) / 2000);
+  useEffect(() => {
+    if (!state.global.renderAhead || !useCs || state.incognito) return undefined;
+    const tab = activeTab;
+    const id = setTimeout(() => {
+      renderAhead({ doc: tab.doc, entries: getTocEntries(tab), wordIndex: tab.settings.wordIndex, voice: state.global.kokoroLive })
+        .then((n) => { if (n) setStatus(`🎧 ${t.n('Audio ready ahead: {n} passage made.', 'Audio ready ahead: {n} passages made.', n)}`); }).catch(() => {});
+    }, 8000);
+    return () => clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state.global.renderAhead, state.global.kokoroLive, useCs, aheadSpot, state.incognito]);
   const trackDismissed = useRef(new Set());
   useEffect(() => {
     const onOpened = async (e) => {
@@ -2926,10 +3022,10 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
   // On a phone showing only the Lines view, lock it to the viewport (no page scroll) so the lines
   // pane fills the whole screen (current line kept centred) instead of stacking at a fraction height.
   const linesLocked = isCompact && (mobileView === 'lines' || hideWord)
-    && !state.showToc && !state.showSource && !state.showIndex && !state.showNotes && !state.showMaps;
+    && !state.showToc && !state.showSource && !state.showIndex && !state.showNotes && !state.showMaps && !state.showCast;
   // On a phone, an open TOC / Source / Index takes over the reader's space (rather than stacking)
   // and pauses playback — there's no room to do both, and you're not reading the text then.
-  const auxOpen = isCompact && (state.showToc || (state.showSource && !!activeTab?.doc?.source) || state.showIndex || state.showNotes || state.showMaps);
+  const auxOpen = isCompact && (state.showToc || (state.showSource && !!activeTab?.doc?.source) || state.showIndex || state.showNotes || state.showMaps || state.showCast);
   const panesFull = linesLocked || auxOpen;
   // What the AVATAR is doing right now: the reading mode (it decides which pace the face shows:
   // features/avatarMood.js paceForFace), the drowsiness stage (awake → drowsy as idle approaches →
@@ -2947,9 +3043,11 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
 
   // Per-tab reading cursor + trail (only over the reader panes). resolveCursorCss falls back to '' —
   // no override — for the system cursor or a missing custom, so the reader is never left blank.
-  const readerCursor = activeTab ? resolveCursorCss(activeTab.settings.cursorId, state.global.customCursors) : '';
-  // Canvas needs a concrete colour (it can't resolve CSS vars), so default to a bright, theme-neutral one.
-  const trailColor = activeTab?.settings.cursorTrailColor || '#ff5c5c';
+  // The look in force: the work's own theme (when it has one and they are switched on), else this tab's.
+  const tabFx = !activeTab ? null : (state.global.workCursor !== false && workTheme?.fx) || (activeTab.settings.cursorFx ? cleanFx(activeTab.settings.cursorFx) : legacyFx(activeTab.settings));
+  const readerCursor = !activeTab ? '' : tabFx.shape && PREMADE_BY_ID[tabFx.shape]
+    ? cursorCss(PREMADE_BY_ID[tabFx.shape], { color: tabFx.color, size: tabFx.size })
+    : resolveCursorCss(activeTab.settings.cursorId, state.global.customCursors);
 
   // Mobile reading-view switch: show exactly one of ToC / Index (or neither → back to the reader).
   const showAuxOnly = (which) => {
@@ -2961,6 +3059,7 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
     if (which === 'source' && !state.showSource) dispatch({ type: 'TOGGLE_SOURCE' });
     if ((which === 'notes') !== !!state.showNotes) dispatch({ type: 'TOGGLE_NOTES' });
     if ((which === 'maps') !== !!state.showMaps) dispatch({ type: 'TOGGLE_MAPS' });
+    if ((which === 'cast') !== !!state.showCast) dispatch({ type: 'TOGGLE_CAST' });
   };
   // "Jump to current word": close any aux pane so a reader shows, then snap it to the current line.
   // Also drops any active peek — the trendline's peek marker must not linger once you've snapped back.
@@ -3051,7 +3150,7 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
     const next = all[(i + dir + all.length) % all.length];
     if (next.kind === 'panel') setActivePanel(next.id); else setActiveTab(next.id);
   }
-  // Toggle a reading pane by its number-key (1 Fast Reader · 2 Lines · 3 ToC · 4 Stats · 5 Index · 6 Faces · 7 Notes · 8 Maps).
+  // Toggle a reading pane by its number-key (1 Fast Reader · 2 Lines · 3 ToC · 4 Stats · 5 Index · 6 Faces · 7 Notes · 8 Maps · 9 People & terms).
   function togglePane(n) {
     if (n === 1) dispatch({ type: 'TOGGLE_SHOW_RSVP' });
     else if (n === 2) dispatch({ type: 'TOGGLE_LINES' });
@@ -3061,6 +3160,7 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
     else if (n === 6) toggleAvatar();
     else if (n === 7) dispatch({ type: 'TOGGLE_NOTES' });
     else if (n === 8) dispatch({ type: 'TOGGLE_MAPS' });
+    else if (n === 9) dispatch({ type: 'TOGGLE_CAST' });
   }
 
   // Refresh the key handler's live context every render (handler is bound once, reads from this ref).
@@ -3161,6 +3261,8 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
       arr.push({ id: 'notes', label: t('Notes'), node: <NotesPane tab={activeTab} onJumpWord={jumpWord} onOpenNotes={() => openDialog({ kind: 'notes' })} /> });
     if (state.showMaps)
       arr.push({ id: 'maps', label: t('Maps'), node: <MapsPane tab={activeTab} onStatus={setStatus} onLinkBook={() => handleMenuAction('trackyread-book')} /> });
+    if (state.showCast)
+      arr.push({ id: 'cast', label: t('People & terms'), node: <CastPane tab={activeTab} onStatus={setStatus} onLinkBook={() => handleMenuAction('trackyread-book')} /> });
     if (activeTab.settings.companion && !isCompact) arr.push({ id: 'companion', label: t('Side by side'), node: <CompanionPane tab={activeTab} tabs={state.tabs} onSet={(c) => patchSettings(activeTab.id, { companion: c })} hydrate={hydrateTab} /> });
     if (showLinesPane) arr.push({
       id: 'lines',
@@ -3184,7 +3286,7 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
     });
     return arr;
     // eslint-disable-next-line
-  }, [activeTab, state.showToc, state.showStats, state.showSource, state.showIndex, state.showNotes, state.showMaps, state.showLines, hideWord, peek, tocFlash, isCompact, mobileView, auxOpen, onRsvpVisible, onLinesVisible, state.global.scrollAdvances, scrollActive, scrollCmd, recenterKey, ghostOn, ghostIdx, activeTab?.settings.companion && state.tabs]);
+  }, [activeTab, state.showToc, state.showStats, state.showSource, state.showIndex, state.showNotes, state.showMaps, state.showCast, state.showLines, hideWord, peek, tocFlash, isCompact, mobileView, auxOpen, onRsvpVisible, onLinesVisible, state.global.scrollAdvances, scrollActive, scrollCmd, recenterKey, ghostOn, ghostIdx, activeTab?.settings.companion && state.tabs]);
 
   // One derived `dialog` drives the whole render block below: a blocking modal wins, otherwise the
   // focused dialog tab. When it's a panel (no modal), `dialogDocked` restyles it from a centered
@@ -3336,6 +3438,9 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
               <button role="tab" aria-selected={!!state.showMaps} aria-label={t('Maps')} title={t('Maps for this section and the whole work')} className={state.showMaps ? 'on' : ''} onClick={() => showAuxOnly(state.showMaps ? null : 'maps')}>
                 <span className="rvs-ico">🗺</span><span className="rvs-lbl">{t('Maps')}</span>
               </button>
+              <button role="tab" aria-selected={!!state.showCast} aria-label={t('People & terms')} title={t('Who and what appears in this section and the whole work')} className={state.showCast ? 'on' : ''} onClick={() => showAuxOnly(state.showCast ? null : 'cast')}>
+                <span className="rvs-ico">👥</span><span className="rvs-lbl">{t('People')}</span>
+              </button>
               {activeTab?.doc?.source && (
                 <button
                   role="tab"
@@ -3414,7 +3519,7 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
             style={readerCursor ? { '--reader-cursor': readerCursor } : undefined}
             {...gestureHandlers}
           >
-            <ReaderTrail mode={activeTab.settings.cursorTrail} color={trailColor} trailMs={activeTab.settings.cursorTrailMs} />
+            {!fxOff(tabFx) && <FxCanvas fx={tabFx} />}
             {isCompact && readerRotation && !auxOpen ? (
               <ReaderRotator rotation={readerRotation}>
                 <PaneLayout panes={panes} widths={paneWidths} onResize={resizePane} />
@@ -3674,6 +3779,12 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
           onRead={() => { window.dispatchEvent(new CustomEvent('tachyread-open-menu', { detail: { close: true } })); if (state.modal) closeDialog(); else dispatch({ type: 'SET_ACTIVE_PANEL', id: null }); }}
           onMenu={(sub) => { setChromeHidden(false); window.dispatchEvent(new CustomEvent('tachyread-open-menu', { detail: { sub } })); }} />
       )}
+      {aid && (
+        <AidCard key={aid.title + aid.lines.length} title={aid.title} sub={aid.sub} lines={aid.lines} seconds={aid.seconds} goLabel={aid.goLabel}
+          onGo={aid.go ? () => playPause({ go: true }) : null} onClose={() => setAid(null)}
+          onJump={(wi) => { setAid(null); jumpWord(wi); }}
+          onHear={aid.hear ? (l) => speak(l.text, { voiceName: activeTab?.settings.annunciateVoice }) : null} />
+      )}
       <div className="app-status">
         {state.global.showPerfMeter && <PerfMonitor />}
         <StatusText text={state.appStatus} seq={state.appStatusSeq} />
@@ -3828,6 +3939,7 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
       {dialog?.kind === 'cursor-manager' && <CursorManagerDialog tab={activeTab} onClose={closeDialog} />}
       {dialog?.kind === 'crosshairs' && (
         <CrosshairDialog
+          checksum={activeTab?.doc?.contentChecksum || null}
           global={state.global}
           onPatchGlobal={updateGlobal}
           settings={activeTab?.settings || null}

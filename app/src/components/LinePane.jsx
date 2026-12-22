@@ -13,6 +13,7 @@ import { translateText, translateConfigured, cacheKey } from '../features/transl
 import { getCachedTranslation, putCachedTranslation, appendAppLog, getNotes, saveNote } from '../state/storage.js';
 import { swapLookup, applySwap } from '../features/wordSwaps.js';
 import CrosshairOverlay from './CrosshairOverlay.jsx';
+import { useWorkTheme } from '../features/useWorkTheme.js';
 import { beelineMix } from '../features/beeline.js';
 import DefinePopup from './DefinePopup.jsx';
 import { contextAt } from '../engine/vocab.js';
@@ -791,6 +792,7 @@ export default function LinePane({ tab, onJumpWord, hideMode = 'None', peek = { 
   // ── translation (translate obscure mode + side-by-side parallel view) ──────────────────────────
   const { state: appState, updateGlobal, setStatus, patchSettings } = useApp();
   const gt = appState.global;
+  const workTheme = useWorkTheme(tab?.doc?.contentChecksum).theme; // this work's own crosshair, if it has one
   const trCfg = useMemo(() => ({
     translateProvider: gt.translateProvider || 'mymemory',
     translateKey: gt.translateKey || '',
@@ -1327,6 +1329,7 @@ export default function LinePane({ tab, onJumpWord, hideMode = 'None', peek = { 
       <CrosshairOverlay
         placements={settings.linesCrosshairs}
         stable={gt.crosshairStable}
+        work={gt.workCursor !== false ? workTheme?.crosshair : null}
         settings={settings}
         onChange={(pl) => patchSettings(tab.id, { linesCrosshairs: pl })}
       />

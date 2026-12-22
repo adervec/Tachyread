@@ -95,6 +95,7 @@ const init = {
   showIndex: false,
   showNotes: false, // notes beside the text
   showMaps: false,  // maps beside the text
+  showCast: false,  // people and terms beside the text
   hideMode: 'None',
   // Incognito reading: when true, ALL tracking + persistence is paused — the app reads like a plain
   // text viewer and, from the reading history's point of view, was never even opened. Session-only.
@@ -136,7 +137,7 @@ function reducer(state, action) {
     case 'SET_PANES': {
       // Restore the persisted pane layout (whitelisted view toggles only) — see global.paneLayout.
       const patch = {};
-      for (const k of ['showRsvp', 'showLines', 'showToc', 'showStats', 'showSource', 'showIndex', 'showNotes', 'showMaps']) {
+      for (const k of ['showRsvp', 'showLines', 'showToc', 'showStats', 'showSource', 'showIndex', 'showNotes', 'showMaps', 'showCast']) {
         if (typeof action.panes?.[k] === 'boolean') patch[k] = action.panes[k];
       }
       return { ...state, ...patch };
@@ -276,6 +277,8 @@ function reducer(state, action) {
       return { ...state, showNotes: !state.showNotes };
     case 'TOGGLE_MAPS':
       return { ...state, showMaps: !state.showMaps };
+    case 'TOGGLE_CAST':
+      return { ...state, showCast: !state.showCast };
     case 'SET_HIDE_MODE':
       return { ...state, hideMode: action.mode };
     case 'TOGGLE_INCOGNITO': {

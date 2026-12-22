@@ -6,6 +6,7 @@
 // scoring, trend, and history all keep working unchanged.
 
 import { reviewPassage } from '../features/typingUpgrades.js';
+import { highlightWords, troubleWords } from '../features/readingAids.js';
 import { coursePassage, COURSE_START } from './keyboardLayouts.js';
 import { t } from '../i18n.js';
 
@@ -13,6 +14,8 @@ import { t } from '../i18n.js';
 //       'drill'→ self-contained practice text (no reading position)
 export const TYPING_MODES = [
   { id: 'passage', label: t('Passage'), kind: 'doc', desc: t('Type your book from where you are (Monkeytype-style).') },
+  { id: 'highlights', label: '🖍 ' + t('Highlights'), kind: 'drill', desc: t('Only the passages you highlighted in this document, in order.') },
+  { id: 'trouble', label: '🧗 ' + t('Hard words'), kind: 'drill', desc: t('Only the sentences ahead that hold a word you have missed or slowed on before.') },
   { id: 'commonWords', label: t('Common words'), kind: 'drill', desc: t('The most frequent English words — build raw speed.') },
   { id: 'bigrams', label: t('Bigrams'), kind: 'drill', desc: t('The most common English letter pairs (th, he, in…), each typed three times.') },
   { id: 'trigrams', label: t('Trigrams'), kind: 'drill', desc: t('The most common English letter triples (the, and, ing…), each typed three times.') },
@@ -132,8 +135,11 @@ export function passageWordsFor(mode, limit) {
 
 // Build the passage (word array) for a mode. `seed` lets callers vary drills between attempts;
 // `reviewWords` feeds the 'review' drill (the last run's problem words).
-export function buildPassage(mode, { docWords = [], startIndex = 0, max = 600, seed = 0, reviewWords = null, weak = null, courseLevel = COURSE_START } = {}) {
+export function buildPassage(mode, { docWords = [], startIndex = 0, max = 600, seed = 0, reviewWords = null, weak = null, courseLevel = COURSE_START, notes = null, missed = null } = {}) {
   switch (mode) {
+    // Typing only what is worth typing; with nothing to offer they fall back to the plain passage.
+    case 'highlights': { const w = highlightWords(docWords, notes, max); return w.length ? w : buildPassage('passage', { docWords, startIndex, max }); }
+    case 'trouble': { const w = troubleWords(docWords, startIndex, missed, max); return w.length ? w : buildPassage('passage', { docWords, startIndex, max }); }
     case 'review':
       if (reviewWords?.length) return reviewPassage(reviewWords, { max: Math.min(max, 60), seed });
       return buildPassage('commonWords', { max, seed });

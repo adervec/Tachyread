@@ -1,14 +1,16 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Dialog from './Dialog.jsx';
 import { useApp } from '../state/AppContext.jsx';
 import {
   PREMADE_CURSORS, SVG_CURSORS, cursorCss, resolveCursorCss, customCursorId,
   clampCursorSize, CURSOR_MIN_SIZE, CURSOR_MAX_SIZE, DEFAULT_CURSOR_COLOR, DEFAULT_CURSOR_SIZE,
 } from '../features/cursors.js';
-import { TRAIL_MODES, clampTrailMs, TRAIL_MIN_MS, TRAIL_MAX_MS } from '../features/cursorTrail.js';
-import { t, fmtNum } from '../i18n.js';
-
-const TRAIL_LABELS = { off: t('Off'), fade: t('Fade (comet tail)'), seismograph: t('Seismograph (draws as text scrolls under it)') };
+import { cleanFx, legacyFx } from '../features/cursorFx.js';
+import FxEditor from '../components/FxEditor.jsx';
+import { useWorkTheme } from '../features/useWorkTheme.js';
+import { saveLibraryBook, getJourneyAi, saveJourneyAi } from '../state/storage.js';
+import { markDue } from '../features/coworkActions.js';
+import { t } from '../i18n.js';
 
 // A little SVG swatch of a cursor at a given colour/size, for the picker grid.
 function Swatch({ def, color, size }) {
@@ -48,8 +50,28 @@ export default function CursorManagerDialog({ tab, onClose }) {
 
   const activeCss = resolveCursorCss(s.cursorId, customs) || t('the system pointer');
 
+  // The look of this tab, and the work's own theme (kept on its Trackyread book).
+  const fx = s.cursorFx ? cleanFx(s.cursorFx) : legacyFx(s);
+  const { book, theme } = useWorkTheme(tab?.doc?.contentChecksum);
+  const themeOn = state.global.workCursor !== false;
+  const [msg, setMsg] = useState('');
+  const [gone, setGone] = useState(null); // a theme just removed: Undo for a few seconds
+  useEffect(() => { if (!gone) return undefined; const id = setTimeout(() => setGone(null), 8000); return () => clearTimeout(id); }, [gone]);
+  const shapeNow = customs.find((c) => c.id === s.cursorId) || (PREMADE_CURSORS.find((c) => c.id === s.cursorId && c.svg) ? { base: s.cursorId } : null);
+  const saveTheme = () => saveLibraryBook({ ...book, cursor: { ...(book.cursor || {}), name: book.cursor?.name || book.title, fx: { ...fx, ...(shapeNow ? { shape: shapeNow.base, ...(shapeNow.color ? { color: shapeNow.color, size: shapeNow.size } : {}) } : {}) }, by: 'me' } });
+  const dropTheme = () => { setGone(book.cursor); const b = { ...book }; delete b.cursor; saveLibraryBook(b); };
+  async function askTheme() {
+    await saveLibraryBook({ ...book, cursorWanted: Date.now() });
+    const ai = await getJourneyAi().catch(() => null);
+    const due = markDue(ai, 'cw-cursors');
+    if (due) await saveJourneyAi(due);
+    setMsg(due
+      ? t('Asked. The AI runner designs a cursor and crosshair for this work on its next run; review it under Trackyread → AI.')
+      : t('Marked. Run “A cursor for each work” under Trackyread → AI (or give it a schedule there), then review what comes back.'));
+  }
+
   return (
-    <Dialog title={t('Reading cursor & trail')} onClose={onClose} width={640} buttons={<button onClick={onClose}>{t('Close')}</button>}>
+    <Dialog title={t('Reading cursor & effects')} onClose={onClose} width={640} buttons={<button onClick={onClose}>{t('Close')}</button>}>
       {!tab && <p className="settings-note">{t('Open a document to set its reading cursor.')}</p>}
       {tab && (
         <>
@@ -110,38 +132,31 @@ export default function CursorManagerDialog({ tab, onClose }) {
             <button className="toggle-on" onClick={saveCustom}>{t('Save & use')}</button>
           </div>
 
-          <div className="field-section">{t('Trail')}</div>
-          <div className="field-row">
-            <label>{t('Trail effect')}</label>
-            <div>
-              <select value={s.cursorTrail || 'off'} onChange={(e) => setTab({ cursorTrail: e.target.value })}>
-                {TRAIL_MODES.map((m) => <option key={m} value={m}>{TRAIL_LABELS[m]}</option>)}
-              </select>
-            </div>
-          </div>
-          {s.cursorTrail && s.cursorTrail !== 'off' && (
+          <div className="field-section">{t('This work’s own cursor')}</div>
+          {!book && <p className="settings-note">{t('Link this document to its book in Trackyread and the work can have a cursor and crosshair of its own, on every device.')}</p>}
+          {book && (
             <>
-              <div className="field-row">
-                <label>{t('Trail colour')}</label>
-                <div><input type="color" value={s.cursorTrailColor || DEFAULT_CURSOR_COLOR} onChange={(e) => setTab({ cursorTrailColor: e.target.value })} /></div>
-              </div>
-              <div className="field-row">
-                <label>{t('Trail length')}</label>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <input
-                    type="range" min={TRAIL_MIN_MS} max={TRAIL_MAX_MS} step={100}
-                    value={clampTrailMs(s.cursorTrailMs)} onChange={(e) => setTab({ cursorTrailMs: clampTrailMs(e.target.value) })}
-                  />
-                  <span className="range-val">{fmtNum(clampTrailMs(s.cursorTrailMs) / 1000, 1, 1)}s</span>
-                </div>
-              </div>
               <p className="settings-note">
-                {s.cursorTrail === 'seismograph'
-                  ? t('Seismograph: hold the pointer over the text and scroll — the trace draws like a needle on a drum as the lines pass under it.')
-                  : t('Fade: a comet tail follows the pointer and fades out over the trail length.')}
+                {theme ? t('“{name}” is this work’s theme.', { name: theme.name }) : t('This work has no theme of its own yet.')}
+                {theme?.why ? ` ${theme.why}` : ''}
+                {theme && themeOn ? ` ${t('It is in use on this tab, in place of the effects below.')}` : ''}
               </p>
+              <div className="xh-bar">
+                <button onClick={askTheme} title={t('The AI runner is sent the title, author and genre, never the text, and designs a matching cursor and crosshair. You review it before it is used.')}>🤖 {t('Ask the AI runner to design one')}</button>
+                <button onClick={saveTheme} title={t('Keep the cursor and effects below with the book, as this work’s theme')}>{t('Use the effects below for this work')}</button>
+                {theme && <button onClick={dropTheme}>✕ {t('Remove the theme')}</button>}
+              </div>
+              {gone && <div className="mp-undo" role="status">{t('Theme removed.')} <button onClick={() => { saveLibraryBook({ ...book, cursor: gone }); setGone(null); }}>{t('Undo')}</button></div>}
+              {msg && <p className="settings-note" role="status">{msg}</p>}
             </>
           )}
+          <label className="inline-check">
+            <input type="checkbox" checked={themeOn} onChange={(e) => updateGlobal({ workCursor: e.target.checked })} />
+            {t('Use each work’s own cursor and crosshair when it has them')}
+          </label>
+
+          <div className="field-section">{t('Effects for this tab')}</div>
+          <FxEditor fx={fx} onChange={(next) => setTab({ cursorFx: next })} />
           <p className="settings-note">{t('Active cursor:')} <code>{typeof activeCss === 'string' ? activeCss.slice(0, 48) : t('system')}{activeCss.length > 48 ? '…' : ''}</code></p>
         </>
       )}
