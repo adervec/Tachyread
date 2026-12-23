@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-12-23",
+    "items": [
+      "A number field between A− and A+ sets the reading font size directly.",
+      "Layouts can be saved under a name, loaded, renamed, saved over and deleted (Panels → Arrange panels…), and switched from the Panels menu.",
+      "The status bar shows how much memory this tab's scripts hold (Chrome and Edge). Switch it off in Settings.",
+      "Panels can leave the grid (desktop): float one as a window you drag and resize, or make it a slide-in on the left or right edge. The tabs and the controls can move too: top, bottom, slide-in or floating. All under Panels → Arrange panels…"
+    ]
+  },
+  {
     "date": "2026-12-22",
     "items": [
       "Arrange the panels freely on a desktop: Panels → Arrange panels…. Drag a panel onto an edge of another to put it beside it or stack it above or below, or use the arrows on its tile. The text no longer has to be the rightmost column. Add empty space on either side, set a column to a fixed width or let it fill, and drag the edges between columns and between stacked panels. \"Centre the text\" puts the text in a 720-pixel column in the middle of the screen, which suits a wide or curved monitor; type a width or drag its edges to make it thinner. Undo steps back, and \"Back to plain columns\" restores the old look. The layout is kept on this device.",

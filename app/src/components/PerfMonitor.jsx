@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { t } from '../i18n.js';
+import { t, fmtNum } from '../i18n.js';
 
 // Lightweight "is the app struggling?" readout. A single requestAnimationFrame loop times each
 // frame; we report a smoothed FPS and the share of recent frames that ran long (jank). The cost
@@ -60,6 +60,33 @@ export default function PerfMonitor() {
       <span className="perf-dot" />
       <span className="perf-fps">{stat.fps}<span className="perf-unit">fps</span></span>
       {stat.level !== 'ok' && <span className="perf-load">· {t('{pct}% jank', { pct })}</span>}
+    </span>
+  );
+}
+
+// How much memory this tab's scripts hold, for the status bar. Only Chrome and Edge report it
+// (performance.memory); elsewhere this draws nothing. It is the script heap only: voice models,
+// audio and pictures live outside it, so the whole tab uses more than this.
+// ponytail: the whole-tab figure (measureUserAgentSpecificMemory) needs cross-origin isolation,
+// which would break the Google sign-in popup; switch to it if sync ever stops needing the popup.
+export function MemMeter() {
+  const [m, setM] = useState(null);
+  useEffect(() => {
+    const read = () => { const pm = performance.memory; if (pm?.jsHeapSizeLimit) setM({ used: pm.usedJSHeapSize, limit: pm.jsHeapSizeLimit }); };
+    read();
+    const timer = setInterval(read, 5000);
+    return () => clearInterval(timer);
+  }, []);
+  if (!m) return null;
+  const MB = 1048576, share = m.used / m.limit;
+  const level = share > 0.8 ? 'bad' : share > 0.5 ? 'warn' : 'ok';
+  const used = fmtNum(Math.round(m.used / MB), 0), limit = fmtNum(Math.round(m.limit / MB), 0);
+  const title = t('Memory held by this tab’s scripts: {used} MB of the {limit} MB the browser allows. Voice models, audio and pictures are extra and not counted here.', { used, limit })
+    + (level === 'ok' ? '' : ` ${t('Closing tabs you are not reading frees memory.')}`);
+  return (
+    <span className={`perf-meter perf-${level}`} title={title} aria-label={title}>
+      <span className="perf-dot" />
+      <span className="perf-fps">{used}<span className="perf-unit"> MB</span></span>
     </span>
   );
 }

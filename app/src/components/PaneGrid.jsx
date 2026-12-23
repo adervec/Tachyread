@@ -1,5 +1,8 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { t } from '../i18n.js';
+import Floaty from './Floaty.jsx';
+import { SPOTS, spotOf, placeForSpot } from '../features/panePlace.js';
+import { loadLayouts, saveLayouts, putLayout, dropLayout, renameLayout, cleanName } from '../features/paneLayouts.js';
 import { placeAll, resolveGrid, movePane, nudgePane, stackPane, addBlank, removeCol, patchCol, patchPane, centreOn, loadGrid, saveGrid } from '../features/paneGrid.js';
 
 // The reading area as a free grid (features/paneGrid.js): columns in any order, panes stacked
@@ -9,12 +12,25 @@ import { placeAll, resolveGrid, movePane, nudgePane, stackPane, addBlank, remove
 // buttons. The layout is kept on this device.
 // ponytail: every change re-renders the panes, as the old splitter did; move the sizes to CSS
 // variables set outside React if dragging ever feels heavy.
-export default function PaneGrid({ panes, widths, arranging, onArrange }) {
+// A pane may also leave the grid (features/panePlace.js): a floating window, or a slide-in on the
+// left or right edge. The tabs and the controls are placed from the same toolbar.
+const SPOT_LABEL = () => ({ top: t('At the top'), bottom: t('At the bottom'), 'slide-top': t('Slides in from the top'), 'slide-bottom': t('Slides in from the bottom'), float: t('Floating window') });
+
+export default function PaneGrid({ panes, widths, arranging, onArrange, places = {}, onPlace }) {
   const [grid, setGrid] = useState(loadGrid);
   const boxRef = useRef(null);
+  // Named layouts (features/paneLayouts.js): `cur` is the one picked, `lname` the name being typed.
+  const [layouts, setLayouts] = useState(loadLayouts);
+  const [cur, setCur] = useState('');
+  const [lname, setLname] = useState('');
+  const [gone, setGone] = useState(null); // the layout just deleted, for Undo
+  // ponytail: a deleted layout can be brought back until Arrange is closed, not for 30 days; add a trash if layouts get precious.
+  const keepLayouts = (n) => { setLayouts(n); saveLayouts(n); };
   const past = useRef([]); // earlier layouts, for Undo while arranging
   const [, bump] = useState(0);
-  const ids = panes.map((p) => p.id);
+  const outOf = (p) => { const m = places[p.id]?.mode; return m === 'float' || m === 'slide'; };
+  const out = panes.filter(outOf);
+  const ids = panes.filter((p) => !outOf(p)).map((p) => p.id);
   const cols = resolveGrid(grid, ids, widths);
   const byId = Object.fromEntries(panes.map((p) => [p.id, p]));
 
@@ -32,7 +48,7 @@ export default function PaneGrid({ panes, widths, arranging, onArrange }) {
   const undo = () => { if (!past.current.length) return; const g = past.current.pop(); setGrid(g); saveGrid(g); bump((n) => n + 1); };
 
   useEffect(() => {
-    if (!arranging) { past.current = []; return undefined; }
+    if (!arranging) { past.current = []; setGone(null); return undefined; }
     const on = (e) => { if (e.key === 'Escape') { e.stopPropagation(); onArrange(false); } };
     window.addEventListener('keydown', on, true);
     return () => window.removeEventListener('keydown', on, true);
@@ -134,8 +150,29 @@ export default function PaneGrid({ panes, widths, arranging, onArrange }) {
   const colIndex = (c) => settled().findIndex((x) => x.id === c.id);
   const swapCol = (c, step) => edit((g) => { const i = g.findIndex((x) => x.id === c.id), to = i + step; if (to < 0 || to >= g.length) return g; const n = [...g]; [n[i], n[to]] = [n[to], n[i]]; return n; });
 
+  const rtl = document.documentElement.dir === 'rtl';
+  const paneTools = (p) => (
+    <>
+      {places[p.id].mode !== 'float' && <button onClick={() => onPlace(p.id, { mode: 'float' })} title={t('Float as a window')} aria-label={t('Float {panel} as a window', { panel: p.label })}>❐</button>}
+      {['left', 'right'].filter((e) => !(places[p.id].mode === 'slide' && places[p.id].edge === e)).map((e) => (
+        <button key={e} onClick={() => onPlace(p.id, { mode: 'slide', edge: e })} title={e === 'left' ? t('Slide in from the left') : t('Slide in from the right')}
+          aria-label={e === 'left' ? t('Slide {panel} in from the left', { panel: p.label }) : t('Slide {panel} in from the right', { panel: p.label })}>{e === 'left' ? '⇤' : '⇥'}</button>
+      ))}
+    </>
+  );
+  // Slide-ins share a strip down each side, one tab per pane.
+  const rail = (edge) => {
+    const on = out.filter((p) => places[p.id].mode === 'slide' && (places[p.id].edge === 'right' ? 'right' : 'left') === edge);
+    return on.length ? (
+      <div className={`fl-rail fl-rail-${edge}`}>
+        {on.map((p) => <Floaty key={p.id} id={p.id} label={p.label} place={{ ...places[p.id], edge }} onPlace={onPlace} pane tools={paneTools(p)}>{p.node}</Floaty>)}
+      </div>
+    ) : null;
+  };
+
   return (
     <div className={`main-split pg${arranging ? ' pg-arranging' : ''}`} ref={boxRef}>
+      {rail(rtl ? 'right' : 'left')}
       {cols.map((c, i) => (
         <Fragment key={c.id}>
           <div className={`pg-col${c.blank ? ' pg-blank' : ''}`} data-col={c.id} style={c.flex != null ? { flex: `${c.flex} 1 0` } : { flex: '0 0 auto', width: c.w }}>
@@ -157,6 +194,11 @@ export default function PaneGrid({ panes, widths, arranging, onArrange }) {
                       <span className="pg-btns">
                         <button onClick={() => edit((g) => stackPane(g, p.id, 'left'))} disabled={i === 0}>{t('Stack with the left column')}</button>
                         <button onClick={() => edit((g) => stackPane(g, p.id, 'right'))} disabled={i === cols.length - 1}>{t('Stack with the right column')}</button>
+                      </span>
+                      <span className="pg-btns">
+                        <button onClick={() => onPlace(p.id, { mode: 'float' })}>{t('Float as a window')}</button>
+                        <button onClick={() => onPlace(p.id, { mode: 'slide', edge: 'left' })}>{t('Slide in from the left')}</button>
+                        <button onClick={() => onPlace(p.id, { mode: 'slide', edge: 'right' })}>{t('Slide in from the right')}</button>
                       </span>
                       {j === 0 && size(c)}
                     </div>
@@ -181,13 +223,42 @@ export default function PaneGrid({ panes, widths, arranging, onArrange }) {
           {i < cols.length - 1 && <div className="splitter" aria-orientation="vertical" title={t('Drag to resize')} onPointerDown={(e) => colDown(e, i)} {...splitter()} />}
         </Fragment>
       ))}
+      {rail(rtl ? 'left' : 'right')}
+      {out.filter((p) => places[p.id].mode === 'float').map((p, i) => (
+        <Floaty key={p.id} init={{ x: 80 + i * 48, y: 120 + i * 48 }} id={p.id} label={p.label} place={places[p.id]} onPlace={onPlace} pane tools={paneTools(p)}>{p.node}</Floaty>
+      ))}
+      {arranging && (
+        <div className="pg-bar pg-bar-low" role="toolbar" aria-label={t('Saved layouts')}>
+          <strong>{t('Saved layouts')}</strong>
+          <select value={layouts.some((l) => l.name === cur) ? cur : ''} aria-label={t('Load a saved layout')}
+            onChange={(e) => { const l = layouts.find((x) => x.name === e.target.value); setCur(l?.name || ''); if (!l) return; setLname(l.name); put(l.grid); onPlace(null, l.places); }}>
+            <option value="">{layouts.length ? t('Load…') : t('None saved yet')}</option>
+            {layouts.map((l) => <option key={l.name} value={l.name}>{l.name}</option>)}
+          </select>
+          <input type="text" value={lname} maxLength={60} placeholder={t('Layout name')} aria-label={t('Layout name')} enterKeyHint="done" onChange={(e) => setLname(e.target.value)} />
+          <button disabled={!cleanName(lname)} title={t('Keep the layout on screen under this name. A name already in use is replaced.')}
+            onClick={() => { const n = cleanName(lname); keepLayouts(putLayout(layouts, n, grid, places)); setCur(n); setLname(n); }}>
+            {layouts.some((l) => l.name === cleanName(lname)) ? t('Save over it') : t('Save')}
+          </button>
+          <button disabled={!cur || renameLayout(layouts, cur, lname) === layouts} onClick={() => { keepLayouts(renameLayout(layouts, cur, lname)); setCur(cleanName(lname)); }}>{t('Rename')}</button>
+          <button disabled={!cur} onClick={() => { setGone(layouts.find((l) => l.name === cur)); keepLayouts(dropLayout(layouts, cur)); setCur(''); }}>{t('Delete')}</button>
+          {gone && <button onClick={() => { keepLayouts(putLayout(layouts, gone.name, gone.grid, gone.places)); setGone(null); }}>↩ {t('Bring back “{name}”', { name: gone.name })}</button>}
+        </div>
+      )}
       {arranging && (
         <div className="pg-bar" role="toolbar" aria-label={t('Arrange panels')}>
           <strong>{t('Arrange panels')}</strong>
           <button onClick={() => edit((g) => addBlank(g, 0))}>＋ {t('Space on the left')}</button>
           <button onClick={() => edit((g) => addBlank(g, g.length))}>＋ {t('Space on the right')}</button>
           {ids.includes('lines') && <button onClick={() => edit((g) => centreOn(g, 'lines', 720))} title={t('The text as a column in the middle of the screen, the other panels stacked on its left, empty space on its right. Drag its edges to make it thinner.')}>{t('Centre the text')}</button>}
-          <button onClick={() => { if (grid) put(null); }} disabled={!grid}>{t('Back to plain columns')}</button>
+          {[['tabs', t('Tabs'), 'top'], ['controls', t('Controls'), 'bottom']].map(([id, label, usual]) => (
+            <label key={id} className="inline-check">{label}
+              <select value={spotOf(places[id], usual)} onChange={(e) => onPlace(id, placeForSpot(e.target.value, usual))}>
+                {SPOTS.map((s) => <option key={s} value={s}>{SPOT_LABEL()[s]}</option>)}
+              </select>
+            </label>
+          ))}
+          <button onClick={() => { if (grid) put(null); onPlace(null); }} disabled={!grid && !Object.keys(places).length} title={t('Every panel back in a plain row, the tabs at the top and the controls at the bottom')}>{t('Back to plain columns')}</button>
           <button onClick={undo} disabled={!past.current.length}>↩ {t('Undo')}</button>
           <button className="toggle-on" onClick={() => onArrange(false)}>{t('Done')}</button>
         </div>

@@ -9,6 +9,7 @@ import { allFiles } from '../state/storage.js';
 import { finishedNotRereading } from '../features/recentFilter.js';
 import { avatarOn } from '../features/avatarMood.js';
 import { t } from '../i18n.js';
+import { loadLayouts } from '../features/paneLayouts.js';
 
 // Theme <select> options grouped by category (shared by the desktop and compact theme pickers).
 function ThemeOptions() {
@@ -244,6 +245,22 @@ function FontQuickPick({ activeTab, patchSettings, global, updateGlobal }) {
         {QUICK_FONTS_COMMON.map(([s, l]) => <option key={s} value={s}>{l}</option>)}
       </optgroup>
     </select>
+  );
+}
+
+// The reading font size as a number to type, between A− and A+. With auto font size on, the number
+// is the characters-per-line target instead (as for the buttons). A value in range applies as it is
+// typed; anything else is dropped when the field is left.
+function FontNum({ tab, onSet }) {
+  const s = tab?.settings, auto = (s?.autoFontCpl || 0) > 0;
+  const value = auto ? s.autoFontCpl : (s?.rightPaneFontSize || 12), min = auto ? 20 : 8, max = auto ? 200 : 60;
+  const [draft, setDraft] = useState(String(value));
+  useEffect(() => { setDraft(String(value)); }, [value]);
+  const label = auto ? t('Characters per line (auto font size is on)') : t('Reading font size');
+  return (
+    <input className="menu-font-num" type="number" inputMode="numeric" min={min} max={max} step={1} disabled={!tab} value={draft} title={label} aria-label={label}
+      onChange={(e) => { setDraft(e.target.value); const n = Math.round(Number(e.target.value)); if (e.target.value !== '' && n >= min && n <= max) onSet(auto ? { autoFontCpl: n } : { rightPaneFontSize: n }); }}
+      onBlur={() => setDraft(String(value))} />
   );
 }
 
@@ -513,6 +530,12 @@ export default function MenuBar({ onFileOpen, onAction }) {
               <span className="item-icon" aria-hidden="true">▦</span>
               <span className="item-label">{t('Arrange panels…')}</span>
             </div>
+            {loadLayouts().map((l) => (
+              <div key={l.name} className="item" role="menuitem" onClick={() => { setOpenMenu(null); onAction(`layout:${l.name}`); }} title={t('Switch to this saved layout')}>
+                <span className="item-icon" aria-hidden="true">▣</span>
+                <span className="item-label">{l.name}</span>
+              </div>
+            ))}
           </div>
         )}
       </div>
@@ -548,6 +571,7 @@ export default function MenuBar({ onFileOpen, onAction }) {
         >
           A−
         </button>
+        <FontNum tab={activeTab} onSet={(patch) => patchSettings(activeTab.id, patch)} />
         <button
           className="menu-font-btn"
           disabled={!activeTab}

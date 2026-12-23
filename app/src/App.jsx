@@ -6,6 +6,10 @@ import TabBar from './components/TabBar.jsx';
 import RsvpPane from './components/RsvpPane.jsx';
 import FxCanvas from './components/FxCanvas.jsx';
 import PaneGrid from './components/PaneGrid.jsx';
+import Floaty from './components/Floaty.jsx';
+import { loadPlaces, savePlaces, setPlace, cleanPlaces } from './features/panePlace.js';
+import { loadLayouts } from './features/paneLayouts.js';
+import { saveGrid } from './features/paneGrid.js';
 import { cleanFx, legacyFx, fxOff } from './features/cursorFx.js';
 import { useWorkTheme } from './features/useWorkTheme.js';
 import { cursorCss, PREMADE_BY_ID } from './features/cursors.js';
@@ -22,7 +26,7 @@ import ChapterHeading from './components/ChapterHeading.jsx';
 import PaneLayout from './components/PaneLayout.jsx';
 import ReaderRotator from './components/ReaderRotator.jsx';
 import FocusPanels from './components/FocusPanels.jsx';
-import PerfMonitor from './components/PerfMonitor.jsx';
+import PerfMonitor, { MemMeter } from './components/PerfMonitor.jsx';
 import { useIsCompact, deviceKind, isCompactScreen } from './state/device.js';
 import BiometricFeed from './components/BiometricFeed.jsx';
 import TypingRun from './components/TypingRun.jsx';
@@ -616,6 +620,11 @@ function AppInner() {
 
   const [paneWidths, setPaneWidths] = useState({ toc: 320, dash: 260, rsvp: 420, source: 380 });
   const resizePane = (id, w) => setPaneWidths((prev) => ({ ...prev, [id]: w }));
+  // Panels out of their usual place: floating windows and slide-ins, and where the tabs and the
+  // controls sit (features/panePlace.js). Desktop only, kept on this device.
+  const [places, setPlaces] = useState(loadPlaces);
+  const onPlace = useCallback((id, patch) => setPlaces((p) => { const n = id == null ? cleanPlaces(patch) : setPlace(p, id, patch); savePlaces(n); return n; }), []);
+  const [gridKey, setGridKey] = useState(0); // a saved layout picked from the menu: the grid starts over from storage
   const [arranging, setArranging] = useState(false); // desktop: the panes wear tiles to drag into a new layout (PaneGrid)
   // Filled by the Lines pane: page(dir) → the top/bottom currently-visible line index (excluding
   // blurred / unrevealed lines). Drives the PgUp/PgDn buttons + keys.
@@ -2975,6 +2984,11 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
     if (action === 'tts-popup' && activeTab) return openDialog({ kind: 'tts-popup' });
     if (action === 'cursor-manager') return openDialog({ kind: 'cursor-manager' });
     if (action === 'arrange-panes') return setArranging(true);
+    if (typeof action === 'string' && action.startsWith('layout:')) {
+      const l = loadLayouts().find((x) => x.name === action.slice(7));
+      if (l) { saveGrid(l.grid); onPlace(null, l.places); setGridKey((k) => k + 1); }
+      return undefined;
+    }
     if (action === 'crosshairs') return openDialog({ kind: 'crosshairs' });
     if (action === 'bulk-add') return openDialog({ kind: 'bulk-add' });
     if (action === 'bulk-track') return openDialog({ kind: 'bulk-add', track: true });
@@ -3326,9 +3340,14 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
     ? (() => { const tab = state.tabs.find((tt) => tt.id === dialog.docTabId); return tab && !tab.lazy ? tab : null; })()
     : activeTab;
 
+  const tabsPlace = isCompact ? null : places.tabs, ctlPlace = isCompact ? null : places.controls;
+  const tabsLow = !!tabsPlace && tabsPlace.mode !== 'float' && tabsPlace.edge === 'bottom';
+  const ctlTop = !!ctlPlace && ctlPlace.mode !== 'float' && ctlPlace.edge === 'top';
+  const tabsEl = <Floaty id="tabs" label={t('Tabs')} place={tabsPlace} onPlace={onPlace} init={{ x: 300, y: 40, w: 760 }}><TabBar /></Floaty>;
+
   return (
     <div
-      className={`app${isCompact ? ' has-bottom-nav' : ''}${state.incognito ? ' incognito' : ''}${state.global.focusMode ? ' focus-on' : ''}${forcePortrait != null ? ' force-portrait' : ''}${immersive ? ' immersive' : ''}${!isCompact && immersive === 'lines' ? ' lines-full' : ''}${prompter ? ` prompter${prompter === 'mirror' ? ' prompter-mirror' : ''}` : ''}${!isCompact && immersive === 'source' ? ' source-full' : ''}${idleBlurred ? ' idle-blurred' : ''}`}
+      className={`app${ctlTop ? ' ctl-top' : ''}${isCompact ? ' has-bottom-nav' : ''}${state.incognito ? ' incognito' : ''}${state.global.focusMode ? ' focus-on' : ''}${forcePortrait != null ? ' force-portrait' : ''}${immersive ? ' immersive' : ''}${!isCompact && immersive === 'lines' ? ' lines-full' : ''}${prompter ? ` prompter${prompter === 'mirror' ? ' prompter-mirror' : ''}` : ''}${!isCompact && immersive === 'source' ? ' source-full' : ''}${idleBlurred ? ' idle-blurred' : ''}`}
       style={forcePortrait != null ? { transform: `translate(-50%, -50%) rotate(${forcePortrait}deg)` } : undefined}
     >
       {/* Idle veil. A sibling of the blurred content, not a child — a CSS filter blurs its own
@@ -3360,7 +3379,7 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
       <header className={`app-chrome${isCompact && chromeHidden ? ' collapsed' : ''}`}>
         <div className="chrome-body">
           <MenuBar onFileOpen={openFiles} onAction={handleMenuAction} />
-          <TabBar />
+          {!tabsLow && tabsEl}
         </div>
         {isCompact && (
           <button
@@ -3549,7 +3568,7 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
             ) : isCompact ? (
               <PaneLayout panes={panes} widths={paneWidths} onResize={resizePane} />
             ) : (
-              <PaneGrid panes={panes} widths={paneWidths} arranging={arranging} onArrange={setArranging} />
+              <PaneGrid key={gridKey} panes={panes} widths={paneWidths} arranging={arranging} onArrange={setArranging} places={places} onPlace={onPlace} />
             )}
             {activeTab.settings.typing?.enabled && (
               <TypingRun
@@ -3616,10 +3635,12 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
       ))}
       {/* A docked dialog tab portals its content in here, filling the tab's page (controls stay below). */}
       <div className="dialog-slot" ref={dialogSlotRef} />
+      {tabsLow && tabsEl}
       </div>
       {/* A docked dialog (settings/tools screen) fills the content area — the reading controls
           below it belong to the hidden reader, so hide them too (they read as residual state). */}
-      <div className={`controls-dock${controlsCollapsed ? ' collapsed' : ''}`} style={dialogDocked ? { display: 'none' } : undefined}>
+      <Floaty id="controls" label={t('Controls')} place={ctlPlace} onPlace={onPlace} hidden={dialogDocked} init={{ x: 120, y: 420, w: 1200 }}>
+      <div className={`controls-dock${ctlPlace?.mode === 'dock' ? ' fl-docked' : ''}${controlsCollapsed ? ' collapsed' : ''}`} style={dialogDocked ? { display: 'none' } : undefined}>
         <div className="dock-handle-bar">
           <button
             className="dock-handle"
@@ -3774,6 +3795,7 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
         </div>
         )}
       </div>
+      </Floaty>
       {/* Reading-aloud card — every layout (it portals itself over the page). */}
       {speakingOn && activeTab?.doc && (
         <VoiceFeedback
@@ -3811,6 +3833,7 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
       )}
       <div className="app-status">
         {state.global.showPerfMeter && <PerfMonitor />}
+        {state.global.showMemMeter !== false && <MemMeter />}
         <StatusText text={state.appStatus} seq={state.appStatusSeq} />
         {playing && !!activeTab?.settings?.readAloud && (
           <span className="webcam-badge wb-watching" title={t('Read-aloud voice + how much of this book is pre-generated as an audiobook. Pre-generate more in Listen → Audiobook Manager for lock-screen playback (ungenerated parts use the light native voice).')}>

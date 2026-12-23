@@ -362,6 +362,8 @@ export function defaultGlobalSettings() {
     tabRowsByQueue: false,
     // Small bottom-bar readout of how hard the app is working (frame pacing). Useful on phones.
     showPerfMeter: true,
+    // Status-bar readout of the memory this tab's scripts hold (Chrome and Edge only).
+    showMemMeter: true,
     // Bedtime blue-light reduction: a warm overlay multiplied over the whole app. nightShiftStrength
     // is how warm (0.1 faint .. 0.85 deep amber).
     nightShift: false,

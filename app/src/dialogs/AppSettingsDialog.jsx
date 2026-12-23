@@ -204,6 +204,12 @@ export default function AppSettingsDialog({ global, onPatch, onClose }) {
           {t('A small frame-rate / “working hard” readout in the status bar')}
         </label>
       </Field>
+      <Field label={t('Show memory use')}>
+        <label className="inline-check">
+          <input type="checkbox" checked={g.showMemMeter !== false} onChange={(e) => patch({ showMemMeter: e.target.checked })} />
+          {t('How much memory this tab’s scripts hold, in the status bar (Chrome and Edge only)')}
+        </label>
+      </Field>
       <Field label={t('App font & zoom')}>
         {/* Shared house picker (font.js): app font, "Allow pinch-zoom", the running build and About. */}
         <app-font-picker label="App font (menus, dialogs, tabs without their own font)"></app-font-picker>
