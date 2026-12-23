@@ -3,6 +3,7 @@ import { orpIndex, getLineIndex } from '../document/readerDocument.js';
 import { chunkLen, hyphenSplit, wordDurationMs } from '../engine/rsvpEngine.js';
 import { useReportVisibility } from '../state/useReportVisibility.js';
 import { swapLookup, applySwap } from '../features/wordSwaps.js';
+import { t } from '../i18n.js';
 
 function calcFontSize(word) {
   const BASE = 64;
@@ -77,6 +78,7 @@ export default function RsvpPane({ tab, onVisible, playing = false }) {
   return (
     // The Font Manager's per-tab font wins; the legacy serif/sans class is the fallback look.
     <div dir="auto" className={themeClass} ref={visRef} style={settings.fontFamily ? { fontFamily: settings.fontFamily } : undefined}>
+      <div className="line-pane-toolbar rsvp-title"><span>{t('Fast Reader')}</span></div>
       <div className="rsvp-context-before">
         {beforeWords.map((w, i) => (
           <ContextWordChar key={i} word={w} highlightOrp={settings.highlightORP} />

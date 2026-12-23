@@ -28,7 +28,12 @@ export default function PaneGrid({ panes, widths, arranging, onArrange, places =
   const keepLayouts = (n) => { setLayouts(n); saveLayouts(n); };
   const past = useRef([]); // earlier layouts, for Undo while arranging
   const [, bump] = useState(0);
-  const outOf = (p) => { const m = places[p.id]?.mode; return m === 'float' || m === 'slide'; };
+  // A pane's place: what is stored, else its `home` (the stats and the avatar start as windows).
+  const at = (p) => places[p.id] || p.home || null;
+  const outOf = (p) => { const m = at(p)?.mode; return m === 'float' || m === 'slide' || m === 'window'; };
+  const homes = Object.fromEntries(panes.filter((p) => p.home).map((p) => [p.id, p.home]));
+  // Changes go over the place in force; "back" for a pane with a home means into the grid.
+  const setAt = (id, patch) => onPlace(id, patch ? { ...(places[id] || homes[id]), ...patch } : homes[id] ? { mode: 'dock' } : null);
   const out = panes.filter(outOf);
   const ids = panes.filter((p) => !outOf(p)).map((p) => p.id);
   const cols = resolveGrid(grid, ids, widths);
@@ -153,19 +158,20 @@ export default function PaneGrid({ panes, widths, arranging, onArrange, places =
   const rtl = document.documentElement.dir === 'rtl';
   const paneTools = (p) => (
     <>
-      {places[p.id].mode !== 'float' && <button onClick={() => onPlace(p.id, { mode: 'float' })} title={t('Float as a window')} aria-label={t('Float {panel} as a window', { panel: p.label })}>❐</button>}
-      {['left', 'right'].filter((e) => !(places[p.id].mode === 'slide' && places[p.id].edge === e)).map((e) => (
-        <button key={e} onClick={() => onPlace(p.id, { mode: 'slide', edge: e })} title={e === 'left' ? t('Slide in from the left') : t('Slide in from the right')}
+      {at(p).mode !== 'float' && <button onClick={() => setAt(p.id, { mode: 'float' })} title={t('Float as a window')} aria-label={t('Float {panel} as a window', { panel: p.label })}>❐</button>}
+      <button onClick={() => setAt(p.id, { mode: 'window' })} title={t('A browser window of its own, for another monitor')} aria-label={t('Move {panel} to a window of its own', { panel: p.label })}>⧉</button>
+      {['left', 'right'].filter((e) => !(at(p).mode === 'slide' && at(p).edge === e)).map((e) => (
+        <button key={e} onClick={() => setAt(p.id, { mode: 'slide', edge: e })} title={e === 'left' ? t('Slide in from the left') : t('Slide in from the right')}
           aria-label={e === 'left' ? t('Slide {panel} in from the left', { panel: p.label }) : t('Slide {panel} in from the right', { panel: p.label })}>{e === 'left' ? '⇤' : '⇥'}</button>
       ))}
     </>
   );
   // Slide-ins share a strip down each side, one tab per pane.
   const rail = (edge) => {
-    const on = out.filter((p) => places[p.id].mode === 'slide' && (places[p.id].edge === 'right' ? 'right' : 'left') === edge);
+    const on = out.filter((p) => at(p).mode === 'slide' && (at(p).edge === 'right' ? 'right' : 'left') === edge);
     return on.length ? (
       <div className={`fl-rail fl-rail-${edge}`}>
-        {on.map((p) => <Floaty key={p.id} id={p.id} label={p.label} place={{ ...places[p.id], edge }} onPlace={onPlace} pane tools={paneTools(p)}>{p.node}</Floaty>)}
+        {on.map((p) => <Floaty key={p.id} id={p.id} label={p.label} place={{ ...at(p), edge }} onPlace={setAt} pane tools={paneTools(p)}>{p.node}</Floaty>)}
       </div>
     ) : null;
   };
@@ -196,9 +202,10 @@ export default function PaneGrid({ panes, widths, arranging, onArrange, places =
                         <button onClick={() => edit((g) => stackPane(g, p.id, 'right'))} disabled={i === cols.length - 1}>{t('Stack with the right column')}</button>
                       </span>
                       <span className="pg-btns">
-                        <button onClick={() => onPlace(p.id, { mode: 'float' })}>{t('Float as a window')}</button>
-                        <button onClick={() => onPlace(p.id, { mode: 'slide', edge: 'left' })}>{t('Slide in from the left')}</button>
-                        <button onClick={() => onPlace(p.id, { mode: 'slide', edge: 'right' })}>{t('Slide in from the right')}</button>
+                        <button onClick={() => setAt(p.id, { mode: 'float' })}>{t('Float as a window')}</button>
+                        <button onClick={() => setAt(p.id, { mode: 'slide', edge: 'left' })}>{t('Slide in from the left')}</button>
+                        <button onClick={() => setAt(p.id, { mode: 'slide', edge: 'right' })}>{t('Slide in from the right')}</button>
+                        <button onClick={() => setAt(p.id, { mode: 'window' })} title={t('A browser window of its own, for another monitor')}>{t('Own window')}</button>
                       </span>
                       {j === 0 && size(c)}
                     </div>
@@ -224,8 +231,8 @@ export default function PaneGrid({ panes, widths, arranging, onArrange, places =
         </Fragment>
       ))}
       {rail(rtl ? 'left' : 'right')}
-      {out.filter((p) => places[p.id].mode === 'float').map((p, i) => (
-        <Floaty key={p.id} init={{ x: 80 + i * 48, y: 120 + i * 48 }} id={p.id} label={p.label} place={places[p.id]} onPlace={onPlace} pane tools={paneTools(p)}>{p.node}</Floaty>
+      {out.filter((p) => at(p).mode !== 'slide').map((p, i) => (
+        <Floaty key={p.id} init={{ x: 80 + i * 48, y: 120 + i * 48 }} id={p.id} label={p.label} place={at(p)} onPlace={setAt} pane tools={paneTools(p)}>{p.node}</Floaty>
       ))}
       {arranging && (
         <div className="pg-bar pg-bar-low" role="toolbar" aria-label={t('Saved layouts')}>

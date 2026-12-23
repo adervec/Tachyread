@@ -2307,15 +2307,20 @@ function QueueView({ initialSel = null, books, onOpen, fileStats = {}, bindMap =
           const qb = queueBooks(x, books);
           const done = qb.filter((b) => readStatus(b) === 'finished').length;
           const on = selQueue?.id === x.id;
+          const dyn = String(x.dynamic || '').trim();
           return (
-            <span key={x.id} className="lj-qpill">
-              {on && <button className="lj-qnudge" disabled={qi === 0} onClick={() => saveQueues(moveQueue(queues, x.id, -1))} aria-label={t('Move “{name}” left', { name: x.name })} title={t('Move this queue left')}>‹</button>}
+            <span key={x.id} className={`lj-qpill${on ? ' on' : ''}`}>
+              {on && <button className="lj-qnudge" disabled={qi === 0} onClick={() => saveQueues(moveQueue(queues, x.id, -1))} aria-label={t('Move “{name}” earlier in the list', { name: x.name })} title={t('Move this queue earlier in the list')}>▲</button>}
               <button role="tab" aria-selected={on} className={`lj-qcat lj-qchip${on ? ' on' : ''}`} onClick={() => setSel(x.id)}
                 title={t('{name}: {done} of {total} finished', { name: x.name, done, total: qb.length })}>
-                <span>{x.name} ({qb.length})</span>
+                <span className="lj-qrow">
+                  <span className="lj-qname">{x.name}</span>
+                  {dyn && <span className="lj-qdyn" title={t('Dynamic: the AI runner adds unread books that fit “{description}”', { description: dyn })} aria-label={t('Dynamic queue')}>🧲 {t('dynamic')}</span>}
+                  <span className="lj-qcount">{fmtNum(qb.length, 0)}</span>
+                </span>
                 <Bar pct={qb.length ? done / qb.length : 0} label={t('{done} of {total} finished', { done, total: qb.length })} />
               </button>
-              {on && <button className="lj-qnudge" disabled={qi === shownQueues.length - 1} onClick={() => saveQueues(moveQueue(queues, x.id, 1))} aria-label={t('Move “{name}” right', { name: x.name })} title={t('Move this queue right')}>›</button>}
+              {on && <button className="lj-qnudge" disabled={qi === shownQueues.length - 1} onClick={() => saveQueues(moveQueue(queues, x.id, 1))} aria-label={t('Move “{name}” later in the list', { name: x.name })} title={t('Move this queue later in the list')}>▼</button>}
             </span>
           );
         })}

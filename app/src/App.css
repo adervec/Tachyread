@@ -4314,7 +4314,7 @@ button.rh-hm-cell:disabled { cursor: default; }
   .lj-q-wide-only { display: none; }
   .lj-q-narrow-only { display: inline; }
 }
-.lj-qchip { display: inline-flex; flex-direction: column; align-items: stretch; gap: 3px; }
+.lj-qchip { display: flex; flex-direction: column; align-items: stretch; gap: 5px; }
 .lj-qchip .lj-pbar { height: 3px; }
 .lj-pbar { display: block; height: 5px; border-radius: 3px; background: color-mix(in srgb, var(--status-fg) 22%, transparent); overflow: hidden; min-width: 30px; }
 .lj-pbar > i { display: block; height: 100%; background: var(--toggle-active-bg); border-radius: inherit; }
@@ -4488,8 +4488,8 @@ button.rh-hm-cell:disabled { cursor: default; }
 .lj-qlinked-s { display: inline-flex; align-items: center; gap: 5px; color: var(--status-fg); }
 .lj-qlinked-s .lj-pbar { width: 50px; }
 .lj-qdash-linked { margin-inline-start: 6px; color: var(--status-fg); font-variant-numeric: tabular-nums; }
-.lj-qpill { display: inline-flex; align-items: center; gap: 2px; }
-.lj-qnudge { padding: 2px 6px; font-size: 13px; line-height: 1; }
+.lj-qpill { display: flex; align-items: stretch; gap: 2px; min-width: 0; }
+.lj-qnudge { padding: 2px 6px; font-size: 11px; line-height: 1; }
 .lj-q-finhead { list-style: none; padding: 4px 2px; border-bottom: 1px solid var(--divider); }
 .lj-q-finhead button { background: transparent; border: none; color: var(--status-fg); cursor: pointer; font-size: 12px; padding: 2px 0; }
 .lj-q-move { font-size: 11px; padding: 1px 2px; max-width: 46px; }
@@ -5661,3 +5661,28 @@ summary.np-h { cursor: pointer; }
 .pg-bar-low { top: auto; bottom: 8px; }
 .pg-bar input[type="text"] { min-height: 36px; width: 180px; }
 .menu-font-num { width: 52px; min-height: 24px; padding: 0 2px; text-align: center; }
+
+/* The queue picker as a list, not a bar of pills: one row per queue (name, a dynamic marker, how
+   many books, progress). A column beside the queue on a wide screen, a grid of tiles above it on
+   a narrow one. */
+.lj-queue-pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 4px; align-items: stretch; max-height: 34vh; overflow: auto; }
+.lj-queue-pick .lj-qcat { border-radius: 6px; min-height: 44px; padding: 6px 10px; font-size: 13px; text-align: start; flex: 1 1 auto; min-width: 0; }
+.lj-queue-pick .lj-qcat.on { background: color-mix(in srgb, var(--toggle-active-bg) 14%, transparent); }
+.lj-qrow { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.lj-qname { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lj-qdyn { flex: 0 0 auto; font-size: 11px; font-weight: 400; opacity: 0.85; white-space: nowrap; }
+.lj-qcount { flex: 0 0 auto; font-size: 12px; font-weight: 400; opacity: 0.7; font-variant-numeric: tabular-nums; }
+.lj-queue-pick .lj-q-new { flex-wrap: wrap; }
+@media (min-width: 1100px) {
+  .lj-queue { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 0 14px; align-items: start; }
+  .lj-queue > .lj-queue-pick { grid-template-columns: minmax(0, 1fr); max-height: none; position: sticky; top: 0; margin: 0; padding: 0 10px 0 0; border-bottom: 0; border-inline-end: 1px solid var(--divider); align-self: stretch; align-content: start; }
+}
+.rsvp-title { position: absolute; top: 0; left: 0; right: 0; }
+/* A panel in a window of its own (Floaty.jsx PopOut): a title bar, then the panel filling the rest. */
+body:has(> .po-root) { margin: 0; height: 100vh; overflow: hidden; }
+.po-root { display: grid; grid-template-rows: auto minmax(0, 1fr); grid-template-columns: minmax(0, 1fr); height: 100vh; overflow: hidden; }
+.po-root > .main-area { min-height: 0; overflow: hidden; }
+.po-root .main-split { flex: 1 1 auto; display: flex; min-width: 0; min-height: 0; height: 100%; }
+.po-root .pane { flex: 1 1 auto; height: 100%; }
+html:fullscreen .po-bar { display: none; }
+.fl-body .dashboard-pane { height: 100%; overflow: auto; }

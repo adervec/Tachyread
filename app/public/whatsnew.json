@@ -2,6 +2,11 @@
   {
     "date": "2026-12-23",
     "items": [
+      "The Fast Reader panel has a title.",
+      "The queue list in the Library is a list, not a bar of pills, and dynamic queues are marked.",
+      "The Source panel's word marker is steadier and more accurate: it matches the words themselves instead of counting, and the page only moves when the marker nears the edge. The marker also shows on pages that have no background of their own.",
+      "The stats and the avatar are now separate panels on a desktop. They start as small floating windows and can go in the grid, slide in, or take a window of their own like any other panel.",
+      "Panels can move to a browser window of their own (desktop): “Own window” in Panels → Arrange panels…, or the ⧉ button on a floating panel. Put it on another monitor and press Full screen; Space and the arrow keys still drive the reader from there.",
       "A number field between A− and A+ sets the reading font size directly.",
       "Layouts can be saved under a name, loaded, renamed, saved over and deleted (Panels → Arrange panels…), and switched from the Panels menu.",
       "The status bar shows how much memory this tab's scripts hold (Chrome and Edge). Switch it off in Settings.",

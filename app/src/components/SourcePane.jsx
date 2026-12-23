@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { alignMap, scrollFor } from '../features/sourceSync.js';
 import { filterCss } from '../features/displayFilters.js';
 import FilterControls from './FilterControls.jsx';
 import { t } from '../i18n.js';
@@ -22,7 +23,18 @@ function getPdf(doc) {
   return p;
 }
 
-function PdfSource({ doc, page, curOff, curStyle, curColor }) {
+// Keep the marker readable without shaking the page: scroll only the pane's own scroller, only
+// when the marker leaves the middle of the view, and in one step (features/sourceSync.js).
+function keepInView(el) {
+  let sc = el?.parentElement;
+  while (sc && !(sc.scrollHeight > sc.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(sc).overflowY))) sc = sc.parentElement;
+  if (!sc) return;
+  const r = el.getBoundingClientRect(), v = sc.getBoundingClientRect();
+  const to = scrollFor(r.top - v.top, r.bottom - v.top, sc.clientHeight, sc.scrollTop);
+  if (to != null) sc.scrollTop = to;
+}
+
+function PdfSource({ doc, page, curOff, seg, curStyle, curColor }) {
   const canvasRef = useRef(null);
   const wrapRef = useRef(null);
   const markRef = useRef(null);
@@ -70,6 +82,7 @@ function PdfSource({ doc, page, curOff, curStyle, curColor }) {
             const wx = x + (startCol / chars) * wTotal;
             const ww = (w.length / chars) * wTotal;
             boxes.push({
+              text: w,
               left: (wx / viewport.width) * 100,
               top: ((y - fontH) / viewport.height) * 100,
               w: (ww / viewport.width) * 100,
@@ -88,8 +101,10 @@ function PdfSource({ doc, page, curOff, curStyle, curColor }) {
     };
   }, [doc, page]);
 
-  const box = tokens && curOff >= 0 ? tokens[Math.min(curOff, tokens.length - 1)] : null;
-  useEffect(() => { markRef.current?.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, [box]);
+  // The reader's words for this page matched to the page's own words, once per page.
+  const map = useMemo(() => (tokens ? alignMap(doc.words.slice(seg.start, seg.start + seg.len), tokens.map((b) => b.text)) : null), [doc, seg.start, seg.len, tokens]);
+  const box = tokens && curOff >= 0 ? tokens[Math.min(map?.[curOff] ?? curOff, tokens.length - 1)] || null : null;
+  useEffect(() => { keepInView(markRef.current); }, [box]);
 
   const wrapStyle = curColor ? { '--src-cur': curColor } : undefined;
   return (
@@ -113,48 +128,56 @@ export function cursorDecls(style, color) {
 
 // Wrap the off-th whitespace-delimited token under root in a marker span (previous marker
 // unwrapped first) and return it; off < 0 just clears. Token counting mirrors the reader's
-// tokenizer (\S+ runs) so the reading position maps onto the source text. `styleCls` = the
-// cur-<style> class picking the look. ponytail: tokens spanning element boundaries (<b>H</b>ello)
-// count as two — the marker may drift a word on heavy inline formatting, fine for a visual cursor.
-function markToken(rootDoc, root, off, styleCls) {
+// tokenizer (\S+ runs). `pick(texts)` chooses the token from the list of them (the caller matches
+// the reader's words to these, features/sourceSync.js); without it the off-th is taken. `styleCls`
+// = the cur-<style> class picking the look.
+function markToken(rootDoc, root, off, styleCls, pick) {
   for (const old of root.querySelectorAll('.tx-src-cur')) old.replaceWith(rootDoc.createTextNode(old.textContent));
+  root.normalize(); // unwrapping leaves split text nodes; join them so a word is never counted in halves
   if (off < 0) return null;
   const walker = rootDoc.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
     acceptNode: (n) => (/^(SCRIPT|STYLE)$/.test(n.parentNode?.nodeName || '') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
   });
-  let count = 0, node;
+  // Every token with where it sits, then the one that is the reader's word (alignToken).
+  const toks = [];
+  let node;
   while ((node = walker.nextNode())) {
     const re = /\S+/g;
     let m;
-    while ((m = re.exec(node.nodeValue))) {
-      if (count === off) {
-        const range = rootDoc.createRange();
-        range.setStart(node, m.index);
-        range.setEnd(node, m.index + m[0].length);
-        const span = rootDoc.createElement('span');
-        span.className = `tx-src-cur ${styleCls || 'cur-vortex'}`;
-        try { range.surroundContents(span); } catch { return null; }
-        return span;
-      }
-      count++;
-    }
+    while ((m = re.exec(node.nodeValue))) toks.push({ node, at: m.index, text: m[0] });
+  }
+  const hit = toks[pick ? pick(toks.map((x) => x.text)) : off];
+  if (hit) {
+    const range = rootDoc.createRange();
+    range.setStart(hit.node, hit.at);
+    range.setEnd(hit.node, hit.at + hit.text.length);
+    const span = rootDoc.createElement('span');
+    span.className = `tx-src-cur ${styleCls || 'cur-vortex'}`;
+    try { range.surroundContents(span); } catch { return null; }
+    return span;
   }
   return null;
 }
 
 // The "invert vortex" word marker: difference-blend against whatever the source page looks
 // like, so it inverts any styling instead of assuming one.
-function EpubSource({ doc, section, curOff, pad, curStyle, curColor }) {
+function EpubSource({ doc, section, curOff, seg, pad, curStyle, curColor }) {
   const ref = useRef(null);
   const html = doc.source.sections[section] || '';
+  const aligned = useRef({});
   useEffect(() => {
     if (ref.current) ref.current.scrollTop = 0;
   }, [section]);
   useEffect(() => {
     if (!ref.current) return;
-    const span = markToken(document, ref.current, curOff, `cur-${curStyle}`);
-    span?.scrollIntoView({ block: 'center', behavior: 'smooth' });
-  }, [curOff, section, html, curStyle]);
+    // Match the reader's words to this section's once, then look each position up.
+    const pick = (texts) => {
+      if (aligned.current.html !== html || aligned.current.start !== seg.start) aligned.current = { html, start: seg.start, map: alignMap(doc.words.slice(seg.start, seg.start + seg.len), texts) };
+      return aligned.current.map[curOff] ?? curOff;
+    };
+    keepInView(markToken(document, ref.current, curOff, `cur-${curStyle}`, pick));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [curOff, section, html, curStyle, seg.start, seg.len]);
   const st = { padding: pad };
   if (curColor) st['--src-cur'] = curColor;
   return <div dir="auto" className="source-html" ref={ref} style={st} dangerouslySetInnerHTML={{ __html: html }} />;
@@ -165,6 +188,7 @@ function EpubSource({ doc, section, curOff, pad, curStyle, curColor }) {
 // Claude-generated page keeps its theme — plus a tiny injected shim that makes checkboxes
 // tickable and reports ticks to the app for per-file persistence.
 const BASE_SRC_CSS = `
+  html { background: #fff; } /* a page with no background of its own gave the Invert marker nothing to invert: it was invisible */
   body { font-family: system-ui, 'Segoe UI', sans-serif; line-height: 1.55; margin: 12px 16px; font-size: 14px; }
   table { border-collapse: collapse; } th, td { border: 1px solid #9993; padding: 3px 8px; text-align: left; }
   pre { background: #8881; padding: 8px 10px; border-radius: 6px; overflow-x: auto; }
@@ -173,7 +197,7 @@ const BASE_SRC_CSS = `
   img { max-width: 100%; } li.task { list-style: none; margin-left: -1.2em; }
 `;
 
-function HtmlSource({ doc, section, checks, onCheck, curOff, pad, curStyle, curColor }) {
+function HtmlSource({ doc, section, checks, onCheck, curOff, seg, pad, curStyle, curColor }) {
   const frameRef = useRef(null);
   const html = doc.source.sections[section] || '';
   const styles = doc.source.styles || '';
@@ -193,31 +217,36 @@ function HtmlSource({ doc, section, checks, onCheck, curOff, pad, curStyle, curC
           });
         });
         // Current-word cursor: parent posts the token offset; we wrap it and keep it in view.
-        function mark(off) {
-          var olds = document.querySelectorAll('.tx-src-cur');
-          for (var j = 0; j < olds.length; j++) olds[j].replaceWith(document.createTextNode(olds[j].textContent));
-          if (off < 0) return;
+        var scrollFor = ${scrollFor.toString()};
+        // The page's words in order; the app matches its own words to these and names one by its place.
+        function words() {
           var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
             acceptNode: function (n) { return /^(SCRIPT|STYLE)$/.test(n.parentNode && n.parentNode.nodeName || '') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; }
           });
-          var count = 0, node;
+          var toks = [], node;
           while ((node = walker.nextNode())) {
             var re = /\\S+/g, m;
-            while ((m = re.exec(node.nodeValue))) {
-              if (count === off) {
-                var range = document.createRange();
-                range.setStart(node, m.index); range.setEnd(node, m.index + m[0].length);
-                var span = document.createElement('span'); span.className = 'tx-src-cur';
-                try { range.surroundContents(span); } catch (e) { return; }
-                span.scrollIntoView({ block: 'center', behavior: 'smooth' });
-                return;
-              }
-              count++;
-            }
+            while ((m = re.exec(node.nodeValue))) toks.push({ node: node, at: m.index, text: m[0] });
           }
+          return toks;
+        }
+        function mark(off) {
+          var olds = document.querySelectorAll('.tx-src-cur');
+          for (var j = 0; j < olds.length; j++) olds[j].replaceWith(document.createTextNode(olds[j].textContent));
+          document.body.normalize();
+          if (!(off >= 0)) return;
+          var hit = words()[off];
+          if (!hit) return;
+          var range = document.createRange();
+          range.setStart(hit.node, hit.at); range.setEnd(hit.node, hit.at + hit.text.length);
+          var span = document.createElement('span'); span.className = 'tx-src-cur';
+          try { range.surroundContents(span); } catch (e) { return; }
+          var r = span.getBoundingClientRect(), sc = document.scrollingElement || document.documentElement;
+          var to = scrollFor(r.top, r.bottom, window.innerHeight, sc.scrollTop);
+          if (to != null) sc.scrollTop = to;
         }
         window.addEventListener('message', function (e) {
-          if (e.data && e.data.t === 'src-cur') mark(e.data.off);
+          if (e.data && e.data.t === 'src-cur') mark(e.data.at);
         });
         // Clicking the page focuses this sandboxed frame — forward the reader's navigation keys
         // so the arrow shortcuts keep working.
@@ -227,28 +256,43 @@ function HtmlSource({ doc, section, checks, onCheck, curOff, pad, curStyle, curC
             parent.postMessage({ t: 'src-key', key: e.key, ctrlKey: e.ctrlKey, shiftKey: e.shiftKey }, '*');
           }
         });
-        parent.postMessage({ t: 'src-ready', section: ${section} }, '*');
+        parent.postMessage({ t: 'src-ready', section: ${section}, tokens: words().map(function (x) { return x.text; }) }, '*');
       })();
     </script></body></html>`;
 
   // Latest offset in a ref so the frame's load handshake can request it without re-binding.
-  const offRef = useRef(curOff);
-  offRef.current = curOff;
+  // The frame lists its words when it loads; the reader's words are matched to them once, and the
+  // frame is then told which of its words to mark. The frame's content is the document's, so its
+  // message is checked: from this frame, a list of strings, bounded.
+  const segWords = useMemo(() => doc.words.slice(seg.start, seg.start + seg.len), [doc, seg.start, seg.len]);
+  const [map, setMap] = useState(null);
+  const at = curOff < 0 ? -1 : map?.[curOff] ?? curOff;
+  const offRef = useRef(null);
+  offRef.current = { t: 'src-cur', at };
+  const curOffRef = useRef(curOff);
+  curOffRef.current = curOff;
   useEffect(() => {
     function onMsg(e) {
+      if (e.source !== frameRef.current?.contentWindow) return;
       const d = e.data;
       if (d && d.t === 'src-check' && d.section === section) onCheck?.(d.section, d.box, d.on);
       if (d && d.t === 'src-key') document.dispatchEvent(new KeyboardEvent('keydown', { key: d.key, ctrlKey: d.ctrlKey, shiftKey: d.shiftKey, bubbles: true }));
-      if (d && d.t === 'src-ready') frameRef.current?.contentWindow?.postMessage({ t: 'src-cur', off: offRef.current }, '*');
+      if (d && d.t === 'src-ready') {
+        const toks = Array.isArray(d.tokens) ? d.tokens.slice(0, 400000).map((x) => String(x).slice(0, 80)) : null;
+        const m = toks ? alignMap(segWords, toks) : null;
+        setMap(m);
+        const off = offRef.current.at < 0 || !m ? offRef.current.at : m[curOffRef.current] ?? curOffRef.current;
+        frameRef.current?.contentWindow?.postMessage({ t: 'src-cur', at: off }, '*');
+      }
     }
     window.addEventListener('message', onMsg);
     return () => window.removeEventListener('message', onMsg);
-  }, [section, onCheck]);
+  }, [section, onCheck, segWords]);
 
   // Word moved within the same section — update the marker without reloading the frame.
   useEffect(() => {
-    frameRef.current?.contentWindow?.postMessage({ t: 'src-cur', off: curOff }, '*');
-  }, [curOff]);
+    frameRef.current?.contentWindow?.postMessage({ t: 'src-cur', at }, '*');
+  }, [at]);
 
   return (
     <iframe
@@ -264,7 +308,7 @@ function HtmlSource({ doc, section, checks, onCheck, curOff, pad, curStyle, curC
 function ImageSource({ doc, index, frac, curColor }) {
   const url = doc.source.images[index];
   const markRef = useRef(null);
-  useEffect(() => { markRef.current?.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, [frac]);
+  useEffect(() => { keepInView(markRef.current); }, [frac]);
   // A grabbed page is a flat image with no word geometry, so the cursor is a best-effort progress
   // band at the fraction of the page you've reached (by word count) — a "you're about here" guide.
   const wrapStyle = curColor ? { '--src-cur': curColor } : undefined;
@@ -317,7 +361,7 @@ export default function SourcePane({ tab, onPatch, onSourcePage }) {
   // boundary, bounded by the segment's length not the whole document.
   const cursorOn = settings.sourceCursor !== false;
   let curOff = -1, segLen = 0;
-  if (cursorOn && doc.wordToSegment) {
+  if (cursorOn && doc.wordToSegment && doc.words) {
     let start = wIdx;
     while (start > 0 && doc.wordToSegment[start - 1] === seg) start--;
     let end = wIdx;
@@ -325,6 +369,7 @@ export default function SourcePane({ tab, onPatch, onSourcePage }) {
     curOff = wIdx - start;
     segLen = end - start + 1;
   }
+  const segAt = { start: wIdx - Math.max(0, curOff), len: segLen };
   const pad = Math.max(0, Number(settings.sourcePad ?? 12));
   const textSource = src.kind === 'html' || src.kind === 'epub';
   const curStyle = settings.sourceCursorStyle || 'vortex';
@@ -376,9 +421,9 @@ export default function SourcePane({ tab, onPatch, onSourcePage }) {
         </div>
       )}
       <div className="source-body" style={srcFxCss ? { filter: srcFxCss, WebkitFilter: srcFxCss } : undefined}>
-        {src.kind === 'pdf' && <PdfSource doc={doc} page={seg} curOff={curOff} curStyle={curStyle} curColor={curColor} />}
-        {src.kind === 'epub' && <EpubSource doc={doc} section={seg} curOff={curOff} pad={pad} curStyle={curStyle} curColor={curColor} />}
-        {src.kind === 'html' && <HtmlSource doc={doc} section={seg} checks={checks} onCheck={onCheck} curOff={curOff} pad={pad} curStyle={curStyle} curColor={curColor} />}
+        {src.kind === 'pdf' && <PdfSource doc={doc} page={seg} curOff={curOff} seg={segAt} curStyle={curStyle} curColor={curColor} />}
+        {src.kind === 'epub' && <EpubSource doc={doc} section={seg} curOff={curOff} seg={segAt} pad={pad} curStyle={curStyle} curColor={curColor} />}
+        {src.kind === 'html' && <HtmlSource doc={doc} section={seg} checks={checks} onCheck={onCheck} curOff={curOff} seg={segAt} pad={pad} curStyle={curStyle} curColor={curColor} />}
         {src.kind === 'images' && <ImageSource doc={doc} index={seg} frac={cursorOn && segLen ? curOff / segLen : -1} curColor={curColor} />}
       </div>
     </div>

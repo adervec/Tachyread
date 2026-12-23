@@ -1,11 +1,11 @@
 // Where a panel sits when it is NOT in its usual place: a floating window, or a slide-in that
 // hides against an edge. Covers the reading panes (which otherwise sit in the grid,
 // features/paneGrid.js) and two pieces of the frame: 'tabs' and 'controls', which may also dock at
-// the other end of the screen. A place is { mode: 'dock' | 'float' | 'slide', edge, x, y, w, h, pin }.
+// the other end of the screen. A place is { mode: 'dock' | 'float' | 'slide' | 'window', edge, x, y, w, h, pin }.
 // No entry = the usual place. Desktop only, kept per device: localStorage `tachyread-paneplace`.
 
 const KEY = 'tachyread-paneplace';
-const MODES = ['dock', 'float', 'slide'];
+const MODES = ['dock', 'float', 'slide', 'window']; // 'window' = a browser window of its own, for another monitor
 const EDGES = ['top', 'bottom', 'left', 'right'];
 const num = (v, lo, hi) => (Number.isFinite(Number(v)) ? Math.max(lo, Math.min(hi, Math.round(Number(v)))) : undefined);
 const idOk = (s) => typeof s === 'string' && /^[a-z0-9-]{1,24}$/.test(s);

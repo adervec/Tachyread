@@ -3299,6 +3299,10 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
       arr.push({ id: 'maps', label: t('Maps'), node: <MapsPane tab={activeTab} onStatus={setStatus} onLinkBook={() => handleMenuAction('trackyread-book')} /> });
     if (state.showCast)
       arr.push({ id: 'cast', label: t('People & terms'), node: <CastPane tab={activeTab} onStatus={setStatus} onLinkBook={() => handleMenuAction('trackyread-book')} /> });
+    // Desktop: the stats and the avatar are panels like the rest (grid, floating, slide-in, own
+    // window). They start as small floating windows; phones keep their chips.
+    if (!isCompact && state.showStats) arr.push({ id: 'stats', label: t('Stats'), home: { mode: 'float', x: 24, y: 470, w: 280, h: 300 }, node: <DashboardPane tab={activeTab} showFaces={false} showStats autoStopAt={autoStopAt} /> });
+    if (!isCompact && avOn && !activeTab.settings.typing?.enabled) arr.push({ id: 'avatar', label: t('Avatar'), home: { mode: 'float', x: 24, y: 250, w: 200, h: 210 }, node: <DashboardPane tab={activeTab} showFaces showStats={false} avatar={avatarState} /> });
     if (activeTab.settings.companion && !isCompact) arr.push({ id: 'companion', label: t('Side by side'), node: <CompanionPane tab={activeTab} tabs={state.tabs} onSet={(c) => patchSettings(activeTab.id, { companion: c })} hydrate={hydrateTab} /> });
     if (showLinesPane) arr.push({
       id: 'lines',
@@ -3322,7 +3326,7 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
     });
     return arr;
     // eslint-disable-next-line
-  }, [activeTab, state.showToc, state.showStats, state.showSource, state.showIndex, state.showNotes, state.showMaps, state.showCast, state.showLines, hideWord, peek, tocFlash, isCompact, mobileView, auxOpen, onRsvpVisible, onLinesVisible, state.global.scrollAdvances, scrollActive, scrollCmd, recenterKey, ghostOn, ghostIdx, activeTab?.settings.companion && state.tabs]);
+  }, [activeTab, state.showToc, state.showStats, state.showSource, state.showIndex, state.showNotes, state.showMaps, state.showCast, state.showLines, hideWord, peek, tocFlash, isCompact, mobileView, auxOpen, onRsvpVisible, onLinesVisible, state.global.scrollAdvances, scrollActive, scrollCmd, recenterKey, ghostOn, ghostIdx, activeTab?.settings.companion && state.tabs, avOn, autoStopAt, avatarState.face, avatarState.activity, avatarState.stage, avatarState.speaking, activeTab?.settings.typing?.enabled]);
 
   // One derived `dialog` drives the whole render block below: a blocking modal wins, otherwise the
   // focused dialog tab. When it's a panel (no modal), `dialogDocked` restyles it from a centered
@@ -3738,11 +3742,6 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
         <div className="dock-row">
         {/* Dock faces/stats — unless chip mode is on (mobile always; desktop opt-in), where they
             float as draggable transparent chips instead so the dock stays out of the way. */}
-        {!chips && activeTab && (avOn || state.showStats) && (
-          <div className="dock-dash">
-            <DashboardPane tab={activeTab} dock showFaces={avOn && !activeTab.settings.typing?.enabled} showStats={state.showStats} autoStopAt={autoStopAt} avatar={avatarState} />
-          </div>
-        )}
         {activeTab && activeTab.settings.typing?.enabled ? (
           // Typing practice owns the tab: the reading controls hide and every biometric input
           // (gestures, joystick, voice, claps) is paused until the overlay closes.
@@ -4237,7 +4236,7 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
       {/* Chip mode: the face, stats, goal and timer each float as separate draggable, transparency-
           adjustable chips (mobile always; desktop when chipMode is on). The avatar has its app-wide switch;
           stats follow the app-level Stats toggle; goal/timer show when they have something to say. */}
-      {chips && activeTab && avOn && (
+      {isCompact && activeTab && avOn && (
         <FloatingFace
           tab={activeTab}
           pos={facePos}
@@ -4248,7 +4247,7 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
           avatar={avatarState}
         />
       )}
-      {chips && activeTab && state.showStats && (
+      {isCompact && activeTab && state.showStats && (
         <FloatingStats
           tab={activeTab}
           pos={statsPos}

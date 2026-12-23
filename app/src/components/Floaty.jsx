@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { t } from '../i18n.js';
 import { clampFloat } from '../features/panePlace.js';
 
@@ -8,6 +9,69 @@ import { clampFloat } from '../features/panePlace.js';
 // the pointer or the keyboard focus is on it; click the strip to keep it open.
 // `init` is where and how big a window starts ({ x, y, w, h }), until it is moved or resized.
 // `tools` are extra buttons for the title bar or the panel's header; `pane` marks reading panes.
+// A panel in a browser window of its own, so it can sit on another monitor and go full screen
+// there. The window is blank and same-origin: the app's styles and theme are copied in, the panel
+// is drawn into it from this page (a portal), and keys pressed there are passed back here so
+// Space, the arrows and the rest still drive the reader. Closing it puts the panel back.
+// ponytail: styles are copied once when the window opens; a stylesheet added later (a font picked
+// afterwards) needs the window reopened. Browsers only open windows on a click, so after a reload
+// the panel comes back as a floating window instead.
+function PopOut({ id, label, place, onPlace, children }) {
+  const [host, setHost] = useState(null);
+  const back = useRef(null);
+  useEffect(() => { back.current = onPlace; });
+  useEffect(() => {
+    const w = window.open('', `tachyread-${id}`, `popup,width=${place.w ?? 760},height=${place.h ?? 900}`);
+    if (!w) { back.current(id, { mode: 'float' }); return undefined; }
+    const d = w.document;
+    let done = false;
+    d.head.replaceChildren(); d.body.replaceChildren();
+    d.title = `${label} · Tachyread`;
+    for (const n of document.querySelectorAll('link[rel="stylesheet"], style')) {
+      const c = d.importNode(n, true);
+      if (n.href) c.href = n.href;
+      d.head.appendChild(c);
+    }
+    const mirror = () => {
+      for (const a of document.documentElement.attributes) d.documentElement.setAttribute(a.name, a.value);
+      d.body.className = document.body.className;
+    };
+    mirror();
+    const mo = new MutationObserver(mirror);
+    mo.observe(document.documentElement, { attributes: true });
+    mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    const el = d.createElement('div');
+    el.className = 'app po-root';
+    d.body.appendChild(el);
+    const key = (e) => {
+      if (e.target?.closest?.('input, textarea, select, [contenteditable="true"]')) return;
+      const copy = new KeyboardEvent(e.type, { key: e.key, code: e.code, ctrlKey: e.ctrlKey, shiftKey: e.shiftKey, altKey: e.altKey, metaKey: e.metaKey, repeat: e.repeat, bubbles: true, cancelable: true });
+      if (!document.body.dispatchEvent(copy)) e.preventDefault();
+    };
+    w.addEventListener('keydown', key);
+    w.addEventListener('keyup', key);
+    w.addEventListener('pagehide', () => { if (!done) back.current(id, null); });
+    const shut = () => { done = true; w.close(); };
+    window.addEventListener('pagehide', shut);
+    setHost(el);
+    return () => { done = true; mo.disconnect(); window.removeEventListener('pagehide', shut); setHost(null); w.close(); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [id]);
+  if (!host) return null;
+  const doc = host.ownerDocument;
+  return createPortal(
+    <>
+      <div className="fl-bar po-bar">
+        <strong>{label}</strong>
+        <button onClick={() => (doc.fullscreenElement ? doc.exitFullscreen() : doc.documentElement.requestFullscreen())?.catch?.(() => {})} title={t('Fill this screen. Esc leaves full screen')}>⛶ {t('Full screen')}</button>
+        <button onClick={() => onPlace(id, null)}>{t('Back in the main window')}</button>
+      </div>
+      <div className="main-area"><div className="main-split"><div className="pane">{children}</div></div></div>
+    </>,
+    host,
+  );
+}
+
 let top = 0; // the window clicked last sits in front
 // ponytail: stops rising after 850 clicks in one visit (menus and dialogs stay above); reload resets it.
 
@@ -36,6 +100,7 @@ export default function Floaty({ id, label, place, onPlace, init, tools, pane, h
     ro.observe(el);
     return () => { ro.disconnect(); clearTimeout(timer); };
   }, [mode]);
+  if (mode === 'window') return <PopOut id={id} label={label} place={place} onPlace={onPlace}>{children}</PopOut>;
   if (mode !== 'float' && mode !== 'slide') return children;
   const style = hidden ? { display: 'none' } : {};
   const usual = <button onClick={() => onPlace(id, null)} title={t('Back to its usual place')} aria-label={t('Put {panel} back in its usual place', { panel: label })}>▣</button>;
