@@ -2099,6 +2099,7 @@
  "Improving": "En progrès",
  "In Focus mode, fill the blacked-out other monitors with reading widgets instead of plain black": "En mode focus, remplir les autres écrans assombris de widgets de lecture au lieu du noir",
  "In Safari, use Share → Add to Dock (macOS) or Add to Home Screen (iOS).": "Dans Safari, utilisez Partager → Ajouter au Dock (macOS) ou Sur l’écran d’accueil (iOS).",
+ "In Scroll-to-read, PgDn and PgUp turn exactly one screen. After PgDn the first word at the top is the first word the last screen did not fully show; after PgUp the screen ends on the word just before the one that was at the top. Nothing repeats and nothing is skipped.": "En mode Défiler pour lire, PgDn et PgUp tournent exactement un écran. Après PgDn, le premier mot en haut est le premier mot que l’écran précédent n’affichait pas en entier ; après PgUp, l’écran se termine sur le mot juste avant celui qui était en haut. Rien n’est répété et rien n’est sauté.",
  "In Vocabulary": "Dans le vocabulaire",
  "In progress": "En cours",
  "In scroll mode, make the nav buttons and biometric nav commands scroll by uniform ticks (like the keyboard) instead of jumping by word/line/paragraph": "En mode défilement, faire défiler les boutons de navigation et les commandes biométriques par crans réguliers (comme le clavier) au lieu de sauter par mot/ligne/paragraphe",

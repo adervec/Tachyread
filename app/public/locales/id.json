@@ -1989,6 +1989,7 @@
  "Improving": "Membaik",
  "In Focus mode, fill the blacked-out other monitors with reading widgets instead of plain black": "Dalam mode Fokus, isi monitor lain yang digelapkan dengan widget membaca alih-alih hitam polos",
  "In Safari, use Share → Add to Dock (macOS) or Add to Home Screen (iOS).": "Di Safari, gunakan Bagikan → Tambahkan ke Dock (macOS) atau Tambahkan ke Layar Utama (iOS).",
+ "In Scroll-to-read, PgDn and PgUp turn exactly one screen. After PgDn the first word at the top is the first word the last screen did not fully show; after PgUp the screen ends on the word just before the one that was at the top. Nothing repeats and nothing is skipped.": "Dalam Gulir-untuk-membaca, PgDn dan PgUp membalik tepat satu layar. Setelah PgDn, kata pertama di atas adalah kata pertama yang tidak ditampilkan penuh oleh layar sebelumnya; setelah PgUp, layar berakhir pada kata tepat sebelum kata yang tadinya di atas. Tidak ada yang terulang dan tidak ada yang terlewat.",
  "In Vocabulary": "Di Kosakata",
  "In progress": "Sedang berlangsung",
  "In scroll mode, make the nav buttons and biometric nav commands scroll by uniform ticks (like the keyboard) instead of jumping by word/line/paragraph": "Dalam mode gulir, buat tombol navigasi dan perintah navigasi biometrik menggulir per tik seragam (seperti keyboard) alih-alih melompat per kata/baris/paragraf",

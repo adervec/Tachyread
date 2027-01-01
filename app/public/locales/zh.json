@@ -1989,6 +1989,7 @@
  "Improving": "进步中",
  "In Focus mode, fill the blacked-out other monitors with reading widgets instead of plain black": "在专注模式下，用阅读小部件填充被遮黑的其他显示器，而不是纯黑",
  "In Safari, use Share → Add to Dock (macOS) or Add to Home Screen (iOS).": "在 Safari 中，使用 共享 → 添加到程序坞（macOS）或 添加到主屏幕（iOS）。",
+ "In Scroll-to-read, PgDn and PgUp turn exactly one screen. After PgDn the first word at the top is the first word the last screen did not fully show; after PgUp the screen ends on the word just before the one that was at the top. Nothing repeats and nothing is skipped.": "在“滚动阅读”中，PgDn 和 PgUp 正好翻一屏。按 PgDn 后，顶部的第一个词就是上一屏没有完整显示的第一个词；按 PgUp 后，这一屏以原先顶部那个词的前一个词结束。不重复，也不遗漏。",
  "In Vocabulary": "已在词汇表中",
  "In progress": "进行中",
  "In scroll mode, make the nav buttons and biometric nav commands scroll by uniform ticks (like the keyboard) instead of jumping by word/line/paragraph": "在滚动模式下，让导航按钮和生物识别导航命令按统一刻度滚动（与键盘相同），而不是按词/行/段落跳转",

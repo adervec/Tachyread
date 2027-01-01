@@ -2044,6 +2044,7 @@
  "Improving": "بہتر ہو رہا ہے",
  "In Focus mode, fill the blacked-out other monitors with reading widgets instead of plain black": "فوکس موڈ میں سیاہ کیے گئے دوسرے مانیٹر سادہ سیاہ کے بجائے پڑھنے کے وجیٹس سے بھریں",
  "In Safari, use Share → Add to Dock (macOS) or Add to Home Screen (iOS).": "Safari میں Share → Add to Dock (macOS) یا Add to Home Screen (iOS) استعمال کریں۔",
+ "In Scroll-to-read, PgDn and PgUp turn exactly one screen. After PgDn the first word at the top is the first word the last screen did not fully show; after PgUp the screen ends on the word just before the one that was at the top. Nothing repeats and nothing is skipped.": "اسکرول سے پڑھیں میں PgDn اور PgUp ٹھیک ایک اسکرین پلٹتے ہیں۔ PgDn کے بعد اوپر کا پہلا لفظ وہی ہوتا ہے جو پچھلی اسکرین نے پورا نہیں دکھایا تھا؛ PgUp کے بعد اسکرین اس لفظ پر ختم ہوتی ہے جو پہلے اوپر والے لفظ سے عین پہلے آتا ہے۔ نہ کچھ دہرایا جاتا ہے اور نہ کچھ چھوٹتا ہے۔",
  "In Vocabulary": "ذخیرۂ الفاظ میں",
  "In progress": "جاری",
  "In scroll mode, make the nav buttons and biometric nav commands scroll by uniform ticks (like the keyboard) instead of jumping by word/line/paragraph": "اسکرول موڈ میں نیویگیشن بٹن اور بایومیٹرک نیویگیشن احکام لفظ/سطر/پیراگراف کی چھلانگ کے بجائے یکساں ٹکس میں اسکرول کریں (کی بورڈ کی طرح)",

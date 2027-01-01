@@ -1825,6 +1825,7 @@
  "In": "In",
  "In Focus mode, fill the blacked-out other monitors with reading widgets instead of plain black": "In Focus mode, fill the blacked-out other monitors with reading widgets instead of plain black",
  "In Safari, use Share → Add to Dock (macOS) or Add to Home Screen (iOS).": "In Safari, use Share → Add to Dock (macOS) or Add to Home Screen (iOS).",
+ "In Scroll-to-read, PgDn and PgUp turn exactly one screen. After PgDn the first word at the top is the first word the last screen did not fully show; after PgUp the screen ends on the word just before the one that was at the top. Nothing repeats and nothing is skipped.": "In Scroll-to-read, PgDn and PgUp turn exactly one screen. After PgDn the first word at the top is the first word the last screen did not fully show; after PgUp the screen ends on the word just before the one that was at the top. Nothing repeats and nothing is skipped.",
  "In Vocabulary": "In Vocabulary",
  "In progress": "In progress",
  "In scroll mode, make the nav buttons and biometric nav commands scroll by uniform ticks (like the keyboard) instead of jumping by word/line/paragraph": "In scroll mode, make the nav buttons and biometric nav commands scroll by uniform ticks (like the keyboard) instead of jumping by word/line/paragraph",

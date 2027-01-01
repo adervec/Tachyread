@@ -2264,6 +2264,7 @@
  "Improving": "في تحسّن",
  "In Focus mode, fill the blacked-out other monitors with reading widgets instead of plain black": "في وضع التركيز، املأ الشاشات الأخرى المعتمة بأدوات قراءة بدل السواد",
  "In Safari, use Share → Add to Dock (macOS) or Add to Home Screen (iOS).": "في Safari، استخدم Share ← Add to Dock (macOS) أو Add to Home Screen (iOS).",
+ "In Scroll-to-read, PgDn and PgUp turn exactly one screen. After PgDn the first word at the top is the first word the last screen did not fully show; after PgUp the screen ends on the word just before the one that was at the top. Nothing repeats and nothing is skipped.": "في «التمرير للقراءة»، يقلب PgDn و PgUp شاشة واحدة بالضبط. بعد PgDn تكون أول كلمة في الأعلى هي أول كلمة لم تعرضها الشاشة السابقة كاملة؛ وبعد PgUp تنتهي الشاشة بالكلمة التي تسبق مباشرة الكلمة التي كانت في الأعلى. لا شيء يتكرر ولا شيء يُتخطّى.",
  "In Vocabulary": "في المفردات",
  "In progress": "قيد التقدم",
  "In scroll mode, make the nav buttons and biometric nav commands scroll by uniform ticks (like the keyboard) instead of jumping by word/line/paragraph": "في وضع التمرير، اجعل أزرار التنقل وأوامر التنقل الحيوية تمرر بخطوات منتظمة (مثل لوحة المفاتيح) بدل القفز بكلمة/سطر/فقرة",

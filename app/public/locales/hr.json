@@ -2099,6 +2099,7 @@
  "Improving": "Napreduje",
  "In Focus mode, fill the blacked-out other monitors with reading widgets instead of plain black": "U načinu fokusa ispuni zatamnjene ostale monitore widgetima za čitanje umjesto obične crne",
  "In Safari, use Share → Add to Dock (macOS) or Add to Home Screen (iOS).": "U Safariju upotrijebite Dijeli → Dodaj u Dock (macOS) ili Dodaj na početni zaslon (iOS).",
+ "In Scroll-to-read, PgDn and PgUp turn exactly one screen. After PgDn the first word at the top is the first word the last screen did not fully show; after PgUp the screen ends on the word just before the one that was at the top. Nothing repeats and nothing is skipped.": "U načinu Čitanje pomicanjem PgDn i PgUp okreću točno jedan zaslon. Nakon PgDn prva riječ na vrhu prva je riječ koju prethodni zaslon nije prikazao cijelu; nakon PgUp zaslon završava na riječi neposredno prije one koja je bila na vrhu. Ništa se ne ponavlja i ništa se ne preskače.",
  "In Vocabulary": "U Rječniku",
  "In progress": "U tijeku",
  "In scroll mode, make the nav buttons and biometric nav commands scroll by uniform ticks (like the keyboard) instead of jumping by word/line/paragraph": "U načinu pomicanja neka navigacijski gumbi i biometrijske naredbe pomiču za jednake korake (kao tipkovnica) umjesto skakanja po riječi/retku/odlomku",

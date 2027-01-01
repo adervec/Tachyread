@@ -2044,6 +2044,7 @@
  "Improving": "Pliboniĝanta",
  "In Focus mode, fill the blacked-out other monitors with reading widgets instead of plain black": "En fokusreĝimo, plenigi la mallumigitajn aliajn ekranojn per legaj fenestraĵoj anstataŭ simpla nigro",
  "In Safari, use Share → Add to Dock (macOS) or Add to Home Screen (iOS).": "En Safari, uzu Kunhavigi → Aldoni al Doko (macOS) aŭ Aldoni al hejmekrano (iOS).",
+ "In Scroll-to-read, PgDn and PgUp turn exactly one screen. After PgDn the first word at the top is the first word the last screen did not fully show; after PgUp the screen ends on the word just before the one that was at the top. Nothing repeats and nothing is skipped.": "En Rulumi-por-legi, PgDn kaj PgUp turnas ĝuste unu ekranon. Post PgDn la unua vorto supre estas la unua vorto, kiun la antaŭa ekrano ne plene montris; post PgUp la ekrano finiĝas per la vorto tuj antaŭ tiu, kiu estis supre. Nenio ripetiĝas kaj nenio estas preterlasita.",
  "In Vocabulary": "En Vortprovizo",
  "In progress": "Progresanta",
  "In scroll mode, make the nav buttons and biometric nav commands scroll by uniform ticks (like the keyboard) instead of jumping by word/line/paragraph": "En rulumreĝimo, igi la navigajn butonojn kaj biometriajn navigajn komandojn rulumi per egalaj tikoj (kiel la klavaro) anstataŭ salti po vorto/linio/alineo",

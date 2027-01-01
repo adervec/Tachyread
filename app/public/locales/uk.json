@@ -2154,6 +2154,7 @@
  "Improving": "Покращується",
  "In Focus mode, fill the blacked-out other monitors with reading widgets instead of plain black": "У режимі фокусування заповнювати затемнені монітори віджетами читання замість простого чорного",
  "In Safari, use Share → Add to Dock (macOS) or Add to Home Screen (iOS).": "У Safari скористайтеся Поділитися → Додати на Dock (macOS) або На екран «Домівка» (iOS).",
+ "In Scroll-to-read, PgDn and PgUp turn exactly one screen. After PgDn the first word at the top is the first word the last screen did not fully show; after PgUp the screen ends on the word just before the one that was at the top. Nothing repeats and nothing is skipped.": "У режимі «Прокручування для читання» PgDn і PgUp гортають рівно один екран. Після PgDn перше слово вгорі — це перше слово, яке попередній екран показав не повністю; після PgUp екран закінчується словом, що стоїть безпосередньо перед тим, яке було вгорі. Ніщо не повторюється і ніщо не пропускається.",
  "In Vocabulary": "У словнику",
  "In progress": "Триває",
  "In scroll mode, make the nav buttons and biometric nav commands scroll by uniform ticks (like the keyboard) instead of jumping by word/line/paragraph": "У режимі гортання кнопки навігації та біометричні команди гортають рівними кроками (як клавіатура), а не стрибають на слово/рядок/абзац",

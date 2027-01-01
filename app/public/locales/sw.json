@@ -2044,6 +2044,7 @@
  "Improving": "Inaboreka",
  "In Focus mode, fill the blacked-out other monitors with reading widgets instead of plain black": "Katika hali ya umakini, jaza skrini nyingine zenye giza kwa wijeti za kusoma badala ya weusi mtupu",
  "In Safari, use Share → Add to Dock (macOS) or Add to Home Screen (iOS).": "Katika Safari, tumia Shiriki → Ongeza kwenye Dock (macOS) au Ongeza kwenye Skrini ya Nyumbani (iOS).",
+ "In Scroll-to-read, PgDn and PgUp turn exactly one screen. After PgDn the first word at the top is the first word the last screen did not fully show; after PgUp the screen ends on the word just before the one that was at the top. Nothing repeats and nothing is skipped.": "Katika Sogeza-kusoma, PgDn na PgUp hugeuza skrini moja kamili. Baada ya PgDn, neno la kwanza juu ni neno la kwanza ambalo skrini iliyopita haikulionyesha lote; baada ya PgUp, skrini huishia kwenye neno lililo kabla tu ya lile lililokuwa juu. Hakuna kinachorudiwa wala kurukwa.",
  "In Vocabulary": "Katika Msamiati",
  "In progress": "Inaendelea",
  "In scroll mode, make the nav buttons and biometric nav commands scroll by uniform ticks (like the keyboard) instead of jumping by word/line/paragraph": "Katika hali ya kusogeza, fanya vitufe vya urambazaji na amri za urambazaji za bayometriki zisogeze kwa tiki sawa (kama kibodi) badala ya kuruka kwa neno/mstari/aya",

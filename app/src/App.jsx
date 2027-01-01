@@ -2160,7 +2160,12 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
       if (typingOnRef.current) return; // typing overlay owns the keys — no reading nav underneath
       const onControl = !!(target.closest && target.closest('button, a[href], [role="button"]'));
       if (e.key === ' ' || e.code === 'Space') { if (onControl) return; e.preventDefault(); k.playPause(); return; }
-      if (onControl) return; // let a focused control keep its own keys
+      // A focused control keeps its own keys. PgUp/PgDn have no job on a button, and a button just
+      // clicked keeps the focus, so they still turn the page, unless the button sits in something
+      // that scrolls (a panel's list), which they then scroll as usual.
+      const pageKey = e.key === 'PageUp' || e.key === 'PageDown';
+      const inScroller = (el) => { for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) if (a.scrollHeight > a.clientHeight + 1 && /(auto|scroll)/.test(getComputedStyle(a).overflowY)) return true; return false; };
+      if (onControl && !(pageKey && !inScroller(target))) return;
       if (e.key === 'ArrowLeft') { k.nav('prevWord'); return; }
       if (e.key === 'ArrowRight') { k.nav('nextWord'); return; }
       if (e.key === 'ArrowUp') { k.nav('prevLine'); return; }

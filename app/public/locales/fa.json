@@ -2044,6 +2044,7 @@
  "Improving": "در حال بهبود",
  "In Focus mode, fill the blacked-out other monitors with reading widgets instead of plain black": "در حالت تمرکز، نمایشگرهای سیاه‌شدهٔ دیگر را به‌جای سیاهی ساده با ابزارک‌های خواندن پر کن",
  "In Safari, use Share → Add to Dock (macOS) or Add to Home Screen (iOS).": "در Safari از Share ← Add to Dock (macOS) یا Add to Home Screen (iOS) استفاده کنید.",
+ "In Scroll-to-read, PgDn and PgUp turn exactly one screen. After PgDn the first word at the top is the first word the last screen did not fully show; after PgUp the screen ends on the word just before the one that was at the top. Nothing repeats and nothing is skipped.": "در «اسکرول برای خواندن»، PgDn و PgUp دقیقاً یک صفحهٔ نمایش ورق می‌زنند. پس از PgDn، اولین کلمه در بالا همان اولین کلمه‌ای است که صفحهٔ قبلی آن را کامل نشان نداده بود؛ پس از PgUp، صفحه با کلمه‌ای تمام می‌شود که درست پیش از کلمهٔ بالای صفحهٔ قبلی بود. هیچ چیز تکرار نمی‌شود و هیچ چیز جا نمی‌افتد.",
  "In Vocabulary": "در واژگان",
  "In progress": "در حال انجام",
  "In scroll mode, make the nav buttons and biometric nav commands scroll by uniform ticks (like the keyboard) instead of jumping by word/line/paragraph": "در حالت اسکرول، دکمه‌های پیمایش و فرمان‌های زیست‌سنجی پیمایش با گام‌های یکنواخت اسکرول کنند (مانند صفحه‌کلید) به‌جای پرش کلمه/خط/بند",

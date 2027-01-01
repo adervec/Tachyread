@@ -17,6 +17,7 @@ import { useWorkTheme } from '../features/useWorkTheme.js';
 import { beelineMix } from '../features/beeline.js';
 import DefinePopup from './DefinePopup.jsx';
 import { contextAt } from '../engine/vocab.js';
+import { pageDownMark, pageUpMark } from '../features/pageTurn.js';
 import { t, fmtNum } from '../i18n.js';
 
 // Reading-pointer feature archived for now (not useful). Flip to true to restore it, and uncomment
@@ -913,6 +914,7 @@ export default function LinePane({ tab, onJumpWord, hideMode = 'None', peek = { 
   peekActiveRef.current = (peek?.line ?? -1) >= 0;
   const speedWin = useRef([]); // rolling {t, w} of recent frontier advances
   const cmdScrollRef = useRef(false); // a nav-button-commanded scroll is deliberate — exempt from the kill switch
+  const cmdTimer = useRef(0);
   // The two credit paths (rows-rendered top-edge + the read-point scroll listener) can both fire in
   // one frame, BEFORE idxRef refreshes — the later, smaller credit would then overwrite the bigger
   // one backward through a stale closure. pendingCreditRef keeps the in-flight frontier monotonic;
@@ -944,10 +946,62 @@ export default function LinePane({ tab, onJumpWord, hideMode = 'None', peek = { 
     jumpRef.current(f, { read: true, src: 'scroll' });
   };
 
+  // An exact page turn in scroll-to-read (features/pageTurn.js): page down puts the first word the
+  // screen did not fully show on the top edge; page up puts the first word it did show just below
+  // the bottom edge, so the page ends on the word before it. No overlap and no glide: the eye knows
+  // where to go. Returns false on the last screen of the book, where there is no word to line up on.
+  const pageSeq = useRef(0);
+  function turnPage(scroller, wrap, dir) {
+    const edges = () => { const top = scroller.getBoundingClientRect().top + scroller.clientTop; return { top, bottom: top + scroller.clientHeight }; };
+    // The word to line up on, as a selector (rows are redrawn as the list scrolls), or null.
+    const find = () => {
+      const view = edges();
+      const marks = [];
+      const rows = [...wrap.querySelectorAll('.line-row[data-line]')].sort((a, b) => a.dataset.line - b.dataset.line);
+      for (const row of rows) {
+        const rr = row.getBoundingClientRect();
+        if (rr.bottom <= view.top) continue; // wholly above the screen
+        const n = marks.length;
+        const words = row.querySelectorAll('.word[data-wi]');
+        for (const el of words) { const r = el.getBoundingClientRect(); marks.push({ sel: `.word[data-wi="${el.dataset.wi}"]`, top: r.top, bottom: r.bottom, hidden: el.classList.contains('hidden-word') }); }
+        // A line shown as its translation has no per-word spans and turns as one piece. (A blank
+        // line between paragraphs has none either, and is never what a page starts on.)
+        if (!words.length && row.querySelector('.lp-trans')) marks.push({ sel: `.line-row[data-line="${row.dataset.line}"]`, top: rr.top, bottom: rr.bottom });
+        if (rr.top >= view.bottom && marks.length > n) break; // one row past the screen is enough
+      }
+      const i = dir > 0 ? pageDownMark(marks, view) : pageUpMark(marks, view);
+      return i < 0 ? null : marks[i].sel;
+    };
+    let sel = find();
+    if (!sel && dir > 0 && wrap.querySelector('.lp-endpad')) return false; // the book's end is drawn and nothing is cut: the last screen
+    // Keep at it for a few frames. Rows are measured as they come into view, which can nudge the text
+    // after the jump (most of all going up), and after a quick previous turn the rows for this
+    // screen may not be drawn yet, so the word is looked for again rather than guessed at.
+    const seq = ++pageSeq.current;
+    let frames = 0;
+    const settle = () => {
+      if (seq !== pageSeq.current) return; // a newer page turn took over
+      sel = sel || find();
+      const el = sel && wrap.querySelector(sel);
+      if (el) {
+        const r = el.getBoundingClientRect();
+        // Line up the word's line box (its half-leading included), so the line next to it is clear of the edge.
+        const lh = parseFloat(getComputedStyle(el).lineHeight);
+        const lineTop = r.top - (el.classList.contains('word') && lh > r.height ? (lh - r.height) / 2 : 0);
+        const v = edges();
+        const d = lineTop - (dir > 0 ? v.top : v.bottom);
+        if (Math.abs(d) > 0.5) scroller.scrollTop += d;
+      }
+      if (++frames < 12) requestAnimationFrame(settle);
+    };
+    settle();
+    return true;
+  }
+
   // Nav buttons while scroll-reading: DIRECT scroll ticks — no snap-to-read-point jump (that yank
   // made the buttons feel broken when the view had drifted from the frontier). Word = half a line,
-  // line = one line, paragraph = the current paragraph's span, page = a screenful; restart = top.
-  // The scroll itself advances the frontier through the normal crediting path above.
+  // line = one line, paragraph = the current paragraph's span, page = exactly one screen (turnPage);
+  // restart = top. The scroll itself advances the frontier through the normal crediting path above.
   useEffect(() => {
     if (!scrollCmd || split || !scrollRead) return undefined;
     const wrap = listWrapRef.current;
@@ -961,6 +1015,9 @@ export default function LinePane({ tab, onJumpWord, hideMode = 'None', peek = { 
     const row = wrap.querySelector('.line-row[data-line]');
     const lineH = row ? row.getBoundingClientRect().height : 26;
     const dir = /prev|Up/.test(k) ? -1 : 1;
+    cmdScrollRef.current = true;
+    clearTimeout(cmdTimer.current); // one timer, or a quick second press is un-flagged by the first one's and trips the kill switch
+    cmdTimer.current = setTimeout(() => { cmdScrollRef.current = false; }, 450);
     let delta = lineH; // line → one line
     if (/Word/.test(k)) delta = Math.max(8, lineH * 0.5);
     else if (/Para/.test(k)) {
@@ -970,7 +1027,8 @@ export default function LinePane({ tab, onJumpWord, hideMode = 'None', peek = { 
         : Math.max(1, currentLine - getParagraphRange(doc, Math.max(0, r.startLine - 1)).startLine);
       delta = span * lineH;
     } else if (/page/i.test(k)) {
-      // A screenful minus the overlap, so a couple of lines carry over (see PAGE_OVERLAP).
+      if (turnPage(scroller, wrap, dir)) return undefined;
+      // Nothing to line up on (the last screen of the book): a screenful minus the overlap, as before.
       delta = Math.max(lineH, scroller.clientHeight - PAGE_OVERLAP * lineH);
       // Mark the line at the edge you're leaving — the last line of this screen going down, the
       // first going up.
@@ -984,9 +1042,7 @@ export default function LinePane({ tab, onJumpWord, hideMode = 'None', peek = { 
       }
       markPage(edge);
     }
-    cmdScrollRef.current = true;
     scroller.scrollBy({ top: dir * delta, behavior: 'smooth' });
-    setTimeout(() => { cmdScrollRef.current = false; }, 450);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [scrollCmd?.token]);
 
@@ -1055,6 +1111,19 @@ export default function LinePane({ tab, onJumpWord, hideMode = 'None', peek = { 
         const ln = doc.lines[Number(row.getAttribute('data-line'))];
         if (!ln) return null;
         if (ln.startWordIndex < 0) continue; // blank separator on the read point — use the next text line
+        // Go by the words themselves where the row has them: the first word whose line is not yet
+        // past the read line, then evenly along that one visual line. A wrapped paragraph is then
+        // exact to the line, and a page turn leaves the position on the very word at the top edge.
+        const ws = row.querySelectorAll('.word[data-wi]');
+        if (ws.length) {
+          let lo = 0, hi = ws.length - 1; // bottoms only grow along the text, so halve the search
+          while (lo < hi) { const mid = (lo + hi) >> 1; if (ws[mid].getBoundingClientRect().bottom > readY + 1) hi = mid; else lo = mid + 1; }
+          const ar = ws[lo].getBoundingClientRect();
+          let last = lo;
+          while (last + 1 < ws.length && ws[last + 1].getBoundingClientRect().top < (ar.top + ar.bottom) / 2) last++;
+          const along = Math.max(0, Math.min(1, (readY - ar.top) / Math.max(1, ar.height)));
+          return Number(ws[lo].dataset.wi) + Math.round(along * (last - lo));
+        }
         const end = ln.endWordIndex >= 0 ? ln.endWordIndex : ln.startWordIndex;
         const frac = Math.max(0, Math.min(1, (readY - rr.top) / Math.max(1, rr.height)));
         return ln.startWordIndex + Math.round(frac * Math.max(0, end - ln.startWordIndex));
