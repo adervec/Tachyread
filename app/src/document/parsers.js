@@ -83,6 +83,10 @@ async function parseEpub(file, onProgress) {
   const out = [];
   const sections = []; // retained sanitized HTML per spine item for the source view
   const spine = book.spine.spineItems || [];
+  // The book's markup is outside text: read its words in a document that can run and load nothing.
+  // A live element fires the markup's own onload/onerror handlers the moment it is set, before any
+  // cleaning, and fetches its pictures. (The one difference in the words: what sits in a <noscript>.)
+  const inert = document.implementation.createHTMLDocument('');
   let si = 0;
   for (const item of spine) {
     onProgress?.({ phase: t('Extracting sections'), done: ++si, total: spine.length });
@@ -93,7 +97,7 @@ async function parseEpub(file, onProgress) {
       const root = sdoc?.body || sdoc?.documentElement || sdoc;
       const bodyEl = root?.nodeName?.toLowerCase() === 'body' ? root : (root?.getElementsByTagName?.('body')?.[0] || root);
       const html = bodyEl?.innerHTML || '';
-      const tmp = document.createElement('div');
+      const tmp = inert.createElement('div');
       tmp.innerHTML = html;
       const text = tmp.innerText || tmp.textContent || '';
       out.push(text.replace(/\r\n?/g, '\n').replace(/[ \t]+\n/g, '\n').trim());

@@ -27,3 +27,31 @@ export function sanitizeHtml(html) {
     .replace(/(?:javascript|vbscript)\s*:/gi, 'blocked:')
     .replace(/data\s*:\s*text\/html/gi, 'blocked:');
 }
+
+// The cleaner for markup that goes into the app's OWN page (the EPUB source view). The regex pass
+// above can be sidestepped (a handler written after "/", a scheme spelled with entities, a comment
+// that HTML reads differently from XML), so this one asks the browser: parse where nothing runs,
+// drop by element and by attribute, and hand back markup the same parser reads the same way. What
+// could be read differently the second time is dropped too: comments, foreign content (anything
+// not HTML), and the raw-text oddities. Browser only; scripts/smoke.mjs opens a book of probes.
+const DROP = new Set(`${DANGEROUS_TAGS}|noembed|noframes|plaintext|xmp`.split('|'));
+const URL_ATTRS = new Set(['href', 'src', 'action', 'formaction', 'xlink:href', 'poster', 'background', 'data', 'ping', 'cite', 'longdesc', 'manifest', 'codebase']);
+const BAD_URL = /^(?:javascript|vbscript):|^data:text\/html/i;
+
+export function cleanHtmlDom(html) {
+  const inert = document.implementation.createHTMLDocument('');
+  const root = inert.createElement('div');
+  root.innerHTML = String(html == null ? '' : html);
+  const walker = inert.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_COMMENT);
+  const drop = [];
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+    if (n.nodeType !== 1 || n.namespaceURI !== 'http://www.w3.org/1999/xhtml' || DROP.has(n.localName)) { drop.push(n); continue; }
+    for (const a of [...n.attributes]) {
+      const name = a.name.toLowerCase();
+      // A URL's scheme is read with control characters and spaces skipped, so the test skips them too.
+      if (name.startsWith('on') || name === 'srcdoc' || name === 'autofocus' || (URL_ATTRS.has(name) && BAD_URL.test(a.value.replace(/[^\u0021-\uffff]/g, '')))) n.removeAttribute(a.name);
+    }
+  }
+  for (const n of drop) n.remove();
+  return root.innerHTML;
+}

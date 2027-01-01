@@ -2,6 +2,7 @@
   {
     "date": "2027-01-01",
     "items": [
+      "Security fix: a book can no longer run its own code in the app. Until now, script hidden in an EPUB's markup could run when the book was opened, or when its original was shown in the Source view. Books you already have are covered, and nothing about how they read changes.",
       "In Scroll-to-read, Page Down and Page Up turn exactly one screen. After Page Down the first word at the top is the first word the last screen did not fully show, and your place is on it; after Page Up the screen ends on the word just before the one that was at the top. Nothing repeats, nothing is skipped and the text no longer glides, so you never have to look for your place. The two keys also work straight after you click a button.",
       "Slide-in panels close the same way every time: a panel hides when the pointer leaves it, even after you clicked something in it. Click its strip to keep it open (a pin shows), click again and it hides at once, or press Esc.",
       "Trackyread opens much faster, and coming back to its tab is instant when nothing has changed. It no longer loads every stored book's text just to list file names, and the Queues, Notes and Authors pages draw a page at a time.",

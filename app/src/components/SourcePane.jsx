@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { alignMap, scrollFor } from '../features/sourceSync.js';
 import { filterCss } from '../features/displayFilters.js';
+import { cleanHtmlDom } from '../document/sanitizeHtml.js';
 import FilterControls from './FilterControls.jsx';
 import { t } from '../i18n.js';
 
@@ -164,6 +165,9 @@ function markToken(rootDoc, root, off, styleCls, pick) {
 function EpubSource({ doc, section, curOff, seg, pad, curStyle, curColor }) {
   const ref = useRef(null);
   const html = doc.source.sections[section] || '';
+  // This goes into the app's own page, so it is cleaned by the browser's parser here, at the point
+  // of use: that covers books stored before the cleaner existed too.
+  const safe = useMemo(() => cleanHtmlDom(html), [html]);
   const aligned = useRef({});
   useEffect(() => {
     if (ref.current) ref.current.scrollTop = 0;
@@ -180,13 +184,14 @@ function EpubSource({ doc, section, curOff, seg, pad, curStyle, curColor }) {
   }, [curOff, section, html, curStyle, seg.start, seg.len]);
   const st = { padding: pad };
   if (curColor) st['--src-cur'] = curColor;
-  return <div dir="auto" className="source-html" ref={ref} style={st} dangerouslySetInnerHTML={{ __html: html }} />;
+  return <div dir="auto" className="source-html" ref={ref} style={st} dangerouslySetInnerHTML={{ __html: safe }} />;
 }
 
 // HTML/Markdown source: a sandboxed iframe (scripts allowed but origin-isolated; document
 // scripts were already stripped at parse) carrying the document's OWN stylesheet — so a
 // Claude-generated page keeps its theme — plus a tiny injected shim that makes checkboxes
 // tickable and reports ticks to the app for per-file persistence.
+const FRAME_KEYS = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown']; // the only keys the frame may pass on
 const BASE_SRC_CSS = `
   html { background: #fff; } /* a page with no background of its own gave the Invert marker nothing to invert: it was invisible */
   body { font-family: system-ui, 'Segoe UI', sans-serif; line-height: 1.55; margin: 12px 16px; font-size: 14px; }
@@ -251,7 +256,7 @@ function HtmlSource({ doc, section, checks, onCheck, curOff, seg, pad, curStyle,
         // Clicking the page focuses this sandboxed frame — forward the reader's navigation keys
         // so the arrow shortcuts keep working.
         document.addEventListener('keydown', function (e) {
-          if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown'].indexOf(e.key) >= 0) {
+          if (${JSON.stringify(FRAME_KEYS)}.indexOf(e.key) >= 0) {
             e.preventDefault();
             parent.postMessage({ t: 'src-key', key: e.key, ctrlKey: e.ctrlKey, shiftKey: e.shiftKey }, '*');
           }
@@ -275,8 +280,8 @@ function HtmlSource({ doc, section, checks, onCheck, curOff, seg, pad, curStyle,
     function onMsg(e) {
       if (e.source !== frameRef.current?.contentWindow) return;
       const d = e.data;
-      if (d && d.t === 'src-check' && d.section === section) onCheck?.(d.section, d.box, d.on);
-      if (d && d.t === 'src-key') document.dispatchEvent(new KeyboardEvent('keydown', { key: d.key, ctrlKey: d.ctrlKey, shiftKey: d.shiftKey, bubbles: true }));
+      if (d && d.t === 'src-check' && d.section === section && Number.isInteger(d.box) && d.box >= 0 && d.box < 100000) onCheck?.(section, d.box, !!d.on);
+      if (d && d.t === 'src-key' && FRAME_KEYS.includes(d.key)) document.dispatchEvent(new KeyboardEvent('keydown', { key: d.key, ctrlKey: !!d.ctrlKey, shiftKey: !!d.shiftKey, bubbles: true }));
       if (d && d.t === 'src-ready') {
         const toks = Array.isArray(d.tokens) ? d.tokens.slice(0, 400000).map((x) => String(x).slice(0, 80)) : null;
         const m = toks ? alignMap(segWords, toks) : null;

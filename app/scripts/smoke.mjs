@@ -2,7 +2,7 @@
 // real browser (the machine's installed Chrome/Edge via playwright-core — no browser downloads, so
 // this works on GitHub runners too), and fails on ANY console error or uncaught page error.
 // Flow: boot → open a dropped .txt → line rows render → play a moment → Help opens → a dropped
-// .epub renders its text. `npm run smoke`.
+// .epub renders its text → a book's own markup does not run. `npm run smoke`.
 import { spawn } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -98,13 +98,35 @@ try {
     .catch(() => fail('EPUB opened but none of its text rendered (0-word EPUB regression)'));
   await page.keyboard.press('Escape');
 
+  // A book's own markup must never run (house standard 22). probe.epub is smoke.epub plus two
+  // pictures whose onload handlers set window.__bookRan: one written plainly, one in a form the
+  // regex cleaner lets through (an XML comment that HTML reads as an element, the handler after a
+  // "/"). Neither opening the book nor showing its Source view may run them.
+  const probe = readFileSync(path.join(appDir, 'scripts/fixtures/probe.epub')).toString('base64');
+  await page.evaluate((b64) => {
+    const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+    const dt = new DataTransfer();
+    dt.items.add(new File([bytes], 'probe.epub', { type: 'application/epub+zip' }));
+    document.querySelector('.app').dispatchEvent(new DragEvent('drop', { dataTransfer: dt, bubbles: true }));
+  }, probe);
+  await page.waitForFunction(() => document.querySelector('.line-pane-list')?.textContent.includes('Probeparagraph'), null, { timeout: 20000 })
+    .catch(() => fail('the probe EPUB did not open'));
+  await page.keyboard.press('Escape');
+  await page.locator('.menu-bar').getByText(/Panels/).first().click();
+  await page.getByText(/^\W*Source\W*$/).first().click();
+  await page.waitForFunction(() => document.querySelector('.source-html')?.textContent.includes('Probeparagraph') && document.querySelectorAll('.source-html img').length >= 2, null, { timeout: 10000 })
+    .catch(() => fail('the Source view did not show the probe EPUB with both of its pictures'));
+  await page.waitForTimeout(500);
+  const ran = await page.evaluate(() => window.__bookRan);
+  if (ran) fail(`a book's own markup ran as script (probe ${ran}: 1 = plain handler, 2 = the form the regex cleaner misses)`);
+
   await browser.close();
   killServer();
   // Benign noise allowlist (none so far — keep strict; add patterns here only with a comment why).
   const real = errors.filter(() => true);
   if (real.length) fail(`${real.length} console/page error(s):\n  ${real.join('\n  ')}`);
   if (foreign.size) fail(`third-party requests during the core flow: ${[...foreign].join(', ')}`);
-  console.log('smoke: app boots, opens a document, plays, Help renders, EPUB has text — 0 console errors');
+  console.log('smoke: app boots, opens a document, plays, Help renders, EPUB has text, a book cannot run script — 0 console errors');
 } catch (e) {
   fail(e?.message || String(e));
 }
