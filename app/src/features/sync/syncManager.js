@@ -14,6 +14,7 @@ import { getSyncProvider, PROGRESS_FILE_NAME, LIBRARY_FILE_NAME, TYPING_FILE_NAM
 import { mergeProgressDocs, mergeLibraryDocs, mergeTypingDocs } from './mergeDocs.js';
 import { t } from '../../i18n.js';
 import { flushSharedSpeech } from '../sharedSpeech.js';
+import { syncSharedReading } from '../sharedReading.js';
 
 async function syncOne(kind, name, exportFn, importFn, merge, opts) {
   const p = getSyncProvider();
@@ -52,6 +53,8 @@ export async function syncTypingWithProvider(opts = {}) {
 
 // Every way in is the same safe two-way sync now: "back up" and "restore" never overwrite blindly.
 export async function syncWithProvider(providerId, cfg, opts = {}) {
+  // first: places SpeechImprover moved on, so this progress sync already carries them (standard 27)
+  await syncSharedReading().catch(() => { /* the next sync tries again */ });
   const r = await progress(opts);
   flushSharedSpeech().catch(() => { /* queued logs wait for the next sync */ }); // speaking, for SpeechImprover (standard 27)
   await syncTypingWithProvider(opts).catch(() => { /* the next sync tries again */ });

@@ -1695,11 +1695,12 @@ export async function clearPendingSyncConflicts() {
 
 // Resolve a sync position conflict: set the position with a FRESH stamp so the choice wins the next
 // merge on every device. Returns the updated record.
-export async function applySyncedPosition(checksum, wordIndex, device = '') {
+// `at`: when the move really happened (a session in another app), so the newest change still wins.
+export async function applySyncedPosition(checksum, wordIndex, device = '', at = 0) {
   const db = await getDB();
   const rec = (await db.get('files', checksum)) || { ...defaultFileSettings(), checksum, contentChecksum: checksum };
   rec.wordIndex = wordIndex;
-  rec.posUpdatedAt = Date.now();
+  rec.posUpdatedAt = at || Date.now();
   rec.posDevice = device;
   await db.put('files', rec);
   return rec;

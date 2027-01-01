@@ -434,6 +434,19 @@ function AppInner() {
     window.addEventListener('tachyread-sync-conflicts', onConf);
     return () => window.removeEventListener('tachyread-sync-conflicts', onConf);
   }, []);
+  // A book read aloud in SpeechImprover moved on (sharedReading.js): an open tab follows, or its
+  // in-memory place would be saved over the move.
+  const tabsRef = useRef(state.tabs);
+  tabsRef.current = state.tabs;
+  useEffect(() => {
+    const onMoved = (e) => {
+      const { checksum, wordIndex } = e.detail || {};
+      const tab = tabsRef.current.find((tt) => (tt.lazy ? tt.settings?.contentChecksum : tt.doc?.contentChecksum) === checksum);
+      if (tab && !tab.lazy) patchSettings(tab.id, { wordIndex });
+    };
+    window.addEventListener('tachyread-position-moved', onMoved);
+    return () => window.removeEventListener('tachyread-position-moved', onMoved);
+  }, [patchSettings]);
   function dismissSyncConflicts() {
     setSyncConflicts(null);
     clearPendingSyncConflicts().catch(() => {});
