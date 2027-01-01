@@ -17,7 +17,7 @@ import { fmtDate, fmtDateTime, fmtDay } from '../features/dateFmt.js';
 import { t, fmtNum } from '../i18n.js';
 import {
   getLibraryBooks, saveLibraryBook, deleteLibraryBook, getLibraryRef, saveLibraryRef,
-  getJourneyAi, saveJourneyAi, exportLibraryData, importLibraryData, librarySize, clearLibrary,
+  getJourneyAi, saveJourneyAi, exportLibraryData, importLibraryData, librarySize, clearLibrary, getLibraryChangedAt, filesRev,
   getBinding, setBinding, getSectionBindings, setSectionBinding, allDocMeta, allFiles,
   loadFile, loadReadState, loadDocPayload,
   getCrossNotes, saveCrossNote, deleteCrossNote, allTypingRuns, getSpeechLog,
@@ -332,6 +332,12 @@ function WordsGoalCard({ books, goals, dayAgg, linkedIds, onSetGoal }) {
 // unless it was asked for something new in the meantime (another book, queue or view).
 let lastView = null; // { sig, tab, selected }
 
+// What the last open showed. Coming back to the Trackyread tab paints from this at once and
+// refreshes behind it; the shelf itself is only read again when its change stamp has moved.
+let lastLoad = null;
+const sameJson = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const keepSame = (next) => (old) => (sameJson(old, next) ? old : next); // no re-render for an unchanged refresh
+
 export default function LiteraryJourneyDialog({ global, onPatch, initialTab, focusBookId, focusQueueId, treeFocus, focusAuthor, treeAt, linkChecksum, linkFileName, openChecksums = [], onClose }) {
   const { openRecent, openFiles, dispatch } = useApp();
   // ▶ Read, from anywhere in Trackyread: the book opens in its own tab and this Trackyread tab stays
@@ -344,17 +350,18 @@ export default function LiteraryJourneyDialog({ global, onPatch, initialTab, foc
     setLaunchMsg(r.ok ? '' : r.msg);
     if (r.ok) dispatch({ type: 'SET_ACTIVE_PANEL', id: null });
   }
-  const [books, setBooks] = useState(null);
-  const [refs, setRefs] = useState({ authors: null, genres: null, subgenres: null });
-  const [ai, setAi] = useState(null);
+  const [books, setBooks] = useState(lastLoad?.books ?? null);
+  const [refs, setRefs] = useState(lastLoad?.refs ?? { authors: null, genres: null, subgenres: null });
+  const [ai, setAi] = useState(lastLoad?.ai ?? null);
   const [size, setSize] = useState(null);
-  const [bindMap, setBindMap] = useState(null);
-  const [secBind, setSecBind] = useState({}); // { checksum: { bookId: {title,start,end} } } — anthology components
-  const [crossNotes, setCrossNotes] = useState([]); // notes spanning multiple books / a series
-  const [goals, setGoals] = useState(null); // { [year]: target } — the yearly reading goals
-  const [docMeta, setDocMeta] = useState([]);
-  const [fileStats, setFileStats] = useState({}); // checksum → { firstRead, activeSecs, words, coverage } for auto-fill
-  const [dayAgg, setDayAgg] = useState([]); // [{date, wordsRead, activeSecs}] across all files — weekly summaries
+  const [bindMap, setBindMap] = useState(lastLoad?.bindMap ?? null);
+  const [secBind, setSecBind] = useState(lastLoad?.secBind ?? {}); // { checksum: { bookId: {title,start,end} } } — anthology components
+  const [crossNotes, setCrossNotes] = useState(lastLoad?.crossNotes ?? []); // notes spanning multiple books / a series
+  const [goals, setGoals] = useState(lastLoad?.goals ?? null); // { [year]: target } — the yearly reading goals
+  const [docMeta, setDocMeta] = useState(lastLoad?.docMeta ?? []);
+  const filesRef = useRef(null); // the file records the last reload read, for the reconcile pass
+  const [fileStats, setFileStats] = useState(lastLoad?.fileStats ?? {}); // checksum → { firstRead, activeSecs, words, coverage } for auto-fill
+  const [dayAgg, setDayAgg] = useState(lastLoad?.dayAgg ?? []); // [{date, wordsRead, activeSecs}] across all files — weekly summaries
   const sig = JSON.stringify([initialTab, focusBookId, focusQueueId, focusAuthor, treeAt, linkChecksum]);
   const back = useRef(lastView?.sig === sig ? lastView : null).current;
   const restoring = useRef(!!back); // true only while the mount effects below run
@@ -421,24 +428,32 @@ export default function LiteraryJourneyDialog({ global, onPatch, initialTab, foc
   // Another device's changes (books, queues, AI analysis) arrive with a sync: show them.
   const reloadRef = useRef(null);
   useEffect(() => {
-    const pulled = () => reloadRef.current?.();
+    const pulled = () => reloadRef.current?.(true); // a sync's merge does not move the change stamp
     window.addEventListener('tachyread-library-pulled', pulled);
     window.addEventListener('tachyread-progress-pulled', pulled); // reading progress, queue percentages
     return () => { window.removeEventListener('tachyread-library-pulled', pulled); window.removeEventListener('tachyread-progress-pulled', pulled); };
   }, []);
-  reloadRef.current = () => reload(); // eslint-disable-line react-hooks/immutability
-  async function reload() {
-    const [bs, a, g, sg, goalsRec, aiRec, sz, bind, secs, xNotes, docs, files] = await Promise.all([
-      getLibraryBooks(), getLibraryRef('authors'), getLibraryRef('genres'), getLibraryRef('subgenres'), getLibraryRef('goals'),
-      getJourneyAi(), librarySize(), getBinding(), getSectionBindings(), getCrossNotes(), allDocMeta(), allFiles().catch(() => []),
+  reloadRef.current = (fresh) => reload(fresh); // eslint-disable-line react-hooks/immutability
+  async function reload(fresh = false) {
+    const rev = filesRev();
+    const stamp = await getLibraryChangedAt().catch(() => 0);
+    // ponytail: the stamp covers every local change and another browser tab's; a sync merge does not
+    // move it, so those callers pass fresh. Content hashing if a missed case ever shows.
+    const kept = !fresh && lastLoad && lastLoad.stamp === stamp ? lastLoad.books : null;
+    const [bs, a, g, sg, goalsRec, aiRec, bind, secs, xNotes, docs, files] = await Promise.all([
+      kept || getLibraryBooks(), getLibraryRef('authors'), getLibraryRef('genres'), getLibraryRef('subgenres'), getLibraryRef('goals'),
+      getJourneyAi(), getBinding(), getSectionBindings(), getCrossNotes(), allDocMeta(), allFiles().catch(() => []),
     ]);
-    setCrossNotes(xNotes);
-    setBooks(bs); setRefs({ authors: a, genres: g, subgenres: sg }); setAi(aiRec); setSize(sz);
-    setGoals(goalsRec || {});
-    setBindMap(bind); setSecBind(secs); setDocMeta(docs);
+    filesRef.current = files;
+    const refsNow = { authors: a, genres: g, subgenres: sg };
+    setCrossNotes(keepSame(xNotes));
+    setBooks(bs); setRefs(keepSame(refsNow)); setAi(keepSame(aiRec));
+    setGoals(keepSame(goalsRec || {}));
+    setBindMap(keepSame(bind)); setSecBind(keepSame(secs)); setDocMeta(keepSame(docs));
     // Per-document reading facts so a bound book can auto-fill its start date + reading time.
     const stats = {};
     const byDay = new Map(); // date → {date, wordsRead, activeSecs} across all files (weekly summaries)
+    const today = localDate(Date.now()); // tracker days are local dates
     for (const f of files) {
       const cs = f.checksum || f.contentChecksum;
       if (!cs) continue;
@@ -451,7 +466,7 @@ export default function LiteraryJourneyDialog({ global, onPatch, initialTab, foc
         cur.aloudSecs += d.aloudSecs || 0;
         byDay.set(d.date, cur);
       }
-      const td = daily.find((x) => x.date === localDate(Date.now())); // tracker days are local dates
+      const td = daily.find((x) => x.date === today);
       stats[cs] = {
         today: td ? { words: td.wordsRead || 0, secs: td.activeTimeSecs || 0 } : undefined, // the dashboard's Today card
         fileName: f.fileName || '',
@@ -463,10 +478,21 @@ export default function LiteraryJourneyDialog({ global, onPatch, initialTab, foc
         pacedWords: f.persistentPacedWords ?? (f.persistentWordsRead || 0), // for WPM: ticked-as-read words excluded
       };
     }
-    setFileStats(stats);
-    setDayAgg([...byDay.values()]);
+    const days = [...byDay.values()];
+    setFileStats(keepSame(stats));
+    setDayAgg(keepSame(days));
+    lastLoad = { stamp, rev, at: Date.now(), books: bs, refs: refsNow, ai: aiRec, goals: goalsRec || {}, bindMap: bind, secBind: secs, crossNotes: xNotes, docMeta: docs, fileStats: stats, dayAgg: days };
   }
-  useEffect(() => { reload(); }, []);
+  // The size readout walks and measures the whole shelf, so it waits until its own tab is shown.
+  useEffect(() => { if (tab === 'data' && books) librarySize().then(setSize).catch(() => {}); }, [tab, books]);
+  useEffect(() => {
+    (async () => {
+      // Back within a minute and nothing written since (no reading, no edit): the screen is already right.
+      // ponytail: another browser tab's reading is not seen by this count; the minute bounds how stale.
+      if (lastLoad && lastLoad.rev === filesRev() && Date.now() - lastLoad.at < 60000 && lastLoad.stamp === await getLibraryChangedAt().catch(() => -1)) return;
+      reload();
+    })();
+  }, []);
   useEffect(() => { if (books && !didInit.current) { didInit.current = true; if (books.length === 0 && !initialTab) setTab('data'); } }, [books, initialTab]);
 
   // Reconcile-on-open: any tracker book linked to an app document that's now finished (a completion,
@@ -476,7 +502,7 @@ export default function LiteraryJourneyDialog({ global, onPatch, initialTab, foc
     if (reconciled.current || !books || !bindMap || Object.keys(bindMap).length === 0) return;
     reconciled.current = true;
     (async () => {
-      const files = await allFiles();
+      const files = filesRef.current || await allFiles();
       const shelves = global?.readingList?.shelves || {};
       const byChk = Object.fromEntries(files.map((f) => [f.checksum, f]));
       let changed = 0;
@@ -543,7 +569,7 @@ export default function LiteraryJourneyDialog({ global, onPatch, initialTab, foc
     try {
       const r = await syncLibraryWithProvider(sync.provider, sync);
       onPatch?.({ sync: { ...sync, lastLibrarySync: Date.now() } });
-      if (!r.skipped) { reconciled.current = false; await reload(); }
+      if (!r.skipped) { reconciled.current = false; await reload(true); }
       setSyncMsg(syncResultMsg(r));
     } catch (e) { setSyncMsg(t('Sync failed: {error}', { error: e?.message || e })); }
     setSyncBusy(false);
@@ -560,7 +586,7 @@ export default function LiteraryJourneyDialog({ global, onPatch, initialTab, foc
         if (!(await provider.isConnected?.())) return;
         const r = await syncLibraryWithProvider(sync.provider, sync, { silent: true });
         onPatch?.({ sync: { ...sync, lastLibrarySync: Date.now() } });
-        if (r.pulled) { reconciled.current = false; await reload(); }
+        if (r.pulled) { reconciled.current = false; await reload(true); }
         setSyncMsg(syncResultMsg(r));
       } catch { /* best effort */ }
     })();
@@ -2018,15 +2044,21 @@ function RefList({ kind, items, subitems, books, focus = null, focusAt = 0, csOf
     for (const b of books) { const k = b[nameKey]; if (k) counts[k] = (counts[k] || 0) + 1; }
     return Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([name, count]) => ({ [nameKey]: name, count }));
   }, [items, books, nameKey]);
+  // Books counted per name in one pass (was a scan of the whole shelf for every author).
+  const tally = useMemo(() => {
+    const m = new Map();
+    for (const b of books) { const k = b[nameKey] || ''; const c = m.get(k) || m.set(k, { mine: 0, fin: 0 }).get(k); c.mine++; if (readStatus(b) === 'finished') c.fin++; }
+    return m;
+  }, [books, nameKey]);
   const rows = useMemo(() => {
+    const mt = textMatcher(q).test;
     const base = (items || derived || [])
-      .filter((it) => { const mt = textMatcher(q).test; return !mt || mt(it[nameKey] || ''); })
+      .filter((it) => !mt || mt(it[nameKey] || ''))
       .map((it) => {
         const name = it[nameKey] || '—';
-        const mine = books.filter((b) => (b[nameKey] || '') === name);
-        const fin = mine.filter((b) => readStatus(b) === 'finished').length;
-        const total = mine.length || it.count || 0;
-        return { it, name, mine: mine.length, fin, total, pct: total ? (fin / total) * 100 : 0 };
+        const { mine = 0, fin = 0 } = tally.get(name) || {};
+        const total = mine || it.count || 0;
+        return { it, name, mine, fin, total, pct: total ? (fin / total) * 100 : 0 };
       })
       .filter((r) => inRange(r.total, ...rf.books) && inRange(r.fin, ...rf.finished) && inRange(r.pct, ...rf.pct));
     const cmp = {
@@ -2037,7 +2069,7 @@ function RefList({ kind, items, subitems, books, focus = null, focusAt = 0, csOf
     }[rsort.key] || (() => 0);
     const sorted = base.sort(cmp);
     return rsort.dir < 0 ? sorted.reverse() : sorted;
-  }, [items, derived, q, books, nameKey, rsort, rf]);
+  }, [items, derived, q, tally, nameKey, rsort, rf]);
   const rsortBy = (key) => setRsort((s) => ({ key, dir: s.key === key ? -s.dir : 1 }));
   const rsortMark = (key) => (rsort.key === key ? (rsort.dir > 0 ? ' ▾' : ' ▴') : '');
   // Best-effort external lookups — plain search URLs, nothing is fetched until clicked.
@@ -2296,7 +2328,8 @@ function QueueView({ initialSel = null, books, onOpen, fileStats = {}, bindMap =
     setNaming(null);
     setSel(nq.id);
   }
-  const pctOf = (b) => (readStatus(b) === 'finished' ? 1 : fileStats[csOf[b.id]]?.coverage || 0);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- kept stable so the add-books list is not rebuilt on every render
+  const pctOf = useMemo(() => (b) => (readStatus(b) === 'finished' ? 1 : fileStats[csOf[b.id]]?.coverage || 0), [fileStats, csOf]);
   if (!queues) return <p className="settings-note">{t('Loading queues…')}</p>;
 
   return (
@@ -2706,7 +2739,7 @@ function NamedQueue({ queue, others = [], paths = {}, stacked = true, onLayout, 
 
 // The add-books table: every library book outside this queue, filterable per column (regex), by
 // completion (finished books hidden by default) — open files and recently read first.
-const CAND_SHOW = 200;
+const CAND_SHOW = 60; // rows drawn at first; the table sits below the queue, so more wait for the button
 // ponytail: once per app session; the Find folders button re-runs it on demand.
 let foldersIndexed = false;
 function QueueCandidates({ queue, queues, books, dirs = [], paths, setPaths, wpm, fileStats, csOf, pctOf, openChecksums, onAdd, onOpen }) {
@@ -2741,7 +2774,8 @@ function QueueCandidates({ queue, queues, books, dirs = [], paths, setPaths, wpm
     return { pct: pctOf(b), file: (cs && (paths[cs] || fileStats[cs]?.fileName)) || '', open: !!cs && openChecksums.includes(cs), lastRead: fileStats[cs]?.lastRead };
   }), [books, queues, csOf, pctOf, paths, fileStats, openChecksums]);
   const { rows, bad } = useMemo(() => filterCandidates(all, { cols, state }), [all, cols, state]);
-  const shown = rows.slice(0, CAND_SHOW);
+  const [show, setShow] = useState(CAND_SHOW);
+  const shown = rows.slice(0, show);
   const filtered = Object.values(cols).some((v) => v?.trim()) || state !== 'unfinished';
   return (
     <section className="lj-q-pane" aria-label={t('Add books to {name}', { name: queue.name })}>
@@ -2795,7 +2829,8 @@ function QueueCandidates({ queue, queues, books, dirs = [], paths, setPaths, wpm
         {!rows.length && <p className="settings-note">{filtered ? t('No books match these filters.') : t('No books match — everything unfinished is already queued.')}</p>}
       </div>
       <p className="settings-note lj-cand-foot">
-        {rows.length > CAND_SHOW ? t('Showing {n} of {total} — filter to narrow.', { n: CAND_SHOW, total: rows.length }) : t.n('{n} book.', '{n} books.', rows.length)}{' '}
+        {rows.length > show ? t('Showing {n} of {total} — filter to narrow.', { n: show, total: rows.length }) : t.n('{n} book.', '{n} books.', rows.length)}{' '}
+        {rows.length > show && <><button className="lj-more" onClick={() => setShow(show + 200)}>{t('Load more ({n} left)', { n: rows.length - show })}</button>{' '}</>}
         {t('Books already in a queue aren’t listed (a book sits in one queue — use ⇄ on its row to move it).')}{' '}
         {t('Folder comes from your search folders (the browser doesn’t say where a file was opened from) — 📁 Find folders fills it in; File is the linked document’s name.')}
       </p>

@@ -1,7 +1,7 @@
 // Open a Trackyread book's document from wherever it is: an already-open tab, this device's saved
 // copy, or the designated search folders (the text never syncs between devices). Shared by the
 // queue's ▶ and the book-finished popup's "open next".
-import { loadDocPayload } from '../state/storage.js';
+import { hasDocPayload } from '../state/storage.js';
 import { findFile, forgetPath, foundPaths, handleAt, rememberPath } from './fileLocator.js';
 import { t } from '../i18n.js';
 
@@ -11,7 +11,7 @@ import { t } from '../i18n.js';
 export async function fileWhere(cs, name, { openChecksums = [], dirs = [], search = false } = {}) {
   if (!cs) return { where: 'unlinked' };
   if (openChecksums.includes(cs)) return { where: 'open' };
-  if ((await loadDocPayload(cs).catch(() => null))?.fullText) return { where: 'local' };
+  if (await hasDocPayload(cs).catch(() => false)) return { where: 'local' };
   const known = dirs.length ? foundPaths()[cs] : null;
   if (!search || !dirs.length) return { where: dirs.length ? (known ? 'folder' : 'unsearched') : 'missing' };
   const at = known && await handleAt(dirs, known);

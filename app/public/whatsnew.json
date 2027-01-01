@@ -2,6 +2,7 @@
   {
     "date": "2027-01-01",
     "items": [
+      "Trackyread opens much faster, and coming back to its tab is instant when nothing has changed. It no longer loads every stored book's text just to list file names, and the Queues, Notes and Authors pages draw a page at a time.",
       "Read your book aloud in SpeechImprover: when you are signed in to the same cloud, SpeechImprover's Just speak offers your six most recent books and starts at your place here. When you finish, your place here moves on by what you read, on every device, and an open tab follows. A later move you made here always wins over an older one there."
     ]
   },

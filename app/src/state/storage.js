@@ -12,7 +12,7 @@ import { compressClip } from '../features/clipCodec.js'; // (cycle: clipCodec re
 import { ownLocalKeys, withoutOurPortalEntry } from './ownKeys.js';
 
 const DB_NAME = 'Tachyread';
-const DB_VERSION = 13;
+const DB_VERSION = 14;
 
 // A stable per-device id, kept in localStorage so it never syncs (each device must stay distinct).
 // Drives cross-device "open files" presence.
@@ -29,7 +29,7 @@ let _dbPromise = null;
 function getDB() {
   if (_dbPromise) return _dbPromise;
   _dbPromise = openDB(DB_NAME, DB_VERSION, {
-    upgrade(db) {
+    upgrade(db, _old, _new, tx) {
       if (!db.objectStoreNames.contains('files')) {
         db.createObjectStore('files', { keyPath: 'checksum' });
       }
@@ -57,6 +57,8 @@ function getDB() {
         // Rebuildable doc payload so the previous session's tabs can be reopened on reconnect.
         db.createObjectStore('docs', { keyPath: 'checksum' });
       }
+      // v14: file names by index, so listing the stored books never loads their text (allDocMeta).
+      if (!tx.objectStore('docs').indexNames.contains('fileName')) tx.objectStore('docs').createIndex('fileName', 'fileName');
       if (!db.objectStoreNames.contains('dicts')) {
         // Imported offline StarDict dictionaries: { id, name, wordcount, type, offsetBits, idx, dict }
         // (raw .idx bytes + decompressed .dict). Reference files the user still has — left out of
@@ -266,8 +268,14 @@ export async function loadFile(checksum) {
   return (await db.get('files', checksum)) || null;
 }
 
+// Counts this page's writes to the reading records, so a screen that has them all loaded can tell
+// "nothing changed" without reading them again (Trackyread, on coming back to its tab).
+let _filesRev = 0;
+export const filesRev = () => _filesRev;
+
 export async function saveFile(settings) {
   if (!settings.contentChecksum) return;
+  _filesRev++;
   const db = await getDB();
   // updatedAt / posUpdatedAt / posDevice arrive from the caller (AppContext persist loop), which
   // stamps them only when the reusable settings / position ACTUALLY change — stamping here on
@@ -282,6 +290,7 @@ export async function allFiles() {
 
 export async function deleteFile(checksum) {
   const db = await getDB();
+  _filesRev++;
   await db.delete('files', checksum);
 }
 
@@ -290,8 +299,16 @@ export async function deleteFile(checksum) {
 // in memory at once (cursor walk, one record live at a time).
 export async function allDocMeta() {
   const db = await getDB();
+  const store = db.transaction('docs').store;
   const out = [];
-  let cursor = await db.transaction('docs').store.openCursor();
+  // The index holds just the names: reading cursor.value here would load every book's whole text
+  // (and a PDF's bytes) to learn its name. A nameless record has nothing to list, so it is skipped.
+  if (store.indexNames.contains('fileName')) {
+    let cursor = await store.index('fileName').openKeyCursor();
+    while (cursor) { out.push({ checksum: cursor.primaryKey, fileName: cursor.key }); cursor = await cursor.continue(); }
+    return out;
+  }
+  let cursor = await store.openCursor(); // a database restored without the index: the slow walk
   while (cursor) {
     out.push({ checksum: cursor.value.checksum, fileName: cursor.value.fileName });
     cursor = await cursor.continue();
@@ -361,6 +378,14 @@ export async function loadDocPayload(checksum) {
   if (!checksum) return null;
   const db = await getDB();
   return (await db.get('docs', checksum)) || null;
+}
+
+// Whether this device holds the document at all, answered from the key alone: asking for the record
+// would load the whole text (and a PDF's bytes) to say yes.
+export async function hasDocPayload(checksum) {
+  if (!checksum) return false;
+  const db = await getDB();
+  return (await db.getKey('docs', checksum)) !== undefined;
 }
 
 // ── Offline dictionaries (StarDict) ─────────────────────────────────────────────────────────────
@@ -1222,6 +1247,7 @@ export async function clearStore(name) {
 // Wipe every store + the tachyread-* localStorage keys (keeps the instance lock). Used by the
 // data suite's "delete everything" — the caller reloads afterward.
 export async function wipeAllData() {
+  _filesRev++; // every store may change: screens holding a loaded copy must read again
   const db = await getDB();
   for (const name of db.objectStoreNames) { try { await db.clear(name); } catch { /* skip */ } }
   // Only our own keys: every app shares this origin, so never localStorage.clear() (ownKeys.js).
@@ -1341,6 +1367,7 @@ export async function exportBackup(write, { includeAudio = true } = {}) {
 // audio leaves this device's audio alone. Records are written in small batches (one transaction
 // each) so memory stays flat however big the file is.
 export async function importBackupStream(lines, { replace = true, onProgress } = {}) {
+  _filesRev++; // every store may change: screens holding a loaded copy must read again
   const db = await getDB();
   const known = new Map(ALL_STORES);
   let batch = [], batchStore = null, written = 0;
@@ -1387,6 +1414,7 @@ export function exportSummary(bundle) {
 }
 
 export async function importAllData(bundle, { replace = true } = {}) {
+  _filesRev++; // every store may change: screens holding a loaded copy must read again
   if (!bundle || bundle.app !== 'tachyread' || !bundle.db) throw new Error('Not a Tachyread backup file.');
   const db = await getDB();
   let written = 0;
@@ -1596,6 +1624,7 @@ export async function importProgressData(bundle) {
   // surfaced (returned + a window event) for the UI to offer a one-click override.
   const conflicts = [];
   for (const [checksum, inc] of Object.entries(bundle.files || {})) {
+    _filesRev++;
     const tx = db.transaction('files', 'readwrite');
     const cur = (await tx.store.get(checksum)) || { ...defaultFileSettings() };
     cur.contentChecksum = checksum; cur.checksum = checksum;
@@ -1702,6 +1731,7 @@ export async function applySyncedPosition(checksum, wordIndex, device = '', at =
   rec.wordIndex = wordIndex;
   rec.posUpdatedAt = at || Date.now();
   rec.posDevice = device;
+  _filesRev++;
   await db.put('files', rec);
   return rec;
 }

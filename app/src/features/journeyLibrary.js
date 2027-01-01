@@ -35,11 +35,13 @@ export function pubYear(b) {
 }
 
 // finishTime as epoch ms (accepts a number or a parseable date string); null when unknown.
+const dayMs = new Map(); // date text -> ms: sorting and filtering a shelf asks for the same days over and over
 export function finishMs(b) {
   const v = b?.finishTime;
   if (v == null || v === '') return null;
   if (typeof v === 'number') return v;
-  const ms = parseDay(v); // a bare 'YYYY-MM-DD' is that LOCAL day
+  let ms = dayMs.get(v);
+  if (ms === undefined) { ms = parseDay(v); dayMs.set(v, ms); } // a bare 'YYYY-MM-DD' is that LOCAL day
   return Number.isNaN(ms) ? null : ms;
 }
 

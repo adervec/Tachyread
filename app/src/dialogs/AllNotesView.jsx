@@ -94,6 +94,7 @@ export default function AllNotesView({ books, crossNotes, fileStats, onSaveBook,
   const needle = q.trim().toLowerCase();
   const shown = items.filter((it) => (kind === 'all' || it.kind === kind)
     && (!needle || `${it.text} ${it.where} ${it.sub}`.toLowerCase().includes(needle)));
+  const [limit, setLimit] = useState(100); // a page of notes at a time: thousands drawn at once froze the tab
 
   async function remove(it) {
     if (it.kind === 'doc') { await deleteNote(it.raw.checksum, it.raw.id); refreshDocs(); }
@@ -125,7 +126,7 @@ export default function AllNotesView({ books, crossNotes, fileStats, onSaveBook,
       </div>
       {shown.length === 0 && <p className="settings-note">{t('No notes match. Document notes come from the reader (Reader → Notes & Annotations); book, AI and shared notes live on your tracker books.')}</p>}
       <div className="an-list">
-        {shown.map((it) => {
+        {shown.slice(0, limit).map((it) => {
           const hidden = it.spoiler && !revealed.has(it.key);
           return (
             <div key={it.key} className={`an-card${hidden ? ' lj-spoiler' : ''}`}
@@ -162,6 +163,7 @@ export default function AllNotesView({ books, crossNotes, fileStats, onSaveBook,
           );
         })}
       </div>
+      {shown.length > limit && <button className="lj-more" onClick={() => setLimit(limit + 200)}>{t('Load more ({n} left)', { n: shown.length - limit })}</button>}
     </div>
   );
 }
