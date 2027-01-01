@@ -6,7 +6,10 @@ import { clampFloat } from '../features/panePlace.js';
 // A panel out of its usual place (features/panePlace.js). With no place, or a docked one, the
 // children are drawn as they are. 'float' is a window: drag its title bar (or focus it and use the
 // arrow keys), resize from its corner. 'slide' is a strip against an edge whose panel shows while
-// the pointer or the keyboard focus is on it; click the strip to keep it open.
+// the pointer is on it, or while the keyboard (or a text box being typed in) has its focus there;
+// click the strip to keep it open, click again and it hides at once. Esc hides it too. A button
+// clicked with the mouse does NOT hold it open: it used to, so whether the panel went away when the
+// pointer left depended on what had been clicked last.
 // `init` is where and how big a window starts ({ x, y, w, h }), until it is moved or resized.
 // `tools` are extra buttons for the title bar or the panel's header; `pane` marks reading panes.
 // A panel in a browser window of its own, so it can sit on another monitor and go full screen
@@ -79,6 +82,7 @@ export default function Floaty({ id, label, place, onPlace, init, tools, pane, h
   const [at, setAt] = useState(null); // position while dragging
   const drag = useRef(null);
   const [z, setZ] = useState(0);
+  const [shut, setShut] = useState(false); // a slide-in just told to hide: stays hidden until the pointer next leaves or arrives
   const box = useRef(null);
   const mode = place?.mode;
   // The corner resize is the browser's own (CSS resize), and it sends no pointer events: watch the
@@ -109,10 +113,21 @@ export default function Floaty({ id, label, place, onPlace, init, tools, pane, h
     const edge = place.edge || (pane ? 'left' : 'bottom');
     const side = edge === 'left' || edge === 'right';
     return (
-      <div className={`fl fl-slide fl-${edge}${place.pin ? ' fl-pinned' : ''}`} style={style}>
-        <button className="fl-strip" aria-pressed={!!place.pin} onClick={() => onPlace(id, { pin: !place.pin })}
+      <div className={`fl fl-slide fl-${edge}${place.pin ? ' fl-pinned' : ''}${shut ? ' fl-shut' : ''}`} style={style}
+        onPointerEnter={() => setShut(false)} onPointerLeave={() => setShut(false)}
+        onFocus={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setShut(false); }}
+        // A dropdown picked with the mouse lets go of the focus, or it would hold the panel open.
+        onChange={(e) => { if (e.target.matches?.('select:not(:focus-visible)')) e.target.blur(); }}
+        onKeyDown={(e) => {
+          if (e.key !== 'Escape' || e.defaultPrevented) return;
+          e.stopPropagation(); // this Esc closes the slide-in, not the dialog behind it
+          if (place.pin) onPlace(id, { pin: false });
+          setShut(true);
+          if (e.currentTarget.contains(document.activeElement)) document.activeElement.blur();
+        }}>
+        <button className="fl-strip" aria-pressed={!!place.pin} onClick={() => { setShut(!!place.pin); onPlace(id, { pin: !place.pin }); }}
           title={place.pin ? t('Kept open. Click to let it hide again') : t('Point here to show it. Click to keep it open')}>
-          <span>{label}</span>
+          <span>{place.pin ? '📌 ' : ''}{label}</span>
         </button>
         <div className="fl-panel" style={side ? { width: place.w ?? 380 } : undefined}>
           {pane && (

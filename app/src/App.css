@@ -5646,7 +5646,10 @@ summary.np-h { cursor: pointer; }
 .fl-left > .fl-strip, .fl-right > .fl-strip { padding: 8px 0; writing-mode: vertical-rl; line-height: 22px; border-bottom: 1px solid var(--divider); }
 .fl-panel { position: absolute; z-index: 50; display: flex; flex-direction: column; visibility: hidden; opacity: 0; background: var(--pane-bg); color: var(--fg); border: 1px solid var(--divider); box-shadow: 0 8px 28px rgba(0, 0, 0, .35);
   transition: opacity .15s ease .12s, transform .15s ease .12s, visibility 0s linear .27s; }
-.fl-slide:hover > .fl-panel, .fl-slide:focus-within > .fl-panel, .fl-pinned > .fl-panel { visibility: visible; opacity: 1; transform: none; transition-delay: .12s, .12s, 0s; }
+/* Open while pointed at, pinned, or holding the keyboard's focus (or a text box's, or an open dropdown's).
+   Not plain :focus-within: a button clicked with the mouse kept the panel open after the pointer left. */
+.fl-slide:hover > .fl-panel, .fl-slide:has(:focus-visible) > .fl-panel, .fl-slide:has(select:focus) > .fl-panel, .fl-pinned > .fl-panel { visibility: visible; opacity: 1; transform: none; transition-delay: .12s, .12s, 0s; }
+.fl-slide.fl-shut > .fl-panel { visibility: hidden; opacity: 0; transition: none; }
 .fl-top > .fl-panel { top: 100%; left: 0; right: 0; transform: translateY(-12px); }
 .fl-bottom > .fl-panel { bottom: 100%; left: 0; right: 0; transform: translateY(12px); }
 .fl-left > .fl-panel { left: 100%; top: 0; bottom: 0; max-width: calc(100vw - 60px); transform: translateX(-12px); }
