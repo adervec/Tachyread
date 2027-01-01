@@ -6,7 +6,7 @@ import { findInText } from '../features/fullTextSearch.js';
 import { parseIfo, parseIdx, entryText, gunzip, pickStardictFiles } from '../features/stardict.js';
 import { defaultGlobalSettings, defaultFileSettings, syncableGlobalSettings } from './settings.js';
 import { mergePresence, presenceList } from '../features/presence.js';
-import { writeBackup, readBackup, BACKUP_VERSION } from '../features/backupStream.js';
+import { writeBackup, readBackup, backupSkips, BACKUP_VERSION } from '../features/backupStream.js';
 import { SPEECH_LOG_CAP } from '../features/speechLog.js';
 import { compressClip } from '../features/clipCodec.js'; // (cycle: clipCodec reads clips back through this module — call-time only)
 import { ownLocalKeys, withoutOurPortalEntry } from './ownKeys.js';
@@ -96,8 +96,8 @@ function getDB() {
         // NOT bundled). Out-of-line string keys, one record each so cross-device merges are per
         // item: `book:<id>` → book + {updatedAt, deleted}; `refs:authors|genres|subgenres` and
         // `meta` → reference singletons; `binding` → {map:{checksum→bookId}}; `ai` → AI outputs +
-        // the cowork instruction. Deliberately kept OUT of ALL_STORES (it syncs as its own Drive
-        // file, like audiobook audio) so a 5 MB library never bloats the local backup.
+        // the cowork instruction. In ALL_STORES since 2027-01: it used to be left out of the
+        // backup for its size, and "Delete everything" after an export then erased it for good.
         db.createObjectStore('library');
       }
       if (!db.objectStoreNames.contains('translations')) {
@@ -125,8 +125,15 @@ export async function loadReadState(checksum) {
   return (await db.get('readstate', checksum)) || null;
 }
 
+// Once "Delete everything" or a restore has begun, what the running app still holds is the OLD
+// data. Its timed saves, and the ones it makes as the page leaves, must not land on top of what was
+// just wiped or restored (the caller reloads when it is done; a restore that fails lifts this).
+// ponytail: only the saves a timer or a leaving page makes by themselves; a setting changed by hand
+// in that last second goes through too (saveGlobal is sealed, the smaller stores are not).
+let sealed = false;
+
 export async function saveReadState(checksum, state) {
-  if (!checksum) return;
+  if (!checksum || sealed) return;
   const db = await getDB();
   await db.put('readstate', state, checksum);
 }
@@ -258,6 +265,7 @@ export async function loadGlobal() {
 }
 
 export async function saveGlobal(g) {
+  if (sealed) return;
   const db = await getDB();
   await db.put('global', g, 'settings');
 }
@@ -274,7 +282,7 @@ let _filesRev = 0;
 export const filesRev = () => _filesRev;
 
 export async function saveFile(settings) {
-  if (!settings.contentChecksum) return;
+  if (!settings.contentChecksum || sealed) return;
   _filesRev++;
   const db = await getDB();
   // updatedAt / posUpdatedAt / posDevice arrive from the caller (AppContext persist loop), which
@@ -364,7 +372,7 @@ export async function deleteGrabSession(id) {
 
 // Rebuildable doc payloads (text + source) keyed by checksum — used to restore session tabs.
 export async function saveDocPayload(rec) {
-  if (!rec?.checksum) return;
+  if (!rec?.checksum || sealed) return;
   const db = await getDB();
   try {
     await db.put('docs', { ...rec });
@@ -456,6 +464,7 @@ export async function loadSession() {
 }
 
 export async function saveSession(session) {
+  if (sealed) return;
   const db = await getDB();
   await db.put('global', session, 'session');
 }
@@ -1036,8 +1045,8 @@ export async function getSyncStamps() {
   return (await db.get('library', 'syncStamps')) || {};
 }
 // This device's last merged copy of each cloud sync file (features/sync/mergeDocs.js): the next sync
-// joins local changes into it, so a device never pushes an older view. In the `library` store, which
-// stays out of backups (it is only a copy of what the cloud holds).
+// joins local changes into it, so a device never pushes an older view. In the `library` store, but
+// never in a backup (backupSkips): it is only a copy of what the cloud holds.
 export async function getSyncCache(kind) {
   const db = await getDB();
   return (await db.get('library', `syncCache:${kind}`)) || null;
@@ -1249,6 +1258,7 @@ export async function clearStore(name) {
 export async function wipeAllData() {
   _filesRev++; // every store may change: screens holding a loaded copy must read again
   const db = await getDB();
+  sealed = true;
   for (const name of db.objectStoreNames) { try { await db.clear(name); } catch { /* skip */ } }
   // Only our own keys: every app shares this origin, so never localStorage.clear() (ownKeys.js).
   try {
@@ -1273,7 +1283,7 @@ export async function exportDatabase() {
 const ALL_STORES = [
   ['files', true], ['global', false], ['audiobook', false], ['audiobookManifest', false],
   ['readstate', false], ['grabbed', true], ['docs', true], ['grabSessions', true], ['typingRuns', true],
-  ['focusSessions', true], ['notes', false],
+  ['focusSessions', true], ['notes', false], ['library', false],
 ];
 
 function bufToB64(buf) {
@@ -1322,7 +1332,7 @@ export async function exportAllData() {
       const keys = await db.getAllKeys(store);
       const vals = await db.getAll(store);
       const entries = [];
-      for (let i = 0; i < keys.length; i++) entries.push({ key: keys[i], value: await packValue(vals[i]) });
+      for (let i = 0; i < keys.length; i++) if (!backupSkips(store, keys[i])) entries.push({ key: keys[i], value: await packValue(vals[i]) });
       out.db[store] = { inline: false, entries };
     }
   }
@@ -1333,6 +1343,16 @@ export async function exportAllData() {
     }
   } catch { /* storage unavailable */ }
   return out;
+}
+
+// Empty a store that a backup is about to refill. The phone's list of downloaded listening passages
+// (a sync cache, so it is not in a backup) goes with the audio: it is kept when the file brings no
+// audio of its own, since that audio stays on the device and the Listen window plays from the list.
+// `store` belongs to the caller's transaction, so a restore that fails part-way undoes the clearing.
+async function clearForRestore(store, audio) {
+  const listen = store.name === 'library' && !audio ? await store.get('syncCache:listen') : undefined;
+  await store.clear();
+  if (listen !== undefined) await store.put(listen, 'syncCache:listen');
 }
 
 // ── Streamed full backup (features/backupStream.js): one record at a time, so a library with
@@ -1352,6 +1372,7 @@ export async function exportBackup(write, { includeAudio = true } = {}) {
   const recordsOf = async function* (store, inline) {
     const keys = await db.getAllKeys(store);
     for (const key of keys) {
+      if (backupSkips(store, key)) continue;
       const v = await db.get(store, key);
       if (v === undefined) continue;
       yield inline ? await packValue(v) : { key, value: await packValue(v) };
@@ -1369,8 +1390,9 @@ export async function exportBackup(write, { includeAudio = true } = {}) {
 export async function importBackupStream(lines, { replace = true, onProgress } = {}) {
   _filesRev++; // every store may change: screens holding a loaded copy must read again
   const db = await getDB();
+  sealed = true;
   const known = new Map(ALL_STORES);
-  let batch = [], batchStore = null, written = 0;
+  let batch = [], batchStore = null, written = 0, audio = false;
   const flush = async () => {
     if (!batch.length) return;
     const tx = db.transaction(batchStore, 'readwrite');
@@ -1384,15 +1406,20 @@ export async function importBackupStream(lines, { replace = true, onProgress } =
     onStore: async (name) => {
       await flush();
       batchStore = name;
-      if (replace && known.has(name) && db.objectStoreNames.contains(name)) await db.clear(name);
+      if (AUDIO_STORES.includes(name)) audio = true; // the audio stores come before the library in a backup
+      if (replace && known.has(name) && db.objectStoreNames.contains(name)) {
+        const tx = db.transaction(name, 'readwrite');
+        await clearForRestore(tx.store, audio);
+        await tx.done;
+      }
     },
     onRecord: async (name, inline, rec) => {
-      if (!known.has(name) || !db.objectStoreNames.contains(name)) return;
+      if (!known.has(name) || !db.objectStoreNames.contains(name) || (!inline && backupSkips(name, rec.key))) return;
       batch.push(inline ? [unpackValue(rec), undefined] : [unpackValue(rec.value), rec.key]);
       if (batch.length >= 100) await flush();
     },
-  });
-  await flush();
+  }).catch((e) => { sealed = false; throw e; });
+  await flush().catch((e) => { sealed = false; throw e; });
   try {
     for (const [k, v] of Object.entries(header.local || {})) if (k !== 'tachyread-instance-lock') localStorage.setItem(k, v);
   } catch { /* storage unavailable */ }
@@ -1417,19 +1444,22 @@ export async function importAllData(bundle, { replace = true } = {}) {
   _filesRev++; // every store may change: screens holding a loaded copy must read again
   if (!bundle || bundle.app !== 'tachyread' || !bundle.db) throw new Error('Not a Tachyread backup file.');
   const db = await getDB();
+  sealed = true;
   let written = 0;
-  for (const [store, inline] of ALL_STORES) {
-    const s = bundle.db[store];
-    if (!s || !db.objectStoreNames.contains(store)) continue;
-    const tx = db.transaction(store, 'readwrite');
-    if (replace) await tx.store.clear();
-    if (inline) {
-      for (const row of (s.rows || [])) { await tx.store.put(unpackValue(row)); written++; }
-    } else {
-      for (const e of (s.entries || [])) { await tx.store.put(unpackValue(e.value), e.key); written++; }
+  try {
+    for (const [store, inline] of ALL_STORES) {
+      const s = bundle.db[store];
+      if (!s || !db.objectStoreNames.contains(store)) continue;
+      const tx = db.transaction(store, 'readwrite');
+      if (replace) await clearForRestore(tx.store, AUDIO_STORES.some((a) => bundle.db[a]));
+      if (inline) {
+        for (const row of (s.rows || [])) { await tx.store.put(unpackValue(row)); written++; }
+      } else {
+        for (const e of (s.entries || [])) { if (backupSkips(store, e.key)) continue; await tx.store.put(unpackValue(e.value), e.key); written++; }
+      }
+      await tx.done;
     }
-    await tx.done;
-  }
+  } catch (e) { sealed = false; throw e; }
   try {
     for (const [k, v] of Object.entries(bundle.local || {})) {
       if (k !== 'tachyread-instance-lock') localStorage.setItem(k, v);

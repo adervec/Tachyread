@@ -15,4 +15,11 @@ assert.deepEqual(offDefaultKeys({ ...d, showEyes: true, faceStyles: ['Owl'] }, {
 const carried = tabDefaultsFrom({ ...d, faceCount: 3, wordIndex: 99 });
 assert.ok(!('faceCount' in carried) && !('wordIndex' in carried) && 'wpm' in carried);
 
+// "Reset Tab to Default Settings" patches in tabDefaultsFrom(defaults): nothing that belongs to the
+// book may be in it, or the reset erases it.
+const reset = tabDefaultsFrom(d);
+for (const k of ['rating', 'completions', 'tocEntries', 'skipRanges', 'goal', 'indexEntries', 'properNames', 'properNameSeed', 'notes', 'wordSwaps', 'tocReadStats', 'sourceChecks', 'dailyHistory', 'wordIndex', 'totalWords']) {
+  assert.ok(!(k in reset), `${k} belongs to the book: a settings reset must not touch it`);
+}
+
 console.log('settings: all checks passed');

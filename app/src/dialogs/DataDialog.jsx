@@ -47,7 +47,7 @@ function SyncStatus({ sync }) {
 
 // Friendly names + display order for the object stores shown in the Overview.
 const STORE_LABELS = {
-  files: t('Library & reading progress'), readstate: t('Reading masks'), docs: t('Document cache'),
+  files: t('Reading progress & tab settings'), library: t('Trackyread library'), readstate: t('Reading masks'), docs: t('Document cache'),
   grabbed: t('Grabbed (OCR) books'), grabSessions: t('Unfinished grabs'), typingRuns: t('Typing runs'),
   focusSessions: t('Focus sessions'), audiobook: t('Audiobook clips'), audiobookManifest: t('Audiobook index'),
   global: t('Settings & session'), fsHandles: t('Saved folder handles'),
@@ -61,7 +61,7 @@ function bufferedWriter(sink) {
     flush: async () => { if (buf) { const b = buf; buf = ''; await sink(b); } },
   };
 }
-const STORE_ORDER = ['files', 'readstate', 'docs', 'grabbed', 'grabSessions', 'typingRuns', 'focusSessions', 'audiobook', 'audiobookManifest'];
+const STORE_ORDER = ['files', 'library', 'readstate', 'docs', 'grabbed', 'grabSessions', 'typingRuns', 'focusSessions', 'audiobook', 'audiobookManifest'];
 // Stores the Maintenance tab can clear individually (button text + the message once it is done).
 const CLEARABLE = [
   { store: 'typingRuns', label: t('Clear typing-run history'), done: t('Cleared typing-run history.') },
@@ -205,7 +205,8 @@ export default function DataDialog({ onClose }) {
       try {
         const counts = {};
         let total = 0;
-        await readBackup(blobLines(f), { onRecord: async (store) => { counts[store] = (counts[store] || 0) + 1; total++; } });
+        // A store that is in the file but empty still replaces this device's: count it as present.
+        await readBackup(blobLines(f), { onStore: async (store) => { counts[store] = counts[store] || 0; }, onRecord: async (store) => { counts[store] = (counts[store] || 0) + 1; total++; } });
         setImportFile(f);
         setPending({ total, counts });
         setMsg(t('Loaded {file} ({size}) — confirm to restore.', { file: f.name, size: fmtMB(f.size) }) + (counts.audiobook == null ? ' ' + t('It has no audiobook audio, so the audio on this device is kept.') : ''));

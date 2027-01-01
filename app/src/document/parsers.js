@@ -46,30 +46,40 @@ async function parsePdf(file, onProgress) {
   const buf = await file.arrayBuffer();
   const pdfData = new Uint8Array(buf.slice(0)); // retained for side-by-side page rendering
   const loadingTask = pdfjs.getDocument({ data: buf });
-  const pdf = await loadingTask.promise;
   const pageTexts = [];
-  for (let p = 1; p <= pdf.numPages; p++) {
-    onProgress?.({ phase: t('Extracting pages'), done: p, total: pdf.numPages });
-    const page = await pdf.getPage(p);
-    const tc = await page.getTextContent();
-    let lastY = null;
-    let line = '';
-    const lines = [];
-    for (const item of tc.items) {
-      const y = item.transform ? item.transform[5] : 0;
-      if (lastY !== null && Math.abs(y - lastY) > 2) {
-        if (line.trim()) lines.push(line.trim());
-        line = '';
+  let pageCount;
+  try {
+    const pdf = await loadingTask.promise;
+    pageCount = pdf.numPages;
+    for (let p = 1; p <= pageCount; p++) {
+      onProgress?.({ phase: t('Extracting pages'), done: p, total: pageCount });
+      const page = await pdf.getPage(p);
+      const tc = await page.getTextContent();
+      let lastY = null;
+      let line = '';
+      const lines = [];
+      for (const item of tc.items) {
+        const y = item.transform ? item.transform[5] : 0;
+        if (lastY !== null && Math.abs(y - lastY) > 2) {
+          if (line.trim()) lines.push(line.trim());
+          line = '';
+        }
+        line += item.str + (item.hasEOL ? '\n' : ' ');
+        lastY = y;
       }
-      line += item.str + (item.hasEOL ? '\n' : ' ');
-      lastY = y;
+      if (line.trim()) lines.push(line.trim());
+      pageTexts.push(lines.join('\n'));
     }
-    if (line.trim()) lines.push(line.trim());
-    pageTexts.push(lines.join('\n'));
+  } finally {
+    // pdf.js starts a worker for every document and hands it the file; only destroy() ends it.
+    // Without this each imported PDF left a worker and a copy of its bytes behind until a reload.
+    // Not awaited: the import has its text, and must not wait on a worker shutting down. destroy()
+    // rejects if the open itself failed, and that error is already on its way out.
+    loadingTask.destroy().catch(() => {});
   }
   onProgress?.({ phase: t('Building document') });
   const doc = readerDocFromText(pageTexts.join('\n\n'), file.name);
-  attachSegments(doc, pageTexts, { kind: 'pdf', pdfData, pageCount: pdf.numPages });
+  attachSegments(doc, pageTexts, { kind: 'pdf', pdfData, pageCount });
   return doc;
 }
 
@@ -78,7 +88,11 @@ async function parseEpub(file, onProgress) {
   const ePubModule = await import('epubjs');
   const ePub = ePubModule.default || ePubModule;
   const buf = await file.arrayBuffer();
-  const book = ePub(buf);
+  // 'none': by default epub.js unpacks every picture and font of a zipped book into a blob link as
+  // it opens, and nothing ever releases them (its own destroy() revokes the wrong values). Only the
+  // sections' text and markup are used here, never those links. ponytail: the stylesheets still get
+  // their small links; revoke book.resources.replacementUrls after book.opened if that ever matters.
+  const book = ePub(buf, { replacements: 'none' });
   await book.ready;
   const out = [];
   const sections = []; // retained sanitized HTML per spine item for the source view

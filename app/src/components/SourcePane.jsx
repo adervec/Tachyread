@@ -9,18 +9,37 @@ import { t } from '../i18n.js';
 // position via doc.wordToSegment. PDF pages are rasterized with pdf.js; EPUB sections show
 // their (sanitized) source HTML. Plain text/DOCX have no original layout.
 
+// The PDFs this pane has open, most recently shown last. Each is a pdf.js worker holding its own
+// copy of the file, and only destroy() ends one, so just the last two stay open: two, because the
+// pane can be showing in two places and a document must not be closed under a page still being
+// drawn. Going back to an older PDF opens it again from the tab's own bytes.
 const pdfCache = new Map(); // checksum → Promise<PDFDocumentProxy>
+
+// Close one of them (the document object has no destroy() of its own in pdf.js 6: it is on the task).
+function dropPdf(key) {
+  const p = pdfCache.get(key);
+  if (!p) return;
+  pdfCache.delete(key);
+  p.then((pdf) => pdf.loadingTask.destroy()).catch(() => {});
+}
 
 function getPdf(doc) {
   const key = doc.contentChecksum;
-  if (pdfCache.has(key)) return pdfCache.get(key);
-  const p = (async () => {
-    const pdfjs = await import('pdfjs-dist/build/pdf.mjs');
-    const workerUrl = (await import('pdfjs-dist/build/pdf.worker.mjs?url')).default;
-    pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
-    return pdfjs.getDocument({ data: doc.source.pdfData.slice(0) }).promise;
-  })();
-  pdfCache.set(key, p);
+  let p = pdfCache.get(key);
+  if (!p) {
+    p = (async () => {
+      const { pdfData } = doc.source; // taken now: the book may be closed and emptied while pdf.js loads
+      const pdfjs = await import('pdfjs-dist/build/pdf.mjs');
+      const workerUrl = (await import('pdfjs-dist/build/pdf.worker.mjs?url')).default;
+      pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
+      const task = pdfjs.getDocument({ data: pdfData.slice(0) });
+      return task.promise.catch((e) => { task.destroy().catch(() => {}); throw e; }); // a failed open still holds a worker
+    })();
+    p.catch(() => { if (pdfCache.get(key) === p) pdfCache.delete(key); }); // a failed open can be tried again
+  }
+  pdfCache.delete(key);
+  pdfCache.set(key, p); // (re)insert as the newest
+  while (pdfCache.size > 2) dropPdf(pdfCache.keys().next().value);
   return p;
 }
 
@@ -48,10 +67,11 @@ function PdfSource({ doc, page, curOff, seg, curStyle, curColor }) {
     setErr('');
     setTokens(null);
     (async () => {
+      let pg = null;
       try {
         const pdf = await getPdf(doc);
         if (cancelled) return;
-        const pg = await pdf.getPage(page + 1);
+        pg = await pdf.getPage(page + 1);
         if (cancelled || !canvasRef.current) return;
         const wrapW = wrapRef.current?.clientWidth || 360;
         const base = pg.getViewport({ scale: 1 });
@@ -94,6 +114,10 @@ function PdfSource({ doc, page, curOff, seg, curStyle, curColor }) {
         setTokens(boxes);
       } catch (e) {
         if (!cancelled && e?.name !== 'RenderingCancelledException') setErr(String(e?.message || e));
+      } finally {
+        // Let go of this page's drawing list and decoded pictures, or every page passed stays held.
+        // Safe while it is still drawing or being cancelled: pdf.js waits for the render to end.
+        try { pg?.cleanup(); } catch { /* the document was closed meanwhile */ }
       }
     })();
     return () => {

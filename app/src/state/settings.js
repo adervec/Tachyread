@@ -193,7 +193,7 @@ const NON_DEFAULT_FIELDS = new Set([
   'persistentWordsRead', 'persistentPacedWords', 'persistentActiveTimeSecs', 'persistentTotalTimeSecs',
   'dailyHistory', 'sessionLog', 'completions', 'rating', 'notes',
   'tocEntries', 'tocReadStats', 'skipRanges', 'sourceChecks',
-  'properNames', 'properNameSeed', 'indexEntries', 'goal',
+  'properNames', 'properNameSeed', 'indexEntries', 'goal', 'wordSwaps',
   'typingAt', // where a cut-short typing sitting got to in THIS document
   'updatedAt', 'posUpdatedAt', 'posDevice', // sync stamps — never part of a tab's reusable look
   'sourcePages', 'sourceKind', 'sourceCurSeg', 'sourceMaxSeg', // reading-history source-page summary

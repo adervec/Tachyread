@@ -915,6 +915,12 @@ function AppInner() {
     if (!stateGlobalRef.current.listenQueue) { setPlaying(false); return; }
     listenNextRef.current().then((ok) => { if (!ok) setPlaying(false); });
   };
+  // The voice failed several times in a row (features/readAloud.js MAX_FAILS) and the driver has
+  // stopped. Not an end: no finish is recorded and the listen queue does not move on.
+  const onReadAloudFail = (error) => {
+    setPlaying(false);
+    setStatus(t('Read-aloud stopped: the voice is not working ({error}). Your place is kept.', { error: error || 'error' }));
+  };
   // The next book's tab is active (and hydrated): turn its read-aloud on so the running playback
   // carries straight into it.
   useEffect(() => {
@@ -939,6 +945,7 @@ function AppInner() {
             getVoiceName: () => activeTabRef.current?.settings.annunciateVoice, // native fallback voice
             getRate: () => ttsSpeedRef.current,
             onEnd: onReadAloudEnd,
+            onFail: onReadAloudFail,
             onStatus: (s) => setTtsStatus(s),
             getLiveVoice: () => stateGlobalRef.current.kokoroLive || null, // fill gaps with Kokoro
           })
@@ -949,6 +956,7 @@ function AppInner() {
             getVoiceName: () => activeTabRef.current?.settings.annunciateVoice,
             getRate: () => ttsSpeedRef.current,
             onEnd: onReadAloudEnd,
+            onFail: onReadAloudFail,
           });
     }
     const on = playing && !!activeTab?.settings?.readAloud;
@@ -2964,8 +2972,10 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
       return;
     }
     if (action === 'reset-tab' && activeTab) {
-      const defaults = state.global.fileDefaults || defaultFileSettings();
-      patchSettings(activeTab.id, { ...defaults, wordIndex: activeTab.settings.wordIndex, contentChecksum: activeTab.settings.contentChecksum });
+      // Only the reusable look and behaviour (tabDefaultsFrom). The defaults also hold every per-book
+      // field at its empty value, and patching those in wiped this book's rating, finish records,
+      // own contents, skipped ranges, goal and index, with no way back.
+      patchSettings(activeTab.id, tabDefaultsFrom(state.global.fileDefaults || defaultFileSettings()));
       return;
     }
     if (action === 'apply-defaults-all') {

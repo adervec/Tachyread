@@ -18,6 +18,12 @@
 
 export const BACKUP_VERSION = 2;
 
+// Left out of a backup, and ignored when one is restored: the library store's sync bookkeeping. It
+// only mirrors the cloud (syncCache:progress alone is a second full copy of every book's progress),
+// and restoring it would tell this device it had synced what it has not. Without it the next sync
+// reads the cloud copy first and merges, as on a new device.
+export const backupSkips = (store, key) => store === 'library' && /^(syncCache:|syncState$|syncStamps$)/.test(String(key));
+
 // header: { app, version, dbVersion, exportedAt, local }. stores: [{ name, inline, records }] where
 // `records` is an async iterable of already-packed records. write(str) appends to the output.
 // Returns per-store { count, bytes } (bytes ≈ characters written) so the UI can say what's big.

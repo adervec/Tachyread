@@ -17,6 +17,7 @@ import { getAudioClip, addAudioClip, getAudioSync, getSyncFile } from '../state/
 import { timeForWord, wordForTime } from './audioSync.js';
 import { createLocalEngine, isKokoro, blobDurationMs } from './localTts.js';
 import { audiobookChunks } from '../document/readerDocument.js';
+import { MAX_FAILS } from './readAloud.js';
 
 // Stored-clip object URL for a chunk, or null if nothing is generated (we do NOT synthesize here).
 async function storedUrl(doc, chunk) {
@@ -25,7 +26,7 @@ async function storedUrl(doc, chunk) {
 }
 
 // getDoc() → the active doc ({words, lines, wordToLine, contentChecksum}).
-export function createOfflineReadAloud({ getDoc, getIndex, setIndex, getVoiceName, getRate, onEnd, onStatus, getLiveVoice }) {
+export function createOfflineReadAloud({ getDoc, getIndex, setIndex, getVoiceName, getRate, onEnd, onFail, onStatus, getLiveVoice }) {
   let engine = null; // Kokoro, created on first gap-fill and kept for the driver's life (model stays loaded)
   // A chunk's audio: its stored clip, else (gap-fill on) a fresh Kokoro synthesis saved as its clip.
   async function chunkUrl(doc, chunk) {
@@ -40,6 +41,8 @@ export function createOfflineReadAloud({ getDoc, getIndex, setIndex, getVoiceNam
   }
   let active = false;
   let gen = 0;
+  let fails = 0; // passages in a row that would not play
+  let heard = false; // a passage has played to its end since start()
   let prefetch = null; // { ci, promise }
   let chunks = null;
   let chunksDoc = null;
@@ -47,15 +50,19 @@ export function createOfflineReadAloud({ getDoc, getIndex, setIndex, getVoiceNam
   const revoke = (u) => { if (u) { try { URL.revokeObjectURL(u); } catch { /* ignore */ } urls.delete(u); } };
 
   // Speak a chunk with the browser's native voice (light) when it has no pre-generated clip.
-  function speakNative(text, onDone) {
+  // onBad(reason): the voice could not say it, which is not the same as having said it.
+  function speakNative(text, onDone, onBad, onStart) {
     const synth = typeof window !== 'undefined' && window.speechSynthesis;
-    if (!synth) { onDone(); return; }
+    if (!synth) { onBad('no voice'); return; }
     const u = new SpeechSynthesisUtterance(text);
+    u.onstart = onStart;
     u.rate = Math.max(0.5, Math.min(2, getRate?.() || 1));
     const name = getVoiceName?.();
     if (name) { const v = synth.getVoices().find((x) => x.name === name); if (v) u.voice = v; }
-    u.onend = onDone; u.onerror = onDone;
-    try { synth.cancel(); synth.speak(u); } catch { onDone(); }
+    u.onend = onDone;
+    // Cut off by something else speaking: carry on as before. Anything else is a failure.
+    u.onerror = (ev) => (ev?.error === 'interrupted' || ev?.error === 'canceled' ? onDone() : onBad(ev?.error || 'speech'));
+    try { synth.cancel(); synth.speak(u); } catch { onBad('speech'); }
   }
 
   function ensureChunks(doc) {
@@ -76,7 +83,11 @@ export function createOfflineReadAloud({ getDoc, getIndex, setIndex, getVoiceNam
     if (!chunks.length || ci >= chunks.length) { onStatus?.('idle'); stop(); onEnd?.(); return; }
     const chunk = chunks[ci];
     const myGen = gen;
-    setIndex(chunk.startWordIndex); // move the reading position to this chunk
+    // Move the reading position to this chunk. After a passage that would not play, the move waits
+    // until this one is heard: a passage nobody heard must not move the place or count as read.
+    let late = fails > 0;
+    const place = () => { if (late && myGen === gen && active) { late = false; setIndex(chunk.startWordIndex); } };
+    if (!late) setIndex(chunk.startWordIndex);
 
     let url;
     if (prefetch && prefetch.ci === ci) url = await prefetch.promise;
@@ -87,7 +98,19 @@ export function createOfflineReadAloud({ getDoc, getIndex, setIndex, getVoiceNam
     prefetch = null;
     if (myGen !== gen || !active) { revoke(url); return; }
 
-    const advance = () => { if (myGen !== gen || !active) return; revoke(url); playChunk(ci + 1); };
+    const advance = () => { if (myGen !== gen || !active) return; place(); fails = 0; heard = true; revoke(url); playChunk(ci + 1); };
+    // A clip or voice that fails has not played (readAloud.js MAX_FAILS): skip one bad passage, but
+    // after several in a row stop. The place is still where the failures began. Not onEnd, except
+    // for the book's last passage failing once after others played: that is skipped like any other.
+    const bad = (why) => {
+      if (myGen !== gen || !active) return;
+      revoke(url);
+      const last = ci + 1 >= chunks.length;
+      if (++fails < MAX_FAILS && !last) { playChunk(ci + 1); return; }
+      const end = last && fails === 1 && heard;
+      stop(); onStatus?.('idle');
+      if (end) onEnd?.(); else onFail?.(why);
+    };
     const text = (chunk.text || '').trim();
 
     if (url) {
@@ -98,13 +121,14 @@ export function createOfflineReadAloud({ getDoc, getIndex, setIndex, getVoiceNam
       a.src = url;
       a.playbackRate = getRate?.() || 1;
       a.onended = advance;
-      a.onerror = advance;
+      a.onplaying = place;
+      a.onerror = () => bad('audio');
       onStatus?.('playing');
       try { await a.play(); } catch { /* element is gesture-unlocked; ignore transient */ }
       prefetchNext(doc, ci, myGen);
     } else if (text) {
       onStatus?.('native'); // no pre-generated clip → light native voice, no heavy Piper synth
-      speakNative(text, advance);
+      speakNative(text, advance, bad, place);
       prefetchNext(doc, ci, myGen);
     } else {
       playChunk(ci + 1); // empty chunk
@@ -166,6 +190,7 @@ export function createOfflineReadAloud({ getDoc, getIndex, setIndex, getVoiceNam
   function start() {
     if (active) return;
     active = true;
+    fails = 0; heard = false;
     gen++;
     begin();
   }
@@ -173,7 +198,7 @@ export function createOfflineReadAloud({ getDoc, getIndex, setIndex, getVoiceNam
     active = false;
     gen++;
     const a = getSpeechAudio();
-    if (a) { try { a.pause(); a.onended = null; a.onerror = null; a.ontimeupdate = null; } catch { /* ignore */ } }
+    if (a) { try { a.pause(); a.onended = null; a.onerror = null; a.onplaying = null; a.ontimeupdate = null; } catch { /* ignore */ } }
     try { window.speechSynthesis?.cancel(); } catch { /* ignore */ }
     prefetch = null;
     for (const u of [...urls]) revoke(u);
@@ -182,6 +207,7 @@ export function createOfflineReadAloud({ getDoc, getIndex, setIndex, getVoiceNam
   function resync() {
     if (!active) return;
     gen++;
+    fails = 0; // failures before the jump say nothing about the new place
     const a = getSpeechAudio();
     if (a) { try { a.pause(); } catch { /* ignore */ } }
     prefetch = null;

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { writeBackup, readBackup, blobLines, isStreamableHeader, BACKUP_VERSION } from './backupStream.js';
+import { writeBackup, readBackup, blobLines, isStreamableHeader, backupSkips, BACKUP_VERSION } from './backupStream.js';
 
 async function* gen(arr) { for (const x of arr) yield x; }
 const header = { app: 'tachyread', version: BACKUP_VERSION, dbVersion: 9, exportedAt: 1, local: { 'tachyread-x': 'a "quoted"\nvalue' } };
@@ -41,4 +41,9 @@ assert.deepEqual(got, [['files', files[0]], ['files', files[1]], ['audiobook', a
 // An old single-line backup isn't mistaken for the streamable layout.
 assert.ok(!isStreamableHeader(JSON.stringify(bundle)));
 await assert.rejects(readBackup(blobLines(new Blob([JSON.stringify(bundle)]))), /Not a streamable/);
+
+// The Trackyread library goes into a backup; its sync bookkeeping does not.
+for (const k of ['book:12', 'refs:queues', 'meta', 'binding', 'crossNotes', 'ai', 'changedAt']) assert.ok(!backupSkips('library', k), k);
+for (const k of ['syncCache:progress', 'syncCache:library', 'syncCache:listen', 'syncState', 'syncStamps']) assert.ok(backupSkips('library', k), k);
+assert.ok(!backupSkips('global', 'syncState') && !backupSkips('library', 'book:syncState') && !backupSkips('library', 'syncStateX'), 'only the library store, whole keys');
 console.log('backupStream: all cases pass');

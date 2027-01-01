@@ -12,3 +12,24 @@ delete an item when it ships.
 
 ## Tabs
 - An option to close all the tabs in this queue (tab rows are per queue).
+
+## Memory with many tabs open (2027-01 sweep)
+Measured with made-up books in a production build. Built in this order.
+
+### Free a book when its tab closes
+- Closing a tab frees nothing today: older screens keep the whole book until the page is reloaded
+  (six 150,000-word books: 60 MB with all open, 60 MB after closing five). Empty the closed book
+  itself a moment after it leaves the strip (its text, word and line lists and page bytes), keeping
+  its name and checksum, which late audio saves still need.
+- First make the jobs that outlive a tab keep their own hold on the text: the Audiobook centre
+  (its queue and the book open in its editor) and "Sync my audiobook".
+- Close the book's PDF in the Source panel too.
+
+### Load a tab only when it is opened, on a desktop too
+- 40 restored books: 523 MB and 8.6 s when every tab is loaded at launch, 88 MB and 0.4 s as
+  unloaded tabs (phones already start this way).
+- Unloaded tabs have faults to fix first: they show 0% read, so "Close untouched" would close
+  half-read books; "Apply defaults to all tabs" skips them; a book whose saved copy is missing
+  shows "Opening…" for ever.
+- Then: closing the active tab should not load the next one; Trackyread, the Audiobook centre and
+  Book groups should count an unloaded tab as open; the "small screens" option goes.

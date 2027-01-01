@@ -342,10 +342,13 @@ export function AppProvider({ children }) {
   // Write one tab's settings if they changed since its last save. Also called straight away for tabs
   // being CLOSED: the debounced pass below only sees open tabs, so a change made just before closing
   // (e.g. "Save, close & open next" recording a finish) was otherwise never written.
-  function persistTab(tab) {
-    if (tab.lazy || savedSettingsRef.current.get(tab.id) === tab.settings) return; // placeholder / unchanged → skip
+  // `counts`: what flushReadState has just sent to the app state, which tab.settings does not hold
+  // until the next render. "Unchanged" is judged on the state's own settings object, so a second
+  // call before that render (pagehide straight after beforeunload) cannot write the older counts back.
+  function persistTab(tab, counts) {
+    if (tab.lazy || (!counts && savedSettingsRef.current.get(tab.id) === tab.settings)) return; // placeholder / unchanged → skip
     savedSettingsRef.current.set(tab.id, tab.settings);
-    const s = tab.settings;
+    const s = counts ? { ...tab.settings, ...counts } : tab.settings;
     let meta = saveMetaRef.current.get(tab.id);
     if (!meta) {
       // Seed from the loaded settings (stored stamps ride in via buildTabData's spread).
@@ -552,10 +555,12 @@ export function AppProvider({ children }) {
 
   // Throttled persistence of reading state: mask → readstate store, counters/daily → settings
   // (so the Statistics / History dialogs, which read FileSettings, see real data).
+  // Returns the counts it sent to the app state (null when there was nothing to write), so a caller
+  // that is about to lose the tab can put them in the stored record itself (saveTabNow).
   const flushReadState = useCallback((tab) => {
-    if (stateRef.current.incognito) return; // incognito: never write reading state
+    if (stateRef.current.incognito) return null; // incognito: never write reading state
     const tr = tab?.tracker;
-    if (!tr || !tr.dirty) return;
+    if (!tr || !tr.dirty) return null;
     saveReadState(tab.doc.contentChecksum, {
       maskB64: tr.serializeMask(),
       wpmB64: tr.serializeWpm(),
@@ -565,33 +570,43 @@ export function AppProvider({ children }) {
       sessions: tr.sessionsArray(),
       paraTsB64: tr.serializeParaTs(),
     }).catch(() => {});
-    dispatch({
-      type: 'PATCH_SETTINGS',
-      id: tab.id,
-      patch: {
-        persistentWordsRead: tr.readCount,
-        persistentPacedWords: tr.pacedCount, // minus ticked-only words — what WPM figures divide by
-        persistentActiveTimeSecs: Math.round(tr.lifetimeActiveMs / 1000),
-        dailyHistory: tr.dailyHistory(),
-        sessionLog: tr.sessionsArray().slice(-200), // reading sessions (start/end/words/method) — for the cowork snapshot
-      },
-    });
+    const patch = {
+      persistentWordsRead: tr.readCount,
+      persistentPacedWords: tr.pacedCount, // minus ticked-only words — what WPM figures divide by
+      persistentActiveTimeSecs: Math.round(tr.lifetimeActiveMs / 1000),
+      dailyHistory: tr.dailyHistory(),
+      sessionLog: tr.sessionsArray().slice(-200), // reading sessions (start/end/words/method) — for the cowork snapshot
+    };
+    dispatch({ type: 'PATCH_SETTINGS', id: tab.id, patch });
     tr.markSaved();
+    return patch;
   }, []);
 
+  // Write everything pending for one tab now: the read mask, then its record with the place and the
+  // counts that flush just produced. Those counts reach the app state only on the next render, which
+  // a closing tab or a page that is going away never gets.
+  const saveTabNow = (tab) => {
+    if (!stateRef.current.incognito) persistTab(tab, flushReadState(tab));
+  };
+
+  // Every 5 seconds, and when the page is hidden or leaving. The 600 ms save above never fires
+  // while words keep coming (at 250 wpm a word lasts 240 ms), so without this a page that dies
+  // during auto-play or read-aloud comes back at the last pause. Phones skip beforeunload, and a
+  // write started there may not finish: the 5-second save is the one that counts.
   useEffect(() => {
-    const id = setInterval(() => {
-      for (const tab of stateRef.current.tabs) flushReadState(tab);
-    }, 5000);
-    const onUnload = () => {
-      for (const tab of stateRef.current.tabs) flushReadState(tab);
-    };
-    window.addEventListener('beforeunload', onUnload);
+    const saveAll = () => { for (const tab of stateRef.current.tabs) saveTabNow(tab); };
+    const onHidden = () => { if (document.visibilityState === 'hidden') saveAll(); };
+    const id = setInterval(saveAll, 5000);
+    window.addEventListener('beforeunload', saveAll);
+    window.addEventListener('pagehide', saveAll);
+    document.addEventListener('visibilitychange', onHidden);
     return () => {
       clearInterval(id);
-      window.removeEventListener('beforeunload', onUnload);
+      window.removeEventListener('beforeunload', saveAll);
+      window.removeEventListener('pagehide', saveAll);
+      document.removeEventListener('visibilitychange', onHidden);
     };
-  }, [flushReadState]);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps -- saveTabNow reads only refs
 
   // Reconnect to the previous session: reopen the tabs that were open last time. Runs once,
   // only in the primary instance (a duplicate tab never mounts this provider).
@@ -770,8 +785,7 @@ export function AppProvider({ children }) {
 
   // Save what's pending for tabs about to close (reading mask + settings) — see persistTab.
   const flushClosing = (keep) => {
-    if (stateRef.current.incognito) return;
-    for (const tb of stateRef.current.tabs) if (keep(tb)) { flushReadState(tb); persistTab(tb); }
+    for (const tb of stateRef.current.tabs) if (keep(tb)) saveTabNow(tb);
   };
   const closeTab = useCallback((id) => {
     flushClosing((tb) => tb.id === id);
