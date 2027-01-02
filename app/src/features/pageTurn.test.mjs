@@ -1,6 +1,6 @@
 // Self-check: exact page turns in scroll-to-read. Run: node src/features/pageTurn.test.mjs
 import assert from 'node:assert/strict';
-import { pageDownMark, pageUpMark } from './pageTurn.js';
+import { pageDownMark, pageUpMark, pageTicks } from './pageTurn.js';
 
 // A made-up page: `perLine` words on each visual line, lines `pitch` px apart, words `h` px tall.
 const page = (lines, perLine, pitch, h, firstTop) => {
@@ -47,6 +47,11 @@ assert.equal(pageDownMark(marks, { top: 100, bottom: 250 }), 30, 'cut inside a p
 // Progressive reveal: the first hidden word starts the next page even though it is on screen.
 const hidden = marks.map((m) => ({ ...m, hidden: m.wi >= 22 }));
 assert.equal(hidden[pageDownMark(hidden, view)].wi, 20, 'hidden words count as not showing (back to the line start)');
+// …unless its line is the one already at the top of the screen: that turn would go nowhere, so a whole screen turns.
+const topHidden = marks.map((m) => ({ ...m, hidden: m.wi >= 2 })); // the top line, 3 px below the edge
+assert.equal(topHidden[pageDownMark(topHidden, view)].wi, 60, 'a hidden word on the top line does not stall the turn');
+const cutHidden = shift(marks, 10).map((m) => ({ ...m, hidden: m.wi >= 7 })); // line 0 cut by the top edge, line 1 the first whole one
+assert.equal(cutHidden[pageDownMark(cutHidden, view)].wi, 65, '…nor one on the first whole line under a cut line (line 13 is now the first cut at the bottom)');
 
 // Words of different heights on one line (the current word can be drawn bigger) must not split it.
 // Going down: only the tall word of line 12 is cut by a bottom edge at 410, and the line still starts the page.
@@ -61,5 +66,28 @@ assert.equal(pageDownMark(marks, { top: 100, bottom: 2000 }), -1, 'everything sh
 assert.equal(pageUpMark(shift(marks, 5000), view), -1, 'nothing showing: no page up target');
 assert.equal(pageDownMark([], view), -1);
 assert.equal(pageUpMark([], view), -1);
+
+// Scrollbar page ticks. A short text: one tick per screenful, as far apart as the thumb moves for one.
+let tk = pageTicks(3000, 600);
+assert.equal(tk.step, 1);
+assert.ok(Math.abs(tk.px - 600 / 2400 * (600 - 120)) < 1e-9, 'thumb travel for one screenful'); // thumb 120 px: it moves 480 px over 2400
+assert.ok(Math.abs(tk.px * (2400 / 600) - 480) < 1e-9, 'the last tick is where the thumb stops');
+// A long book packs them too close: the step grows 1, 2, 5, 10… until they are 6 px apart.
+tk = pageTicks(600 * 800, 600);
+assert.equal(tk.step, 10, '0.75 px a screenful: every 10th');
+assert.ok(tk.px >= 6 && tk.px < 12);
+assert.equal(pageTicks(600 * 400, 600).step, 5, '1.5 px a screenful: every 5th');
+assert.equal(pageTicks(600 * 250, 600).step, 5, '2.4 px a screenful: every 5th (12 px)');
+assert.equal(pageTicks(600 * 150, 600).step, 2, '4 px a screenful: every 2nd');
+// A thumb that cannot get shorter than 28 px shortens the travel.
+assert.ok(pageTicks(600 * 800, 600, { thumbMin: 28 }).px < pageTicks(600 * 800, 600).px);
+// Nothing to scroll, or nothing measured: no ticks.
+assert.deepEqual(pageTicks(600, 600), { step: 0, px: 0, end: 0 });
+assert.deepEqual(pageTicks(0, 0), { step: 0, px: 0, end: 0 });
+// The ticks stop where the thumb stops: the top of a 120 px thumb on a 600 px track ends at 480.
+assert.equal(pageTicks(3000, 600).end, 480);
+assert.equal(pageTicks(600 * 800, 600, { thumbMin: 28 }).end, 572);
+// A pane shorter than the shortest thumb has no room for the thumb to move: no ticks, nothing negative.
+assert.deepEqual(pageTicks(5000, 20, { thumbMin: 28 }), { step: 0, px: 0, end: 0 });
 
 console.log('pageTurn: ok');

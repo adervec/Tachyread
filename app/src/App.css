@@ -1484,6 +1484,28 @@
   min-height: 0;
   position: relative;
 }
+/* While the pane's size is changing (a window or a border being dragged) the text is parked: it
+   re-wraps at every step, so it is dimmed until the same word is back in place (LinePane). */
+.line-pane-list > :first-child { transition: opacity .15s; }
+.line-pane-list.lp-resizing > :first-child { opacity: .35; transition: none; }
+/* Page ticks on the Lines scrollbar, one per screenful (LinePane drawTicks). A tick is where the top
+   of the thumb sits at the start of a screenful, which needs a scrollbar whose size is known: so
+   here the ::-webkit rules at the end of this file draw it (no arrow buttons, and a thumb never
+   shorter than THUMB_MIN in LinePane.jsx), not the system. Mouse only: a touch scrollbar hides itself. */
+@supports selector(::-webkit-scrollbar) {
+  @media (pointer: fine) {
+    .line-pane-list > :first-child { scrollbar-width: auto; scrollbar-color: auto; }
+    .line-pane-list > :first-child::-webkit-scrollbar-thumb { min-height: 28px; }
+  }
+}
+.lp-ticks {
+  /* Ends where the top of the thumb ends (--lp-end): past that there is no screenful to mark. */
+  position: absolute; inset-block-start: 0; block-size: calc(var(--lp-end, 0px) + 1px); inset-inline-end: 0; width: 9px; pointer-events: none;
+  background:
+    repeating-linear-gradient(to bottom, var(--status-fg, #888) 0 1px, transparent 1px calc(var(--lp-tick) * 5)),
+    repeating-linear-gradient(to bottom, color-mix(in srgb, var(--status-fg, #888) 50%, transparent) 0 1px, transparent 1px var(--lp-tick));
+}
+@media (pointer: coarse) { .lp-ticks { display: none; } }
 /* Split reading view: before / current line / after, with the current line pinned centre. */
 .line-pane-split {
   flex: 1;
@@ -2094,8 +2116,9 @@ button.rh-hm-cell:disabled { cursor: default; }
 .main-area.has-reader-cursor .source-frame,
 .main-area.has-reader-cursor .source-canvas-wrap { cursor: var(--reader-cursor); }
 .main-area { position: relative; }
-/* The trail canvas floats over the reader area, click-through, under the controls. */
-.reader-trail { position: absolute; inset: 0; pointer-events: none; z-index: 40; }
+/* The trail canvas floats over the reader area, click-through: over a floating pane too (those
+   sit at 50 to 900), under the menus (999). */
+.reader-trail { position: absolute; inset: 0; pointer-events: none; z-index: 905; }
 /* Cursor Manager */
 .cur-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; margin: 4px 0; }
 .cur-cell {
@@ -5130,7 +5153,7 @@ input, textarea { -webkit-user-select: text; user-select: text; }
   border: 2px solid transparent;
   background-clip: padding-box;
 }
-*::-webkit-scrollbar-thumb:hover { background: var(--accent, #5b8def); }
+*::-webkit-scrollbar-thumb:hover { background-color: var(--accent, #5b8def); }
 *::-webkit-scrollbar-corner { background: transparent; }
 
 /* Splash-screen recent-activity line — quiet, one notch above the shortcuts hint. */
@@ -5594,7 +5617,7 @@ summary.np-h { cursor: pointer; }
 @media (max-width: 700px) { .aid-card { bottom: 84px; } .aid-x, .aid-acts .link-btn { min-height: 40px; } }
 
 /* Cursor and crosshair looks (components/FxCanvas.jsx, FxEditor.jsx) */
-.fx-lens { position: absolute; left: 0; top: 0; display: none; border-radius: 50%; pointer-events: none; z-index: 39; -webkit-mask-image: radial-gradient(circle, #000 55%, transparent 72%); mask-image: radial-gradient(circle, #000 55%, transparent 72%); }
+.fx-lens { position: absolute; left: 0; top: 0; display: none; border-radius: 50%; pointer-events: none; z-index: 904; -webkit-mask-image: radial-gradient(circle, #000 55%, transparent 72%); mask-image: radial-gradient(circle, #000 55%, transparent 72%); }
 .fx-preview { position: relative; overflow: hidden; min-height: 96px; margin: 6px 0; padding: 12px 14px; border: 1px solid var(--divider); border-radius: 6px; line-height: 1.6; }
 .fx-preview p { margin: 0; }
 .fx-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }

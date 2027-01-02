@@ -17,7 +17,7 @@ import { useWorkTheme } from '../features/useWorkTheme.js';
 import { beelineMix } from '../features/beeline.js';
 import DefinePopup from './DefinePopup.jsx';
 import { contextAt } from '../engine/vocab.js';
-import { pageDownMark, pageUpMark } from '../features/pageTurn.js';
+import { pageDownMark, pageUpMark, pageTicks } from '../features/pageTurn.js';
 import { t, fmtNum } from '../i18n.js';
 
 // Reading-pointer feature archived for now (not useful). Flip to true to restore it, and uncomment
@@ -27,6 +27,48 @@ const MAX_BLUR_PX = 5; // "fully blurred" — text at this blur is unreadable (f
 const OBSCURE_GUARD_LINES = 100; // obscured band beyond the readable window; clear again past it (peeking + perf)
 const BLUR_RAMP_LINES = 3; // blur reaches full strength this many lines into the guard band
 const PAGE_OVERLAP = 2;    // lines of the old screen kept on the new one when paging
+const THUMB_MIN = 28;      // px: the shortest the Lines scrollbar's thumb gets (App.css), so the page ticks line up with it
+// The element of the Lines list that actually scrolls.
+const scrollerOf = (wrap) => [...wrap.querySelectorAll('*')].find((n) => /(auto|scroll)/.test(getComputedStyle(n).overflowY)) || wrap;
+// Top of a word's line box (its half-leading included), so the line next to it is clear of an edge.
+const lineTopOf = (el) => {
+  const r = el.getBoundingClientRect(), lh = parseFloat(getComputedStyle(el).lineHeight);
+  return r.top - (el.classList.contains('word') && lh > r.height ? (lh - r.height) / 2 : 0);
+};
+// What sits at the top of the Lines view: the first word of the first line that shows whole (a
+// page turned up ends exactly at the bottom, so the line at the top is a cut one and re-wraps
+// differently: the whole line under it is what the eye is on), how far that line is from the edge,
+// and whether the current word is on screen. A row drawn without per-word spans counts as one
+// piece. With no whole line on screen, the cut one. { sel, line, dy, cur }, or null while no row
+// is drawn.
+function topAnchor(wrap, sc) {
+  const top = sc.getBoundingClientRect().top + sc.clientTop, bottom = top + sc.clientHeight;
+  const cr = wrap.querySelector('.line-row .word.current')?.getBoundingClientRect();
+  const cur = !!cr && cr.bottom > top && cr.top < bottom;
+  let cut = null;
+  for (const row of [...wrap.querySelectorAll('.line-row[data-line]')].sort((a, b) => a.dataset.line - b.dataset.line)) {
+    const rr = row.getBoundingClientRect();
+    if (rr.bottom <= top + 1) continue;
+    if (rr.top >= bottom) break;
+    const line = Number(row.dataset.line);
+    const ws = row.querySelectorAll('.word[data-wi]');
+    if (!ws.length) {
+      const a = { sel: `.line-row[data-line="${line}"]`, line, dy: rr.top - top, cur };
+      if (rr.top >= top - 1) return a;
+      cut = cut || a;
+      continue;
+    }
+    let lo = 0, hi = ws.length; // line tops only grow along the text, so halve the search
+    while (lo < hi) { const mid = (lo + hi) >> 1; if (lineTopOf(ws[mid]) >= top - 1) hi = mid; else lo = mid + 1; }
+    if (lo < ws.length) return { sel: `.word[data-wi="${ws[lo].dataset.wi}"]`, line, dy: lineTopOf(ws[lo]) - top, cur };
+    if (!cut) { // this row's last line is cut by the edge: its first word that still shows
+      lo = 0; hi = ws.length - 1;
+      while (lo < hi) { const mid = (lo + hi) >> 1; if (ws[mid].getBoundingClientRect().bottom > top + 1) hi = mid; else lo = mid + 1; }
+      cut = { sel: `.word[data-wi="${ws[lo].dataset.wi}"]`, line, dy: lineTopOf(ws[lo]) - top, cur };
+    }
+  }
+  return cut;
+}
 const PAGE_MARK_MS = 10000; // how long the "here's where the last screen ended" line stays lit
 
 function stripPunct(w) {
@@ -762,9 +804,13 @@ export default function LinePane({ tab, onJumpWord, hideMode = 'None', peek = { 
     };
     compute();
     const tm = setTimeout(compute, 350); // rows render async — one settling pass
-    const ro = new ResizeObserver(compute);
+    // Once the size has stopped changing: a border being dragged would re-fit the font at every step.
+    // The pane's own window does the watching, so a pane in its own window is not tied to this one.
+    const win = root.ownerDocument.defaultView || window;
+    let dt = 0;
+    const ro = new win.ResizeObserver(() => { win.clearTimeout(dt); dt = win.setTimeout(compute, 120); });
     ro.observe(root);
-    return () => { clearTimeout(tm); ro.disconnect(); };
+    return () => { clearTimeout(tm); win.clearTimeout(dt); ro.disconnect(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [autoCpl, settings.fontFamily]);
 
@@ -778,9 +824,11 @@ export default function LinePane({ tab, onJumpWord, hideMode = 'None', peek = { 
       : settings.rightPaneFontSize || 12;
   const lineSpacing = Math.max(1, Math.min(3, settings.lineSpacing || 1.5));
   const defaultRowHeight = Math.round(baseFont * lineSpacing) + 8;
+  // What the rows are laid out by. A change throws away every measured row height (the key below).
+  const layKey = `${baseFont}:${lineSpacing}:${wall ? 'w' + wallBreakEvery + wallJoiner : 'n'}`;
   const rowHeightCtl = useDynamicRowHeight({
     defaultRowHeight,
-    key: `${doc.contentChecksum}:${baseFont}:${lineSpacing}:${wall ? 'w' + wallBreakEvery + wallJoiner : 'n'}`,
+    key: `${doc.contentChecksum}:${layKey}`,
   });
 
   const listRef = useListRef();
@@ -854,15 +902,47 @@ export default function LinePane({ tab, onJumpWord, hideMode = 'None', peek = { 
     [80, 320, 750, 1200].forEach((ms) => setTimeout(snap, ms));
   };
 
+  // Page Up or Down outside scroll-to-read leaves the place on the first word of a fresh screen
+  // (turn(), below). That screen then stays put while the reading moves down it: centring at once
+  // would slide the text back by half a screen. Holds the word the turned page starts on; -1 while
+  // a turn is still settling; null for the usual centring.
+  const pagedRef = useRef(null);
+  const queuedRef = useRef(null); // a page turn or scroll command asked for mid-resize: run once the text is back (the resize effect's thaw)
   useEffect(() => {
     // In scroll-to-read mode the scroll is the user's — don't yank it back to centre the cursor.
     if (split || !settings.centerOnCurrent || scrollRead) return;
+    if (pagedRef.current != null) {
+      if (pagedRef.current < 0) return;
+      const wrap = listWrapRef.current, el = wrap?.querySelector('.line-row .word.current');
+      const v = wrap?.getBoundingClientRect(), r = el?.getBoundingClientRect();
+      if (r && r.top >= v.top - 2 && r.bottom <= (v.top + v.bottom) / 2) return; // still in the upper half of its page
+      pagedRef.current = null;
+    }
     const api = listRef.current;
     if (!api?.scrollToRow) return;
     api.scrollToRow({ index: currentLine, align: 'center' });
     centerCurrentWordSoon(currentLine);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentLine, settings.centerOnCurrent, split, listRef, scrollRead]);
+  // A long paragraph is one row, so the effect above does not run while the place moves down it:
+  // the place went on past the middle of a turned page, and off the bottom of the screen after
+  // that. And a row taller than the screen, centred as a row, starts with its first words above
+  // the top. So the place is watched word by word as well: a turned page is left once the place
+  // is past its middle, and a place further than a quarter of the screen from the middle is put
+  // back in the middle. Done at once, not through centerCurrentWordSoon: each call of that cancels
+  // the one before, so above 750 words a minute (a word in under its first 80 ms wait) it would
+  // never get to move the view at all.
+  useEffect(() => {
+    if (split || scrollRead || !settings.centerOnCurrent || frozenRef.current || pagedRef.current === -1) return;
+    const wrap = listWrapRef.current, el = wrap?.querySelector('.line-row .word.current');
+    if (!el) return;
+    const v = wrap.getBoundingClientRect(), r = el.getBoundingClientRect(), mid = (v.top + v.bottom) / 2;
+    const off = (r.top + r.bottom) / 2 - mid;
+    if (pagedRef.current != null ? r.top >= v.top - 2 && r.bottom <= mid : Math.abs(off) <= v.height / 4) return;
+    pagedRef.current = null;
+    scrollerOf(wrap).scrollTop += off;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [idx]);
 
   // Opening a file should land on the current line — but dynamic row heights are only measured
   // as rows render, so an immediate scrollToRow undershoots. One delayed re-snap after mount
@@ -882,6 +962,7 @@ export default function LinePane({ tab, onJumpWord, hideMode = 'None', peek = { 
   // right line; centerCurrentWordSoon then puts the EXACT word in the middle.
   useEffect(() => {
     if (!recenterKey || split) return;
+    pagedRef.current = null; // a jump elsewhere ends the turned page
     const api = listRef.current;
     api?.scrollToRow?.({ index: currentLine, align: 'center' });
     centerCurrentWordSoon(currentLine);
@@ -890,21 +971,19 @@ export default function LinePane({ tab, onJumpWord, hideMode = 'None', peek = { 
 
   // Scroll-to-read: the list scrolls normally and whatever passes the TOP edge counts as read — the
   // reading position follows the word at the top edge (forward only), which credits the spanned words.
-  // Resume once at the current line when the mode starts, then leave the scroll alone.
+  // Resume once at the place when the mode starts (further down, after the resize handling it
+  // uses), then leave the scroll alone.
   const resumedRef = useRef(false);
-  useEffect(() => { resumedRef.current = false; }, [doc, scrollRead]);
-  useEffect(() => {
-    if (split || !scrollRead || resumedRef.current) return;
-    const api = listRef.current;
-    if (!api?.scrollToRow) return;
-    api.scrollToRow({ index: currentLine, align: 'start' });
-    resumedRef.current = true;
-  }, [split, scrollRead, currentLine, listRef]);
+  useEffect(() => { resumedRef.current = false; pagedRef.current = null; queuedRef.current = null; }, [doc, scrollRead, split]);
 
   // Latest reading index / jump fn via refs so the scroll handler needn't re-bind every word step.
   const idxRef = useRef(idx);
   const jumpRef = useRef(onJumpWord);
-  useEffect(() => { idxRef.current = idx; jumpRef.current = onJumpWord; });
+  const docRef = useRef(doc); // a page turn or a resize still settling must not outlive its book (holdAt)
+  // The mode and the layout this render draws. The ref lags one commit behind on purpose: see creditRef.
+  const viewSig = `${scrollRead ? 's' : 'n'}:${layKey}:${settings.fontFamily || ''}`;
+  const viewSigRef = useRef(viewSig);
+  useEffect(() => { idxRef.current = idx; jumpRef.current = onJumpWord; docRef.current = doc; viewSigRef.current = viewSig; });
 
   // Guarded scroll-read crediting, shared by the rows-rendered and scroll paths:
   //  • a PEEK scrolls the list without reading — never credit while one is active;
@@ -922,8 +1001,24 @@ export default function LinePane({ tab, onJumpWord, hideMode = 'None', peek = { 
   const pendingCreditRef = useRef(-1);
   useEffect(() => { if (idx < pendingCreditRef.current) pendingCreditRef.current = idx; }, [idx]);
   useEffect(() => { pendingCreditRef.current = -1; }, [doc, scrollRead]);
+  // A window or a pane border being dragged re-wraps the text many times a second under a scroll
+  // offset that stays put, so the words on the read line change at every step. Scroll-to-read took
+  // that for reading (the place ran ahead, or the fast-scroll switch tripped), and in any mode the
+  // view ended up somewhere else. While the size is changing nothing is credited and the text is
+  // dimmed; a moment after the last change the same word is put back where it was (restoreRef),
+  // and only then does crediting resume.
+  const frozenRef = useRef(false);
+  const anchorRef = useRef(null); // { sel, line, dy }: what sat on the read line (scroll-to-read) or at the top (otherwise) at the last scroll
+  const scrollRestoreRef = useRef(null); // set by the scroll-to-read effect: (done) => put anchorRef back
+  const settleRef = useRef(null); // set by the resize effect: put the place itself back, with nothing credited meanwhile
+  const recreditRef = useRef(null); // set by the scroll-to-read effect: look at the read line again
   const creditRef = useRef(null);
   creditRef.current = (f) => {
+    // Nothing while the view settles, nor in the moment a book has just been switched to, the mode
+    // switched on, or the text size changed: the rows are first drawn at the old scroll offset,
+    // which is now somewhere else in the text, and the list reports them before this pane has
+    // caught up and frozen (taken for reading, that marked words read or tripped the switch below).
+    if (frozenRef.current || docRef.current !== doc || viewSigRef.current !== viewSig) return;
     if (f == null || f <= Math.max(idxRef.current, pendingCreditRef.current)) return;
     if (peekActiveRef.current) return;
     if (cmdScrollRef.current) { pendingCreditRef.current = f; jumpRef.current(f, { read: true, src: 'scroll' }); return; } // deliberate: credit, don't poison the speed window
@@ -946,55 +1041,126 @@ export default function LinePane({ tab, onJumpWord, hideMode = 'None', peek = { 
     jumpRef.current(f, { read: true, src: 'scroll' });
   };
 
-  // An exact page turn in scroll-to-read (features/pageTurn.js): page down puts the first word the
-  // screen did not fully show on the top edge; page up puts the first word it did show just below
-  // the bottom edge, so the page ends on the word before it. No overlap and no glide: the eye knows
-  // where to go. Returns false on the last screen of the book, where there is no word to line up on.
-  const pageSeq = useRef(0);
-  function turnPage(scroller, wrap, dir) {
+  // Hold a word's line on a height for a few frames, then call done(false). A hold that is cut short
+  // (a newer turn or resize took over, or the book was switched) calls done(true) and moves nothing
+  // more: whoever waits on it must always hear back. each(), if given, is called at every frame,
+  // after the line has been put back on its height. Rows are measured as they come
+  // into view, which can nudge the text after a jump (most of all going up), and after a quick
+  // previous turn the rows for this screen may not be drawn yet, so the word is looked for again
+  // rather than guessed at. selOf() gives the word as a selector (rows are redrawn as the list
+  // scrolls) or null while it is not known; yOf() the height to keep its line's top on.
+  // miss(), if given, jumps to the word's row again. It is called while the word is not drawn:
+  // after every row height has been thrown away (the text size changed) the rows above the word
+  // are measured as they are drawn, and with rows a screen tall that pushes it out of reach in one
+  // go. The hold then runs on, for a second at most.
+  const holdSeq = useRef(0);
+  function holdAt(scroller, wrap, selOf, yOf, done, each, miss) {
+    const win = wrap.ownerDocument.defaultView || window; // a pane in its own window: that window's frames
+    const seq = ++holdSeq.current;
+    let frames = 0, all = 0;
+    const step = () => {
+      if (seq !== holdSeq.current || docRef.current !== doc) { done?.(true); return; }
+      const sel = selOf();
+      const el = sel && wrap.querySelector(sel);
+      if (el) {
+        const d = lineTopOf(el) - yOf();
+        if (Math.abs(d) > 0.5) scroller.scrollTop += d;
+      } else if (sel && miss && all < 60) { miss(); frames = 0; }
+      each?.();
+      all++;
+      if (++frames < 12) win.requestAnimationFrame(step); else done?.(false);
+    };
+    step();
+  }
+
+  // An exact page turn (features/pageTurn.js): page down puts the first word the screen did not
+  // fully show on the top edge; page up puts the first word it did show just below the bottom edge,
+  // so the page ends on the word before it. No overlap and no glide: the eye knows where to go.
+  // onTop(wi, soon) is told the new page's first word (-1 if none was found): at once going down.
+  // Going up it is only known once the rows above are drawn, and they can still shift as they are
+  // measured: it is told as soon as they are there (soon = true), so that a key pressed right
+  // after the turn starts from the new page, and again for good once the page has settled.
+  // Returns false on the last screen of the book, where there is no word to line up on.
+  function turnPage(scroller, wrap, dir, onTop) {
     const edges = () => { const top = scroller.getBoundingClientRect().top + scroller.clientTop; return { top, bottom: top + scroller.clientHeight }; };
-    // The word to line up on, as a selector (rows are redrawn as the list scrolls), or null.
-    const find = () => {
+    // The words on the screen and just past it, in reading order.
+    const measure = () => {
       const view = edges();
       const marks = [];
+      let covered = false; // is the text drawn right up to the top edge (or from the book's first line)?
       const rows = [...wrap.querySelectorAll('.line-row[data-line]')].sort((a, b) => a.dataset.line - b.dataset.line);
       for (const row of rows) {
         const rr = row.getBoundingClientRect();
+        if (rr.top <= view.top + 1 || row.dataset.line === '0') covered = true;
         if (rr.bottom <= view.top) continue; // wholly above the screen
         const n = marks.length;
         const words = row.querySelectorAll('.word[data-wi]');
-        for (const el of words) { const r = el.getBoundingClientRect(); marks.push({ sel: `.word[data-wi="${el.dataset.wi}"]`, top: r.top, bottom: r.bottom, hidden: el.classList.contains('hidden-word') }); }
+        // Text hidden ahead of the place only ends a page in scroll-to-read, where scrolling uncovers
+        // it. Outside it the place moves to the new page and the cover with it: counted there, the
+        // first hidden word is the one right after the place, and no page would ever turn.
+        for (const el of words) { const r = el.getBoundingClientRect(); marks.push({ wi: Number(el.dataset.wi), sel: `.word[data-wi="${el.dataset.wi}"]`, top: r.top, bottom: r.bottom, hidden: scrollRead && el.classList.contains('hidden-word') }); }
         // A line shown as its translation has no per-word spans and turns as one piece. (A blank
         // line between paragraphs has none either, and is never what a page starts on.)
-        if (!words.length && row.querySelector('.lp-trans')) marks.push({ sel: `.line-row[data-line="${row.dataset.line}"]`, top: rr.top, bottom: rr.bottom });
+        if (!words.length && row.querySelector('.lp-trans')) marks.push({ wi: doc.lines[Number(row.dataset.line)]?.startWordIndex, sel: `.line-row[data-line="${row.dataset.line}"]`, top: rr.top, bottom: rr.bottom });
         if (rr.top >= view.bottom && marks.length > n) break; // one row past the screen is enough
       }
-      const i = dir > 0 ? pageDownMark(marks, view) : pageUpMark(marks, view);
-      return i < 0 ? null : marks[i].sel;
+      return { view, marks, covered };
     };
-    let sel = find();
-    if (!sel && dir > 0 && wrap.querySelector('.lp-endpad')) return false; // the book's end is drawn and nothing is cut: the last screen
-    // Keep at it for a few frames. Rows are measured as they come into view, which can nudge the text
-    // after the jump (most of all going up), and after a quick previous turn the rows for this
-    // screen may not be drawn yet, so the word is looked for again rather than guessed at.
-    const seq = ++pageSeq.current;
-    let frames = 0;
-    const settle = () => {
-      if (seq !== pageSeq.current) return; // a newer page turn took over
-      sel = sel || find();
-      const el = sel && wrap.querySelector(sel);
-      if (el) {
-        const r = el.getBoundingClientRect();
-        // Line up the word's line box (its half-leading included), so the line next to it is clear of the edge.
-        const lh = parseFloat(getComputedStyle(el).lineHeight);
-        const lineTop = r.top - (el.classList.contains('word') && lh > r.height ? (lh - r.height) / 2 : 0);
-        const v = edges();
-        const d = lineTop - (dir > 0 ? v.top : v.bottom);
-        if (Math.abs(d) > 0.5) scroller.scrollTop += d;
-      }
-      if (++frames < 12) requestAnimationFrame(settle);
-    };
-    settle();
+    // The word to line up on, or null.
+    const find = () => { const { view, marks } = measure(); const i = dir > 0 ? pageDownMark(marks, view) : pageUpMark(marks, view); return i < 0 ? null : marks[i]; };
+    let mark = find();
+    // The book's end is drawn and nothing is cut: the last screen.
+    if (!mark && dir > 0 && wrap.querySelector(`.lp-endpad, .line-row[data-line="${doc.lines.length - 1}"]`)) return false;
+    let told = !onTop, soon = !onTop || dir > 0;
+    const tell = (wi, last) => { if (told || (!(wi >= 0) && !last)) return; told = true; onTop(wi >= 0 ? wi : -1, false); };
+    if (dir > 0) tell(mark?.wi); // going down, the word lined up on is the new page's first
+    // Going up: the first line fully on the screen, or -1 while the rows above are not drawn yet.
+    const upTop = (sure) => { const { view, marks, covered } = measure(); const i = sure || covered ? pageUpMark(marks, view) : -1; return i < 0 ? -1 : marks[i].wi; };
+    holdAt(scroller, wrap, () => (mark = mark || find())?.sel, () => { const v = edges(); return dir > 0 ? v.top : v.bottom; }, (cut) => {
+      if (told || cut) return; // cut short: the newer turn, or the resize, says where the page starts
+      if (dir > 0) { tell(mark?.wi, true); return; }
+      tell(upTop(true), true); // now that it has settled
+    }, () => {
+      if (soon) return;
+      const wi = upTop(false);
+      if (wi >= 0) { soon = true; onTop(wi, true); }
+    });
+    return true;
+  }
+
+  // Page Up and Page Down outside scroll-to-read: the same exact turn, with the place put on the
+  // first word of the new screen (paging down counts what was paged past as read, as before).
+  // False when there is nothing to turn by (split view, the pane hidden): the caller then pages by
+  // lines as it used to.
+  function turn(dir) {
+    const wrap = listWrapRef.current;
+    if (split || scrollRead || !wrap || !wrap.getBoundingClientRect().height) return false;
+    // Mid-resize the text is still moving, and the resize would put the old page back: turn once it has.
+    // Every page key pressed meanwhile counts (ups against downs), turned one after another.
+    if (frozenRef.current) {
+      const n = (queuedRef.current?.turns || 0) + dir;
+      const go = (left) => { if (left && docRef.current === doc) { visibleRef?.current?.turn?.(Math.sign(n)); setTimeout(() => go(left - 1), 60); } };
+      queuedRef.current = Object.assign(() => go(Math.abs(n)), { turns: n });
+      return true;
+    }
+    wordSnapSeq.current++; // a centring still settling must not pull the page back
+    const was = pagedRef.current;
+    pagedRef.current = -1;
+    const how = dir > 0 ? { nav: true, read: true, src: 'page' } : { nav: true, src: 'page' };
+    let early = null; // going up: the word told before the rows above had settled
+    const ok = turnPage(scrollerOf(wrap), wrap, dir, (wi, soon) => {
+      // Told early: the place goes there, and the page stays "settling" so that nothing centres it.
+      if (soon) { early = wi; if (wi !== idxRef.current) jumpRef.current(wi, how); return; }
+      pagedRef.current = wi >= 0 ? wi : null;
+      // (A key pressed since the early word was told has moved the place on: then it is the reader's.)
+      if (wi >= 0 && wi !== idxRef.current && (early == null || idxRef.current === early)) jumpRef.current(wi, how);
+    });
+    if (ok) return true;
+    // The last screen: there is no page to turn to. Paging down from it finishes the book (the
+    // older paging by lines went back and forth between the last word and the last line's first).
+    pagedRef.current = was;
+    const last = doc.words.length - 1;
+    if (last >= 0 && idxRef.current !== last) jumpRef.current(last, how);
     return true;
   }
 
@@ -1002,8 +1168,17 @@ export default function LinePane({ tab, onJumpWord, hideMode = 'None', peek = { 
   // made the buttons feel broken when the view had drifted from the frontier). Word = half a line,
   // line = one line, paragraph = the current paragraph's span, page = exactly one screen (turnPage);
   // restart = top. The scroll itself advances the frontier through the normal crediting path above.
+  const [cmdRedo, setCmdRedo] = useState(0);
   useEffect(() => {
     if (!scrollCmd || split || !scrollRead) return undefined;
+    // Mid-resize the text is still moving, and the resize would undo the scroll: do it once it has
+    // settled. Every press of the same key meanwhile counts, one after another.
+    if (frozenRef.current) {
+      const q = queuedRef.current, n = q?.kind === scrollCmd.kind ? q.cmds + 1 : 1;
+      const go = (left) => { if (left && docRef.current === doc) { setCmdRedo((x) => x + 1); setTimeout(() => go(left - 1), 60); } };
+      queuedRef.current = Object.assign(() => go(n), { kind: scrollCmd.kind, cmds: n });
+      return undefined;
+    }
     const wrap = listWrapRef.current;
     if (!wrap) return undefined;
     const scroller = [...wrap.querySelectorAll('*')].find((el) => /(auto|scroll)/.test(getComputedStyle(el).overflowY)) || wrap;
@@ -1044,11 +1219,17 @@ export default function LinePane({ tab, onJumpWord, hideMode = 'None', peek = { 
     }
     scroller.scrollBy({ top: dir * delta, behavior: 'smooth' });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [scrollCmd?.token]);
+  }, [scrollCmd?.token, cmdRedo]);
 
   // onRowsRendered is the reliable line-granular signal; a scroll listener refines it to word-level
   // within the straddling line. Both advance the frontier forward only.
+  const tickTm = useRef(0);
+  useEffect(() => () => clearTimeout(tickTm.current), []);
   function onRowsRendered({ startIndex, stopIndex }) {
+    // Row heights are measured as rows are drawn, so the list's length firms up as it is scrolled:
+    // the ticks are redrawn once the rows have stopped changing.
+    clearTimeout(tickTm.current);
+    tickTm.current = setTimeout(drawTicks, 300);
     // Track the rendered range for the parallel-translation view (only while it's active).
     if (trackVisRef.current) {
       const hi = stopIndex ?? startIndex + 40;
@@ -1057,6 +1238,9 @@ export default function LinePane({ tab, onJumpWord, hideMode = 'None', peek = { 
     if (!scrollRead) return;
     const ln = doc.lines[startIndex];
     if (ln && ln.startWordIndex > idxRef.current) creditRef.current(ln.startWordIndex);
+    // A page turn lands before its rows are drawn, and the read line then has nothing under it:
+    // look again now that they are here.
+    if (cmdScrollRef.current) recreditRef.current?.();
   }
   // Scroll-read point tied to a crosshair: the FIRST placed crosshair whose design still exists
   // supplies the read line's height (its y is a pane fraction). null = the slider fraction rules.
@@ -1077,7 +1261,10 @@ export default function LinePane({ tab, onJumpWord, hideMode = 'None', peek = { 
     // Tied to a crosshair instead: the read line sits at the first VISIBLE placed crosshair's
     // height (pane fraction, clamped into the readable band) — drag the crosshair, move the point.
     const pane = wrap.closest('.line-pane');
-    const frontierWord = () => {
+    const win = wrap.ownerDocument.defaultView || window; // a pane in its own window: that window's frames
+    anchorRef.current = null;
+    // Where the read line is right now, and the rows that are drawn.
+    const readLine = () => {
       const rect = wrap.getBoundingClientRect();
       const viewTop = rect.top, viewBottom = rect.bottom;
       const curLine = doc.wordToLine[idxRef.current] ?? 0;
@@ -1103,6 +1290,10 @@ export default function LinePane({ tab, onJumpWord, hideMode = 'None', peek = { 
         const pr = pane.getBoundingClientRect();
         readY = Math.max(rTop, Math.min(rBottom, pr.top + crossTieY * pr.height));
       }
+      return { readY, rows };
+    };
+    const frontierWord = () => {
+      const { readY, rows } = readLine();
       // Word at the read line: topmost row whose bottom is past readY, interpolated within it so
       // progress stays word-level even inside one long wrapped paragraph.
       for (const row of rows) {
@@ -1119,38 +1310,185 @@ export default function LinePane({ tab, onJumpWord, hideMode = 'None', peek = { 
           let lo = 0, hi = ws.length - 1; // bottoms only grow along the text, so halve the search
           while (lo < hi) { const mid = (lo + hi) >> 1; if (ws[mid].getBoundingClientRect().bottom > readY + 1) hi = mid; else lo = mid + 1; }
           const ar = ws[lo].getBoundingClientRect();
+          anchorRef.current = { sel: `.word[data-wi="${ws[lo].dataset.wi}"]`, line: Number(row.getAttribute('data-line')), dy: lineTopOf(ws[lo]) - readY };
           let last = lo;
           while (last + 1 < ws.length && ws[last + 1].getBoundingClientRect().top < (ar.top + ar.bottom) / 2) last++;
           const along = Math.max(0, Math.min(1, (readY - ar.top) / Math.max(1, ar.height)));
           return Number(ws[lo].dataset.wi) + Math.round(along * (last - lo));
         }
+        anchorRef.current = { sel: `.line-row[data-line="${row.getAttribute('data-line')}"]`, line: Number(row.getAttribute('data-line')), dy: rr.top - readY };
         const end = ln.endWordIndex >= 0 ? ln.endWordIndex : ln.startWordIndex;
         const frac = Math.max(0, Math.min(1, (readY - rr.top) / Math.max(1, rr.height)));
         return ln.startWordIndex + Math.round(frac * Math.max(0, end - ln.startWordIndex));
       }
       // Every text row sits ABOVE the read line — the reader scrolled the last line past it into
-      // the end runway. The tail counts as read, and the position lands on the final word.
-      let lastBottom = -Infinity;
-      let sawRow = false;
+      // the end runway. The tail counts as read, and the position lands on the final word. Only
+      // when the book's last line is one of them: right after a page turn the rows of the new
+      // screen are simply not drawn yet, and taking that for the end marked the whole book read.
+      let lastBottom = -Infinity, lastLine = -1;
       for (const row of rows) {
-        sawRow = true;
         const rr = row.getBoundingClientRect();
         if (rr.bottom > lastBottom) lastBottom = rr.bottom;
+        lastLine = Math.max(lastLine, Number(row.getAttribute('data-line')));
       }
-      if (sawRow && lastBottom <= readY + 1) return doc.words.length - 1;
+      if (lastLine >= 0 && lastLine === doc.lines.length - 1 && lastBottom <= readY + 1) return doc.words.length - 1;
       return null;
     };
     let raf = 0;
     const onScroll = () => {
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
+      if (raf || frozenRef.current) return; // being resized: the text is moving by itself
+      raf = win.requestAnimationFrame(() => {
         raf = 0;
-        creditRef.current(frontierWord());
+        if (!frozenRef.current) creditRef.current(frontierWord());
       });
     };
     scroller.addEventListener('scroll', onScroll, { passive: true });
-    return () => { scroller.removeEventListener('scroll', onScroll); if (raf) cancelAnimationFrame(raf); };
-  }, [split, scrollRead, doc, settings.blurLinesBefore, settings.blurLinesAfter, settings.scrollReadPoint, crossTieY, hideMode]);
+    recreditRef.current = onScroll;
+    // After a resize: what sat on the read line goes back on it (the place itself, if nothing was scrolled yet).
+    scrollRestoreRef.current = (done) => {
+      const at = idxRef.current;
+      const a = anchorRef.current || { sel: `.word[data-wi="${at}"]`, line: doc.wordToLine[at] ?? 0, dy: 0 };
+      const go = () => listRef.current?.scrollToRow?.({ index: a.line, align: 'start' });
+      go();
+      holdAt(scroller, wrap, () => a.sel, () => readLine().readY + a.dy, done, null, go);
+    };
+    return () => { scroller.removeEventListener('scroll', onScroll); if (raf) win.cancelAnimationFrame(raf); scrollRestoreRef.current = null; recreditRef.current = null; };
+    // holdAt is made anew at every render; the one from the render this effect ran in has the right book.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [split, scrollRead, doc, settings.blurLinesBefore, settings.blurLinesAfter, settings.scrollReadPoint, crossTieY, hideMode, listRef]);
+
+  // Page ticks on the scrollbar, like the section bar's: one per screenful at this text size, or
+  // per 2, 5, 10… screenfuls where a long book would pack them too close to count.
+  const ticksRef = useRef(null);
+  function drawTicks() {
+    const el = ticksRef.current, wrap = listWrapRef.current;
+    if (!el || !wrap) return;
+    const sc = scrollerOf(wrap);
+    const { px, end } = pageTicks(sc.scrollHeight, sc.clientHeight, { thumbMin: THUMB_MIN });
+    el.hidden = !px;
+    el.style.setProperty('--lp-tick', `${px}px`);
+    el.style.setProperty('--lp-end', `${end}px`);
+  }
+  // Outside scroll-to-read the view can be somewhere other than the place (centring off, a turned
+  // page, a look elsewhere by hand). What sits at the top is noted as the text scrolls, so that a
+  // resize can put it back: by the time the size changes, the words have already moved.
+  useEffect(() => {
+    if (split || scrollRead) return undefined;
+    const wrap = listWrapRef.current;
+    if (!wrap) return undefined;
+    const sc = scrollerOf(wrap), win = wrap.ownerDocument.defaultView || window;
+    let raf = 0;
+    const note = () => {
+      if (raf || frozenRef.current) return;
+      raf = win.requestAnimationFrame(() => { raf = 0; if (!frozenRef.current && sc.clientHeight) anchorRef.current = topAnchor(wrap, sc); });
+    };
+    note();
+    sc.addEventListener('scroll', note, { passive: true });
+    return () => { sc.removeEventListener('scroll', note); if (raf) win.cancelAnimationFrame(raf); anchorRef.current = null; };
+  }, [split, scrollRead, doc]);
+  // Put the view back after a resize. Scroll-to-read has its own (above). A view that was following
+  // the place is centred on it again; any other (a turned page, centring off, a look elsewhere by
+  // hand) gets the word that was at the top back at the top.
+  const restoreRef = useRef(null);
+  restoreRef.current = (done) => {
+    const wrap = listWrapRef.current;
+    if (split || !wrap || !wrap.getBoundingClientRect().height) { done(); return; }
+    if (scrollRead) { if (scrollRestoreRef.current) scrollRestoreRef.current(done); else done(); return; }
+    const a = anchorRef.current;
+    const paged = pagedRef.current != null && pagedRef.current >= 0;
+    if (!paged) pagedRef.current = null; // a turn the resize cut short
+    if (a && (paged || !settings.centerOnCurrent || !a.cur)) {
+      const sc = scrollerOf(wrap);
+      const go = () => listRef.current?.scrollToRow?.({ index: a.line, align: 'start' });
+      go();
+      holdAt(sc, wrap, () => a.sel, () => sc.getBoundingClientRect().top + sc.clientTop + a.dy, done, null, go);
+      return;
+    }
+    // Following the place, or nothing known of the view (a book opened while the pane was covered):
+    // the place goes to the middle, and is held there while the rows around it are measured.
+    if (settings.centerOnCurrent || !a) {
+      const sc = scrollerOf(wrap);
+      const go = () => listRef.current?.scrollToRow?.({ index: currentLine, align: 'center' });
+      go();
+      holdAt(sc, wrap, () => '.line-row .word.current', () => sc.getBoundingClientRect().top + sc.clientTop + (sc.clientHeight - baseFont * lineSpacing) / 2, done, null, go);
+      return;
+    }
+    done();
+  };
+  useEffect(() => {
+    const wrap = listWrapRef.current;
+    const win = wrap?.ownerDocument.defaultView;
+    if (!wrap || !win?.ResizeObserver) return undefined;
+    // A phone changes the pane's height all the time without re-wrapping a word (the address bar
+    // sliding away under a scroll, the controls folding as play starts): parking the text there
+    // would fight the finger, so on a touch screen only a change of width counts.
+    // ponytail: asked once per mount; a mouse plugged into a tablet later is not noticed.
+    const touch = !!win.matchMedia?.('(pointer: coarse)').matches;
+    let w = 0, h = 0, tm = 0, gen = 0, gone = !wrap.clientHeight; // gone: the pane has no size (covered or hidden)
+    const thaw = () => {
+      frozenRef.current = false; speedWin.current = []; wrap.classList.remove('lp-resizing'); drawTicks();
+      const q = queuedRef.current; queuedRef.current = null; q?.(); // a page turn asked for meanwhile
+    };
+    const settle = (dim, wait) => {
+      const g = ++gen;
+      frozenRef.current = true;
+      wordSnapSeq.current++; // a centring still settling would fight the resize
+      if (dim) wrap.classList.add('lp-resizing'); // the words are re-wrapping: dimmed until they are back
+      win.clearTimeout(tm);
+      // Thaw a beat after the view is back: the restore's own last scroll must not count as reading.
+      // (Not if the size changed again meanwhile: that change's own restore does it.)
+      tm = win.setTimeout(() => restoreRef.current(() => { if (g === gen) tm = win.setTimeout(thaw, 80); }), wait);
+    };
+    // keep: what was at the top (or on the read line) goes back there; otherwise the place itself does.
+    settleRef.current = (keep) => { if (!keep) anchorRef.current = null; settle(false, 0); };
+    const ro = new win.ResizeObserver(([e]) => {
+      const { width, height } = e.contentRect;
+      const wide = Math.abs(width - w) >= 1, tall = Math.abs(height - h) >= 1;
+      // Not the first report, and not the pane being hidden or shown again.
+      const known = w && h && width && height;
+      const changed = known && (wide || (tall && !touch));
+      // Shown again after being covered (a settings tab docked over the reader, then closed): the
+      // list comes back at some other offset, all the more if the window was resized or the text
+      // size changed meanwhile. What was there is put back, at once and without dimming.
+      const back = gone && width && height;
+      gone = !(width && height);
+      // Compared with the size last acted on, not the last one reported: a slow drag on a 125% or
+      // 150% display moves by less than a pixel a step, and those steps have to add up.
+      if (!known || changed) { w = width; h = height; }
+      if (back) { settle(false, 0); return; }
+      if (!changed) { if (!frozenRef.current) drawTicks(); return; }
+      settle(wide, 250);
+    });
+    ro.observe(wrap);
+    // Scrolling by hand leaves a turned page: the next move of the place centres again.
+    const byHand = (e) => { if ((e.type !== 'pointerdown' || e.target === scrollerOf(wrap)) && pagedRef.current !== -1) pagedRef.current = null; };
+    for (const ev of ['wheel', 'touchmove', 'pointerdown']) wrap.addEventListener(ev, byHand, { passive: true });
+    return () => { ro.disconnect(); win.clearTimeout(tm); queuedRef.current = null; settleRef.current = null; thaw(); for (const ev of ['wheel', 'touchmove', 'pointerdown']) wrap.removeEventListener(ev, byHand); };
+  }, [split]);
+  // Scroll-to-read starting (the mode switched on, a book opened or the pane shown while it is on):
+  // go to the place once. The jump alone lands by guesswork, because the rows above a place far into
+  // a book have not been measured yet (hide the pane and show it again, and the view came back
+  // thousands of words from the place). So the place word is then held on the read line while they
+  // are, as after a resize, and nothing is counted as read until it is there.
+  useEffect(() => {
+    if (split || !scrollRead || resumedRef.current) return;
+    const api = listRef.current;
+    if (!api?.scrollToRow) return;
+    api.scrollToRow({ index: currentLine, align: 'start' });
+    resumedRef.current = true;
+    settleRef.current?.();
+  }, [split, scrollRead, currentLine, listRef, doc]);
+  // The text size, the line spacing or the font changing re-wraps every row, and the first two
+  // also throw away every measured row height: the same scroll offset is suddenly somewhere else
+  // in the book. The view jumped (further, the deeper into the book), scroll-to-read took the jump
+  // for reading or switched itself off, and the next Page Down turned from the wrong screen. Same
+  // cure as a resize: what was there is put back before anything counts again.
+  const laidRef = useRef(null);
+  useEffect(() => {
+    const was = laidRef.current;
+    laidRef.current = { doc, sig: `${layKey}:${settings.fontFamily || ''}` };
+    if (was && was.doc === doc && was.sig !== laidRef.current.sig) settleRef.current?.(true);
+  }, [doc, layKey, settings.fontFamily]);
 
   // Peek: scroll the (list-view) viewport to a previewed line without moving the reading position,
   // and scroll back to the current line when the peek clears. (Split view handles peek in its bottom
@@ -1328,7 +1666,7 @@ export default function LinePane({ tab, onJumpWord, hideMode = 'None', peek = { 
     return wordSpanOfLines(doc.lines, range.top, range.bottom);
   }
   useEffect(() => {
-    if (visibleRef) visibleRef.current = { page: pageTargetLine, words: visibleWordCount };
+    if (visibleRef) visibleRef.current = { page: pageTargetLine, words: visibleWordCount, turn };
   });
 
   // Faint background gridlines (Tab Settings → Lines pane). Horizontal spacing follows the line
@@ -1392,6 +1730,7 @@ export default function LinePane({ tab, onJumpWord, hideMode = 'None', peek = { 
             onRowsRendered={onRowsRendered}
             style={{ height: '100%', width: '100%' }}
           />
+          <div className="lp-ticks" ref={ticksRef} aria-hidden="true" hidden />
         </div>
       )}
       {/* Placed reading crosshairs (Extras → Crosshairs): per-tab overlay markers, draggable in place. */}

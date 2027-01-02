@@ -6,7 +6,7 @@ import TabBar from './components/TabBar.jsx';
 import RsvpPane from './components/RsvpPane.jsx';
 import FxCanvas from './components/FxCanvas.jsx';
 import PaneGrid from './components/PaneGrid.jsx';
-import Floaty from './components/Floaty.jsx';
+import Floaty, { ReaderLook } from './components/Floaty.jsx';
 import { loadPlaces, savePlaces, setPlace, cleanPlaces } from './features/panePlace.js';
 import { loadLayouts } from './features/paneLayouts.js';
 import { saveGrid } from './features/paneGrid.js';
@@ -644,6 +644,7 @@ function AppInner() {
   const linesVisibleRef = useRef(null);
   const dialogSlotRef = useRef(null); // mount point (inside .content-area) a docked dialog tab portals into
   const kbdRef = useRef({}); // latest context for the mount-once global key handler (refreshed each render)
+  const lastDownRef = useRef(null); // where the pointer last went down: what the browser scrolls with the arrow keys
   const recognizerRef = useRef(null);
   const speakRef = useRef(null);      // latest tab + stepWord for the long-lived recogniser callbacks
   const speechSessRef = useRef(null);  // the reading-aloud session being logged (VoiceFeedback feeds it voice scores)
@@ -1263,16 +1264,19 @@ function AppInner() {
     }
   }
 
-  // Page by a screenful of the Lines pane: move the reading position so the current line becomes
-  // the line that was at the top (PgUp) / bottom (PgDn) of the visible area. Blurred and unrevealed
-  // lines don't count as visible. Falls back to paragraph paging when the Lines pane isn't mounted
-  // (e.g. mobile Fast-Reader view) or can't report a range.
+  // Page by exactly one screen of the Lines pane (features/pageTurn.js). The older line-based paging
+  // stays as the fallback: the current line becomes the line that was at the top (PgUp) / bottom
+  // (PgDn) of the visible area, and blurred and unrevealed lines don't count as visible. Paragraph
+  // paging when the Lines pane isn't mounted (e.g. mobile Fast-Reader view) or can't report a range.
   function pageLines(dir) {
     if (!activeTab) return;
     if (state.global.scrollAdvances && state.showLines !== false) {
       setScrollCmd((c) => ({ token: (c?.token || 0) + 1, kind: dir > 0 ? 'pageDown' : 'pageUp' }));
       return;
     }
+    // An exact screen, with the place on its first word (LinePane turn). Where there is nothing to
+    // turn by (split view, the last screen, the Lines pane not showing), page by lines as before.
+    if (linesVisibleRef.current?.turn?.(dir)) return;
     const target = linesVisibleRef.current?.page?.(dir);
     if (target == null) { nav(dir > 0 ? 'nextPara' : 'prevPara'); return; }
     const doc = activeTab.doc;
@@ -2172,12 +2176,20 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
       // clicked keeps the focus, so they still turn the page, unless the button sits in something
       // that scrolls (a panel's list), which they then scroll as usual.
       const pageKey = e.key === 'PageUp' || e.key === 'PageDown';
-      const inScroller = (el) => { for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) if (a.scrollHeight > a.clientHeight + 1 && /(auto|scroll)/.test(getComputedStyle(a).overflowY)) return true; return false; };
+      const inScroller = (el, self) => { for (let a = self ? el : el.parentElement; a && a !== document.body; a = a.parentElement) if (a.scrollHeight > a.clientHeight + 1 && /(auto|scroll)/.test((a.ownerDocument.defaultView || window).getComputedStyle(a).overflowY)) return true; return false; };
       if (onControl && !(pageKey && !inScroller(target))) return;
       if (e.key === 'ArrowLeft') { k.nav('prevWord'); return; }
       if (e.key === 'ArrowRight') { k.nav('nextWord'); return; }
-      if (e.key === 'ArrowUp') { k.nav('prevLine'); return; }
-      if (e.key === 'ArrowDown') { k.nav('nextLine'); return; }
+      // Outside scroll-to-read, with the view following the place, the Lines pane does its own
+      // scrolling: the browser's line scroll on top of it would nudge a page that was just turned.
+      // (In scroll-to-read the plain scroll is the point, and with centring off it is the reader's.)
+      // (Not while some other list has the focus, or was the last thing clicked, which is what the
+      // browser then scrolls: a panel's arrows scroll it, as before. A key passed on from a panel
+      // in a window of its own says what it was aimed at there: e.poAt, set by Floaty's PopOut.)
+      const at = e.poAt || (target === document.body && lastDownRef.current?.isConnected ? lastDownRef.current : target);
+      const ownView = !k.state.global.scrollAdvances && k.activeTab?.settings.centerOnCurrent && !(inScroller(at, true) && !at.closest?.('.line-pane'));
+      if (e.key === 'ArrowUp') { if (ownView) e.preventDefault(); k.nav('prevLine'); return; }
+      if (e.key === 'ArrowDown') { if (ownView) e.preventDefault(); k.nav('nextLine'); return; }
       if (e.key === 'PageUp') { e.preventDefault(); k.pageLines(-1); return; }
       if (e.key === 'PageDown') { e.preventDefault(); k.pageLines(1); return; }
       if (e.key === 'Home') { k.nav('restart'); return; }
@@ -2195,8 +2207,10 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
       if (key === 'b') { k.toggleBlueLight(); return; }
       if (key === 'i') { k.dispatch({ type: 'TOGGLE_INCOGNITO' }); return; }
     }
+    const onDown = (e) => { lastDownRef.current = e.target; };
     document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onDown, true);
+    return () => { document.removeEventListener('keydown', onKey); document.removeEventListener('pointerdown', onDown, true); };
   }, []);
 
   // `only` = 'untracked' | 'unfinished' (File menu): the picker is the same, but each document is
@@ -3600,7 +3614,9 @@ ${sh.text}` : sh.text], shareFileName(sh.title, ''), { type: 'text/plain' })]);
             ) : isCompact ? (
               <PaneLayout panes={panes} widths={paneWidths} onResize={resizePane} />
             ) : (
-              <PaneGrid key={gridKey} panes={panes} widths={paneWidths} arranging={arranging} onArrange={setArranging} places={places} onPlace={onPlace} />
+              <ReaderLook.Provider value={{ cursor: readerCursor, fx: fxOff(tabFx) ? null : tabFx }}>
+                <PaneGrid key={gridKey} panes={panes} widths={paneWidths} arranging={arranging} onArrange={setArranging} places={places} onPlace={onPlace} />
+              </ReaderLook.Provider>
             )}
             {activeTab.settings.typing?.enabled && (
               <TypingRun

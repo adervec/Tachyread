@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import FxCanvas from './FxCanvas.jsx';
 import { t } from '../i18n.js';
 import { clampFloat } from '../features/panePlace.js';
 
@@ -19,7 +20,12 @@ import { clampFloat } from '../features/panePlace.js';
 // ponytail: styles are copied once when the window opens; a stylesheet added later (a font picked
 // afterwards) needs the window reopened. Browsers only open windows on a click, so after a reload
 // the panel comes back as a floating window instead.
+// The reading cursor and trail in force: { cursor, fx }. App sets them on its own .main-area, which
+// a panel in a window of its own is not inside, so that window is given them here.
+export const ReaderLook = createContext(null);
+
 function PopOut({ id, label, place, onPlace, children }) {
+  const look = useContext(ReaderLook);
   const [host, setHost] = useState(null);
   const back = useRef(null);
   useEffect(() => { back.current = onPlace; });
@@ -46,13 +52,17 @@ function PopOut({ id, label, place, onPlace, children }) {
     const el = d.createElement('div');
     el.className = 'app po-root';
     d.body.appendChild(el);
+    let down = null; // where the pointer last went down in this window: what its arrow keys scroll
     const key = (e) => {
       if (e.target?.closest?.('input, textarea, select, [contenteditable="true"]')) return;
       const copy = new KeyboardEvent(e.type, { key: e.key, code: e.code, ctrlKey: e.ctrlKey, shiftKey: e.shiftKey, altKey: e.altKey, metaKey: e.metaKey, repeat: e.repeat, bubbles: true, cancelable: true });
+      // What the key was aimed at here. App's key handler cannot see it: its own target is the main page's body.
+      copy.poAt = e.target === d.body && down?.isConnected ? down : e.target;
       if (!document.body.dispatchEvent(copy)) e.preventDefault();
     };
     w.addEventListener('keydown', key);
     w.addEventListener('keyup', key);
+    w.addEventListener('pointerdown', (e) => { down = e.target; }, true);
     w.addEventListener('pagehide', () => { if (!done) back.current(id, null); });
     const shut = () => { done = true; w.close(); };
     window.addEventListener('pagehide', shut);
@@ -69,7 +79,10 @@ function PopOut({ id, label, place, onPlace, children }) {
         <button onClick={() => (doc.fullscreenElement ? doc.exitFullscreen() : doc.documentElement.requestFullscreen())?.catch?.(() => {})} title={t('Fill this screen. Esc leaves full screen')}>⛶ {t('Full screen')}</button>
         <button onClick={() => onPlace(id, null)}>{t('Back in the main window')}</button>
       </div>
-      <div className="main-area"><div className="main-split"><div className="pane">{children}</div></div></div>
+      <div className={`main-area${look?.cursor ? ' has-reader-cursor' : ''}`} style={look?.cursor ? { '--reader-cursor': look.cursor } : undefined}>
+        {look?.fx && <FxCanvas fx={look.fx} />}
+        <div className="main-split"><div className="pane">{children}</div></div>
+      </div>
     </>,
     host,
   );

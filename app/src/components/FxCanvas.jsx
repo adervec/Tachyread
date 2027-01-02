@@ -20,8 +20,11 @@ export default function FxCanvas({ fx, at = null, lineSecs = null }) {
   useEffect(() => {
     const canvas = canvasRef.current, host = canvas?.parentElement;
     if (!canvas || !host || !fx) return undefined;
+    // The window the canvas is drawn in: a panel in a window of its own has its own frames, clock and
+    // pixel ratio, and this page's stop when it is covered or minimised.
+    const win = canvas.ownerDocument.defaultView || window;
     const ctx = canvas.getContext('2d');
-    const calm = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.reduceMotion === 'true';
+    const calm = win.matchMedia?.('(prefers-reduced-motion: reduce)').matches || canvas.ownerDocument.documentElement.dataset.reduceMotion === 'true';
     const { trail, aura, pulse, guide, lens } = fx;
     const particle = PARTICLE.includes(trail.style) && !calm;
     let raf = 0, head = null, pts = [], starts = [], lastPulse = 0, lastEmit = 0, lastMoveAt = null, lastTop = null, penX = null;
@@ -29,14 +32,14 @@ export default function FxCanvas({ fx, at = null, lineSecs = null }) {
     const scrollerOf = () => {
       if (scroller && scroller.isConnected) return scroller;
       const wrap = (host.closest('.line-pane') || host).querySelector('.line-pane-list');
-      scroller = wrap ? [...wrap.querySelectorAll('*')].find((el) => /(auto|scroll)/.test(getComputedStyle(el).overflowY)) || wrap : null;
+      scroller = wrap ? [...wrap.querySelectorAll('*')].find((el) => /(auto|scroll)/.test(win.getComputedStyle(el).overflowY)) || wrap : null;
       return scroller;
     };
     const add = (x, y, now) => { pts.push({ x, y, t: now, seed: Math.random() }); if (pts.length > 400) pts.shift(); }; // gameplay-grade randomness: where a spark drifts
 
     const onMove = (e) => {
       if (at) return;
-      const r = host.getBoundingClientRect(), now = performance.now();
+      const r = host.getBoundingClientRect(), now = win.performance.now();
       const x = e.clientX - r.left, y = e.clientY - r.top;
       const last = pts[pts.length - 1];
       head = { x, y };
@@ -44,14 +47,14 @@ export default function FxCanvas({ fx, at = null, lineSecs = null }) {
       if (pulse.on === 'move' && pulse.style !== 'none' && (!lastMoveAt || Math.hypot(x - lastMoveAt.x, y - lastMoveAt.y) > 90)) { lastMoveAt = { x, y }; starts.push(now); }
     };
     const onLeave = () => { if (!at) head = null; };
-    const onDown = () => { if (pulse.on === 'click' && pulse.style !== 'none' && head) starts.push(performance.now()); };
+    const onDown = () => { if (pulse.on === 'click' && pulse.style !== 'none' && head) starts.push(win.performance.now()); };
     host.addEventListener('pointermove', onMove);
     host.addEventListener('pointerleave', onLeave);
     host.addEventListener('pointerdown', onDown, true);
 
     function frame(now) {
-      raf = requestAnimationFrame(frame);
-      const r = host.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+      raf = win.requestAnimationFrame(frame);
+      const r = host.getBoundingClientRect(), dpr = win.devicePixelRatio || 1;
       const W = Math.round(r.width * dpr), H = Math.round(r.height * dpr);
       if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
       if (at) head = { x: ax * r.width, y: ay * r.height };
@@ -145,9 +148,9 @@ export default function FxCanvas({ fx, at = null, lineSecs = null }) {
         ctx.globalAlpha = 1;
       }
     }
-    raf = requestAnimationFrame(frame);
+    raf = win.requestAnimationFrame(frame);
     return () => {
-      cancelAnimationFrame(raf);
+      win.cancelAnimationFrame(raf);
       host.removeEventListener('pointermove', onMove);
       host.removeEventListener('pointerleave', onLeave);
       host.removeEventListener('pointerdown', onDown, true);

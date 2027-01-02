@@ -110,14 +110,14 @@ export default function ControlsBar({ tab, onPeek, peekIdx, onPlayPause, onPrevW
     // where bare ‹ › ⇈ ⇊ are thin and near-identical. Grain is encoded by SHAPE — page ⏫⏬,
     // paragraph 🔼🔽, line ⬆️⬇️, word ⬅️➡️ — so the pairs stay distinguishable at a size.
     restart: () => navBtn(t('Restart (Home)'), onRestart, '⏮️', 'Home'),
-    pageUp: () => navBtn(t('Page up — current line jumps to the top visible line (PgUp)'), onPageUp, '⏫', 'PgUp'),
+    pageUp: () => navBtn(t('Page up: exactly one screen back (PgUp)'), onPageUp, '⏫', 'PgUp'),
     prevPara: () => navBtn(t('Previous paragraph (Ctrl+Up)'), onPrevPara, '🔼', 'Ctrl↑'),
     prevLine: () => navBtn(t('Previous line (Up)'), onPrevLine, '⬆️', '↑'),
     prevWord: () => navBtn(t('Previous word (Left)'), onPrevWord, '⬅️', '←'),
     nextWord: () => navBtn(t('Next word (Right)'), onNextWord, '➡️', '→'),
     nextLine: () => navBtn(t('Next line (Down)'), onNextLine, '⬇️', '↓'),
     nextPara: () => navBtn(t('Next paragraph (Ctrl+Down)'), onNextPara, '🔽', 'Ctrl↓'),
-    pageDown: () => navBtn(t('Page down — current line jumps to the bottom visible line (PgDn)'), onPageDown, '⏬', 'PgDn'),
+    pageDown: () => navBtn(t('Page down: exactly one screen on (PgDn)'), onPageDown, '⏬', 'PgDn'),
   };
 
   // i18n-keys: peeking | listening | auto | following your voice | word-by-word | line-by-line | by paragraph | by page | scroll-reading | navigating | idle

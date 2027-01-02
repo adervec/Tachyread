@@ -1,5 +1,19 @@
 [
   {
+    "date": "2027-01-02",
+    "items": [
+      "Page Down and Page Up now turn exactly one screen outside Scroll-to-read too. Your place moves to the first word of the new screen, and that screen stays still until you have read down to its middle.",
+      "Resizing the window or dragging a pane border no longer throws your place. In Scroll-to-read it used to count the text that re-wrapped past the read line as read. Now the text dims while it re-wraps, nothing is counted, and the word you were on is put back where it was.",
+      "Changing the text size, the line spacing or the font no longer throws your place either. Before, the view could jump thousands of words on, and Scroll-to-read switched itself off or counted the jump as read. A settings tab opened over the book and closed again also brings the book back where it was, even if you resized the window or changed the text size meanwhile.",
+      "A pane in its own window now shows your reading cursor and cursor trail, and the trail also shows over a floating pane.",
+      "The Lines scrollbar has page ticks: one for each screenful at this text size, like the section progress bar (one for every 2, 5 or 10 screenfuls in a long book).",
+      "Scroll-to-read now starts exactly on your place: when you switch it on, switch tabs, turn split view off, hide and show the Lines pane, or reopen the app. Before, switching it on while looking further ahead counted the skipped text as read, switching tabs could switch it off or count words in the other book as read, and showing the pane again could leave the view thousands of words from your place.",
+      "In a very long paragraph the view now keeps up with your place: once the place is a quarter of the screen from the middle, it is brought back to the middle. Before, the view moved only when the next paragraph began, so the place could run off the bottom of the screen.",
+      "Scroll-to-read: with the read line set to the middle or the bottom of the pane, one Page Down could mark the whole book as read. Fixed.",
+      "Page Down no longer gets stuck. On the last screen it finishes the book instead of bouncing between two words, and in Scroll-to-read with Reveal mode set to Words or Sentences it turns the page."
+    ]
+  },
+  {
     "date": "2027-01-01",
     "items": [
       "Your place is saved every 5 seconds while a book plays by itself or is read aloud, and whenever you leave the page. Before, it was saved only when playing paused, so a browser that crashed or ran out of memory put you back at your last pause. Closing a tab also keeps the last few seconds of reading in its totals.",
