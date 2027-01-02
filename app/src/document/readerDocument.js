@@ -208,6 +208,23 @@ export async function attachChecksum(doc) {
   return doc;
 }
 
+// Empty a closed book's document. Older renders, timers and closures can keep the object itself
+// reachable for as long as the page lives; after this they hold a shell and not the text. The big
+// lists are replaced, never cut in place: a job that took its own hold on one (the Audiobook
+// centre, "Sync my audiobook") keeps it whole, and the tab's settings can share tocEntries. The
+// name and the checksum stay, because audio made for the book can still be saved under them.
+// See releaseDoc.test.mjs.
+export function releaseDoc(doc) {
+  if (!doc || doc.released) return;
+  Object.assign(doc, {
+    words: [], lines: [], wordToLine: [], sentences: [], wordToSentence: [],
+    headerFooterLines: new Set(), properNames: new Map(), footnotes: new Map(), fullText: '', released: true,
+  });
+  delete doc.source;
+  delete doc.wordToSegment;
+  delete doc.tocEntries;
+}
+
 export function getLineIndex(doc, wordIndex) {
   if (doc.wordToLine.length === 0) return 0;
   const i = Math.max(0, Math.min(doc.wordToLine.length - 1, wordIndex));

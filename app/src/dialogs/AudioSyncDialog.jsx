@@ -48,6 +48,7 @@ export default function AudioSyncDialog({ tab, onClose }) {
   async function run() {
     abort.current = false;
     setMsg('');
+    const bookWords = doc.words; // held here: the tab can be closed, and its document emptied, while this listens
     const ordered = [...files].sort(naturalSort);
     const decoded = [];
     let anchors = [], from = 0, doneS = 0;
@@ -74,7 +75,7 @@ export default function AudioSyncDialog({ tab, onClose }) {
           const rate = doneS / Math.max(1, (Date.now() - t0) / 1000);
           setProg({ label: t('Listening to “{file}”', { file: ordered[fi].name }), done: doneS, total: totalS, eta: (totalS - doneS) / Math.max(0.01, rate) });
         }
-        const r = alignTranscript(doc.words, heard, { fileIndex: fi, from });
+        const r = alignTranscript(bookWords, heard, { fileIndex: fi, from });
         anchors = anchors.concat(r.anchors);
         from = r.next;
       }
@@ -84,7 +85,7 @@ export default function AudioSyncDialog({ tab, onClose }) {
       if (!state.global.offlineVoice) updateGlobal({ offlineVoice: true }); // read-aloud plays it through the offline driver
       setExisting(await getAudioSync(cs));
       setProg(null);
-      setMsg(t('Synced ✓ — {pct}% of the book is lined up with your audio. Turn on read-aloud (A) and press play: your audiobook plays and the text follows.', { pct: Math.round(syncCoverage(anchors, doc.words.length) * 100) }));
+      setMsg(t('Synced ✓ — {pct}% of the book is lined up with your audio. Turn on read-aloud (A) and press play: your audiobook plays and the text follows.', { pct: Math.round(syncCoverage(anchors, bookWords.length) * 100) }));
     } catch (e) { setProg(null); setMsg(t('Sync failed: {error}', { error: e?.message || e })); }
   }
 

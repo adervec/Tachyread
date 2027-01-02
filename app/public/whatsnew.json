@@ -2,6 +2,7 @@
   {
     "date": "2027-01-02",
     "items": [
+      "Closing a tab now gives its memory back. Before, a closed book stayed in memory until you reloaded the page: with six long books open and five of them closed, the app still held 51 MB. Now it drops to 18 MB. A book you are narrating in the Audiobook centre, or lining up with Sync my audiobook, stays whole until that job is done.",
       "Page Down and Page Up now turn exactly one screen outside Scroll-to-read too. Your place moves to the first word of the new screen, and that screen stays still until you have read down to its middle.",
       "Resizing the window or dragging a pane border no longer throws your place. In Scroll-to-read it used to count the text that re-wrapped past the read line as read. Now the text dims while it re-wraps, nothing is counted, and the word you were on is put back where it was.",
       "Changing the text size, the line spacing or the font no longer throws your place either. Before, the view could jump thousands of words on, and Scroll-to-read switched itself off or counted the jump as read. A settings tab opened over the book and closed again also brings the book back where it was, even if you resized the window or changed the text size meanwhile.",

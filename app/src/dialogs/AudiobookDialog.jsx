@@ -113,6 +113,9 @@ function sectionsOf(tabLike, fileName, chunks) {
 // from here — everything stays on-device (browser storage; use Export to save a real file).
 export default function AudiobookDialog({ onClose }) {
   const { state, updateGlobal, openRecent } = useApp();
+  // The queue is one long call that outlives the render it started in: it looks books up in today's tabs.
+  const tabsRef = useRef(state.tabs);
+  useEffect(() => { tabsRef.current = state.tabs; });
   // Command-centre views. Narration is batch work across a shelf of books, not a per-tab errand, so
   // this console is a SINGLETON that belongs to no document: Queue is the work list, Library is
   // every book's coverage, Analytics is how it is actually going. The chunk-by-chunk editor is a
@@ -429,8 +432,11 @@ export default function AudiobookDialog({ onClose }) {
   // that aren't open. `tabLike` is only what getTocEntries needs; a payload-loaded book has no
   // stored ToC, so it falls back to auto-detection.
   async function resolveBook(cs) {
-    const open = state.tabs.find((tab) => !tab.lazy && tab.doc?.contentChecksum === cs);
-    if (open) return { doc: open.doc, fileName: open.doc.fileName || 'Document', tabLike: open };
+    // Only a tab that still has its text: a closed tab's document is emptied a second later
+    // (AppContext). And a copy of it, which keeps its own hold on the text: a book closed while it
+    // is open in the editor here, or while the queue is working on it, stays whole.
+    const open = tabsRef.current.find((tab) => !tab.lazy && tab.doc?.contentChecksum === cs && tab.doc.words.length);
+    if (open) { const doc = { ...open.doc }; return { doc, fileName: doc.fileName || 'Document', tabLike: { ...open, doc } }; }
     const rec = await loadDocPayload(cs);
     if (!rec?.fullText) return null;
     const doc = readerDocFromText(rec.fullText, rec.fileName || 'Document');

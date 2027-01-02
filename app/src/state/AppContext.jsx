@@ -3,7 +3,7 @@ import { defaultFileSettings, defaultGlobalSettings, isSyncedGlobalKey, tabDefau
 import { loadGlobal, saveGlobal, loadFile, saveFile, loadReadState, saveReadState, saveDocPayload, loadDocPayload, loadSession, saveSession } from './storage.js';
 import { rescueTypingRuns } from '../features/typingRescue.js';
 import { parseFile, parseClipboardText } from '../document/parsers.js';
-import { readerDocFromText, attachChecksum } from '../document/readerDocument.js';
+import { readerDocFromText, attachChecksum, releaseDoc } from '../document/readerDocument.js';
 import { createReadingTracker } from '../engine/readingTracker.js';
 import { groupForChecksum, bestGroupPercent } from '../features/bookGroups.js';
 import { isCompactScreen } from './device.js';
@@ -384,6 +384,29 @@ export function AppProvider({ children }) {
       for (const id of [...savedSettingsRef.current.keys()]) if (!live.has(id)) { savedSettingsRef.current.delete(id); saveMetaRef.current.delete(id); }
     }, 600);
     return () => clearTimeout(saveTimer.current);
+  }, [state.tabs]);
+
+  // Closing a tab frees its book. Older renders, timers and closures keep a closed tab, and with
+  // it the whole document, reachable until the page is reloaded (six 150,000-word books: 60 MB
+  // with all open and still 60 MB with five closed). So the document itself is emptied a second
+  // after it has left the strip: long enough for what runs at the close (saving the place, ending
+  // a typing run) to finish with it. From an effect, so the close is committed first; by document
+  // and not by tab, because every patch makes a new tab object around the same document.
+  const openDocsRef = useRef(new Set());
+  useEffect(() => {
+    const open = new Set();
+    for (const tab of state.tabs) if (tab.doc) open.add(tab.doc);
+    const gone = [...openDocsRef.current].filter((doc) => !open.has(doc));
+    openDocsRef.current = open;
+    if (!gone.length) return;
+    setTimeout(() => {
+      const still = new Set(stateRef.current.tabs.map((tab) => tab.doc?.contentChecksum || tab.checksum));
+      for (const doc of gone) {
+        releaseDoc(doc);
+        // The Source panel keeps a PDF open by itself: that can go too, unless the file is open in another tab.
+        if (!still.has(doc.contentChecksum)) window.dispatchEvent(new CustomEvent('tachyread-doc-closed', { detail: { checksum: doc.contentChecksum } }));
+      }
+    }, 1000);
   }, [state.tabs]);
 
   const activeTab = state.tabs.find((tb) => tb.id === state.activeTabId) || null;

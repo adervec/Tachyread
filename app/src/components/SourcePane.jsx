@@ -23,6 +23,9 @@ function dropPdf(key) {
   p.then((pdf) => pdf.loadingTask.destroy()).catch(() => {});
 }
 
+// A closed book's PDF goes with it (AppContext says when). Opened again, the book brings its own bytes.
+if (typeof window !== 'undefined') window.addEventListener('tachyread-doc-closed', (e) => dropPdf(e.detail?.checksum));
+
 function getPdf(doc) {
   const key = doc.contentChecksum;
   let p = pdfCache.get(key);
